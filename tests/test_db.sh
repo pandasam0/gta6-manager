@@ -174,6 +174,11 @@ out="$(as_user $A "delete from objectives;")"
 if [ "$(q "select count(*) from objectives")" = "$EXP_OBJECTIVES" ]; then ok "A cannot delete objectives"; else bad "A cannot delete objectives: $out"; fi
 out="$(as_user $A "insert into activity_log(user_id,entity,entity_id) values ('$A','x','y');")"; denied "A cannot write activity_log directly" "$out" $?
 out="$(as_user $A "select bootstrap_user('$B');")"; denied "A cannot call bootstrap_user()" "$out" $?
+out="$(as_user $A "update user_settings set psn_sync_enabled=true where user_id='$A';")"
+if echo "$out" | grep -q 'user_settings_psn_ack_chk'; then ok "PSN sync cannot be enabled without risk acknowledgement"; else bad "PSN sync cannot be enabled without risk acknowledgement: $out"; fi
+eq "PSN sync can be enabled after acknowledgement" "$(as_user $A "update user_settings set psn_sync_enabled=true, psn_risk_acknowledged_at=now() where user_id='$A' returning psn_sync_enabled;")" "t"
+eq "PSN default is off for new users"  "$(q "select psn_sync_enabled from user_settings where user_id='$B'")" "f"
+as_user $A "update user_settings set psn_sync_enabled=false where user_id='$A';" >/dev/null
 eq "A cannot read baseline_objective_progress (no policy)" "$(as_user $A "select count(*) from baseline_objective_progress;")" 0
 eq "anon sees no objectives"            "$("${PSQL[@]}" -At -c "set role anon; select count(*) from objectives;" 2>&1)" 0
 
