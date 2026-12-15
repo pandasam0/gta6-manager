@@ -27,10 +27,10 @@ const addCodes = (o, text) => {
 const sources = [
   ['pkg.prompt', 'PROMPT.txt (user package)', null, 'user_package', 'Robbery lists from in-game screenshots, gang ops, stick ups, secrets list'],
   ['pkg.reference', 'reference/index.html (previous tracker)', null, 'user_package', 'User state saved in the previous tracker page'],
-  ['pkg.watches', 'data/package/01_watches_34.md', 'https://www.keengamer.com', 'user_package', 'Origin: keengamer.com, unverified'],
-  ['pkg.cars', 'data/package/02_hidden_cars_16.md', 'https://allthings.how', 'user_package', 'Origin: allthings.how, unverified'],
-  ['pkg.cards', 'data/package/03_cards_instructions.md', null, 'user_package', '18 card sets; ~484 locations per the package (480 cards per web sources, docs/reports/research.md §3)'],
-  ['pkg.stickups', 'data/package/04_stickups_87.md', null, 'user_package', '87 names from web guides; game counts 91 (4 more added from web guides, see web.allthingshow / web.meowdb)'],
+  ['pkg.watches', 'User package: watches list (34)', 'https://www.keengamer.com', 'user_package', 'Origin: keengamer.com, unverified'],
+  ['pkg.cars', 'User package: hidden cars list (16)', 'https://allthings.how', 'user_package', 'Origin: allthings.how, unverified'],
+  ['pkg.cards', 'User package: collectible cards instructions', null, 'user_package', '18 card sets; ~484 locations per the package (480 cards per web sources)'],
+  ['pkg.stickups', 'User package: stick ups list (87)', null, 'user_package', '87 names from web guides; game counts 91 (4 more candidates from web guides, see web.allthingshow / web.meowdb)'],
   ['video.1905', 'videos/IMG_1905.mp4', null, 'user_package', 'Character stats + map'],
   ['video.1906', 'videos/IMG_1906.mp4', null, 'user_package', 'Progress > Stats > 100% Completion screen'],
   ['video.1915', 'videos/IMG_1915.mp4', null, 'user_package', 'Collections > Collectible Cards'],
@@ -48,15 +48,17 @@ const sources = [
   ['web.trackergg', 'tracker.gg collectible cards', 'https://tracker.gg/gta6/collectible-cards', 'web_guide', null],
   ['web.mobalytics', 'Mobalytics', 'https://mobalytics.gg', 'web_guide', null],
   ['web.gta6info', 'gta6info.com', 'https://gta6info.com', 'web_guide', null],
-  // Added from docs/reports/research.md (2026-12-15).
-  ['web.allthingshow', 'allthings.how GTA 6 stick-up map', 'https://allthings.how/gta-6/map/stick-up/', 'web_guide', 'Partial list (33 stick ups); research.md §2'],
-  ['web.meowdb', 'meowdb GTA 6 stick-ups', 'https://meowdb.com/gta6/stick-ups', 'web_guide', 'Partial crowd-sourced list (45 stick ups); research.md §2'],
-  ['web.metaforge', 'MetaForge GTA 6 stick ups', 'https://metaforge.app/gta-6/gta-6-stick-ups-how-to-rob-stores', 'web_guide', 'research.md §2'],
-  ['web.libertycity', "libertycity.net: Frank's Waffles", 'https://libertycity.net/map/gta6/836-franks-waffles.html', 'web_map', "Lists Frank's Waffles as fast food in Tequesta; does not say it can be robbed. research.md §2"],
-  ['web.gtawiki', 'GTA Wiki', 'https://gta.wiki', 'community', 'research.md §3'],
-  ['web.gameleap', 'Gameleap trophy list', 'https://www.gameleap.com/articles/gta-6-trophies-achievements-list', 'web_guide', 'research.md §1'],
-  ['web.ofzen', 'OfZenAndComputing trophy list', 'https://www.ofzenandcomputing.com/gta-6-trophy-list-trophies-achievements/', 'web_guide', 'research.md §1'],
-  ['web.thedroidguy', 'thedroidguy: GTA 6 collectible cards', 'https://thedroidguy.com/gta-6-collectible-cards-1295205', 'web_guide', '480 cards, 18 sets; research.md §3'],
+  // Web research sources (2026-12-15).
+  ['web.allthingshow', 'allthings.how GTA 6 stick-up map', 'https://allthings.how/gta-6/map/stick-up/', 'web_guide', 'Partial list (33 stick ups)'],
+  ['web.meowdb', 'meowdb GTA 6 stick-ups', 'https://meowdb.com/gta6/stick-ups', 'web_guide', 'Partial crowd-sourced list (45 stick ups)'],
+  ['web.metaforge', 'MetaForge GTA 6 stick ups', 'https://metaforge.app/gta-6/gta-6-stick-ups-how-to-rob-stores', 'web_guide', null],
+  ['web.libertycity', "libertycity.net: Frank's Waffles", 'https://libertycity.net/map/gta6/836-franks-waffles.html', 'web_map', "Lists Frank's Waffles as fast food in Tequesta; does not say it can be robbed"],
+  ['web.gtawiki', 'GTA Wiki', 'https://gta.wiki', 'community', null],
+  ['web.gameleap', 'Gameleap trophy list', 'https://www.gameleap.com/articles/gta-6-trophies-achievements-list', 'web_guide', null],
+  ['web.ofzen', 'OfZenAndComputing trophy list', 'https://www.ofzenandcomputing.com/gta-6-trophy-list-trophies-achievements/', 'web_guide', null],
+  ['web.meowdb-trophies', 'meowdb GTA 6 trophies', 'https://meowdb.com/gta6/trophies', 'web_guide', 'Names and grades (1/2/6/46); lists both Gold trophies'],
+  ['web.ggrecon', 'GGRecon GTA 6 trophies list', 'https://www.ggrecon.com/articles/gta-6-trophies-achievements-list-platinum/', 'web_guide', 'Names and grades (cites GTABase); names only one Gold trophy (A Long Road)'],
+  ['web.thedroidguy', 'thedroidguy: GTA 6 collectible cards', 'https://thedroidguy.com/gta-6-collectible-cards-1295205', 'web_guide', '480 cards, 18 sets'],
 ].map(([id, name, url, kind, notes]) => ({ id, name, url, kind, notes }));
 
 // ------------------------------------------------------------------ completion categories
@@ -144,14 +146,15 @@ EXTRA_CATS.forEach(([id, name_en, section, , required, unit, src, c100], i) => c
 categories.find(c => c.id === 'cat.card_sets').notes = '18 sets exist; 15 required for 100% (video).';
 categories.find(c => c.id === 'cat.smash_n_grabs').notes = '35 names in the in-game list; 34 required.';
 categories.find(c => c.id === 'cat.stick_ups').notes =
-  '91 = game counter. 87 names from the package + 4 candidates from web guides (docs/reports/research.md §2); 91 is inferred ' +
-  'by arithmetic, no source lists the full 91, and Frank\'s Waffles is unconfirmed; 50 required.';
+  '91 = in-game total shown by the game and by FinalBoss; 87 names are confirmed by the user\'s package; 4 more names are ' +
+  'candidates from web sources (inferred, no source lists all 91); 50 are required for 100%.';
 categories.find(c => c.id === 'cat.bank_jobs').notes =
   '14 small banks + 8 big banks. Big banks also count in cat.vaults (see objective_categories).';
 categories.find(c => c.id === 'cat.vaults').notes = 'One vault per big bank (8).';
 categories.find(c => c.id === 'cat.collectible_cards').notes =
-  'required count not established. 480 cards in 18 sets (cross_checked, docs/reports/research.md §3); ' +
-  'only the 50 most valuable cards (from the previous tracker) are listed as objectives.';
+  'required count not established. 480 cards in 18 sets (cross_checked against web sources). DATA GAP: only 50 of 480 ' +
+  'cards are listed as objectives (the 50 most valuable, from the previous tracker); the other 430 cards, with rarity, region ' +
+  'and locations, are not in the package.';
 
 // baseline counters: user numbers (SPEC §9) win; video value kept as conflict when different.
 const USER_BASELINE = {
@@ -189,9 +192,9 @@ for (const [id, , , v] of EXTRA_CATS) {
 }
 // M4: the watch counter from the package header. Kept, but it may be a misread of Discovered Styles 10/70.
 baselineCats.push({ category_id: 'cat.watches', value: 10, evidence: 'user_baseline',
-  evidence_note: 'data/package/01_watches_34.md says game shows 10/34; unverified, may be Discovered Styles 10/70 from video' });
+  evidence_note: 'The user package watches list says the game shows 10/34; unverified, may be Discovered Styles 10/70 from video' });
 conflicts.push({ category_id: 'cat.watches', objective_id: null,
-  value_a: '10/34', evidence_a: 'user_baseline (data/package/01_watches_34.md header: "the game says I have 10 of 34")',
+  value_a: '10/34', evidence_a: 'user_baseline (user package watches list header: "the game says I have 10 of 34")',
   value_b: '10/70', evidence_b: 'user_video IMG_1906 (cat.styles "Discovered Styles" 10/70)',
   note: 'Unverified: the watch counter 10/34 may be the Discovered Styles counter 10/70 read from the video. ' +
     'Same value, different denominators; neither is confirmed as the watch count. Both kept.' });
@@ -217,8 +220,21 @@ const D = ref.D;
 // ref.D is the page's FINAL D (extract_reference.mjs). Entries the page synthesises itself (placeholder text, see
 // _meta.fallbackKeys) are not data and are ignored.
 const FALLBACK = new Set(ref._meta.fallbackKeys);
-const det = legacy => D[legacy] && !FALLBACK.has(legacy) ? { location_text: D[legacy][0] || null, how_to_start: D[legacy][1] || [] } : {};
-const finalText = id => (D[id] && !FALLBACK.has(id) ? [D[id][0], ...(D[id][1] || [])] : []).join(' | ');
+// Hygiene: invisible bidi marks (U+200F) are removed; the page text has one before "7304" (secret.manifest-canyon-monument).
+const clean = t => typeof t === 'string' ? t.replace(/\u200f/g, '') : t;
+// Placeholders that point at a report outside the data. Replaced by an explicit "not available" text (never invented content).
+const NOT_IN_PACKAGE = 'التفاصيل الكاملة غير متوفرة في الحزمة';
+const TEXT_FIX = {
+  brain: [[/الخطوات الطويلة في التقرير\./, NOT_IN_PACKAGE + '.']],
+  verc: [[/\(الجدول في التقرير\)/, '(' + NOT_IN_PACKAGE + ')']],
+  b7: [[/عنصر \?\?\?/, 'عنصر غير معروف']],
+};
+const det = legacy => {
+  if (!D[legacy] || FALLBACK.has(legacy)) return {};
+  const steps = (D[legacy][1] || []).map(clean).map(t => (TEXT_FIX[legacy] || []).reduce((a, [re, to]) => a.replace(re, to), t));
+  return { location_text: clean(D[legacy][0]) || null, how_to_start: steps };
+};
+const finalText = id => (D[id] && !FALLBACK.has(id) ? [D[id][0], ...(D[id][1] || [])] : []).map(clean).join(' | ');
 
 // --- robberies (PROMPT.txt lists == reference NL)
 const ROB = {
@@ -241,17 +257,17 @@ for (const [sec, [type, cat, prefix]] of Object.entries(ROB)) {
     });
     if (firstByName[name]) {
       if (o.id !== 'rob.bigbank.lombank-ocean-beach-2') throw new Error(`unexpected duplicate name ${name}`);
-      // research.md §3: FinalBoss lists two Lombank vaults in Ocean Beach, so both entries are real.
+      // FinalBoss and PowerPyx list two Lombank vaults in Ocean Beach; the game list shows the name twice.
       // Kept as two items with their old ids; no longer marked as a duplicate.
       // The first entry gets the same confidence and source; both are real, which entry is which is unknown.
       const first = objectives.find(x => x.id === firstByName[name]);
       for (const [x, which] of [[first, 'First'], [o, 'Second']]) {
         x.confidence = 'cross_checked';
-        x.extra.note = `${which} "Lombank - Ocean Beach" in the in-game Big Bank Jobs list. Research found two separate ` +
-          'Lombank vaults in Ocean Beach (FinalBoss: https://finalboss.io/gta-6-bank-jobs-vaults), so these are ' +
-          'two real branches, not a duplicate. Which entry is which branch is not known (research.md §3). ' +
+        x.extra.note = `${which} "Lombank - Ocean Beach" in the in-game Big Bank Jobs list. Two Lombank big-bank vaults in ` +
+          'Ocean Beach per FinalBoss (https://finalboss.io/gta-6-bank-jobs-vaults) and PowerPyx; the in-game list shows the ' +
+          'name twice. Which entry is which vault is not known. ' +
           'A THIRD Lombank in Ocean Beach exists as a small bank (subtype "bank", id rob.bank.lombank-ocean-beach, ' +
-          'same name_en): distinguish by subtype and id, never by name (supervisor-research.md correction 3).';
+          'same name_en): distinguish by subtype and id, never by name.';
         x.sources.push({ source_id: 'web.finalboss', note: 'https://finalboss.io/gta-6-bank-jobs-vaults: two Lombank vaults in Ocean Beach' });
       }
     } else firstByName[name] = o.id;
@@ -271,7 +287,7 @@ for (const [sec, [type, cat, prefix]] of Object.entries(ROB)) {
   const o = objectives.find(x => x.id === 'rob.smash.ayoka-jewelers');
   o.extra.alt_spelling = 'Akoya';
   o.extra.spelling_conflict = 'Name kept as "Ayoka Jewelers" (user screenshot / PROMPT.txt). gta.wiki and FinalBoss ' +
-    'spell it "Akoya Jewelers"; OpenClip uses "Ayoka". In-game spelling not verified (research.md §3).';
+    'spell it "Akoya Jewelers"; OpenClip uses "Ayoka". In-game spelling not verified.';
   o.sources.push({ source_id: 'web.gtawiki', note: "https://gta.wiki/w/Smash_'N'_Grabs spells it Akoya Jewelers" },
     { source_id: 'web.finalboss', note: 'https://finalboss.io/gta-6-smash-n-grab-locations spells it Akoya Jewelers' });
 }
@@ -314,7 +330,7 @@ for (const [name, area, srcs] of EXTRA_STICKUPS) {
     id: `stick.${slug(name)}`, kind: 'stick_up', category_id: 'cat.stick_ups', name_en: name, region: area,
     counts_for_100: true, confidence: srcs.length >= 2 ? 'cross_checked' : 'single_source',
     sources: [...srcs],
-    extra: { added_from: 'docs/reports/research.md §2', note: 'Not in the user package (87 names). Added from web guides; ' +
+    extra: { added_from: 'web guides (allthings.how, meowdb)', candidate: true, note: 'Not in the user package (87 names). Added from web guides; ' +
       'no source shows the full in-game list of 91.' },
     detail: { table: 'robberies', robbery_type: 'stick_up', brand: null },
   });
@@ -326,7 +342,8 @@ for (const [name, area, srcs] of EXTRA_STICKUPS) {
     o.extra.region_conflict = 'allthings.how: Tequesta; gtaboss: Vice-Dale County';
     o.extra.note = 'UNCONFIRMED candidate. Only allthings.how lists it as a stick-up (Tequesta). gtaboss lists it as a Cafe in ' +
       'Vice-Dale County with no robbery claim; libertycity.net lists fast food only; meowdb lacks it. It is a candidate: ' +
-      'the figure 91 is inferred (87 package names + 4 candidates), not a verified list (research.md §2, supervisor-research.md correction 2).';
+      'the 4 extra names are candidates (87 package names + 4), not a verified list. Not counted toward 100% until confirmed.';
+    o.counts_for_100 = null; // unknown: not proven to be a stick up in the game
   }
   status(o.id, 'unknown', 'user_baseline', 'Counter 11/50 does not say which');
 }
@@ -342,7 +359,7 @@ for (const [legacy, name, loc, marker, tip] of ref.RC) {
   status(o.id, 'remaining', 'derived', "Counter Randy's Cars 0/22");
 }
 
-// --- trophies (reference tab كؤوس; 26 earned == SPEC §9 26/55). Grades from docs/reports/research.md §1
+// --- trophies (reference tab كؤوس; 26 earned == SPEC §9 26/55). Grades from web research
 // (PowerPyx, Gameleap, OfZenAndComputing agree on 1/2/6/46). The previous tracker has no grade.
 const TROPHY_GRADE = {
   platinum: ['Vice Got a Price!'],
@@ -355,18 +372,23 @@ const TROPHY_CAVEAT = {
   "Let's Go Bowling": 'PowerPyx and Gameleap: steal the 3 key valuables at Kingpin Bowling; OfZenAndComputing says "bowl at the Kolt alley". Trigger conflict.',
 };
 // N3: character restriction for trophies, only where the final reference text states it.
+// Trigger doubt from the previous tracker itself ("الطريقة غير مؤكدة" = method unconfirmed) lowers the row to single_source.
+const TROPHY_UNCONFIRMED_RE = /غير مؤكد/;
+const GOLD_CAVEAT = 'Name and grade of this second Gold trophy are confirmed by meowdb only (ggrecon names only "A Long Road").';
 const TROPHY_CHAR = { t2: ['lucia', /Lucia وحدها|روح بـ Lucia وحدها/], s6: ['jason', /بـ Jason فقط/] };
 const TGROUP = { 'القصة': 'story', 'البلاتينيوم': 'platinum', 'مرة واحدة': 'one_time', 'مهمات جانبية': 'side' };
 for (const [sec, items] of ref.tabs['كؤوس']) {
   const group = TGROUP[sec] || 'grind';
   for (const it of items) {
-    const caveat = TROPHY_CAVEAT[it.n];
+    const unconfirmedTrigger = TROPHY_UNCONFIRMED_RE.test([it.o, finalText(it.id)].join(' | '));
+    const caveat = TROPHY_CAVEAT[it.n] || (unconfirmedTrigger ? `Trigger marked unconfirmed in the previous tracker ("${it.o}"). Only the name and grade are cross-checked.` : null);
     const o = add({
       id: `trophy.${slug(it.n)}`, kind: 'trophy', category_id: 'cat.trophies', name_en: it.n, legacy_id: it.id,
       counts_for_platinum: true, confidence: caveat ? 'single_source' : 'cross_checked', ...det(it.id),
       character_req: TROPHY_CHAR[it.id]?.[0] ?? null,
-      sources: ['pkg.reference', 'web.powerpyx', 'web.gameleap', 'web.ofzen'],
-      extra: { ...(it.o ? { note: it.o } : {}), ...(caveat ? { trigger_caveat: caveat } : {}) },
+      sources: ['pkg.reference', 'web.powerpyx', 'web.gameleap', 'web.ofzen', 'web.meowdb-trophies', 'web.ggrecon'],
+      extra: { confidence_scope: 'name_grade', ...(it.o ? { note: it.o } : {}), ...(caveat ? { trigger_caveat: caveat } : {}),
+        ...(it.n === 'You Gotta Know When to Get Off' ? { grade_caveat: GOLD_CAVEAT } : {}) },
       detail: { table: 'trophies', grade: gradeOfTrophy(it.n), group_name: group },
     });
     if (TROPHY_CHAR[it.id]) {
@@ -492,14 +514,17 @@ read('01_watches_34.md').split('\n').filter(l => /^\d+\. /.test(l)).forEach(l =>
 // --- vehicles: reference list (40) + data/02_hidden_cars_16.md (16), merged where clearly the same car
 const carByLegacy = {};
 for (const [, items] of ref.tabs['سيارات']) for (const it of items) {
-  const unconfirmed = /Unconfirmed/.test(it.n), missable = /Missable/.test(it.n);
-  const name = it.n.replace(/\s*\((Unconfirmed|Missable)\)/, '');
   const d = det(it.id);
+  // Rule: every vehicle whose reference name or text says Unconfirmed / غير مؤكد is unverified (md list entries do not upgrade it).
+  const markerM = /Unconfirmed|غير مؤكد/.exec([it.n, it.o, d.location_text, ...(d.how_to_start || [])].join(' | '));
+  const unconfirmed = !!markerM, missable = /Missable/.test(it.n);
+  const name = it.n.replace(/\s*\((Unconfirmed|Missable)\)/, '');
   const o = add({
     id: `veh.${slug(name)}`, kind: 'vehicle', category_id: 'cat.hidden_vehicles', name_en: name, legacy_id: it.id,
     location_text: d.location_text || (it.o ? it.o.replace(/^📍\s*/, '') : null), how_to_start: d.how_to_start || [],
     missable: missable || null, confidence: unconfirmed ? 'unverified' : 'community_report', sources: ['pkg.reference'],
     detail: { table: 'vehicles', vehicle_class: 'hidden_rare' },
+    extra: unconfirmed ? { unconfirmed_marker: markerM[0] } : {},
   });
   addCodes(o, (d.how_to_start || []).join(' ') + ' ' + it.o);
   carByLegacy[it.id] = o;
@@ -510,15 +535,18 @@ read('02_hidden_cars_16.md').split('\n').filter(l => /^\d+\. /.test(l)).forEach(
   const [, num, name, loc] = /^(\d+)\. (.+?) \| (.+)$/.exec(l);
   const hit = MD_MATCH[num] && carByLegacy[MD_MATCH[num]];
   if (hit) {
-    hit.extra.alt_name = name; hit.extra.alt_location = loc; hit.sources.push('pkg.cars');
+    // Display name = the package spelling (name_en); the previous tracker's name goes to extra.alt_name. Ids never change.
+    // The Arabic gloss in parentheses (e.g. "(البورش الوردية)") is not part of the name; kept in extra.package_gloss.
+    const pkgName = name.replace(/\s*\(([^)]*[\u0600-\u06ff][^)]*)\)\s*$/, (m, g) => { hit.extra.package_gloss = g; return ''; }).trim();
+    if (pkgName !== hit.name_en) { hit.extra.alt_name = hit.name_en; hit.name_en = pkgName; }
+    hit.extra.package_name = name; hit.extra.alt_location = loc; hit.sources.push('pkg.cars');
     if (!hit.location_text) hit.location_text = loc;
     addCodes(hit, loc);
-    if (hit.confidence === 'unverified') hit.confidence = 'single_source';
     if (hit.legacy_id === 'cr19') {
       // N4: the two sources give different places for this car. Both kept; confidence lowered to unverified.
       hit.confidence = 'unverified';
       hit.extra.location_conflict = { package_md: loc, previous_tracker_final: hit.location_text,
-        note: 'Conflict: data/package/02_hidden_cars_16.md says it is the reward for the Snapmatic puzzles; the previous ' +
+        note: 'Conflict: the user package hidden cars list says it is the reward for the Snapmatic puzzles; the previous ' +
           'tracker (final text) says Southside Storage ("take the car"). location_text keeps the previous tracker value; ' +
           'neither is verified.' };
     }
@@ -541,7 +569,9 @@ for (const o of Object.values(carByLegacy)) status(o.id, 'unknown', 'user_previo
 // the unticked default, so cards_found is null; their status "remaining" follows from the video counter
 // "Collectible Card Sets Found 0/15" (no set is complete).
 const [setsSec, cardsSec] = ref.tabs['بطاقات'];
-const SET_RENAME = { 'Right Wing': "Right Wing: America's Hero" }; // name from research.md §3; id unchanged
+// Names: Right Wing from web research; the other two follow the casing/spelling of the user package (03_cards_instructions.md). Ids unchanged.
+const SET_RENAME = { 'Right Wing': "Right Wing: America's Hero", 'Ed Comics Universe': 'ED Comics Universe',
+  'Vice City Club De Fútbol': 'Vice City Club de Futbol' };
 const VIDEO_COUNTED = { 'Vice City Narcos': 5, 'Vice City Club De Fútbol': 1 };
 const setByOrig = {};
 for (const it of setsSec[1]) {
@@ -561,7 +591,7 @@ for (const it of setsSec[1]) {
     detail: { table: 'collectibles', collection: name, set_size: it.t },
     extra: { cards_found: found, ...(name !== it.n ? { previous_name: it.n } : {}) },
   });
-  if (name !== it.n) { o.sources.push('web.thedroidguy', 'web.gtawiki'); }
+  if (it.n === 'Right Wing') { o.sources.push('web.thedroidguy', 'web.gtawiki'); }
   setByOrig[it.n] = o;
   status(o.id, found != null && found >= it.t ? 'completed' : 'remaining', ev, note);
 }
@@ -588,6 +618,37 @@ for (const it of cardsSec[1]) {
   });
   status(o.id, it.h ? 'completed' : 'unknown', 'user_previous_tracker', it.h ? 'Ticked in previous tracker' : 'Not ticked');
 }
+
+// ------------------------------------------------------------------ data gaps (research backlog; nothing is invented)
+// extra.data_gap = what the package / previous tracker / sources do not provide for this objective.
+const gap = (o, text) => { o.extra.data_gap = o.extra.data_gap ? o.extra.data_gap + ' ' + text : text; };
+for (const o of objectives) {
+  if (o.kind === 'trophy') {
+    gap(o, 'Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known).');
+    if (!o.how_to_start.length) gap(o, 'No trigger steps either (the previous tracker has none for this trophy).');
+  } else if (o.kind === 'robbery' && o.subtype === 'smash') {
+    gap(o, 'Missing: store location (address / area) and map link; only the name from the in-game list is known.');
+  } else if (o.kind === 'robbery' && !o.region) {
+    gap(o, 'Missing: region / location; only the name from the in-game list is known.');
+  } else if ((o.kind === 'watch' || o.kind === 'vehicle') && !o.how_to_start.length) {
+    gap(o, 'Missing: step-by-step instructions (only the location text is known).');
+  } else if (o.kind === 'card_set') {
+    gap(o, 'Missing: the individual cards, rarity and locations of this set (only the set name and size are known).');
+  }
+}
+{
+  const brain = objectives.find(o => o.id === 'secret.brainwashing'), verc = objectives.find(o => o.id === 'secret.tommy-vercetti-portal');
+  gap(brain, 'Missing: the full long step list (it was in an external report that is not in the package).');
+  gap(verc, 'Missing: the order of the 12 power stations (it was in an external report that is not in the package).');
+  const back = objectives.find(o => o.id === 'secret.backrooms');
+  gap(back, 'Missing: what the item in the orange container is.');
+  back.extra.note = 'The previous tracker wrote "???" for the item inside the container: its identity is unknown, so the step says "unknown item". Not an in-game name.';
+}
+categories.find(c => c.id === 'cat.trophies').notes = 'Row confidence covers name and grade only (extra.confidence_scope = name_grade). ' +
+  'DATA GAP: no trophy has a description, verified unlock condition, missable flag, online requirement or PSN id; the 13 story/platinum trophies have no steps.';
+categories.find(c => c.id === 'cat.smash_n_grabs').notes += ' DATA GAP: store locations and map links are missing for all 35.';
+categories.find(c => c.id === 'cat.hidden_vehicles').notes = 'required count not established. DATA GAP: 7 package-only cars have no steps (location only).';
+categories.find(c => c.id === 'cat.watches').notes = 'required count not established. DATA GAP: watches 4, 27 and 33 have no steps (location only).';
 
 // ------------------------------------------------------------------ objective_categories (M1)
 // Every objective counts in its primary category; big banks also count in cat.bank_jobs (game counter "Bank Jobs
@@ -709,6 +770,37 @@ expect('cat.stick_ups total_known', cat('cat.stick_ups').total_known, 91);
 expect('op21 observed_done', mapLocations.find(m => m.id === 'map.gangmarker.op21').observed_done, null);
 expect('map notes filled', mapLocations.filter(m => m.note).length, 71);
 expect('map regions filled', mapLocations.filter(m => m.region).length, mapLocations.length);
+// Hygiene
+for (const o of objectives) {
+  const blob = JSON.stringify(o) + (o.how_to_start || []).join();
+  const shown = [o.name_en, o.location_text, ...(o.how_to_start || [])].join(' | ');
+  if (/\u200f/.test(blob)) throw new Error(`stray U+200F in ${o.id}`);
+  if (/\?\?\?/.test(shown)) throw new Error(`"???" in displayed text of ${o.id}`);
+  if (/التقرير/.test(blob)) throw new Error(`dangling "report" reference in ${o.id}`);
+}
+{
+  const internal = /docs\/reports|data\/package|research\.md|supervisor|audit/i;
+  const fields = [...objectives.map(o => [o.id, JSON.stringify(o.extra) + JSON.stringify(o.sources)]), ...categories.map(c => [c.id, c.notes || '']),
+    ...sources.map(x => [x.id, (x.name || '') + (x.notes || '')]), ...baselineCats.map(b => [b.category_id, b.evidence_note || '']),
+    ...baselineObj.map(b => [b.objective_id, b.evidence_note || '']), ...conflicts.map(c => [c.category_id, JSON.stringify(c)])];
+  for (const [id, t] of fields) if (internal.test(t)) throw new Error(`internal path in user-facing text: ${id}`);
+}
+// Cursed Knife: the reference text of Ghost Ship does not separate the knife (no knife step); steps stay on ghost-ship (extra.steps_on).
+{
+  const gs = objectives.find(o => o.id === 'secret.ghost-ship-cursed-knife'), ck = objectives.find(o => o.id === 'secret.cursed-knife');
+  expect('ghost steps', gs.how_to_start.length, 3);
+  if (gs.how_to_start.some(t => /Knife|سكين|خنجر/i.test(t))) throw new Error('Ghost Ship steps now mention the knife: give Cursed Knife its own steps');
+  expect('cursed knife steps', ck.how_to_start.length, 0);
+}
+// Unconfirmed vehicles
+for (const o of objectives.filter(o => o.kind === 'vehicle' && /Unconfirmed|غير مؤكد/.test(JSON.stringify(o.extra.package_name || '') + (o.extra.unconfirmed_marker || ''))))
+  expect(`unconfirmed vehicle ${o.id}`, o.confidence, 'unverified');
+for (const id of ['veh.firebug-dominator', 'veh.thrax-andrew-node', 'veh.vanessas-pink-growler'])
+  expect(`${id} unverified`, objectives.find(o => o.id === id).confidence, 'unverified');
+expect('ten-pin single_source', objectives.find(o => o.id === 'trophy.ten-pin').confidence, 'single_source');
+expect('trophy confidence_scope on all', objectives.filter(o => o.kind === 'trophy' && o.extra.confidence_scope === 'name_grade').length, 55);
+expect('Frank counts_for_100 null', objectives.find(o => o.id === 'stick.franks-waffles').counts_for_100, null);
+expect('card set casing', objectives.filter(o => ['ED Comics Universe', 'Vice City Club de Futbol'].includes(o.name_en)).length, 2);
 // Decision 12: codes
 expect('brainwashing code', objectives.find(o => o.id === 'secret.brainwashing').code, '090607');
 expect('bunker codes', JSON.stringify(objectives.find(o => o.id === 'secret.presidents-bunker').extra.codes), JSON.stringify(['010317', '2975', '085355']));
@@ -788,7 +880,8 @@ expect('extractor: skipped statements', ref._meta.skipped.length, 0);
   expect('29 remaining trophies with the derived note', baselineObj.filter(b => b.evidence === 'derived' && /26 ticks from the previous tracker are assumed accurate; counter Trophies 26\/55/.test(b.evidence_note || '')).length, 29);
   // Research corrections
   expect('Frank unconfirmed flag', byId('stick.franks-waffles').extra.unconfirmed, true);
-  if (!/91 is inferred/.test(byId('stick.franks-waffles').extra.note)) throw new Error('Frank note');
+  expect('Frank counts_for_100 unknown', byId('stick.franks-waffles').counts_for_100, null);
+  if (!/candidates/.test(byId('stick.franks-waffles').extra.note)) throw new Error('Frank note');
   for (const id of ['rob.bigbank.lombank-ocean-beach', 'rob.bigbank.lombank-ocean-beach-2'])
     if (!/THIRD Lombank/.test(byId(id).extra.note)) throw new Error('Lombank note ' + id);
   expect('third Lombank is a small bank', byId('rob.bank.lombank-ocean-beach').subtype, 'bank');

@@ -353,7 +353,9 @@
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("ملف البيانات غير صالح: يجب أن يكون كائنًا (object).");
     for (const k of ["categories", "objectives"]) {
       if (!Array.isArray(raw[k]) || raw[k].length === 0) throw new Error("ملف البيانات غير صالح: الحقل «" + k + "» يجب أن يكون مصفوفة غير فارغة.");
-      if (!raw[k].every((x) => x && typeof x === "object" && !Array.isArray(x))) throw new Error("ملف البيانات غير صالح: عناصر «" + k + "» يجب أن تكون كائنات.");
+      // One bad element must not fail the whole app: drop non-object elements, then re-check the array is still non-empty.
+      raw[k] = raw[k].filter((x) => x && typeof x === "object" && !Array.isArray(x));
+      if (raw[k].length === 0) throw new Error("ملف البيانات غير صالح: عناصر «" + k + "» يجب أن تكون كائنات.");
     }
     return normalize(raw);
   }
@@ -368,12 +370,23 @@
   }
 
   function normalize(raw) {
-    const arr = (k) => (Array.isArray(raw[k]) ? raw[k] : []);
     // Defensive typing: optional fields of the wrong type are coerced so rendering never throws.
-    const isObj = (x) => x && typeof x === "object" && !Array.isArray(x);
+    const isObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
+    const OBJ_ARRAYS = new Set(["categories", "objectives", "sources", "baseline_category_progress", "baseline_objective_progress", "baseline_conflicts", "map_locations"]);
+    const arr = (k) => (Array.isArray(raw[k]) ? (OBJ_ARRAYS.has(k) ? raw[k].filter(isObj) : raw[k]) : []);
+    // A source reference is a string id or {source_id, note}; anything else is skipped.
+    const srcRef = (x) => {
+      if (typeof x === "string") return x ? { id: x, note: "" } : null;
+      if (typeof x === "number" && Number.isFinite(x)) return { id: String(x), note: "" };
+      if (!isObj(x)) return null;
+      const id = x.source_id ?? x.id;
+      if (typeof id !== "string" && !(typeof id === "number" && Number.isFinite(id))) return null;
+      if (id === "") return null;
+      return { id: String(id), note: typeof x.note === "string" ? x.note : "" };
+    };
     for (const o of arr("objectives")) {
       if (!Array.isArray(o.how_to_start)) o.how_to_start = [];
-      if (!Array.isArray(o.sources)) o.sources = [];
+      o.sources = (Array.isArray(o.sources) ? o.sources : []).map(srcRef).filter(Boolean);
       if (!isObj(o.detail)) o.detail = {};
       if (!isObj(o.extra)) o.extra = {};
     }
@@ -475,6 +488,14 @@
   const MAX_TEXT = 2000;
   const clip = (s) => { s = String(s ?? ""); return s.length > MAX_TEXT ? s.slice(0, MAX_TEXT) + "…" : s; };
   const esc = (s) => clip(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Readable text for detail/extra values that may be arrays or objects (never "[object Object]").
+  function valText(v, depth = 0) {
+    if (v === null || v === undefined) return "";
+    if (typeof v !== "object") return String(v);
+    if (depth > 3) return "…";
+    if (Array.isArray(v)) return v.map((x) => valText(x, depth + 1)).filter((x) => x !== "").join("، ");
+    return Object.entries(v).map(([k, x]) => { const t = valText(x, depth + 1); return t === "" ? "" : k + ": " + t; }).filter(Boolean).join(" · ");
+  }
   const en = (s) => `<bdi dir="auto">${esc(s)}</bdi>`;
   // Mixed Arabic/English text: isolate each segment around arrows so "A ← B ← C" keeps its order in RTL.
   const mixed = (s) => String(s ?? "").split(/(\s*[←→]\s*)/).map((part) => /^\s*[←→]\s*$/.test(part) ? ` ${esc(part.trim())} ` : `<bdi dir="auto">${esc(part)}</bdi>`).join("");
@@ -786,21 +807,21 @@
     const kv = [];
     for (const [k, v] of Object.entries(o.detail || {})) {
       if (k === "table" || k === "robbery_type" || v === null || v === "") continue;
-      kv.push(`<dt>${esc(DETAIL_LABELS[k] || k)}</dt><dd>${k === "value_usd" ? `<span class="num">${esc(fmt(v, "usd"))}</span>` : en(v)}</dd>`);
+      kv.push(`<dt>${esc(DETAIL_LABELS[k] || k)}</dt><dd>${k === "value_usd" ? `<span class="num">${esc(fmt(v, "usd"))}</span>` : en(valText(v))}</dd>`);
     }
     for (const [k, v] of Object.entries(o.extra || {})) {
       if (k === "duplicate_note" || k === "possible_duplicate_of" || v === null || v === "") continue;
       if ((k === "tip" || k === "marker") && steps.includes(v)) continue;
-      kv.push(`<dt>${esc(EXTRA_LABELS[k] || k)}</dt><dd>${en(v)}</dd>`);
+      kv.push(`<dt>${esc(EXTRA_LABELS[k] || k)}</dt><dd>${en(valText(v))}</dd>`);
     }
     if (cat) kv.push(`<dt>العدّاد</dt><dd>${en(cat.name_en)}</dd>`);
     if (kv.length) h += `<div class="blk"><h3>تفاصيل</h3><dl class="kv">${kv.join("")}</dl></div>`;
 
     h += `<div class="blk"><h3>الموثوقية والمصادر</h3>
       <p><span class="conf conf-${esc(o.confidence)}">${esc(CONFIDENCE[o.confidence] || o.confidence || "غير محدد")}</span></p>
-      <div class="src-list" style="margin-top:6px">${(o.sources || []).map((sid) => {
-        const s = DB.sourceById.get(sid);
-        return `<span class="tag">${en(s ? s.name : sid)}</span>`;
+      <div class="src-list" style="margin-top:6px">${(o.sources || []).map((ref) => {
+        const s = DB.sourceById.get(ref.id);
+        return `<span class="tag">${en(s ? s.name : ref.id)}${ref.note ? ` <span class="faint src-note">— ${en(ref.note)}</span>` : ""}</span>`;
       }).join("") || `<span class="muted small">بدون مصدر</span>`}</div></div>`;
     return h;
   }
@@ -811,7 +832,7 @@
   function renderSources() {
     const root = $("#view-sources");
     const cites = new Map();
-    for (const o of DB.objectives) for (const s of o.sources || []) cites.set(s, (cites.get(s) || 0) + 1);
+    for (const o of DB.objectives) for (const r of o.sources || []) cites.set(r.id, (cites.get(r.id) || 0) + 1);
     for (const c of DB.categories) if (c.source_id) cites.set(c.source_id, (cites.get(c.source_id) || 0) + 1);
 
     const groups = [];

@@ -21,31 +21,31 @@
   },
   {
    "id": "pkg.watches",
-   "name": "data/package/01_watches_34.md",
+   "name": "User package: watches list (34)",
    "url": "https://www.keengamer.com",
    "kind": "user_package",
    "notes": "Origin: keengamer.com, unverified"
   },
   {
    "id": "pkg.cars",
-   "name": "data/package/02_hidden_cars_16.md",
+   "name": "User package: hidden cars list (16)",
    "url": "https://allthings.how",
    "kind": "user_package",
    "notes": "Origin: allthings.how, unverified"
   },
   {
    "id": "pkg.cards",
-   "name": "data/package/03_cards_instructions.md",
+   "name": "User package: collectible cards instructions",
    "url": null,
    "kind": "user_package",
-   "notes": "18 card sets; ~484 locations per the package (480 cards per web sources, docs/reports/research.md §3)"
+   "notes": "18 card sets; ~484 locations per the package (480 cards per web sources)"
   },
   {
    "id": "pkg.stickups",
-   "name": "data/package/04_stickups_87.md",
+   "name": "User package: stick ups list (87)",
    "url": null,
    "kind": "user_package",
-   "notes": "87 names from web guides; game counts 91 (4 more added from web guides, see web.allthingshow / web.meowdb)"
+   "notes": "87 names from web guides; game counts 91 (4 more candidates from web guides, see web.allthingshow / web.meowdb)"
   },
   {
    "id": "video.1905",
@@ -171,56 +171,70 @@
    "name": "allthings.how GTA 6 stick-up map",
    "url": "https://allthings.how/gta-6/map/stick-up/",
    "kind": "web_guide",
-   "notes": "Partial list (33 stick ups); research.md §2"
+   "notes": "Partial list (33 stick ups)"
   },
   {
    "id": "web.meowdb",
    "name": "meowdb GTA 6 stick-ups",
    "url": "https://meowdb.com/gta6/stick-ups",
    "kind": "web_guide",
-   "notes": "Partial crowd-sourced list (45 stick ups); research.md §2"
+   "notes": "Partial crowd-sourced list (45 stick ups)"
   },
   {
    "id": "web.metaforge",
    "name": "MetaForge GTA 6 stick ups",
    "url": "https://metaforge.app/gta-6/gta-6-stick-ups-how-to-rob-stores",
    "kind": "web_guide",
-   "notes": "research.md §2"
+   "notes": null
   },
   {
    "id": "web.libertycity",
    "name": "libertycity.net: Frank's Waffles",
    "url": "https://libertycity.net/map/gta6/836-franks-waffles.html",
    "kind": "web_map",
-   "notes": "Lists Frank's Waffles as fast food in Tequesta; does not say it can be robbed. research.md §2"
+   "notes": "Lists Frank's Waffles as fast food in Tequesta; does not say it can be robbed"
   },
   {
    "id": "web.gtawiki",
    "name": "GTA Wiki",
    "url": "https://gta.wiki",
    "kind": "community",
-   "notes": "research.md §3"
+   "notes": null
   },
   {
    "id": "web.gameleap",
    "name": "Gameleap trophy list",
    "url": "https://www.gameleap.com/articles/gta-6-trophies-achievements-list",
    "kind": "web_guide",
-   "notes": "research.md §1"
+   "notes": null
   },
   {
    "id": "web.ofzen",
    "name": "OfZenAndComputing trophy list",
    "url": "https://www.ofzenandcomputing.com/gta-6-trophy-list-trophies-achievements/",
    "kind": "web_guide",
-   "notes": "research.md §1"
+   "notes": null
+  },
+  {
+   "id": "web.meowdb-trophies",
+   "name": "meowdb GTA 6 trophies",
+   "url": "https://meowdb.com/gta6/trophies",
+   "kind": "web_guide",
+   "notes": "Names and grades (1/2/6/46); lists both Gold trophies"
+  },
+  {
+   "id": "web.ggrecon",
+   "name": "GGRecon GTA 6 trophies list",
+   "url": "https://www.ggrecon.com/articles/gta-6-trophies-achievements-list-platinum/",
+   "kind": "web_guide",
+   "notes": "Names and grades (cites GTABase); names only one Gold trophy (A Long Road)"
   },
   {
    "id": "web.thedroidguy",
    "name": "thedroidguy: GTA 6 collectible cards",
    "url": "https://thedroidguy.com/gta-6-collectible-cards-1295205",
    "kind": "web_guide",
-   "notes": "480 cards, 18 sets; research.md §3"
+   "notes": "480 cards, 18 sets"
   }
  ],
  "categories": [
@@ -327,7 +341,7 @@
    "sort_order": 6,
    "confidence": "official",
    "source_id": "video.1906",
-   "notes": "35 names in the in-game list; 34 required."
+   "notes": "35 names in the in-game list; 34 required. DATA GAP: store locations and map links are missing for all 35."
   },
   {
    "id": "cat.stick_ups",
@@ -342,7 +356,7 @@
    "sort_order": 7,
    "confidence": "official",
    "source_id": "video.1906",
-   "notes": "91 = game counter. 87 names from the package + 4 candidates from web guides (docs/reports/research.md §2); 91 is inferred by arithmetic, no source lists the full 91, and Frank's Waffles is unconfirmed; 50 required."
+   "notes": "91 = in-game total shown by the game and by FinalBoss; 87 names are confirmed by the user's package; 4 more names are candidates from web sources (inferred, no source lists all 91); 50 are required for 100%."
   },
   {
    "id": "cat.narcotics_fenced",
@@ -777,7 +791,7 @@
    "sort_order": 100,
    "confidence": "single_source",
    "source_id": "pkg.prompt",
-   "notes": null
+   "notes": "Row confidence covers name and grade only (extra.confidence_scope = name_grade). DATA GAP: no trophy has a description, verified unlock condition, missable flag, online requirement or PSN id; the 13 story/platinum trophies have no steps."
   },
   {
    "id": "cat.randy_cars",
@@ -807,7 +821,7 @@
    "sort_order": 102,
    "confidence": "single_source",
    "source_id": "pkg.watches",
-   "notes": null
+   "notes": "required count not established. DATA GAP: watches 4, 27 and 33 have no steps (location only)."
   },
   {
    "id": "cat.hidden_vehicles",
@@ -822,7 +836,7 @@
    "sort_order": 103,
    "confidence": "single_source",
    "source_id": "pkg.cars",
-   "notes": "required count not established"
+   "notes": "required count not established. DATA GAP: 7 package-only cars have no steps (location only)."
   },
   {
    "id": "cat.secrets",
@@ -852,7 +866,7 @@
    "sort_order": 105,
    "confidence": "single_source",
    "source_id": "pkg.cards",
-   "notes": "required count not established. 480 cards in 18 sets (cross_checked, docs/reports/research.md §3); only the 50 most valuable cards (from the previous tracker) are listed as objectives."
+   "notes": "required count not established. 480 cards in 18 sets (cross_checked against web sources). DATA GAP: only 50 of 480 cards are listed as objectives (the 50 most valuable, from the previous tracker); the other 430 cards, with rarity, region and locations, are not in the package."
   },
   {
    "id": "cat.standout_vehicles",
@@ -1087,7 +1101,7 @@
    "is_duplicate_of": null,
    "legacy_id": "bb5",
    "extra": {
-    "note": "First \"Lombank - Ocean Beach\" in the in-game Big Bank Jobs list. Research found two separate Lombank vaults in Ocean Beach (FinalBoss: https://finalboss.io/gta-6-bank-jobs-vaults), so these are two real branches, not a duplicate. Which entry is which branch is not known (research.md §3). A THIRD Lombank in Ocean Beach exists as a small bank (subtype \"bank\", id rob.bank.lombank-ocean-beach, same name_en): distinguish by subtype and id, never by name (supervisor-research.md correction 3)."
+    "note": "First \"Lombank - Ocean Beach\" in the in-game Big Bank Jobs list. Two Lombank big-bank vaults in Ocean Beach per FinalBoss (https://finalboss.io/gta-6-bank-jobs-vaults) and PowerPyx; the in-game list shows the name twice. Which entry is which vault is not known. A THIRD Lombank in Ocean Beach exists as a small bank (subtype \"bank\", id rob.bank.lombank-ocean-beach, same name_en): distinguish by subtype and id, never by name."
    },
    "sort_order": 5,
    "sources": [
@@ -1125,7 +1139,7 @@
    "is_duplicate_of": null,
    "legacy_id": "bb6",
    "extra": {
-    "note": "Second \"Lombank - Ocean Beach\" in the in-game Big Bank Jobs list. Research found two separate Lombank vaults in Ocean Beach (FinalBoss: https://finalboss.io/gta-6-bank-jobs-vaults), so these are two real branches, not a duplicate. Which entry is which branch is not known (research.md §3). A THIRD Lombank in Ocean Beach exists as a small bank (subtype \"bank\", id rob.bank.lombank-ocean-beach, same name_en): distinguish by subtype and id, never by name (supervisor-research.md correction 3)."
+    "note": "Second \"Lombank - Ocean Beach\" in the in-game Big Bank Jobs list. Two Lombank big-bank vaults in Ocean Beach per FinalBoss (https://finalboss.io/gta-6-bank-jobs-vaults) and PowerPyx; the in-game list shows the name twice. Which entry is which vault is not known. A THIRD Lombank in Ocean Beach exists as a small bank (subtype \"bank\", id rob.bank.lombank-ocean-beach, same name_en): distinguish by subtype and id, never by name."
    },
    "sort_order": 6,
    "sources": [
@@ -1266,7 +1280,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "bk2",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: region / location; only the name from the in-game list is known."
+   },
    "sort_order": 10,
    "sources": [
     "pkg.prompt",
@@ -1557,7 +1573,8 @@
    "is_duplicate_of": null,
    "legacy_id": "bk11",
    "extra": {
-    "note": "Previously Hit (استنتاج: قسم الباقي في لعبتك 4 فقط)"
+    "note": "Previously Hit (استنتاج: قسم الباقي في لعبتك 4 فقط)",
+    "data_gap": "Missing: region / location; only the name from the in-game list is known."
    },
    "sort_order": 19,
    "sources": [
@@ -1690,7 +1707,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "pd1",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: region / location; only the name from the in-game list is known."
+   },
    "sort_order": 23,
    "sources": [
     "pkg.prompt",
@@ -1850,7 +1869,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "pd6",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: region / location; only the name from the in-game list is known."
+   },
    "sort_order": 28,
    "sources": [
     "pkg.prompt",
@@ -1884,7 +1905,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp12",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 29,
    "sources": [
     "pkg.prompt",
@@ -1918,7 +1941,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp15",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 30,
    "sources": [
     "pkg.prompt",
@@ -1952,7 +1977,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp22",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 31,
    "sources": [
     "pkg.prompt",
@@ -1986,7 +2013,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp24",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 32,
    "sources": [
     "pkg.prompt",
@@ -2022,7 +2051,8 @@
    "legacy_id": "jp2",
    "extra": {
     "alt_spelling": "Akoya",
-    "spelling_conflict": "Name kept as \"Ayoka Jewelers\" (user screenshot / PROMPT.txt). gta.wiki and FinalBoss spell it \"Akoya Jewelers\"; OpenClip uses \"Ayoka\". In-game spelling not verified (research.md §3)."
+    "spelling_conflict": "Name kept as \"Ayoka Jewelers\" (user screenshot / PROMPT.txt). gta.wiki and FinalBoss spell it \"Akoya Jewelers\"; OpenClip uses \"Ayoka\". In-game spelling not verified.",
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
    },
    "sort_order": 33,
    "sources": [
@@ -2065,7 +2095,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp25",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 34,
    "sources": [
     "pkg.prompt",
@@ -2099,7 +2131,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp26",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 35,
    "sources": [
     "pkg.prompt",
@@ -2133,7 +2167,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp0",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 36,
    "sources": [
     "pkg.prompt",
@@ -2167,7 +2203,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp3",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 37,
    "sources": [
     "pkg.prompt",
@@ -2201,7 +2239,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp4",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 38,
    "sources": [
     "pkg.prompt",
@@ -2233,7 +2273,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp1",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 39,
    "sources": [
     "pkg.prompt",
@@ -2265,7 +2307,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp5",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 40,
    "sources": [
     "pkg.prompt",
@@ -2297,7 +2341,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp6",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 41,
    "sources": [
     "pkg.prompt",
@@ -2329,7 +2375,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp7",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 42,
    "sources": [
     "pkg.prompt",
@@ -2361,7 +2409,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp8",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 43,
    "sources": [
     "pkg.prompt",
@@ -2393,7 +2443,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp9",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 44,
    "sources": [
     "pkg.prompt",
@@ -2425,7 +2477,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp10",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 45,
    "sources": [
     "pkg.prompt",
@@ -2457,7 +2511,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp11",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 46,
    "sources": [
     "pkg.prompt",
@@ -2489,7 +2545,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp13",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 47,
    "sources": [
     "pkg.prompt",
@@ -2521,7 +2579,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp14",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 48,
    "sources": [
     "pkg.prompt",
@@ -2553,7 +2613,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp16",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 49,
    "sources": [
     "pkg.prompt",
@@ -2585,7 +2647,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp17",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 50,
    "sources": [
     "pkg.prompt",
@@ -2617,7 +2681,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp18",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 51,
    "sources": [
     "pkg.prompt",
@@ -2649,7 +2715,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp19",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 52,
    "sources": [
     "pkg.prompt",
@@ -2681,7 +2749,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp20",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 53,
    "sources": [
     "pkg.prompt",
@@ -2713,7 +2783,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp21",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 54,
    "sources": [
     "pkg.prompt",
@@ -2745,7 +2817,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp23",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 55,
    "sources": [
     "pkg.prompt",
@@ -2777,7 +2851,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp27",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 56,
    "sources": [
     "pkg.prompt",
@@ -2809,7 +2885,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp28",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 57,
    "sources": [
     "pkg.prompt",
@@ -2841,7 +2919,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp29",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 58,
    "sources": [
     "pkg.prompt",
@@ -2873,7 +2953,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp30",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 59,
    "sources": [
     "pkg.prompt",
@@ -2905,7 +2987,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp31",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 60,
    "sources": [
     "pkg.prompt",
@@ -2937,7 +3021,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp32",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 61,
    "sources": [
     "pkg.prompt",
@@ -2969,7 +3055,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp33",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 62,
    "sources": [
     "pkg.prompt",
@@ -3001,7 +3089,9 @@
    "confidence": "confirmed",
    "is_duplicate_of": null,
    "legacy_id": "jp34",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: store location (address / area) and map link; only the name from the in-game list is known."
+   },
    "sort_order": 63,
    "sources": [
     "pkg.prompt",
@@ -7341,7 +7431,8 @@
    "is_duplicate_of": null,
    "legacy_id": null,
    "extra": {
-    "added_from": "docs/reports/research.md §2",
+    "added_from": "web guides (allthings.how, meowdb)",
+    "candidate": true,
     "note": "Not in the user package (87 names). Added from web guides; no source shows the full in-game list of 91."
    },
    "sort_order": 190,
@@ -7375,7 +7466,8 @@
    "is_duplicate_of": null,
    "legacy_id": null,
    "extra": {
-    "added_from": "docs/reports/research.md §2",
+    "added_from": "web guides (allthings.how, meowdb)",
+    "candidate": true,
     "note": "Not in the user package (87 names). Added from web guides; no source shows the full in-game list of 91."
    },
    "sort_order": 191,
@@ -7408,7 +7500,8 @@
    "is_duplicate_of": null,
    "legacy_id": null,
    "extra": {
-    "added_from": "docs/reports/research.md §2",
+    "added_from": "web guides (allthings.how, meowdb)",
+    "candidate": true,
     "note": "Not in the user package (87 names). Added from web guides; no source shows the full in-game list of 91."
    },
    "sort_order": 192,
@@ -7435,14 +7528,15 @@
    "code": null,
    "character_req": null,
    "missable": null,
-   "counts_for_100": true,
+   "counts_for_100": null,
    "counts_for_platinum": null,
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": null,
    "extra": {
-    "added_from": "docs/reports/research.md §2",
-    "note": "UNCONFIRMED candidate. Only allthings.how lists it as a stick-up (Tequesta). gtaboss lists it as a Cafe in Vice-Dale County with no robbery claim; libertycity.net lists fast food only; meowdb lacks it. It is a candidate: the figure 91 is inferred (87 package names + 4 candidates), not a verified list (research.md §2, supervisor-research.md correction 2).",
+    "added_from": "web guides (allthings.how, meowdb)",
+    "candidate": true,
+    "note": "UNCONFIRMED candidate. Only allthings.how lists it as a stick-up (Tequesta). gtaboss lists it as a Cafe in Vice-Dale County with no robbery claim; libertycity.net lists fast food only; meowdb lacks it. It is a candidate: the 4 extra names are candidates (87 package names + 4), not a verified list. Not counted toward 100% until confirmed.",
     "unconfirmed": true,
     "region_conflict": "allthings.how: Tequesta; gtaboss: Vice-Dale County"
    },
@@ -8285,13 +8379,18 @@
    "confidence": "cross_checked",
    "is_duplicate_of": null,
    "legacy_id": "st1",
-   "extra": {},
+   "extra": {
+    "confidence_scope": "name_grade",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known). No trigger steps either (the previous tracker has none for this trophy)."
+   },
    "sort_order": 216,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8317,13 +8416,18 @@
    "confidence": "cross_checked",
    "is_duplicate_of": null,
    "legacy_id": "st2",
-   "extra": {},
+   "extra": {
+    "confidence_scope": "name_grade",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known). No trigger steps either (the previous tracker has none for this trophy)."
+   },
    "sort_order": 217,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8349,13 +8453,18 @@
    "confidence": "cross_checked",
    "is_duplicate_of": null,
    "legacy_id": "st3",
-   "extra": {},
+   "extra": {
+    "confidence_scope": "name_grade",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known). No trigger steps either (the previous tracker has none for this trophy)."
+   },
    "sort_order": 218,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8381,13 +8490,18 @@
    "confidence": "cross_checked",
    "is_duplicate_of": null,
    "legacy_id": "st4",
-   "extra": {},
+   "extra": {
+    "confidence_scope": "name_grade",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known). No trigger steps either (the previous tracker has none for this trophy)."
+   },
    "sort_order": 219,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8413,13 +8527,18 @@
    "confidence": "cross_checked",
    "is_duplicate_of": null,
    "legacy_id": "st5",
-   "extra": {},
+   "extra": {
+    "confidence_scope": "name_grade",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known). No trigger steps either (the previous tracker has none for this trophy)."
+   },
    "sort_order": 220,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8445,13 +8564,18 @@
    "confidence": "cross_checked",
    "is_duplicate_of": null,
    "legacy_id": "st6",
-   "extra": {},
+   "extra": {
+    "confidence_scope": "name_grade",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known). No trigger steps either (the previous tracker has none for this trophy)."
+   },
    "sort_order": 221,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8477,13 +8601,18 @@
    "confidence": "cross_checked",
    "is_duplicate_of": null,
    "legacy_id": "st7",
-   "extra": {},
+   "extra": {
+    "confidence_scope": "name_grade",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known). No trigger steps either (the previous tracker has none for this trophy)."
+   },
    "sort_order": 222,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8509,13 +8638,18 @@
    "confidence": "cross_checked",
    "is_duplicate_of": null,
    "legacy_id": "st8",
-   "extra": {},
+   "extra": {
+    "confidence_scope": "name_grade",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known). No trigger steps either (the previous tracker has none for this trophy)."
+   },
    "sort_order": 223,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8541,13 +8675,18 @@
    "confidence": "cross_checked",
    "is_duplicate_of": null,
    "legacy_id": "st9",
-   "extra": {},
+   "extra": {
+    "confidence_scope": "name_grade",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known). No trigger steps either (the previous tracker has none for this trophy)."
+   },
    "sort_order": 224,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8573,13 +8712,18 @@
    "confidence": "cross_checked",
    "is_duplicate_of": null,
    "legacy_id": "st10",
-   "extra": {},
+   "extra": {
+    "confidence_scope": "name_grade",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known). No trigger steps either (the previous tracker has none for this trophy)."
+   },
    "sort_order": 225,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8605,13 +8749,18 @@
    "confidence": "cross_checked",
    "is_duplicate_of": null,
    "legacy_id": "st11",
-   "extra": {},
+   "extra": {
+    "confidence_scope": "name_grade",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known). No trigger steps either (the previous tracker has none for this trophy)."
+   },
    "sort_order": 226,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8637,13 +8786,19 @@
    "confidence": "cross_checked",
    "is_duplicate_of": null,
    "legacy_id": "st12",
-   "extra": {},
+   "extra": {
+    "confidence_scope": "name_grade",
+    "grade_caveat": "Name and grade of this second Gold trophy are confirmed by meowdb only (ggrecon names only \"A Long Road\").",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known). No trigger steps either (the previous tracker has none for this trophy)."
+   },
    "sort_order": 227,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8670,14 +8825,18 @@
    "is_duplicate_of": null,
    "legacy_id": "plat",
    "extra": {
-    "note": "تنفتح بعد كل الكؤوس"
+    "confidence_scope": "name_grade",
+    "note": "تنفتح بعد كل الكؤوس",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known). No trigger steps either (the previous tracker has none for this trophy)."
    },
    "sort_order": 228,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8705,13 +8864,18 @@
    "confidence": "cross_checked",
    "is_duplicate_of": null,
    "legacy_id": "t1",
-   "extra": {},
+   "extra": {
+    "confidence_scope": "name_grade",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
+   },
    "sort_order": 229,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8742,16 +8906,20 @@
    "is_duplicate_of": null,
    "legacy_id": "t2",
    "extra": {
+    "confidence_scope": "name_grade",
     "note": "Lucia وحدها، Payday Loans في Little Cuba",
     "trigger_caveat": "Trigger described by PowerPyx only (\"rob the same Payday Loans again on foot\"); Gameleap gives none. Unverified.",
-    "character_req_evidence": "Lucia وحدها"
+    "character_req_evidence": "Lucia وحدها",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 230,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8784,14 +8952,18 @@
    "is_duplicate_of": null,
    "legacy_id": "t3",
    "extra": {
-    "note": "Apple Martini في Ocean View Rooftop Bar"
+    "confidence_scope": "name_grade",
+    "note": "Apple Martini في Ocean View Rooftop Bar",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 231,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8822,14 +8994,18 @@
    "is_duplicate_of": null,
    "legacy_id": "t4",
    "extra": {
-    "note": "Banshee الزرقاء من المعرض"
+    "confidence_scope": "name_grade",
+    "note": "Banshee الزرقاء من المعرض",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 232,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8860,18 +9036,22 @@
    "is_duplicate_of": null,
    "legacy_id": "t5",
    "extra": {
+    "confidence_scope": "name_grade",
     "note": "بولينق Kolt & Associates",
     "trigger_caveat": "PowerPyx and Gameleap: steal the 3 key valuables at Kingpin Bowling; OfZenAndComputing says \"bowl at the Kolt alley\". Trigger conflict.",
     "codes": [
      "0300"
-    ]
+    ],
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 233,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8901,14 +9081,18 @@
    "is_duplicate_of": null,
    "legacy_id": "t6",
    "extra": {
-    "note": "طيارة ركاب من VCIA وابعد 1 كم"
+    "confidence_scope": "name_grade",
+    "note": "طيارة ركاب من VCIA وابعد 1 كم",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 234,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8939,14 +9123,18 @@
    "is_duplicate_of": null,
    "legacy_id": "t7",
    "extra": {
-    "note": "دبابة من Mile Zero"
+    "confidence_scope": "name_grade",
+    "note": "دبابة من Mile Zero",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 235,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -8977,14 +9165,18 @@
    "is_duplicate_of": null,
    "legacy_id": "t8",
    "extra": {
-    "note": "5 أعداء بـ Combat Focus واحد"
+    "confidence_scope": "name_grade",
+    "note": "5 أعداء بـ Combat Focus واحد",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 236,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9015,14 +9207,18 @@
    "is_duplicate_of": null,
    "legacy_id": "t9",
    "extra": {
-    "note": "محل مجوهرات بدون انكشاف"
+    "confidence_scope": "name_grade",
+    "note": "محل مجوهرات بدون انكشاف",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 237,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9052,14 +9248,18 @@
    "is_duplicate_of": null,
    "legacy_id": "t10",
    "extra": {
-    "note": "سيارة مصفحة"
+    "confidence_scope": "name_grade",
+    "note": "سيارة مصفحة",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 238,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9090,14 +9290,18 @@
    "is_duplicate_of": null,
    "legacy_id": "t11",
    "extra": {
-    "note": "اهربوا من 4 نجوم"
+    "confidence_scope": "name_grade",
+    "note": "اهربوا من 4 نجوم",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 239,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9128,14 +9332,18 @@
    "is_duplicate_of": null,
    "legacy_id": "t12",
    "extra": {
-    "note": "3 محلات متتالية"
+    "confidence_scope": "name_grade",
+    "note": "3 محلات متتالية",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 240,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9165,14 +9373,18 @@
    "is_duplicate_of": null,
    "legacy_id": "t13",
    "extra": {
-    "note": "تحدي الصيد مع Cal"
+    "confidence_scope": "name_grade",
+    "note": "تحدي الصيد مع Cal",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 241,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9202,14 +9414,18 @@
    "is_duplicate_of": null,
    "legacy_id": "t14",
    "extra": {
-    "note": "أنهِ لعبة Arcade"
+    "confidence_scope": "name_grade",
+    "note": "أنهِ لعبة Arcade",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 242,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9235,18 +9451,23 @@
    "missable": null,
    "counts_for_100": null,
    "counts_for_platinum": true,
-   "confidence": "cross_checked",
+   "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "t15",
    "extra": {
-    "note": "الطريقة غير مؤكدة"
+    "confidence_scope": "name_grade",
+    "note": "الطريقة غير مؤكدة",
+    "trigger_caveat": "Trigger marked unconfirmed in the previous tracker (\"الطريقة غير مؤكدة\"). Only the name and grade are cross-checked.",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 243,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9276,14 +9497,18 @@
    "is_duplicate_of": null,
    "legacy_id": "s1",
    "extra": {
-    "note": "اللعبة: 62%"
+    "confidence_scope": "name_grade",
+    "note": "اللعبة: 62%",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 244,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9313,14 +9538,18 @@
    "is_duplicate_of": null,
    "legacy_id": "s2",
    "extra": {
-    "note": "آخر مهمة Andy"
+    "confidence_scope": "name_grade",
+    "note": "آخر مهمة Andy",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 245,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9350,14 +9579,18 @@
    "is_duplicate_of": null,
    "legacy_id": "s3",
    "extra": {
-    "note": "آخر مهمة Kenton"
+    "confidence_scope": "name_grade",
+    "note": "آخر مهمة Kenton",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 246,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9387,14 +9620,18 @@
    "is_duplicate_of": null,
    "legacy_id": "s4",
    "extra": {
-    "note": "آخر مهمة Billy"
+    "confidence_scope": "name_grade",
+    "note": "آخر مهمة Billy",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 247,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9425,14 +9662,18 @@
    "is_duplicate_of": null,
    "legacy_id": "s5",
    "extra": {
-    "note": "آخر مهمة Randy"
+    "confidence_scope": "name_grade",
+    "note": "آخر مهمة Randy",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 248,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9462,15 +9703,19 @@
    "is_duplicate_of": null,
    "legacy_id": "s6",
    "extra": {
+    "confidence_scope": "name_grade",
     "note": "آخر مهمة Tyrone",
-    "character_req_evidence": "بـ Jason فقط"
+    "character_req_evidence": "بـ Jason فقط",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 249,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9500,14 +9745,18 @@
    "is_duplicate_of": null,
    "legacy_id": "s7",
    "extra": {
-    "note": "حيوان فريد لـ Bret"
+    "confidence_scope": "name_grade",
+    "note": "حيوان فريد لـ Bret",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 250,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9536,14 +9785,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g1",
    "extra": {
-    "note": "100% · اللعبة: 75%"
+    "confidence_scope": "name_grade",
+    "note": "100% · اللعبة: 75%",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 251,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9573,14 +9826,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g2",
    "extra": {
-    "note": "250 stunt · اللعبة: 1%"
+    "confidence_scope": "name_grade",
+    "note": "250 stunt · اللعبة: 1%",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 252,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9609,14 +9866,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g3",
    "extra": {
-    "note": "كل ذهب الرماية"
+    "confidence_scope": "name_grade",
+    "note": "كل ذهب الرماية",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 253,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9646,14 +9907,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g4",
    "extra": {
-    "note": "5 خزنات"
+    "confidence_scope": "name_grade",
+    "note": "5 خزنات",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 254,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9682,14 +9947,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g5",
    "extra": {
-    "note": "3 مجموعات بطاقات"
+    "confidence_scope": "name_grade",
+    "note": "3 مجموعات بطاقات",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 255,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9718,14 +9987,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g6",
    "extra": {
-    "note": "WAiNK في 100 موقع"
+    "confidence_scope": "name_grade",
+    "note": "WAiNK في 100 موقع",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 256,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9755,14 +10028,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g7",
    "extra": {
-    "note": "كل نشاط مرة · اللعبة: 66%"
+    "confidence_scope": "name_grade",
+    "note": "كل نشاط مرة · اللعبة: 66%",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 257,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9791,14 +10068,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g8",
    "extra": {
-    "note": "20 سباق"
+    "confidence_scope": "name_grade",
+    "note": "20 سباق",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 258,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9828,14 +10109,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g9",
    "extra": {
-    "note": "100 مركبة"
+    "confidence_scope": "name_grade",
+    "note": "100 مركبة",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 259,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9865,14 +10150,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g10",
    "extra": {
-    "note": "استكشف كل الخريطة"
+    "confidence_scope": "name_grade",
+    "note": "استكشف كل الخريطة",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 260,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9901,14 +10190,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g11",
    "extra": {
-    "note": "عملية لكل عصابة من 9"
+    "confidence_scope": "name_grade",
+    "note": "عملية لكل عصابة من 9",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 261,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9939,14 +10232,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g12",
    "extra": {
-    "note": "غسل $250,000"
+    "confidence_scope": "name_grade",
+    "note": "غسل $250,000",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 262,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -9975,14 +10272,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g13",
    "extra": {
-    "note": "فز بسباق Top Fun للدرون في كل موقع · اللعبة: 7%"
+    "confidence_scope": "name_grade",
+    "note": "فز بسباق Top Fun للدرون في كل موقع · اللعبة: 7%",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 263,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -10012,14 +10313,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g14",
    "extra": {
-    "note": "اصرف $100,000"
+    "confidence_scope": "name_grade",
+    "note": "اصرف $100,000",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 264,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -10048,14 +10353,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g15",
    "extra": {
-    "note": "8 كراجات"
+    "confidence_scope": "name_grade",
+    "note": "8 كراجات",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 265,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -10085,14 +10394,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g16",
    "extra": {
-    "note": "10 سيارات عند Moses"
+    "confidence_scope": "name_grade",
+    "note": "10 سيارات عند Moses",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 266,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -10122,14 +10435,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g17",
    "extra": {
-    "note": "50 تحدي · اللعبة: 36%"
+    "confidence_scope": "name_grade",
+    "note": "50 تحدي · اللعبة: 36%",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 267,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -10158,14 +10475,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g18",
    "extra": {
-    "note": "Strength كامل للاثنين"
+    "confidence_scope": "name_grade",
+    "note": "Strength كامل للاثنين",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 268,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -10195,14 +10516,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g19",
    "extra": {
-    "note": "500 فعل"
+    "confidence_scope": "name_grade",
+    "note": "500 فعل",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 269,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -10232,14 +10557,18 @@
    "is_duplicate_of": null,
    "legacy_id": "g20",
    "extra": {
-    "note": "كل نقاط التأمل"
+    "confidence_scope": "name_grade",
+    "note": "كل نقاط التأمل",
+    "data_gap": "Missing: official description, verified unlock condition, missable flag, online requirement and PSN trophy id (only name, grade and group are known)."
    },
    "sort_order": 270,
    "sources": [
     "pkg.reference",
     "web.powerpyx",
     "web.gameleap",
-    "web.ofzen"
+    "web.ofzen",
+    "web.meowdb-trophies",
+    "web.ggrecon"
    ],
    "detail": {
     "table": "trophies",
@@ -10625,7 +10954,7 @@
    "location_text": "البنكر الثاني",
    "how_to_start": [
     "اجلس على الكرسي المقابل للتلفزيون",
-    "الخطوات الطويلة في التقرير. كود الباب 090607"
+    "التفاصيل الكاملة غير متوفرة في الحزمة. كود الباب 090607"
    ],
    "code": "090607",
    "character_req": null,
@@ -10638,7 +10967,8 @@
    "extra": {
     "codes": [
      "090607"
-    ]
+    ],
+    "data_gap": "Missing: the full long step list (it was in an external report that is not in the package)."
    },
    "sort_order": 282,
    "sources": [
@@ -10937,7 +11267,7 @@
    "location_text": "Badger R&D Tower، Key Lento",
    "how_to_start": [
     "اسحب ذراع غرفة التلفزيون واضغط زر السيرفر",
-    "12 محطة كهرباء بالترتيب (الجدول في التقرير)",
+    "12 محطة كهرباء بالترتيب (التفاصيل الكاملة غير متوفرة في الحزمة)",
     "ليلاً 7PM–6AM: Reactor 2"
    ],
    "code": null,
@@ -10948,7 +11278,9 @@
    "confidence": "community_report",
    "is_duplicate_of": null,
    "legacy_id": "verc",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: the order of the 12 power stations (it was in an external report that is not in the package)."
+   },
    "sort_order": 291,
    "sources": [
     "pkg.reference",
@@ -12868,7 +13200,7 @@
    "location_text": "الضفة الشرقية لـ Lake Tallaloko",
    "how_to_start": [
     "موقع حفر شرق Lake Tallaloko، شمال Millport",
-    "حاوية برتقالية مفتوحة فيها عنصر ???"
+    "حاوية برتقالية مفتوحة فيها عنصر غير معروف"
    ],
    "code": null,
    "character_req": null,
@@ -12878,7 +13210,10 @@
    "confidence": "community_report",
    "is_duplicate_of": null,
    "legacy_id": "b7",
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: what the item in the orange container is.",
+    "note": "The previous tracker wrote \"???\" for the item inside the container: its identity is unknown, so the step says \"unknown item\". Not an in-game name."
+   },
    "sort_order": 350,
    "sources": [
     "pkg.reference",
@@ -13036,7 +13371,7 @@
    "location_text": "شمال Port Gellhorn",
    "how_to_start": [
     "النصب (4 خيول وكرة) شمال Port Gellhorn",
-    "يعطيك الرقم الأخير من كود Tallaloko ‏7304"
+    "يعطيك الرقم الأخير من كود Tallaloko 7304"
    ],
    "code": null,
    "character_req": null,
@@ -14458,7 +14793,8 @@
      "reference_name": "Octane Elite (Bobby Ambrose) · Jason",
      "reason": "character differs: md says Lucia, previous tracker says Jason (the md header says 18 Jason + 16 Lucia, the list has 17 + 17)",
      "note": "Not linked: legacy_id left null so an import of the previous tracker cannot tick the wrong watch."
-    }
+    },
+    "data_gap": "Missing: step-by-step instructions (only the location text is known)."
    },
    "sort_order": 398,
    "sources": [
@@ -15255,7 +15591,8 @@
      "reference_name": "Haute Grandeur White Gold · Jason",
      "reason": "variant differs: md \"Yellow Gold & Opaline White\", previous tracker \"White Gold\"",
      "note": "Not linked: legacy_id left null so an import of the previous tracker cannot tick the wrong watch."
-    }
+    },
+    "data_gap": "Missing: step-by-step instructions (only the location text is known)."
    },
    "sort_order": 421,
    "sources": [
@@ -15468,7 +15805,8 @@
      "reference_name": "Argonaut Platinum Diamond · Lucia",
      "reason": "name differs: md \"Platinum & Sapphire\" (same name as md #18), previous tracker \"Platinum Diamond\"; md #33 may be a typo",
      "note": "Not linked: legacy_id left null so an import of the previous tracker cannot tick the wrong watch."
-    }
+    },
+    "data_gap": "Missing: step-by-step instructions (only the location text is known)."
    },
    "sort_order": 427,
    "sources": [
@@ -15536,7 +15874,8 @@
    "is_duplicate_of": null,
    "legacy_id": "cr1",
    "extra": {
-    "alt_name": "Brian's '97 Maibatsu Penumbra FF (Paul Walker)",
+    "alt_name": "Green Penumbra (Paul Walker)",
+    "package_name": "Brian's '97 Maibatsu Penumbra FF (Paul Walker)",
     "alt_location": "كراج فيلا في Vespucci Island: الباب الجانبي، عطّل لوحة الإنذار، وسرقها"
    },
    "sort_order": 429,
@@ -15550,7 +15889,7 @@
    },
    "id": "veh.green-penumbra-paul-walker",
    "kind": "vehicle",
-   "name_en": "Green Penumbra (Paul Walker)"
+   "name_en": "Brian's '97 Maibatsu Penumbra FF (Paul Walker)"
   },
   {
    "subtype": null,
@@ -15632,7 +15971,7 @@
    "is_duplicate_of": null,
    "legacy_id": "cr2",
    "extra": {
-    "alt_name": "Love Fist Youga",
+    "package_name": "Love Fist Youga",
     "alt_location": "هنقر في VCIA"
    },
    "sort_order": 432,
@@ -15662,11 +16001,12 @@
    "missable": null,
    "counts_for_100": null,
    "counts_for_platinum": null,
-   "confidence": "single_source",
+   "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "cr3",
    "extra": {
-    "alt_name": "Firebug Dominator",
+    "unconfirmed_marker": "Unconfirmed",
+    "package_name": "Firebug Dominator",
     "alt_location": "La Cascara Motel قرب Port Gellhorn (عصابة Kolt)"
    },
    "sort_order": 433,
@@ -15696,11 +16036,13 @@
    "missable": null,
    "counts_for_100": null,
    "counts_for_platinum": null,
-   "confidence": "single_source",
+   "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "cr4",
    "extra": {
-    "alt_name": "Andrew Node's Thrax",
+    "unconfirmed_marker": "Unconfirmed",
+    "alt_name": "Thrax, Andrew Node",
+    "package_name": "Andrew Node's Thrax",
     "alt_location": "كراج قصر قرب Sabal Circle جنوب Starfish Island"
    },
    "sort_order": 434,
@@ -15714,7 +16056,7 @@
    },
    "id": "veh.thrax-andrew-node",
    "kind": "vehicle",
-   "name_en": "Thrax, Andrew Node"
+   "name_en": "Andrew Node's Thrax"
   },
   {
    "subtype": null,
@@ -15761,11 +16103,14 @@
    "missable": null,
    "counts_for_100": null,
    "counts_for_platinum": null,
-   "confidence": "single_source",
+   "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "cr5",
    "extra": {
-    "alt_name": "Vanessa's Growler (البورش الوردية)",
+    "unconfirmed_marker": "Unconfirmed",
+    "package_gloss": "البورش الوردية",
+    "alt_name": "Vanessa's Pink Growler",
+    "package_name": "Vanessa's Growler (البورش الوردية)",
     "alt_location": "كراج جنب Auntie's Place في La Perle، كود 92665 من لابتوب Vanessa في Chapter 3",
     "codes": [
      "92665"
@@ -15782,7 +16127,7 @@
    },
    "id": "veh.vanessas-pink-growler",
    "kind": "vehicle",
-   "name_en": "Vanessa's Pink Growler"
+   "name_en": "Vanessa's Growler"
   },
   {
    "subtype": null,
@@ -15801,7 +16146,9 @@
    "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "cr6",
-   "extra": {},
+   "extra": {
+    "unconfirmed_marker": "Unconfirmed"
+   },
    "sort_order": 437,
    "sources": [
     "pkg.reference"
@@ -15831,7 +16178,9 @@
    "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "cr7",
-   "extra": {},
+   "extra": {
+    "unconfirmed_marker": "Unconfirmed"
+   },
    "sort_order": 438,
    "sources": [
     "pkg.reference"
@@ -15921,7 +16270,9 @@
    "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "cr10",
-   "extra": {},
+   "extra": {
+    "unconfirmed_marker": "Unconfirmed"
+   },
    "sort_order": 441,
    "sources": [
     "pkg.reference"
@@ -16012,7 +16363,7 @@
    "is_duplicate_of": null,
    "legacy_id": "cr13",
    "extra": {
-    "alt_name": "Royal Ruby Emerus",
+    "package_name": "Royal Ruby Emerus",
     "alt_location": "كراج Vespucci Mansion، Rialto Islands، حراسة"
    },
    "sort_order": 444,
@@ -16046,7 +16397,7 @@
    "is_duplicate_of": null,
    "legacy_id": "cr14",
    "extra": {
-    "alt_name": "Purple Drank Emerus",
+    "package_name": "Purple Drank Emerus",
     "alt_location": "Chatfield Storage & Logistics، Waxman Island، حراسة"
    },
    "sort_order": 445,
@@ -16079,7 +16430,9 @@
    "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "cr15",
-   "extra": {},
+   "extra": {
+    "unconfirmed_marker": "Unconfirmed"
+   },
    "sort_order": 446,
    "sources": [
     "pkg.reference"
@@ -16200,12 +16553,12 @@
    "is_duplicate_of": null,
    "legacy_id": "cr19",
    "extra": {
-    "alt_name": "1010 Cheetah",
+    "package_name": "1010 Cheetah",
     "alt_location": "مكافأة حل ألغاز Snapmatic",
     "location_conflict": {
      "package_md": "مكافأة حل ألغاز Snapmatic",
      "previous_tracker_final": "Southside Storage",
-     "note": "Conflict: data/package/02_hidden_cars_16.md says it is the reward for the Snapmatic puzzles; the previous tracker (final text) says Southside Storage (\"take the car\"). location_text keeps the previous tracker value; neither is verified."
+     "note": "Conflict: the user package hidden cars list says it is the reward for the Snapmatic puzzles; the previous tracker (final text) says Southside Storage (\"take the car\"). location_text keeps the previous tracker value; neither is verified."
     }
    },
    "sort_order": 450,
@@ -16454,7 +16807,8 @@
    "is_duplicate_of": null,
    "legacy_id": "ghostcar",
    "extra": {
-    "alt_name": "Ghosts Exposed Parkland",
+    "alt_name": "Ghostbusters Car",
+    "package_name": "Ghosts Exposed Parkland",
     "alt_location": "بيت مزين بالهالوين في Capri"
    },
    "sort_order": 458,
@@ -16468,7 +16822,7 @@
    },
    "id": "veh.ghostbusters-car",
    "kind": "vehicle",
-   "name_en": "Ghostbusters Car"
+   "name_en": "Ghosts Exposed Parkland"
   },
   {
    "subtype": null,
@@ -16517,7 +16871,9 @@
    "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "cr24",
-   "extra": {},
+   "extra": {
+    "unconfirmed_marker": "Unconfirmed"
+   },
    "sort_order": 460,
    "sources": [
     "pkg.reference"
@@ -16578,7 +16934,9 @@
    "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "cr25",
-   "extra": {},
+   "extra": {
+    "unconfirmed_marker": "Unconfirmed"
+   },
    "sort_order": 462,
    "sources": [
     "pkg.reference"
@@ -16608,7 +16966,9 @@
    "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "cr26",
-   "extra": {},
+   "extra": {
+    "unconfirmed_marker": "Unconfirmed"
+   },
    "sort_order": 463,
    "sources": [
     "pkg.reference"
@@ -16638,7 +16998,9 @@
    "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "cr27",
-   "extra": {},
+   "extra": {
+    "unconfirmed_marker": "Unconfirmed"
+   },
    "sort_order": 464,
    "sources": [
     "pkg.reference"
@@ -16699,7 +17061,9 @@
    "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "cr28",
-   "extra": {},
+   "extra": {
+    "unconfirmed_marker": "Unconfirmed"
+   },
    "sort_order": 466,
    "sources": [
     "pkg.reference"
@@ -16788,7 +17152,8 @@
    "is_duplicate_of": null,
    "legacy_id": null,
    "extra": {
-    "possible_duplicate_of": "veh.doms-charger"
+    "possible_duplicate_of": "veh.doms-charger",
+    "data_gap": "Missing: step-by-step instructions (only the location text is known)."
    },
    "sort_order": 469,
    "sources": [
@@ -16818,7 +17183,8 @@
    "is_duplicate_of": null,
    "legacy_id": null,
    "extra": {
-    "possible_duplicate_of": "veh.skyline"
+    "possible_duplicate_of": "veh.skyline",
+    "data_gap": "Missing: step-by-step instructions (only the location text is known)."
    },
    "sort_order": 470,
    "sources": [
@@ -16847,7 +17213,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": null,
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: step-by-step instructions (only the location text is known)."
+   },
    "sort_order": 471,
    "sources": [
     "pkg.cars"
@@ -16875,7 +17243,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": null,
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: step-by-step instructions (only the location text is known)."
+   },
    "sort_order": 472,
    "sources": [
     "pkg.cars"
@@ -16903,7 +17273,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": null,
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: step-by-step instructions (only the location text is known)."
+   },
    "sort_order": 473,
    "sources": [
     "pkg.cars"
@@ -16931,7 +17303,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": null,
-   "extra": {},
+   "extra": {
+    "data_gap": "Missing: step-by-step instructions (only the location text is known)."
+   },
    "sort_order": 474,
    "sources": [
     "pkg.cars"
@@ -16962,7 +17336,8 @@
    "extra": {
     "codes": [
      "085355"
-    ]
+    ],
+    "data_gap": "Missing: step-by-step instructions (only the location text is known)."
    },
    "sort_order": 475,
    "sources": [
@@ -16992,7 +17367,8 @@
    "is_duplicate_of": null,
    "legacy_id": "cs1",
    "extra": {
-    "cards_found": null
+    "cards_found": null,
+    "data_gap": "Missing: the individual cards, rarity and locations of this set (only the set name and size are known)."
    },
    "sort_order": 476,
    "sources": [
@@ -17024,7 +17400,8 @@
    "is_duplicate_of": null,
    "legacy_id": "cs2",
    "extra": {
-    "cards_found": null
+    "cards_found": null,
+    "data_gap": "Missing: the individual cards, rarity and locations of this set (only the set name and size are known)."
    },
    "sort_order": 477,
    "sources": [
@@ -17056,7 +17433,8 @@
    "is_duplicate_of": null,
    "legacy_id": "cs3",
    "extra": {
-    "cards_found": null
+    "cards_found": null,
+    "data_gap": "Missing: the individual cards, rarity and locations of this set (only the set name and size are known)."
    },
    "sort_order": 478,
    "sources": [
@@ -17088,7 +17466,9 @@
    "is_duplicate_of": null,
    "legacy_id": "cs4",
    "extra": {
-    "cards_found": null
+    "cards_found": null,
+    "previous_name": "Ed Comics Universe",
+    "data_gap": "Missing: the individual cards, rarity and locations of this set (only the set name and size are known)."
    },
    "sort_order": 479,
    "sources": [
@@ -17097,12 +17477,12 @@
    ],
    "detail": {
     "table": "collectibles",
-    "collection": "Ed Comics Universe",
+    "collection": "ED Comics Universe",
     "set_size": 36
    },
    "id": "cardset.ed-comics-universe",
    "kind": "card_set",
-   "name_en": "Ed Comics Universe"
+   "name_en": "ED Comics Universe"
   },
   {
    "subtype": null,
@@ -17120,7 +17500,8 @@
    "is_duplicate_of": null,
    "legacy_id": "cs5",
    "extra": {
-    "cards_found": null
+    "cards_found": null,
+    "data_gap": "Missing: the individual cards, rarity and locations of this set (only the set name and size are known)."
    },
    "sort_order": 480,
    "sources": [
@@ -17152,7 +17533,8 @@
    "is_duplicate_of": null,
    "legacy_id": "cs6",
    "extra": {
-    "cards_found": null
+    "cards_found": null,
+    "data_gap": "Missing: the individual cards, rarity and locations of this set (only the set name and size are known)."
    },
    "sort_order": 481,
    "sources": [
@@ -17184,7 +17566,8 @@
    "is_duplicate_of": null,
    "legacy_id": "cs7",
    "extra": {
-    "cards_found": 2
+    "cards_found": 2,
+    "data_gap": "Missing: the individual cards, rarity and locations of this set (only the set name and size are known)."
    },
    "sort_order": 482,
    "sources": [
@@ -17216,7 +17599,8 @@
    "is_duplicate_of": null,
    "legacy_id": "cs8",
    "extra": {
-    "cards_found": null
+    "cards_found": null,
+    "data_gap": "Missing: the individual cards, rarity and locations of this set (only the set name and size are known)."
    },
    "sort_order": 483,
    "sources": [
@@ -17248,7 +17632,8 @@
    "is_duplicate_of": null,
    "legacy_id": "cs9",
    "extra": {
-    "cards_found": null
+    "cards_found": null,
+    "data_gap": "Missing: the individual cards, rarity and locations of this set (only the set name and size are known)."
    },
    "sort_order": 484,
    "sources": [
@@ -17280,7 +17665,8 @@
    "is_duplicate_of": null,
    "legacy_id": "cs10",
    "extra": {
-    "cards_found": null
+    "cards_found": null,
+    "data_gap": "Missing: the individual cards, rarity and locations of this set (only the set name and size are known)."
    },
    "sort_order": 485,
    "sources": [
@@ -17312,7 +17698,8 @@
    "is_duplicate_of": null,
    "legacy_id": "cs11",
    "extra": {
-    "cards_found": null
+    "cards_found": null,
+    "data_gap": "Missing: the individual cards, rarity and locations of this set (only the set name and size are known)."
    },
    "sort_order": 486,
    "sources": [
@@ -17344,7 +17731,8 @@
    "is_duplicate_of": null,
    "legacy_id": "cs12",
    "extra": {
-    "cards_found": null
+    "cards_found": null,
+    "data_gap": "Missing: the individual cards, rarity and locations of this set (only the set name and size are known)."
    },
    "sort_order": 487,
    "sources": [
@@ -17376,7 +17764,8 @@
    "is_duplicate_of": null,
    "legacy_id": "cs13",
    "extra": {
-    "cards_found": null
+    "cards_found": null,
+    "data_gap": "Missing: the individual cards, rarity and locations of this set (only the set name and size are known)."
    },
    "sort_order": 488,
    "sources": [
@@ -17409,7 +17798,8 @@
    "legacy_id": "cs14",
    "extra": {
     "cards_found": null,
-    "previous_name": "Right Wing"
+    "previous_name": "Right Wing",
+    "data_gap": "Missing: the individual cards, rarity and locations of this set (only the set name and size are known)."
    },
    "sort_order": 489,
    "sources": [
@@ -17443,7 +17833,9 @@
    "is_duplicate_of": null,
    "legacy_id": "cs15",
    "extra": {
-    "cards_found": 1
+    "cards_found": 1,
+    "previous_name": "Vice City Club De Fútbol",
+    "data_gap": "Missing: the individual cards, rarity and locations of this set (only the set name and size are known)."
    },
    "sort_order": 490,
    "sources": [
@@ -17452,12 +17844,12 @@
    ],
    "detail": {
     "table": "collectibles",
-    "collection": "Vice City Club De Fútbol",
+    "collection": "Vice City Club de Futbol",
     "set_size": 30
    },
    "id": "cardset.vice-city-club-de-futbol",
    "kind": "card_set",
-   "name_en": "Vice City Club De Fútbol"
+   "name_en": "Vice City Club de Futbol"
   },
   {
    "subtype": null,
@@ -17475,7 +17867,8 @@
    "is_duplicate_of": null,
    "legacy_id": "cs16",
    "extra": {
-    "cards_found": null
+    "cards_found": null,
+    "data_gap": "Missing: the individual cards, rarity and locations of this set (only the set name and size are known)."
    },
    "sort_order": 491,
    "sources": [
@@ -17507,7 +17900,8 @@
    "is_duplicate_of": null,
    "legacy_id": "cs17",
    "extra": {
-    "cards_found": null
+    "cards_found": null,
+    "data_gap": "Missing: the individual cards, rarity and locations of this set (only the set name and size are known)."
    },
    "sort_order": 492,
    "sources": [
@@ -17539,7 +17933,8 @@
    "is_duplicate_of": null,
    "legacy_id": "cs18",
    "extra": {
-    "cards_found": 5
+    "cards_found": 5,
+    "data_gap": "Missing: the individual cards, rarity and locations of this set (only the set name and size are known)."
    },
    "sort_order": 493,
    "sources": [
@@ -17897,7 +18292,7 @@
    ],
    "detail": {
     "table": "collectibles",
-    "collection": "Vice City Club De Fútbol",
+    "collection": "Vice City Club de Futbol",
     "rarity": "Silver",
     "value_usd": 1350
    },
@@ -18037,7 +18432,7 @@
    ],
    "detail": {
     "table": "collectibles",
-    "collection": "Vice City Club De Fútbol",
+    "collection": "Vice City Club de Futbol",
     "rarity": "Pink",
     "value_usd": 840
    },
@@ -18562,7 +18957,7 @@
    ],
    "detail": {
     "table": "collectibles",
-    "collection": "Ed Comics Universe",
+    "collection": "ED Comics Universe",
     "rarity": "Bronze",
     "value_usd": 150
    },
@@ -22987,7 +23382,7 @@
    "category_id": "cat.watches",
    "value": 10,
    "evidence": "user_baseline",
-   "evidence_note": "data/package/01_watches_34.md says game shows 10/34; unverified, may be Discovered Styles 10/70 from video"
+   "evidence_note": "The user package watches list says the game shows 10/34; unverified, may be Discovered Styles 10/70 from video"
   }
  ],
  "baseline_objective_progress": [
@@ -26279,7 +26674,7 @@
    "category_id": "cat.watches",
    "objective_id": null,
    "value_a": "10/34",
-   "evidence_a": "user_baseline (data/package/01_watches_34.md header: \"the game says I have 10 of 34\")",
+   "evidence_a": "user_baseline (user package watches list header: \"the game says I have 10 of 34\")",
    "value_b": "10/70",
    "evidence_b": "user_video IMG_1906 (cat.styles \"Discovered Styles\" 10/70)",
    "note": "Unverified: the watch counter 10/34 may be the Discovered Styles counter 10/70 read from the video. Same value, different denominators; neither is confirmed as the watch count. Both kept."

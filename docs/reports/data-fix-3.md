@@ -1,0 +1,41 @@
+# Data fix round 3
+
+Scope: `scripts/build_seed.mjs` (only script changed), regenerated `data/seed/seed.json` and `supabase/seed.sql`. `reference_extract.json` was re-extracted and is unchanged; `tests/expected_counts.env` unchanged (no count changed). Ids: 0 removed, 0 added, 0 renamed (diffed against commit 8d4685d). Baseline progress rows are identical to 8d4685d.
+
+Rebuild (from repo root): `node scripts/extract_reference.mjs reference/index.html data/seed/reference_extract.json && node scripts/build_seed.mjs data/seed/reference_extract.json data/seed/seed.json && node scripts/seed_to_sql.mjs data/seed/seed.json supabase/seed.sql`. A second build gives a byte-identical `seed.json` (cmp).
+
+## Items
+
+| # | Change | Evidence |
+|---|---|---|
+| 1 | `veh.firebug-dominator`, `veh.thrax-andrew-node`, `veh.vanessas-pink-growler` set to `unverified`. Rule now in the build: a vehicle whose reference name, note, location or steps contain "Unconfirmed" or "غير مؤكد" is `unverified` and carries `extra.unconfirmed_marker`; the merge with the hidden-cars list no longer upgrades it. Result: 13 unverified vehicles (the 12 tracker-"Unconfirmed" cars plus `veh.1010-cheetah`, which was already unverified for its location conflict). | Reference names "(Unconfirmed)" for cr3, cr4, cr5 in `reference_extract.json`; build assertions. |
+| 2 | `trophy.ten-pin` -> `single_source` with `extra.trigger_caveat` (rule: trophy text with "غير مؤكد" lowers the row; only Ten Pin matches). All 55 trophies carry `extra.confidence_scope = "name_grade"`. `trophy.you-gotta-know-when-to-get-off` has `extra.grade_caveat` (second Gold confirmed by meowdb only; ggrecon names only "A Long Road"). Two sources added: `web.meowdb-trophies` (https://meowdb.com/gta6/trophies) and `web.ggrecon` (https://www.ggrecon.com/articles/gta-6-trophies-achievements-list-platinum/), kind `web_guide`, attached to all 55 trophies. `cat.trophies` note states the scope. | Reference note "الطريقة غير مؤكدة" on t15; research and supervisor-research text for the Gold caveat (I did not re-fetch the web pages). |
+| 3 | `cat.stick_ups` note reworded exactly as requested. `stick.franks-waffles` has `counts_for_100 = null` (was true). The other three candidates keep `cross_checked` / `counts_for_100 = true` as before (two list sources each); all four carry `extra.candidate = true`. | Build assertions. |
+| 4 | U+200F removed (`secret.manifest-canyon-monument`; stripped globally from all reference text in `det()`/`finalText()`; 0 occurrences left in seed.json and seed.sql). "???" in `secret.backrooms`: it is only in the previous tracker text ("عنصر ???"), not in the package and not shown to be an in-game name, so the step now reads "عنصر غير معروف" and `extra.note` says the tracker wrote "???" for an unknown item. Internal paths (docs/reports, data/package, research.md, supervisor-*) removed from objective extras, category notes, source names and notes, baseline evidence notes and conflicts; provenance stays in the `sources` ids. A build assertion fails if any such path reappears. Vehicle names: `name_en` now follows the package, the tracker name goes to `extra.alt_name`, the full package string to `extra.package_name`. Changed: `veh.ghostbusters-car` = "Ghosts Exposed Parkland" (alt "Ghostbusters Car"); `veh.thrax-andrew-node` = "Andrew Node's Thrax" (alt "Thrax, Andrew Node"); `veh.vanessas-pink-growler` = "Vanessa's Growler" (alt "Vanessa's Pink Growler", Arabic gloss "(البورش الوردية)" in `extra.package_gloss`); `veh.green-penumbra-paul-walker` = "Brian's '97 Maibatsu Penumbra FF (Paul Walker)" (alt "Green Penumbra (Paul Walker)"). For cars whose names already match, `extra.alt_name` is no longer written (it duplicated the name). Card sets: "ED Comics Universe", "Vice City Club de Futbol" (package spelling; old name in `extra.previous_name`; card `detail.collection` follows). | `03_cards_instructions.md`, `02_hidden_cars_16.md`, reference text. Note for the lead: SPEC refers to the starter car as "Green Penumbra"; its display name is now the package string. Say so if the short name should stay. |
+| 5 | Lombank note (both big-bank rows): "Two Lombank big-bank vaults in Ocean Beach per FinalBoss and PowerPyx; the in-game list shows the name twice. Which entry is which vault is not known." plus the third-small-bank warning. | Wording only; PowerPyx/FinalBoss were not re-fetched by me. |
+| 6 | Cursed Knife: the reference text for Ghost Ship (`D.ghost`, 3 steps) has no knife step, so no steps were invented. `secret.cursed-knife` keeps steps on `secret.ghost-ship-cursed-knife`; the build now asserts 3 steps there, none mentioning the knife, and 0 on the knife row. | `D.ghost` in `reference_extract.json`. |
+| 7 | `extra.data_gap` added, nothing invented (see backlog). The two "see the report" secrets now say "التفاصيل الكاملة غير متوفرة في الحزمة" (`secret.brainwashing` step 2, `secret.tommy-vercetti-portal` step 2) plus `data_gap`. Category notes: `cat.trophies`, `cat.smash_n_grabs`, `cat.collectible_cards`, `cat.hidden_vehicles`, `cat.watches`. | Build asserts no "التقرير" remains. |
+| 8 | Rebuild done; DB suite below. | |
+
+## Ids touched (objectives, all existing ids)
+
+- Confidence: `veh.firebug-dominator`, `veh.thrax-andrew-node`, `veh.vanessas-pink-growler`, `trophy.ten-pin`.
+- counts_for_100: `stick.franks-waffles` (null).
+- Names: `veh.ghostbusters-car`, `veh.thrax-andrew-node`, `veh.vanessas-pink-growler`, `veh.green-penumbra-paul-walker`, `cardset.ed-comics-universe`, `cardset.vice-city-club-de-futbol` (and `detail.collection` of the cards in those sets: `card.ian-harris-silver-vc-club`, `card.ian-harris-pink-vc-club`, `card.femi-nemesis-bronze-ed-comics`).
+- Text: `secret.manifest-canyon-monument`, `secret.backrooms`, `secret.brainwashing`, `secret.tommy-vercetti-portal`, `rob.bigbank.lombank-ocean-beach`, `rob.bigbank.lombank-ocean-beach-2`, `rob.smash.ayoka-jewelers` (path removed), `stick.hanks-waffles`, `stick.righto-cash-and-carry`, `stick.marbles-key-lento`, `stick.franks-waffles`.
+- Extras only: all 55 `trophy.*`; 9 more unconfirmed vehicles (`unconfirmed_marker`), `veh.1010-cheetah`, `veh.love-fist-youga`, `veh.royal-ruby-emerus`, `veh.purple-drank-emerus` (alt_name/package_name); `data_gap` on 39 robberies, 55 trophies, 18 card sets, 7 vehicles, 3 watches, 3 secrets.
+- Categories (notes only): `cat.stick_ups`, `cat.trophies`, `cat.smash_n_grabs`, `cat.collectible_cards`, `cat.hidden_vehicles`, `cat.watches`. Sources: 2 added, 4 `pkg.*` names made user-readable, notes cleaned.
+
+## Research backlog (not fabricated; each is marked in the data)
+
+1. M1 Trophies (55): description, verified unlock condition, missable flag, online requirement, PSN trophy id. 13 story/platinum trophies have no steps at all. Candidate sources: PowerPyx, Gameleap, OfZen, meowdb, ggrecon (all attached). Open decision: the censored id `trophy.t-s-ass-drug-money` (N6 of the previous review).
+2. M2 Robberies: locations for the 35 Smash 'n' Grabs, region for 2 banks (`rob.bank.druthers-state-bank`, `rob.bank.gibson-brothers-bank`) and 2 paydays (`rob.payday.payline-loans-247`, `rob.payday.cash-flow`); per-store map links (only 1 of 87 map markers is linked); the steps of the 64 robberies are generic list text.
+3. M3 Cards: 430 of 480 cards are not listed (only the top 50 by value); their rarity, region and locations. The 18 card sets have no card lists.
+4. M4 Secrets: the 12 power-station order for `secret.tommy-vercetti-portal`; the long step list for `secret.brainwashing`; the item inside the orange container of `secret.backrooms`.
+5. Steps missing: watches 4, 27, 33; 7 package-only vehicles (DriveShaft Gauntlet, Drifter Elegy, Black Moth Kamacho, Brimstone Golfer, Martha's Vamos, Axanthic Transgressor, Hauners Ridgway).
+6. Confirm or drop the 4 stick-up candidates (Frank's Waffles is the weakest); find a source listing all 91.
+7. Gang markers (25) are not linked to the 39 operations.
+
+## Tests
+
+`PGPORT_TEST=54399 bash tests/test_db.sh`: total 148, passed 148, failed 0, exit 0 (tail of log: "== summary: 148 passed, 0 failed"). Build assertions in `build_seed.mjs` all pass. I did not run the frontend or e2e tests, and I did not re-fetch any web source; web claims are as recorded in the earlier research reports.

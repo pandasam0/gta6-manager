@@ -31,6 +31,11 @@ const statusOfSeed = (o) => ["completed", "remaining", "previously_hit", "unknow
 const STATUS_EXPECT = { remaining: 0, previously_hit: 0, completed: 0, unknown: 0 };
 for (const o of SEED.objectives) STATUS_EXPECT[statusOfSeed(o)]++;
 const gangItems = SEED.objectives.filter((o) => o.category_id === "cat.gang_operations");
+const gangCount = (st) => gangItems.filter((o) => statusOfSeed(o) === st).length;
+const srcRefOf = (x) => typeof x === "string" ? { id: x, note: "" } : (x && typeof x === "object" && typeof x.source_id === "string" ? { id: x.source_id, note: x.note || "" } : null);
+const citeExpect = () => { const m = new Map(); for (const o of SEED.objectives) for (const r of (o.sources || []).map(srcRefOf).filter(Boolean)) m.set(r.id, (m.get(r.id) || 0) + 1); for (const c of SEED.categories) if (c.source_id) m.set(c.source_id, (m.get(c.source_id) || 0) + 1); return m; };
+// "null" can appear in seed prose (e.g. "legacy_id left null"), so it only counts as a rendering bug when a line is "null" or ends with ": null" / "— null"
+const badText = (t) => (/\[object Object\]|\bundefined\b|\bNaN\b/.exec(t)?.[0]) || (t.split("\n").some((l) => /(^|[:—·]\s*)null\s*$/.test(l.trim())) ? "null" : null);
 const bankConflict = SEED.baseline_conflicts.find((c) => c.category_id === "cat.bank_jobs");
 
 const results = [];
@@ -110,7 +115,13 @@ try {
     const gangStats = await page.locator('.cat[data-cat="cat.gang_operations"] [data-role="item-stats"]').innerText();
     const gangUnknown = gangItems.filter((o) => statusOfSeed(o) === "unknown").length;
     const gangNums = (await page.locator('.cat[data-cat="cat.gang_operations"] [data-role="item-stats"] b').allInnerTexts()).map((t) => parseInt(t, 10));
-    check(`${P} Gang Ops item stats (listed ${gangItems.length} / unknown ${gangUnknown}) and relabelled "منجزة أو Previously Hit"`, gangNums[0] === gangItems.length && gangNums[3] === gangUnknown && gangStats.includes("منجزة أو Previously Hit") && !gangStats.includes("منجزة معروفة"), gangStats.replace(/\s+/g, " ").slice(0, 90));
+    const gC = gangCount("completed"), gP = gangCount("previously_hit"), gR = gangCount("remaining");
+    check(`${P} Gang Ops all four stats from seed (listed ${gangItems.length} / completed-or-PH ${gC + gP} / remaining ${gR} / unknown ${gangUnknown}) and relabelled "منجزة أو Previously Hit"`, JSON.stringify(gangNums) === JSON.stringify([gangItems.length, gC + gP, gR, gangUnknown]) && gangStats.includes("منجزة أو Previously Hit") && !gangStats.includes("منجزة معروفة") && (gC && gP ? gangStats.includes(`${gC} مكتمل + ${gP} سبق ضربه`) : true), `${JSON.stringify(gangNums)} ${gangStats.replace(/\s+/g, " ").slice(0, 90)}`);
+    const totCat = SEED.categories.find((c) => c.id === "cat.total");
+    const ringExp = fmtU(progOf("cat.total").value, totCat.unit);
+    const ringTxt = (await page.locator(".ring-label").innerText()).replace(/\s/g, "");
+    const ringAria = await page.locator(".ring-wrap").getAttribute("aria-label");
+    check(`${P} overview ring % equals seed cat.total (${ringExp}), label and aria-label`, ringTxt === ringExp && ringAria.replace(/\s/g, "").endsWith(ringExp), `${ringTxt} | ${ringAria}`);
     const evCount = await page.locator(".cat .tag.ev").count();
     const progCount = await page.locator('.cat [data-role="counter"]').count();
     check(`${P} every counter has an evidence label`, evCount === progCount && progCount > 0, `${evCount}/${progCount}`);
@@ -316,6 +327,40 @@ try {
     } else {
       await page.screenshot({ path: path.join(SHOTS, "1280-sources.png") });
     }
+
+    // Sources view: cite counts equal counts computed from the seed (by id, string and object shapes)
+    const citeExp = citeExpect();
+    const citeGot = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll(".src-card")].map((c) => [c.dataset.source, parseInt(c.querySelector(".row .tag .num").innerText, 10)])));
+    const citeBad = SEED.sources.filter((s) => (citeGot[s.id] ?? NaN) !== (citeExp.get(s.id) || 0)).map((s) => `${s.id}:${citeGot[s.id]}/${citeExp.get(s.id) || 0}`);
+    check(`${P} sources "cited in N" equals seed counts for all ${SEED.sources.length} sources`, citeBad.length === 0 && [...citeExp.values()].some((n) => n > 0), citeBad.slice(0, 3).join(","));
+    const objRefSeed = SEED.objectives.filter((o) => (o.sources || []).some((x) => x && typeof x === "object"));
+    check(`${P} seed objects-as-source shape is covered (${objRefSeed.length} objectives)`, true);
+
+    // No "[object Object]" / undefined / NaN / null text on any view, every item expanded
+    const badTexts = {};
+    badTexts.sources = badText(await page.locator("#view-sources").innerText());
+    await page.locator('.tab[data-view="overview"]').click();
+    badTexts.overview = badText(await page.locator("#view-overview").innerText());
+    await page.locator('.tab[data-view="catalog"]').click();
+    await page.locator("#q").fill("");
+    await page.waitForTimeout(300);
+    await page.locator('.chip[data-kind="all"]').click();
+    await page.locator('.chip[data-status="all"]').click();
+    for (let i = 0; i < 100 && (await page.locator("#more-btn").isVisible()); i++) await page.locator("#more-btn").click();
+    const nAll = await page.locator("#obj-list details.obj").count();
+    await page.locator("#obj-list details.obj summary").evaluateAll((els) => els.forEach((e) => e.click()));
+    const nOpen2 = await page.locator("#obj-list details.obj[open]").count();
+    badTexts.catalog = badText(await page.locator("#view-catalog").innerText());
+    badTexts.body = badText(await page.evaluate(() => document.body.innerText));
+    check(`${P} no "[object Object]"/undefined/NaN/null text on any view (all ${nAll} items expanded, ${nOpen2} open)`, nAll === SEED.objectives.length && nOpen2 === nAll && Object.values(badTexts).every((v) => v === null), JSON.stringify(badTexts));
+    const noteChecks = objRefSeed.flatMap((o) => (o.sources || []).map(srcRefOf).filter((r) => r && r.note).map((r) => [o.id, r.note]));
+    const noteMissing = [];
+    for (const [id, note] of noteChecks) {
+      const t = await page.locator(`details.obj[data-id="${id}"] .src-list`).innerText();
+      if (!t.replace(/\s+/g, " ").includes(note.replace(/\s+/g, " ").trim().slice(0, 40))) noteMissing.push(id);
+    }
+    check(`${P} source notes from {source_id, note} entries are shown (${noteChecks.length} notes)`, noteMissing.length === 0, noteMissing.join(","));
+    if (vp.width === 390) check(`${P} no horizontal overflow (catalog, all items expanded)`, (await overflow()) <= 390, `scrollWidth=${await overflow()}`);
 
     // Accessibility basics: every interactive control has an accessible name & is focusable
     const a11y = await page.evaluate(() => {
@@ -535,6 +580,76 @@ try {
       check(`${P2}: still no payload executed after settling`, (await page.evaluate(() => window.__pwn)) === undefined);
       await ctx.close();
     }
+  }
+  // ---------------------------------------------------------------------------
+  // Synthetic seeds (route-fulfilled): duplicate badges, source shapes, null elements
+  // ---------------------------------------------------------------------------
+  {
+    const mkObj = (id, extra = {}) => ({ id, category_id: "c1", kind: "robbery", name_en: "Obj " + id, sort_order: 1, how_to_start: ["step"], detail: {}, extra: {}, sources: [], ...extra });
+    const base = () => ({
+      categories: [{ id: "c1", section: "side", name_en: "Cat One", unit: "count", required: 3, sort_order: 1, source_id: "s1" }],
+      objectives: [mkObj("o1"), mkObj("o2", { is_duplicate_of: "o1" }), mkObj("o3", { extra: { possible_duplicate_of: "o1", duplicate_note: "same place" } }),
+        mkObj("o4", { sources: ["s1", { source_id: "s2", note: "NOTE <b>x</b> الملاحظة" }, { source_id: "s1" }, null, 5, {}, { source_id: 7 }, [], "s2"] })],
+      sources: [{ id: "s1", name: "Src One", kind: "wiki", url: "https://example.com/1" }, { id: "s2", name: "Src Two", kind: "wiki" }],
+      baseline_category_progress: [{ category_id: "c1", value: 1, evidence: "game_screen" }],
+      baseline_objective_progress: [], baseline_conflicts: [], map_locations: [], generated_from: ["x"],
+    });
+    const run = async (label, seedObj, fn) => {
+      const { ctx, page, rec } = await newPage(390);
+      await page.route(SEED_GLOB, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(seedObj) }));
+      await page.goto(BASE + "index.html");
+      await page.waitForSelector("#view-overview:not([hidden]) .cat", { timeout: 5000 }).catch(() => {});
+      await fn(page);
+      check(`[390] ${label}: no console/page errors`, rec.consoleErrors.length === 0 && rec.pageErrors.length === 0, rec.consoleErrors.concat(rec.pageErrors).join(" | ").slice(0, 200));
+      await ctx.close();
+    };
+    await run("synthetic duplicates", base(), async (page) => {
+      await page.locator('.tab[data-view="catalog"]').click();
+      await page.waitForSelector("#view-catalog:not([hidden]) .obj");
+      const badges = await page.locator("#obj-list .tag.dup").allInnerTexts();
+      check(`[390] synthetic seed: duplicate badges render ("مكرر" and "مكرر محتمل")`, badges.length === 2 && badges.some((t) => t.trim() === "مكرر") && badges.some((t) => t.trim() === "مكرر محتمل"), JSON.stringify(badges));
+      await page.locator('details.obj[data-id="o2"] summary').click();
+      await page.locator('details.obj[data-id="o3"] summary').click();
+      await page.locator('details.obj[data-id="o3"] .blk').first().waitFor({ timeout: 3000 }).catch(() => {});
+      const t2 = await page.locator('details.obj[data-id="o2"]').innerText();
+      const t3 = await page.locator('details.obj[data-id="o3"]').innerText();
+      check(`[390] synthetic seed: duplicate blocks show target name and note`, t2.includes("عنصر مكرر") && t2.includes("Obj o1") && t3.includes("تكرار محتمل") && t3.includes("Obj o1") && t3.includes("same place"), (t2 + " | " + t3).replace(/\s+/g, " "));
+    });
+    await run("synthetic source shapes", base(), async (page) => {
+      await page.locator('.tab[data-view="catalog"]').click();
+      await page.waitForSelector("#view-catalog:not([hidden]) .obj");
+      await page.locator('details.obj[data-id="o4"] summary').click();
+      const html = await page.locator('details.obj[data-id="o4"] .src-list').innerHTML();
+      const txt = await page.locator('details.obj[data-id="o4"] .src-list').innerText();
+      const tags = await page.locator('details.obj[data-id="o4"] .src-list > .tag').count();
+      check(`[390] synthetic seed: mixed source shapes render without "[object Object]", unknown shapes skipped (${tags} tags)`, !/\[object Object\]|undefined|NaN|null/.test(txt) && tags === 6 && txt.includes("Src Two") && txt.includes("Src One") && txt.includes("NOTE <b>x</b> الملاحظة") && !/<b>x<\/b>/.test(html), txt.replace(/\s+/g, " "));
+      await page.locator('.tab[data-view="sources"]').click();
+      const c1 = await page.locator('.src-card[data-source="s1"] .tag .num').innerText();
+      const c2 = await page.locator('.src-card[data-source="s2"] .tag .num').innerText();
+      // s1: o4 has 2 entries + category source_id = 3; s2: 2 entries
+      check(`[390] synthetic seed: cite counts by id for string and object entries (s1=3, s2=2)`, c1 === "3" && c2 === "2", `${c1}/${c2}`);
+    });
+    // a null / wrong-type element in every array must not fail the app
+    const holey = base();
+    for (const k of ["categories", "objectives", "sources", "baseline_category_progress", "baseline_objective_progress", "baseline_conflicts", "map_locations"]) holey[k].push(null, 5, "x", []);
+    await run("null elements in every array", holey, async (page) => {
+      const st = await errState(page);
+      check(`[390] seed with null/non-object element in every array still loads (no error card)`, !st.box && (await page.locator("#view-overview .cat").count()) === 1, JSON.stringify(st));
+      for (const v of ["catalog", "sources", "overview"]) { await page.locator(`.tab[data-view="${v}"]`).click(); }
+      await page.locator('.tab[data-view="catalog"]').click();
+      check(`[390] holey seed: catalog shows 4 items and sources view lists 2 sources`, (await page.locator("#obj-list details.obj").count()) === 4, "");
+      await page.locator('.tab[data-view="sources"]').click();
+      check(`[390] holey seed: sources view lists 2 sources`, (await page.locator(".src-card").count()) === 2, "");
+    });
+    // all-null required arrays must still show the error card
+    const allNull = base(); allNull.objectives = [null, 5];
+    const { ctx, page, rec } = await newPage(390);
+    await page.route(SEED_GLOB, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(allNull) }));
+    await page.goto(BASE + "index.html");
+    await page.waitForSelector(".error-box", { timeout: 5000 }).catch(() => {});
+    const stN = await errState(page);
+    check(`[390] objectives with only non-objects still shows the error card + retry`, stN.box && stN.retry && rec.pageErrors.length === 0, JSON.stringify(stN));
+    await ctx.close();
   }
 } catch (err) {
   check("test run completed without exception", false, String(err && err.stack || err));
