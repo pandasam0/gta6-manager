@@ -343,6 +343,7 @@
   </div>
 </nav>
 
+<script src="js/dbshape.js"></script>
 <script>
 (() => {
   "use strict";
@@ -356,6 +357,7 @@
 
   /* Supabase wiring (publishable key is public by design; RLS protects data).
      Catalog still renders from the static seed; this only probes the real database and reports status in the sources view. */
+  let dataSource = "seed";
   const SB_URL = "https://tzhrbyfmsxwpjcueyyud.supabase.co";
   const SB_KEY = "sb_publishable_lzniEqYlS4OC57rcnQaHPw_bfkioOlD";
   async function probeDb() {
@@ -368,10 +370,27 @@
     } catch (e) { return { state: "error", text: "تعذّر الاتصال بقاعدة البيانات" }; }
   }
 
+  const DB_TABLES = ["sources", "completion_categories", "objectives", "objective_sources", "objective_categories", "map_locations", "robberies", "gang_operations", "trophies", "secrets", "watches", "vehicles", "collectibles", "animals", "weapons"];
+  const IS_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  // Reads the game catalog from Supabase (public read, see supabase/optional/0005). Returns null on any problem -> static seed is used.
+  async function loadFromDb(staticSeed) {
+    if (IS_LOCAL || !window.DBShape) return null;
+    try {
+      const got = await Promise.all(DB_TABLES.map(async (t) => {
+        const r = await fetch(SB_URL + "/rest/v1/" + t + "?select=*&limit=5000", { headers: { apikey: SB_KEY } });
+        if (!r.ok) throw new Error(t + " " + r.status);
+        return [t, await r.json()];
+      }));
+      const out = window.DBShape.buildSeed(Object.fromEntries(got), staticSeed);
+      if (out.objectives.length < staticSeed.objectives.length) return null; // incomplete DB: keep static
+      return out;
+    } catch (e) { return null; }
+  }
   async function loadData() {
     const res = await fetch(SEED_URL, { cache: "no-cache" });
     if (!res.ok) throw new Error("HTTP " + res.status + " عند تحميل " + SEED_URL);
-    const raw = await res.json();
+    let raw = await res.json();
+    if (raw && typeof raw === "object" && Array.isArray(raw.objectives)) { const fromDb = await loadFromDb(raw); if (fromDb) { raw = fromDb; dataSource = "db"; } }
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("ملف البيانات غير صالح: يجب أن يكون كائنًا (object).");
     for (const k of ["categories", "objectives"]) {
       if (!Array.isArray(raw[k]) || raw[k].length === 0) throw new Error("ملف البيانات غير صالح: الحقل «" + k + "» يجب أن يكون مصفوفة غير فارغة.");
@@ -906,6 +925,47 @@
     });
   }
 
+  /* PSN trophy sync (optional, opt-in). The NPSSO token lives only in the server env (api/psn-trophies.js); the browser keeps only a sync key. */
+  function renderPsn() {
+    const root = $("#view-sources");
+    const norm = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+    const box = document.createElement("section");
+    box.className = "card";
+    box.id = "psn-card";
+    const saved = (() => { try { return JSON.parse(localStorage.getItem("gta6.psn") || "null"); } catch { return null; } })();
+    box.innerHTML = `<h2 id="h-psn">مزامنة تروفيات PlayStation (اختياري)</h2>
+      <p class="small muted"><b>تحذير:</b> المزامنة تستخدم رمز NPSSO وهو يعطي وصولًا لحساب PSN. يُحفظ على الخادم فقط (متغير بيئة في Vercel)، ولا يظهر في المتصفح أو المستودع. إذا تسرّب أو شاركته مع أحد، غيّر كلمة مرور PSN فورًا لإلغائه. استخدام واجهات PSN غير الرسمية قد يخالف شروط سوني ويحمل خطر تقييد الحساب. التقدم اليدوي يعمل دائمًا بدون المزامنة.</p>
+      <input type="checkbox" id="psn-ack" aria-label="أفهم المخاطر"> <label class="small" for="psn-ack">فهمت المخاطر وأريد تفعيل المزامنة</label>
+      <div id="psn-form" hidden>
+        <input id="psn-key" type="password" autocomplete="off" placeholder="مفتاح المزامنة" dir="ltr" aria-label="مفتاح المزامنة">
+        <button type="button" class="link-btn" id="psn-sync">مزامنة الآن</button>
+      </div>
+      <p class="small" id="psn-out" role="status">${saved ? esc("آخر مزامنة: " + saved.when + " · " + saved.earned + "/" + saved.total + " تروفي") : ""}</p>`;
+    root.append(box);
+    const ackEl = box.querySelector("#psn-ack"), form = box.querySelector("#psn-form"), out = box.querySelector("#psn-out");
+    ackEl.checked = localStorage.getItem("gta6.psn.ack") === "1"; form.hidden = !ackEl.checked;
+    ackEl.addEventListener("change", () => { localStorage.setItem("gta6.psn.ack", ackEl.checked ? "1" : "0"); form.hidden = !ackEl.checked; });
+    box.querySelector("#psn-sync").addEventListener("click", async () => {
+      const key = box.querySelector("#psn-key").value.trim();
+      if (!key) { out.textContent = "أدخل مفتاح المزامنة."; return; }
+      out.textContent = "جاري المزامنة…";
+      try {
+        const r = await fetch("/api/psn-trophies", { headers: { "x-sync-key": key } });
+        const j = await r.json().catch(() => ({}));
+        if (r.status === 401) { out.textContent = "مفتاح المزامنة غير صحيح."; return; }
+        if (r.status === 503) { out.textContent = "المزامنة غير مفعّلة على الخادم (NPSSO أو SYNC_KEY غير مضبوطين)."; return; }
+        if (!r.ok) { out.textContent = j.hint === "npsso_expired" ? "انتهت صلاحية NPSSO. أنشئ رمزًا جديدًا وحدّثه في Vercel." : "فشلت المزامنة (خطأ من PSN)."; return; }
+        if (!j.found) { out.textContent = "لم يُعثر على لعبة GTA VI في سجل تروفيات الحساب."; return; }
+        const byName = new Map(DB.objectives.filter((o) => o.kind === "trophy").map((o) => [norm(o.name_en), o.id]));
+        const earnedIds = j.trophies.filter((t) => t.earned).map((t) => byName.get(norm(t.name))).filter(Boolean);
+        const matched = j.trophies.filter((t) => byName.has(norm(t.name))).length;
+        const rec = { when: new Date().toLocaleString("ar"), earned: j.trophies.filter((t) => t.earned).length, total: j.trophies.length, matched, earnedIds };
+        localStorage.setItem("gta6.psn", JSON.stringify(rec));
+        out.textContent = "تمت المزامنة: " + rec.earned + "/" + rec.total + " تروفي، طابق " + matched + " من الكتالوج.";
+      } catch { out.textContent = "تعذّر الاتصال بخادم المزامنة."; }
+    });
+  }
+
   /* =====================================================================
      Navigation
      ===================================================================== */
@@ -969,8 +1029,9 @@
       renderCatalogList();
       renderSources();
       renderMap();
+      renderPsn();
       { const box = document.createElement("div"); box.className = "small muted"; box.innerHTML = `<button type="button" class="link-btn" id="db-probe">فحص اتصال قاعدة البيانات</button> <span id="db-status" role="status"></span>`; $("#view-sources").prepend(box);
-        $("#db-probe").addEventListener("click", async () => { const p = await probeDb(); const el = $("#db-status"); el.dataset.state = p.state; el.textContent = p.text; }); }
+        $("#db-probe").addEventListener("click", async () => { const p = await probeDb(); const el = $("#db-status"); el.dataset.state = p.state; el.textContent = p.text + " · مصدر الكتالوج: " + (dataSource === "db" ? "قاعدة البيانات" : "ملف ثابت"); }); }
     } catch (err) {
       DB = null;
       showLoadError(state, err);
