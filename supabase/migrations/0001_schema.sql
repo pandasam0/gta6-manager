@@ -338,6 +338,11 @@ begin
     on conflict do nothing;
 end $$;
 
+-- Only the auth trigger (and the service role) may bootstrap: Postgres grants EXECUTE to PUBLIC by default
+-- and Supabase also grants it to anon/authenticated, which would let any client run this
+-- SECURITY DEFINER function for another user's id.
+revoke execute on function bootstrap_user(uuid) from public, anon, authenticated;
+
 create or replace function on_auth_user_created() returns trigger language plpgsql security definer set search_path = public as $$
 begin perform bootstrap_user(new.id); return new; end $$;
 create trigger on_auth_user_created after insert on auth.users
