@@ -262,6 +262,9 @@
   .stat b { display: block; font-size: 20px; }
   .stat span { font-size: 11.5px; color: var(--muted); }
 
+  .plain-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+  .plain-list li { display: flex; justify-content: space-between; }
+  .st-note { width: 100%; margin-top: 8px; padding: 8px; border-radius: 10px; border: 1px solid var(--line); background: transparent; }
   .map-box { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 10px 0; background: #000; }
   .map-box iframe { display: block; width: 100%; height: 60vh; min-height: 320px; border: 0; }
 
@@ -684,6 +687,11 @@
         <div class="cat-grid">${sec.cats.map((c) => catCard(c, conflictsByCat.get(c.id))).join("")}</div>
       </section>`;
     }
+    {
+      const MANUAL_KINDS = ["secret", "watch", "vehicle", "randy_car", "card_set", "card"];
+      const rows = MANUAL_KINDS.map((k) => { const l = DB.objectives.filter((o) => o.kind === k); return l.length ? `<li><span>${esc(KIND_LABELS[k] || k)}</span> <b class="num">${l.filter((o) => statusOf(o) === "completed").length}/${l.length}</b></li>` : ""; }).join("");
+      if (rows) html += `<section class="card" id="manual-counters" aria-labelledby="h-manual"><h2 id="h-manual">تتبع يدوي (بدون تروفي رسمي)</h2><p class="small muted">الأسرار والتجميعات والأحداث المخفية: علّم كل عنصر من الكتالوج (بعد تسجيل الدخول) وأضف ملاحظة.</p><ul class="plain-list">${rows}</ul></section>`;
+    }
     root.innerHTML = html;
   }
 
@@ -999,26 +1007,38 @@
   const MANUAL_STATUSES = ["completed", "remaining", "previously_hit", "unknown"];
   function manualEditor(o) {
     if (!ME) return "";
-    const st = statusOf(o);
-    return `<div class="blk"><h3>تحديث يدوي</h3><select class="st-select" data-id="${esc(o.id)}" aria-label="حالة العنصر">${MANUAL_STATUSES.map((k) => `<option value="${k}"${k === st ? " selected" : ""}>${esc(STATUS[k])}</option>`).join("")}</select> <span class="small muted st-msg" role="status"></span></div>`;
+    const st = statusOf(o), p = DB.objProgress.get(o.id);
+    return `<div class="blk manual" data-id="${esc(o.id)}"><h3>تحديث يدوي</h3>
+      <input type="checkbox" class="st-check" id="chk-${esc(o.id)}" ${st === "completed" ? "checked" : ""}> <label for="chk-${esc(o.id)}" class="small">تم</label>
+      <select class="st-select" aria-label="حالة العنصر">${MANUAL_STATUSES.map((k) => `<option value="${k}"${k === st ? " selected" : ""}>${esc(STATUS[k])}</option>`).join("")}</select>
+      <input type="text" class="st-note" maxlength="500" placeholder="ملاحظة" aria-label="ملاحظة" value="${esc(p && p.evidence === "user_manual" && p.evidence_note ? p.evidence_note : "")}">
+      <span class="small muted st-msg" role="status"></span></div>`;
   }
   function psnBadge(o) {
     if (!ME || o.kind !== "trophy") return "";
     const p = ME.psn.get(o.id);
     return `<div class="blk"><h3>PlayStation</h3><p class="small">${p ? (p.earned ? "✓ مكتسب على PSN" + (p.earned_at ? " · " + esc(new Date(p.earned_at).toLocaleDateString("ar")) : "") : "غير مكتسب على PSN") : '<span class="muted">لم تتم مزامنة PSN بعد.</span>'}</p></div>`;
   }
-  document.addEventListener("change", async (e) => {
-    const sel = e.target.closest && e.target.closest(".st-select");
-    if (!sel || !ME) return;
-    const id = sel.dataset.id, msg = sel.parentElement.querySelector(".st-msg"), status = sel.value;
+  async function saveManual(box, status, note) {
+    const id = box.dataset.id, msg = box.querySelector(".st-msg");
     msg.textContent = "يحفظ…";
-    const r = await sb("/rest/v1/objective_progress?on_conflict=user_id,objective_id", { method: "POST", headers: { "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ user_id: ME.id, objective_id: id, status, evidence: "user_manual", evidence_note: null }) });
+    const r = await sb("/rest/v1/objective_progress?on_conflict=user_id,objective_id", { method: "POST", headers: { "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ user_id: ME.id, objective_id: id, status, evidence: "user_manual", evidence_note: note || null }) });
     if (!r.ok) { msg.textContent = "تعذّر الحفظ (HTTP " + r.status + ")."; return; }
-    DB.objProgress.set(id, { objective_id: id, status, evidence: "user_manual", evidence_note: null });
+    DB.objProgress.set(id, { objective_id: id, status, evidence: "user_manual", evidence_note: note || null });
     msg.textContent = "تم الحفظ.";
+    box.querySelector(".st-select").value = status;
+    box.querySelector(".st-check").checked = status === "completed";
     const d = document.querySelector('details.obj[data-id="' + CSS.escape(id) + '"]');
     if (d) { d.dataset.status = status; const b = d.querySelector("summary .st"); if (b) { b.className = "st st-" + status; b.textContent = STATUS[status]; } }
     renderOverview();
+  }
+  document.addEventListener("change", (e) => {
+    const box = e.target.closest && e.target.closest(".manual");
+    if (!box || !ME) return;
+    const note = box.querySelector(".st-note").value.trim();
+    if (e.target.classList.contains("st-check")) saveManual(box, e.target.checked ? "completed" : "remaining", note);
+    else if (e.target.classList.contains("st-select")) saveManual(box, e.target.value, note);
+    else if (e.target.classList.contains("st-note")) saveManual(box, box.querySelector(".st-select").value, note);
   });
 
   /* PSN trophy sync (optional, opt-in). The NPSSO token lives only in the server env (api/psn-trophies.js); the browser keeps only a sync key. */
