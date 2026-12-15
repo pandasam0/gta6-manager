@@ -167,10 +167,10 @@ const baselineCats = [], conflicts = [];
 const CONFLICT_NOTE = {
   'cat.bank_jobs': 'The difference is "Previously Hit" (in-game robbery list screenshot: 15 of 22 banks, small + big) ' +
     'vs "Fully Completed" (100% Completion screen in IMG_1906: 12 of 22). Which 3 banks are hit but not fully ' +
-    'completed is not known. Both values kept.',
+    'completed is not known. Both values kept. DECIDED by the user on 2026-12-15: the saved baseline (15) is authoritative, not the video.',
   'cat.smash_n_grabs': 'The difference is "Previously Hit" (in-game robbery list screenshot: 25 stores) ' +
     'vs "Fully Completed" (100% Completion screen in IMG_1906: 23 of 34). Which 2 stores are hit but not fully ' +
-    'completed is not known. Both values kept.',
+    'completed is not known. Both values kept. DECIDED by the user on 2026-12-15: the saved baseline (25) is authoritative, not the video.',
 };
 for (const [id, , , v] of VIDEO) {
   if (id in USER_BASELINE) {
