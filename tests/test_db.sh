@@ -179,6 +179,15 @@ if echo "$out" | grep -q 'user_settings_psn_ack_chk'; then ok "PSN sync cannot b
 eq "PSN sync can be enabled after acknowledgement" "$(as_user $A "update user_settings set psn_sync_enabled=true, psn_risk_acknowledged_at=now() where user_id='$A' returning psn_sync_enabled;")" "t"
 eq "PSN default is off for new users"  "$(q "select psn_sync_enabled from user_settings where user_id='$B'")" "f"
 as_user $A "update user_settings set psn_sync_enabled=false where user_id='$A';" >/dev/null
+# sync_psn_trophies (0005): opt-in enforced, only trophy objectives accepted, own rows only, anon cannot call
+out="$(as_user $A "select public.sync_psn_trophies('[{\"objective_id\":\"trophy.t-s-ass-drug-money\",\"earned\":true}]'::jsonb);")"
+if echo "$out" | grep -q 'psn sync not enabled'; then ok "sync_psn_trophies refuses when PSN sync is not enabled"; else bad "sync_psn_trophies refuses when not enabled: $out"; fi
+as_user $A "update user_settings set psn_sync_enabled=true, psn_risk_acknowledged_at=now() where user_id='$A';" >/dev/null
+eq "sync_psn_trophies accepts a trophy, ignores a non-trophy id" "$(as_user $A "select public.sync_psn_trophies('[{\"objective_id\":\"trophy.t-s-ass-drug-money\",\"earned\":true,\"earned_at\":\"2026-12-15T10:00:00Z\"},{\"objective_id\":\"rob.bigbank.fleeca-tequesta\",\"earned\":true}]'::jsonb);" | head -1)" "1"
+eq "A sees own psn_trophy_state" "$(as_user $A "select count(*) from psn_trophy_state;" | head -1)" "1"
+eq "B sees no psn_trophy_state of A" "$(as_user $B "select count(*) from psn_trophy_state;" | head -1)" "0"
+out="$("${PSQL[@]}" -At -c "set role anon; select public.sync_psn_trophies('[]'::jsonb);" 2>&1)"; denied "anon cannot call sync_psn_trophies" "$out" $?
+out="$(as_user $A "insert into psn_trophy_state(user_id,objective_id,earned) values ('$A','trophy.t-s-ass-drug-money',true);")"; denied "client cannot write psn_trophy_state directly" "$out" $?
 eq "A cannot read baseline_objective_progress (no policy)" "$(as_user $A "select count(*) from baseline_objective_progress;")" 0
 eq "anon sees no objectives"            "$("${PSQL[@]}" -At -c "set role anon; select count(*) from objectives;" 2>&1)" 0
 

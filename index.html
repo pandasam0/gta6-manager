@@ -372,17 +372,58 @@
 
   const DB_TABLES = ["sources", "completion_categories", "objectives", "objective_sources", "objective_categories", "map_locations", "robberies", "gang_operations", "trophies", "secrets", "watches", "vehicles", "collectibles", "animals", "weapons"];
   const IS_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  /* ---- Supabase Auth (email magic link, implicit flow) + authed REST. Session lives in localStorage; tokens are never logged. ---- */
+  const SESS_KEY = "gta6.session";
+  const getSess = () => { try { return JSON.parse(localStorage.getItem(SESS_KEY) || "null"); } catch { return null; } };
+  const setSess = (s) => { if (s) localStorage.setItem(SESS_KEY, JSON.stringify(s)); else localStorage.removeItem(SESS_KEY); };
+  (function captureHashSession() {
+    const h = location.hash.slice(1);
+    if (!/(^|&)access_token=/.test(h)) return;
+    const p = new URLSearchParams(h);
+    const at = p.get("access_token"), rt = p.get("refresh_token");
+    if (at && rt) setSess({ access_token: at, refresh_token: rt, expires_at: Math.floor(Date.now() / 1000) + Number(p.get("expires_in") || 3600) });
+    history.replaceState(null, "", location.pathname + location.search + "#overview");
+  })();
+  const jwtSub = (t) => { try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).sub; } catch { return null; } };
+  async function accessToken() {
+    const s = getSess();
+    if (!s) return null;
+    if (s.expires_at - 60 > Date.now() / 1000) return s.access_token;
+    try {
+      const r = await fetch(SB_URL + "/auth/v1/token?grant_type=refresh_token", { method: "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: s.refresh_token }) });
+      if (!r.ok) { setSess(null); return null; }
+      const j = await r.json();
+      setSess({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now() / 1000) + (j.expires_in || 3600) });
+      return j.access_token;
+    } catch { return null; }
+  }
+  async function sb(path, opts = {}) {
+    const tok = await accessToken();
+    const headers = Object.assign({ apikey: SB_KEY, Authorization: "Bearer " + (tok || SB_KEY) }, opts.headers || {});
+    return fetch(SB_URL + path, Object.assign({}, opts, { headers }));
+  }
+  let ME = null; // { id, settings, psn: Map(objective_id -> {earned, earned_at, synced_at}) } when signed in
+
   // Reads the game catalog from Supabase (public read, see supabase/optional/0005). Returns null on any problem -> static seed is used.
   async function loadFromDb(staticSeed) {
     if (IS_LOCAL || !window.DBShape) return null;
     try {
-      const got = await Promise.all(DB_TABLES.map(async (t) => {
-        const r = await fetch(SB_URL + "/rest/v1/" + t + "?select=*&limit=5000", { headers: { apikey: SB_KEY } });
+      const signed = !!(await accessToken());
+      const own = signed ? ["objective_progress", "game_progress", "psn_trophy_state", "user_settings"] : [];
+      const got = await Promise.all(DB_TABLES.concat(own).map(async (t) => {
+        const r = await sb("/rest/v1/" + t + "?select=*&limit=5000");
         if (!r.ok) throw new Error(t + " " + r.status);
         return [t, await r.json()];
       }));
-      const out = window.DBShape.buildSeed(Object.fromEntries(got), staticSeed);
+      const rows = Object.fromEntries(got);
+      const out = window.DBShape.buildSeed(rows, staticSeed);
       if (out.objectives.length < staticSeed.objectives.length) return null; // incomplete DB: keep static
+      if (signed) {
+        out.baseline_objective_progress = rows.objective_progress.map((r) => ({ objective_id: r.objective_id, status: r.status, evidence: r.evidence, evidence_note: r.evidence_note }));
+        out.baseline_category_progress = rows.game_progress.map((r) => ({ category_id: r.category_id, value: Number(r.value), evidence: r.evidence, evidence_note: r.evidence_note }));
+        const tok = await accessToken();
+        ME = { id: jwtSub(tok), settings: rows.user_settings[0] || null, psn: new Map(rows.psn_trophy_state.map((r) => [r.objective_id, r])) };
+      }
       return out;
     } catch (e) { return null; }
   }
@@ -492,6 +533,8 @@
     user_baseline: "أرقام البداية المؤكدة",
     user_previous_tracker: "المتتبع السابق",
     derived: "مُستنتج",
+    user_manual: "تحديث يدوي",
+    psn: "PlayStation",
   };
   const CONFIDENCE = {
     official: "رسمي",
@@ -828,6 +871,7 @@
     let h = "";
 
     h += `<div class="blk"><h3>آخر حالة مؤكدة</h3><p>${statusBadge(st)} <span class="small muted">${p ? "· " + evidenceText(p) : "· لا يوجد دليل"}</span></p></div>`;
+    h += manualEditor(o) + psnBadge(o);
 
     if (o.is_duplicate_of || (o.extra && o.extra.possible_duplicate_of)) {
       const ref = o.is_duplicate_of || o.extra.possible_duplicate_of;
@@ -925,14 +969,87 @@
     });
   }
 
+  /* Account (email magic link) */
+  function renderAccount() {
+    const root = $("#view-sources");
+    const box = document.createElement("section");
+    box.className = "card"; box.id = "account-card";
+    const signed = !!getSess();
+    box.innerHTML = `<h2 id="h-account">الحساب وحفظ التقدم</h2>` + (signed
+      ? `<p class="small" id="acc-state">${ME ? "مسجّل الدخول. تقدمك الشخصي يُحفظ في قاعدة البيانات." : "جلسة محفوظة لكن تعذّر تحميل بياناتك. أعد المحاولة أو سجّل الخروج."}</p><button type="button" class="link-btn" id="acc-out">تسجيل الخروج</button>`
+      : `<p class="small muted">أدخل بريدك لاستلام رابط دخول. بدون حساب تُعرض البيانات للقراءة فقط.</p>
+         <input id="acc-email" type="email" autocomplete="email" placeholder="email" dir="ltr" aria-label="البريد الإلكتروني">
+         <button type="button" class="link-btn" id="acc-in">أرسل رابط الدخول</button> <span class="small" id="acc-msg" role="status"></span>`);
+    root.prepend(box);
+    const out = box.querySelector("#acc-out");
+    if (out) out.addEventListener("click", () => { setSess(null); location.hash = "#overview"; location.reload(); });
+    const inn = box.querySelector("#acc-in");
+    if (inn) inn.addEventListener("click", async () => {
+      const email = box.querySelector("#acc-email").value.trim(), msg = box.querySelector("#acc-msg");
+      if (!/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = "بريد غير صالح."; return; }
+      msg.textContent = "جاري الإرسال…";
+      try {
+        const r = await fetch(SB_URL + "/auth/v1/otp", { method: "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ email, create_user: true, gotrue_meta_security: {} }) });
+        msg.textContent = r.ok ? "أُرسل الرابط. افتحه من نفس هذا الجهاز." : "تعذّر الإرسال (HTTP " + r.status + "). حاول لاحقًا.";
+      } catch { msg.textContent = "تعذّر الاتصال."; }
+    });
+  }
+
+  /* Manual progress (always available when signed in) */
+  const MANUAL_STATUSES = ["completed", "remaining", "previously_hit", "unknown"];
+  function manualEditor(o) {
+    if (!ME) return "";
+    const st = statusOf(o);
+    return `<div class="blk"><h3>تحديث يدوي</h3><select class="st-select" data-id="${esc(o.id)}" aria-label="حالة العنصر">${MANUAL_STATUSES.map((k) => `<option value="${k}"${k === st ? " selected" : ""}>${esc(STATUS[k])}</option>`).join("")}</select> <span class="small muted st-msg" role="status"></span></div>`;
+  }
+  function psnBadge(o) {
+    if (!ME || o.kind !== "trophy") return "";
+    const p = ME.psn.get(o.id);
+    return `<div class="blk"><h3>PlayStation</h3><p class="small">${p ? (p.earned ? "✓ مكتسب على PSN" + (p.earned_at ? " · " + esc(new Date(p.earned_at).toLocaleDateString("ar")) : "") : "غير مكتسب على PSN") : '<span class="muted">لم تتم مزامنة PSN بعد.</span>'}</p></div>`;
+  }
+  document.addEventListener("change", async (e) => {
+    const sel = e.target.closest && e.target.closest(".st-select");
+    if (!sel || !ME) return;
+    const id = sel.dataset.id, msg = sel.parentElement.querySelector(".st-msg"), status = sel.value;
+    msg.textContent = "يحفظ…";
+    const r = await sb("/rest/v1/objective_progress?on_conflict=user_id,objective_id", { method: "POST", headers: { "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ user_id: ME.id, objective_id: id, status, evidence: "user_manual", evidence_note: null }) });
+    if (!r.ok) { msg.textContent = "تعذّر الحفظ (HTTP " + r.status + ")."; return; }
+    DB.objProgress.set(id, { objective_id: id, status, evidence: "user_manual", evidence_note: null });
+    msg.textContent = "تم الحفظ.";
+    const d = document.querySelector('details.obj[data-id="' + CSS.escape(id) + '"]');
+    if (d) { d.dataset.status = status; const b = d.querySelector("summary .st"); if (b) { b.className = "st st-" + status; b.textContent = STATUS[status]; } }
+    renderOverview();
+  });
+
   /* PSN trophy sync (optional, opt-in). The NPSSO token lives only in the server env (api/psn-trophies.js); the browser keeps only a sync key. */
+  async function runPsnSync(key, out) {
+    const norm = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+    out.textContent = "جاري المزامنة…";
+    try {
+      const r = await fetch("/api/psn-trophies", { headers: { "x-sync-key": key } });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 401) { out.textContent = "مفتاح المزامنة غير صحيح."; return false; }
+      if (r.status === 503) { out.textContent = "المزامنة غير مفعّلة على الخادم (NPSSO أو SYNC_KEY غير مضبوطين)."; return false; }
+      if (!r.ok) { out.textContent = j.hint === "npsso_expired" ? "انتهت صلاحية NPSSO. أنشئ رمزًا جديدًا وحدّثه في Vercel." : "فشلت المزامنة (خطأ من PSN)."; return false; }
+      if (!j.found) { out.textContent = "لم يُعثر على لعبة GTA VI في سجل تروفيات الحساب."; return false; }
+      const byName = new Map(DB.objectives.filter((o) => o.kind === "trophy").map((o) => [norm(o.name_en), o.id]));
+      const list = j.trophies.filter((t) => byName.has(norm(t.name))).map((t) => ({ objective_id: byName.get(norm(t.name)), earned: t.earned, earned_at: t.earnedAt || "" }));
+      const earned = list.filter((t) => t.earned).length;
+      let saved = "";
+      if (ME) {
+        const rr = await sb("/rest/v1/rpc/sync_psn_trophies", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ p_earned: list }) });
+        if (rr.ok) { for (const t of list) ME.psn.set(t.objective_id, { objective_id: t.objective_id, earned: t.earned, earned_at: t.earned_at || null }); saved = " · حُفظت في قاعدة البيانات"; }
+        else saved = " · تعذّر الحفظ في القاعدة (HTTP " + rr.status + ")";
+      } else saved = " · سجّل الدخول لحفظها في القاعدة";
+      localStorage.setItem("gta6.psn.last", String(Date.now()));
+      out.textContent = "تمت المزامنة: " + earned + "/" + list.length + " تروفي" + saved + ".";
+      return true;
+    } catch { out.textContent = "تعذّر الاتصال بخادم المزامنة."; return false; }
+  }
   function renderPsn() {
     const root = $("#view-sources");
-    const norm = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
     const box = document.createElement("section");
-    box.className = "card";
-    box.id = "psn-card";
-    const saved = (() => { try { return JSON.parse(localStorage.getItem("gta6.psn") || "null"); } catch { return null; } })();
+    box.className = "card"; box.id = "psn-card";
     box.innerHTML = `<h2 id="h-psn">مزامنة تروفيات PlayStation (اختياري)</h2>
       <p class="small muted"><b>تحذير:</b> المزامنة تستخدم رمز NPSSO وهو يعطي وصولًا لحساب PSN. يُحفظ على الخادم فقط (متغير بيئة في Vercel)، ولا يظهر في المتصفح أو المستودع. إذا تسرّب أو شاركته مع أحد، غيّر كلمة مرور PSN فورًا لإلغائه. استخدام واجهات PSN غير الرسمية قد يخالف شروط سوني ويحمل خطر تقييد الحساب. التقدم اليدوي يعمل دائمًا بدون المزامنة.</p>
       <input type="checkbox" id="psn-ack" aria-label="أفهم المخاطر"> <label class="small" for="psn-ack">فهمت المخاطر وأريد تفعيل المزامنة</label>
@@ -940,30 +1057,30 @@
         <input id="psn-key" type="password" autocomplete="off" placeholder="مفتاح المزامنة" dir="ltr" aria-label="مفتاح المزامنة">
         <button type="button" class="link-btn" id="psn-sync">مزامنة الآن</button>
       </div>
-      <p class="small" id="psn-out" role="status">${saved ? esc("آخر مزامنة: " + saved.when + " · " + saved.earned + "/" + saved.total + " تروفي") : ""}</p>`;
+      <p class="small" id="psn-out" role="status"></p>`;
     root.append(box);
-    const ackEl = box.querySelector("#psn-ack"), form = box.querySelector("#psn-form"), out = box.querySelector("#psn-out");
-    ackEl.checked = localStorage.getItem("gta6.psn.ack") === "1"; form.hidden = !ackEl.checked;
-    ackEl.addEventListener("change", () => { localStorage.setItem("gta6.psn.ack", ackEl.checked ? "1" : "0"); form.hidden = !ackEl.checked; });
-    box.querySelector("#psn-sync").addEventListener("click", async () => {
-      const key = box.querySelector("#psn-key").value.trim();
-      if (!key) { out.textContent = "أدخل مفتاح المزامنة."; return; }
-      out.textContent = "جاري المزامنة…";
-      try {
-        const r = await fetch("/api/psn-trophies", { headers: { "x-sync-key": key } });
-        const j = await r.json().catch(() => ({}));
-        if (r.status === 401) { out.textContent = "مفتاح المزامنة غير صحيح."; return; }
-        if (r.status === 503) { out.textContent = "المزامنة غير مفعّلة على الخادم (NPSSO أو SYNC_KEY غير مضبوطين)."; return; }
-        if (!r.ok) { out.textContent = j.hint === "npsso_expired" ? "انتهت صلاحية NPSSO. أنشئ رمزًا جديدًا وحدّثه في Vercel." : "فشلت المزامنة (خطأ من PSN)."; return; }
-        if (!j.found) { out.textContent = "لم يُعثر على لعبة GTA VI في سجل تروفيات الحساب."; return; }
-        const byName = new Map(DB.objectives.filter((o) => o.kind === "trophy").map((o) => [norm(o.name_en), o.id]));
-        const earnedIds = j.trophies.filter((t) => t.earned).map((t) => byName.get(norm(t.name))).filter(Boolean);
-        const matched = j.trophies.filter((t) => byName.has(norm(t.name))).length;
-        const rec = { when: new Date().toLocaleString("ar"), earned: j.trophies.filter((t) => t.earned).length, total: j.trophies.length, matched, earnedIds };
-        localStorage.setItem("gta6.psn", JSON.stringify(rec));
-        out.textContent = "تمت المزامنة: " + rec.earned + "/" + rec.total + " تروفي، طابق " + matched + " من الكتالوج.";
-      } catch { out.textContent = "تعذّر الاتصال بخادم المزامنة."; }
+    const ackEl = box.querySelector("#psn-ack"), form = box.querySelector("#psn-form"), out = box.querySelector("#psn-out"), keyEl = box.querySelector("#psn-key");
+    const enabledDb = !!(ME && ME.settings && ME.settings.psn_sync_enabled && ME.settings.psn_risk_acknowledged_at);
+    ackEl.checked = enabledDb || localStorage.getItem("gta6.psn.ack") === "1"; form.hidden = !ackEl.checked;
+    keyEl.value = localStorage.getItem("gta6.psn.key") || "";
+    ackEl.addEventListener("change", async () => {
+      localStorage.setItem("gta6.psn.ack", ackEl.checked ? "1" : "0"); form.hidden = !ackEl.checked;
+      if (ME) {
+        const body = ackEl.checked ? { user_id: ME.id, psn_sync_enabled: true, psn_risk_acknowledged_at: new Date().toISOString() } : { user_id: ME.id, psn_sync_enabled: false };
+        const r = await sb("/rest/v1/user_settings?on_conflict=user_id", { method: "POST", headers: { "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(body) });
+        if (r.ok) ME.settings = Object.assign(ME.settings || {}, body); else out.textContent = "تعذّر حفظ الإعداد (HTTP " + r.status + ").";
+      }
     });
+    box.querySelector("#psn-sync").addEventListener("click", async () => {
+      const key = keyEl.value.trim();
+      if (!key) { out.textContent = "أدخل مفتاح المزامنة."; return; }
+      localStorage.setItem("gta6.psn.key", key);
+      if (ME && !enabledDb && !(ME.settings && ME.settings.psn_risk_acknowledged_at)) ackEl.dispatchEvent(new Event("change"));
+      await runPsnSync(key, out);
+    });
+    // Automatic sync: signed in + opted in + key stored + last run older than 30 min.
+    const key = localStorage.getItem("gta6.psn.key");
+    if (ME && enabledDb && key && Date.now() - Number(localStorage.getItem("gta6.psn.last") || 0) > 30 * 60 * 1000) runPsnSync(key, out);
   }
 
   /* =====================================================================
@@ -1030,6 +1147,7 @@
       renderSources();
       renderMap();
       renderPsn();
+      renderAccount();
       { const box = document.createElement("div"); box.className = "small muted"; box.innerHTML = `<button type="button" class="link-btn" id="db-probe">فحص اتصال قاعدة البيانات</button> <span id="db-status" role="status"></span>`; $("#view-sources").prepend(box);
         $("#db-probe").addEventListener("click", async () => { const p = await probeDb(); const el = $("#db-status"); el.dataset.state = p.state; el.textContent = p.text + " · مصدر الكتالوج: " + (dataSource === "db" ? "قاعدة البيانات" : "ملف ثابت"); }); }
     } catch (err) {
