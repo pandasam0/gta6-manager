@@ -147,7 +147,7 @@ try {
         if (!visible || cur !== "page") navOk = false;
       }
     }
-    check(`${P} all ${tabCount} nav tabs work (3 rounds)`, navOk && tabCount === 3);
+    check(`${P} all ${tabCount} nav tabs work (3 rounds)`, navOk && tabCount === 4);
 
     // --- Catalog
     await page.locator('.tab[data-view="catalog"]').click();
@@ -560,7 +560,7 @@ try {
       const hrefs = await page.evaluate(() => [...document.querySelectorAll("[href], [src], [action], [formaction], [srcdoc]")].map((e) => (e.getAttribute("href") ?? e.getAttribute("src") ?? e.getAttribute("action") ?? e.getAttribute("formaction") ?? "srcdoc") + "|" + e.tagName + "|" + e.rel + "|" + e.target));
       const nonData = hrefs.filter((h) => !h.startsWith("data:,|"));
       check(`${P2}: no javascript:/data:/vbscript: href or src anywhere`, !(await page.evaluate(() => [...document.querySelectorAll("a[href],[src],[srcdoc],[action],[formaction]")].some((e) => e.tagName !== "LINK" && /^\s*(javascript|data|vbscript):/i.test(e.getAttribute("href") ?? e.getAttribute("src") ?? e.getAttribute("action") ?? e.getAttribute("formaction") ?? "") || e.hasAttribute("srcdoc")))), nonData.join(" ; ").slice(0, 300));
-      const anchors = await page.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => ({ h: a.getAttribute("href"), rel: a.rel, t: a.target })));
+      const anchors = await page.evaluate(() => [...document.querySelectorAll("#view-sources a[href], #view-catalog a[href], #view-overview a[href]")].map((a) => ({ h: a.getAttribute("href"), rel: a.rel, t: a.target })));
       check(`${P2}: only the valid https source is a link, with noopener noreferrer nofollow + _blank`, anchors.length === 1 && anchors[0].h === "https://example.com/a?b=1&c=%3Cx%3E" && anchors[0].rel === "noopener noreferrer nofollow" && anchors[0].t === "_blank", JSON.stringify(anchors));
       const plain = await page.locator(".url-plain").allInnerTexts();
       check(`${P2}: strings over 2000 chars are clipped, not rendered whole`, (await page.evaluate(() => document.body.innerText.length)) < 200000);

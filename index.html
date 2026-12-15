@@ -262,6 +262,9 @@
   .stat b { display: block; font-size: 20px; }
   .stat span { font-size: 11.5px; color: var(--muted); }
 
+  .map-box { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 10px 0; background: #000; }
+  .map-box iframe { display: block; width: 100%; height: 60vh; min-height: 320px; border: 0; }
+
   /* ---------- Bottom nav ---------- */
   .bnav {
     position: fixed; z-index: 30; inset-inline: 0; bottom: 0;
@@ -270,7 +273,7 @@
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     border-top: 1px solid var(--line);
   }
-  .bnav-inner { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .bnav-inner { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .tab {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     min-height: 48px; border-radius: 14px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 600;
@@ -316,6 +319,7 @@
   <section id="view-overview" class="view" hidden aria-labelledby="h-overview"></section>
   <section id="view-catalog" class="view" hidden aria-labelledby="h-catalog"></section>
   <section id="view-sources" class="view" hidden aria-labelledby="h-sources"></section>
+  <section id="view-map" class="view" hidden aria-labelledby="h-map"></section>
 </main>
 
 <nav class="bnav" aria-label="التنقل الرئيسي">
@@ -331,6 +335,10 @@
     <button type="button" class="tab" data-view="sources">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
       <span>المصادر</span>
+    </button>
+    <button type="button" class="tab" data-view="map">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
+      <span>الخريطة</span>
     </button>
   </div>
 </nav>
@@ -867,10 +875,27 @@
     root.innerHTML = html;
   }
 
+  /* Map: vice-map.com is the primary embed (allows framing, see docs/reports/map-embed-test.md);
+     thegta6map.com is the fallback link. The iframe loads only when the tab is opened. */
+  function renderMap() {
+    const root = $("#view-map");
+    root.innerHTML = `<h2 id="h-map">الخريطة التفاعلية</h2>
+      <p class="small muted">المصدر الأساسي: vice-map.com. لا يُحمَّل أي موقع خارجي إلا بعد الضغط على الزر. إذا لم تظهر الخريطة افتح البديل في تبويب جديد.</p>
+      <div class="map-box" id="map-box"><button type="button" class="link-btn" id="map-load">تحميل الخريطة</button></div>
+      <p class="small"><a href="https://vice-map.com/" target="_blank" rel="noopener noreferrer nofollow" dir="ltr">vice-map.com</a> · <a href="https://thegta6map.com/" target="_blank" rel="noopener noreferrer nofollow" dir="ltr">thegta6map.com (بديل)</a></p>`;
+    $("#map-load").addEventListener("click", () => {
+      const f = document.createElement("iframe");
+      f.title = "خريطة GTA VI"; f.referrerPolicy = "no-referrer";
+      f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups");
+      f.src = "https://vice-map.com/";
+      $("#map-box").replaceChildren(f);
+    });
+  }
+
   /* =====================================================================
      Navigation
      ===================================================================== */
-  const VIEWS = ["overview", "catalog", "sources"];
+  const VIEWS = ["overview", "catalog", "sources", "map"];
   function show(view, { focus = false } = {}) {
     if (!VIEWS.includes(view)) view = "overview";
     ui.view = view;
@@ -929,6 +954,7 @@
       renderCatalogShell();
       renderCatalogList();
       renderSources();
+      renderMap();
     } catch (err) {
       DB = null;
       showLoadError(state, err);
