@@ -1,4 +1,5 @@
-// Converts data/seed/seed.json into idempotent SQL for supabase/migrations/0001_schema.sql.
+// Converts data/seed/seed.json into idempotent SQL for supabase/migrations/0001_schema.sql + 0003_data_model.sql
+// (0003 adds objective_categories, map_locations.note/region, nullable completion_categories.required/counts_for_100).
 // Usage: node scripts/seed_to_sql.mjs data/seed/seed.json supabase/seed.sql
 //
 // - One transaction; every insert is `on conflict (pk) do update ... where <changed>` (or do nothing
@@ -6,8 +7,7 @@
 // - objectives.is_duplicate_of is a self-FK: rows are inserted without it, then set in a second pass.
 // - Strings are emitted as standard SQL literals with doubled single quotes
 //   (standard_conforming_strings=on, so backslashes are literal). jsonb values use '...'::jsonb.
-// - Keys that have no column in the schema are dropped and reported on stderr
-//   (map_locations.extra_region is the known one).
+// - Keys that have no column in the schema are dropped and reported on stderr (none are expected any more).
 import fs from 'node:fs';
 
 const [,, inPath, outPath] = process.argv;
@@ -26,6 +26,7 @@ const TABLES = {
   objectives: { pk: ['id'], cols: ['id', 'kind', 'subtype', 'category_id', 'name_en', 'name_ar', 'region', 'location_text',
     'how_to_start', 'code', 'character_req', 'missable', 'counts_for_100', 'counts_for_platinum', 'confidence',
     'legacy_id', 'extra', 'sort_order'], jsonb: ['how_to_start', 'extra'] },
+  objective_categories: { pk: ['objective_id', 'category_id'], cols: ['objective_id', 'category_id'] },
   objective_sources: { pk: ['objective_id', 'source_id'], cols: ['objective_id', 'source_id', 'note'] },
   robberies: { pk: ['objective_id'], cols: ['objective_id', 'robbery_type', 'brand'] },
   gang_operations: { pk: ['objective_id'], cols: ['objective_id', 'gang'] },
@@ -37,7 +38,7 @@ const TABLES = {
   animals: { pk: ['objective_id'], cols: ['objective_id', 'habitat'] },
   weapons: { pk: ['objective_id'], cols: ['objective_id', 'weapon_class'] },
   map_locations: { pk: ['id'], cols: ['id', 'objective_id', 'label', 'layer', 'coord_system', 'x', 'y', 'external_url',
-    'observed_done', 'source_id', 'confidence'] },
+    'observed_done', 'source_id', 'confidence', 'note', 'region'] },
   baseline_category_progress: { pk: ['category_id'], cols: ['category_id', 'value', 'evidence', 'evidence_note', 'observed_at'] },
   baseline_objective_progress: { pk: ['objective_id'], cols: ['objective_id', 'status', 'evidence', 'evidence_note'] },
   baseline_conflicts: { pk: ['id'], cols: ['id', 'category_id', 'objective_id', 'value_a', 'evidence_a', 'value_b', 'evidence_b', 'note'] },
@@ -104,6 +105,16 @@ parts.push(upsert('completion_categories', seed.categories || []));
 const objectives = seed.objectives || [];
 const objKnown = new Set([...TABLES.objectives.cols, 'is_duplicate_of', 'sources', 'detail']);
 for (const o of objectives) for (const k of Object.keys(o)) if (!objKnown.has(k)) warnDrop('objectives', k);
+// legacy_id has a unique index. When legacy ids move between rows (watch relinking), the single-statement upsert
+// could hit a transient duplicate on an already seeded database, so the ids that change are cleared first.
+// No-op on an empty database and on a re-run.
+parts.push(`-- objectives.legacy_id: free the ids that move
+update objectives o set legacy_id = null
+from (values
+${objectives.map(o => `  (${lit(o.id)}, ${lit(o.legacy_id ?? null)})`).join(',\n')}
+) as v(id, legacy)
+where o.id = v.id and o.legacy_id is not null and o.legacy_id is distinct from v.legacy;
+`);
 parts.push(upsert('objectives', objectives.map(o => {
   const r = {};
   for (const c of TABLES.objectives.cols) if (o[c] !== undefined) r[c] = o[c];
@@ -128,6 +139,9 @@ for (const o of objectives) for (const s of o.sources || []) {
 }
 parts.push(upsert('objective_sources', objSources));
 
+// objective_categories (an objective may count in more than one category; needs both parents, so after objectives)
+parts.push(upsert('objective_categories', seed.objective_categories || []));
+
 // typed detail tables
 const byTable = {};
 for (const o of objectives) {
@@ -138,11 +152,7 @@ for (const o of objectives) {
 }
 for (const t of DETAIL_TABLES) if (byTable[t]) parts.push(upsert(t, byTable[t]));
 
-parts.push(upsert('map_locations', (seed.map_locations || []).map(m => {
-  const { extra_region, ...rest } = m; // no column in schema; region is redundant with the label
-  if (extra_region !== undefined) warnDrop('map_locations', 'extra_region');
-  return rest;
-})));
+parts.push(upsert('map_locations', seed.map_locations || []));
 
 parts.push(upsert('baseline_category_progress', seed.baseline_category_progress || []));
 parts.push(upsert('baseline_objective_progress', seed.baseline_objective_progress || []));

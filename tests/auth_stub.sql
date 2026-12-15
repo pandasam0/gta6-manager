@@ -3,6 +3,10 @@
 
 do $$
 begin
+  -- Guard: this stub must never run against a real Supabase project.
+  if exists (select 1 from pg_roles where rolname = 'supabase_auth_admin') then
+    raise exception 'auth_stub.sql refused: role supabase_auth_admin exists, this looks like a real Supabase database';
+  end if;
   if not exists (select 1 from pg_roles where rolname = 'anon')          then create role anon nologin noinherit; end if;
   if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated nologin noinherit; end if;
   if not exists (select 1 from pg_roles where rolname = 'service_role')  then create role service_role nologin noinherit bypassrls; end if;

@@ -5,9 +5,12 @@
 # Usage: tests/test_db.sh            (from anywhere; run as root or as a normal user)
 # Env:   PGBIN (default /usr/lib/postgresql/16/bin), PGPORT_TEST (default 54329),
 #        KEEP_DB=1 to leave the cluster running for inspection.
+# Seed-dependent counts come from tests/expected_counts.env.
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# shellcheck disable=SC1091
+. "$ROOT/tests/expected_counts.env"
 PGBIN="${PGBIN:-/usr/lib/postgresql/16/bin}"
 PORT="${PGPORT_TEST:-54329}"
 DATA="$(mktemp -d /tmp/gta6-pgtest.XXXXXX)"
@@ -86,29 +89,38 @@ denied() {
 
 echo "== load"
 step "load tests/auth_stub.sql"                 "${PSQL[@]}" -f "$ROOT/tests/auth_stub.sql"
-step "load supabase/migrations/0001_schema.sql" "${PSQL[@]}" -f "$ROOT/supabase/migrations/0001_schema.sql"
-step "generate supabase/seed.sql"               node "$ROOT/scripts/seed_to_sql.mjs" "$ROOT/data/seed/seed.json" "$ROOT/supabase/seed.sql"
-step "load supabase/seed.sql (1st run)"         "${PSQL[@]}" -f "$ROOT/supabase/seed.sql"
+for mig in "$ROOT"/supabase/migrations/*.sql; do   # sorted: 0001, 0002, 0003, ...
+  step "load supabase/migrations/$(basename "$mig")" "${PSQL[@]}" -f "$mig"
+done
+# Generate into the temp dir (never overwrite the committed supabase/seed.sql), with repo-relative paths.
+SEEDTMP="$DATA/seed.sql"
+step "generate seed.sql (temp path)" bash -c "cd '$ROOT' && node scripts/seed_to_sql.mjs data/seed/seed.json '$SEEDTMP'"
+step "load generated seed.sql (1st run)" "${PSQL[@]}" -f "$SEEDTMP"
+# D10: committed seed.sql must be portable and current (header line ignored for the freshness diff).
+if head -3 "$ROOT/supabase/seed.sql" | grep -qE '(^|[ "])/(home|tmp|Users|root)/'; then
+  bad "committed supabase/seed.sql embeds an absolute path in its header"; else ok "committed supabase/seed.sql has no absolute path"; fi
+if diff <(tail -n +2 "$ROOT/supabase/seed.sql") <(tail -n +2 "$SEEDTMP") >/dev/null; then
+  ok "committed supabase/seed.sql is up to date with data/seed/seed.json"; else bad "committed supabase/seed.sql differs from a fresh generation (regenerate it)"; fi
 
 echo "== row counts"
-eq "objectives total"            "$(q "select count(*) from objectives")" 539
-eq "objectives kind=robbery"     "$(q "select count(*) from objectives where kind='robbery'")" 64
-eq "objectives kind=gang_operation" "$(q "select count(*) from objectives where kind='gang_operation'")" 39
-eq "objectives kind=stick_up"    "$(q "select count(*) from objectives where kind='stick_up'")" 87
-eq "objectives kind=trophy"      "$(q "select count(*) from objectives where kind='trophy'")" 55
-eq "objectives kind=watch"       "$(q "select count(*) from objectives where kind='watch'")" 34
-eq "objectives kind=card_set"    "$(q "select count(*) from objectives where kind='card_set'")" 18
-eq "completion_categories"       "$(q "select count(*) from completion_categories")" 45
-eq "robberies detail rows (robbery+stick_up)" "$(q "select count(*) from robberies")" 151
-eq "gang_operations detail rows" "$(q "select count(*) from gang_operations")" 39
-eq "trophies detail rows"        "$(q "select count(*) from trophies")" 55
-eq "watches detail rows"         "$(q "select count(*) from watches")" 34
+eq "objectives total"            "$(q "select count(*) from objectives")" $EXP_OBJECTIVES
+eq "objectives kind=robbery"     "$(q "select count(*) from objectives where kind='robbery'")" $EXP_KIND_ROBBERY
+eq "objectives kind=gang_operation" "$(q "select count(*) from objectives where kind='gang_operation'")" $EXP_KIND_GANG_OPERATION
+eq "objectives kind=stick_up"    "$(q "select count(*) from objectives where kind='stick_up'")" $EXP_KIND_STICK_UP
+eq "objectives kind=trophy"      "$(q "select count(*) from objectives where kind='trophy'")" $EXP_KIND_TROPHY
+eq "objectives kind=watch"       "$(q "select count(*) from objectives where kind='watch'")" $EXP_KIND_WATCH
+eq "objectives kind=card_set"    "$(q "select count(*) from objectives where kind='card_set'")" $EXP_KIND_CARD_SET
+eq "completion_categories"       "$(q "select count(*) from completion_categories")" $EXP_CATEGORIES
+eq "robberies detail rows (robbery+stick_up)" "$(q "select count(*) from robberies")" $EXP_ROBBERIES_DETAIL
+eq "gang_operations detail rows" "$(q "select count(*) from gang_operations")" $EXP_GANG_DETAIL
+eq "trophies detail rows"        "$(q "select count(*) from trophies")" $EXP_TROPHIES_DETAIL
+eq "watches detail rows"         "$(q "select count(*) from watches")" $EXP_WATCHES_DETAIL
 eq "objectives without detail row" "$(q "select count(*) from objectives o where not exists (select 1 from robberies d where d.objective_id=o.id) and not exists (select 1 from gang_operations d where d.objective_id=o.id) and not exists (select 1 from trophies d where d.objective_id=o.id) and not exists (select 1 from secrets d where d.objective_id=o.id) and not exists (select 1 from watches d where d.objective_id=o.id) and not exists (select 1 from vehicles d where d.objective_id=o.id) and not exists (select 1 from collectibles d where d.objective_id=o.id)")" 0
-eq "map_locations"               "$(q "select count(*) from map_locations")" 87
-eq "baseline_objective_progress" "$(q "select count(*) from baseline_objective_progress")" 539
-eq "baseline_category_progress"  "$(q "select count(*) from baseline_category_progress")" 41
-eq "baseline_conflicts"          "$(q "select count(*) from baseline_conflicts")" 2
-eq "is_duplicate_of set (pass 2)" "$(q "select count(*) from objectives where is_duplicate_of is not null")" 1
+eq "map_locations"               "$(q "select count(*) from map_locations")" $EXP_MAP_LOCATIONS
+eq "baseline_objective_progress" "$(q "select count(*) from baseline_objective_progress")" $EXP_BASELINE_OBJECTIVES
+eq "baseline_category_progress"  "$(q "select count(*) from baseline_category_progress")" $EXP_BASELINE_CATEGORIES
+eq "baseline_conflicts"          "$(q "select count(*) from baseline_conflicts")" $EXP_BASELINE_CONFLICTS
+eq "is_duplicate_of set (pass 2)" "$(q "select count(*) from objectives where is_duplicate_of is not null")" $EXP_DUPLICATES
 eq "unicode/apostrophe round-trip" \
    "$(q "select count(*) from completion_categories where name_en = 'Smash ''n'' Grabs Fully Completed'")" 1
 eq "Arabic text stored"          "$(q "select count(*) > 0 from objectives where location_text ~ '[ء-ي]'")" t
@@ -117,7 +129,7 @@ eq "how_to_start is jsonb array" "$(q "select count(*) from objectives where jso
 echo "== idempotency"
 before="$(q "select count(*), max(updated_at) from objectives")"
 before_all="$(q "select (select count(*) from objective_sources)+(select count(*) from map_locations)+(select count(*) from baseline_conflicts)")"
-step "load supabase/seed.sql (2nd run)" "${PSQL[@]}" -f "$ROOT/supabase/seed.sql"
+step "load generated seed.sql (2nd run)" "${PSQL[@]}" -f "$SEEDTMP"
 eq "objectives unchanged after re-seed (count, max updated_at)" "$(q "select count(*), max(updated_at) from objectives")" "$before"
 eq "link/map/conflict rows unchanged after re-seed" "$(q "select (select count(*) from objective_sources)+(select count(*) from map_locations)+(select count(*) from baseline_conflicts)")" "$before_all"
 
@@ -129,22 +141,23 @@ for U in A B; do
   id="${!U}"
   eq "user $U: public.users row"           "$(q "select count(*) from users where id='$id'")" 1
   eq "user $U: user_settings row"          "$(q "select count(*) from user_settings where user_id='$id'")" 1
-  eq "user $U: objective_progress rows"    "$(q "select count(*) from objective_progress where user_id='$id'")" 539
-  eq "user $U: game_progress rows"         "$(q "select count(*) from game_progress where user_id='$id'")" 41
+  eq "user $U: objective_progress rows"    "$(q "select count(*) from objective_progress where user_id='$id'")" $EXP_OBJECTIVES
+  eq "user $U: game_progress rows"         "$(q "select count(*) from game_progress where user_id='$id'")" $EXP_BASELINE_CATEGORIES
   eq "user $U: cat.gang_operations"        "$(q "select value from game_progress where user_id='$id' and category_id='cat.gang_operations'")" 19
+  eq "user $U: bootstrap wrote 0 activity_log rows" "$(q "select count(*) from activity_log where user_id='$id'")" 0
   eq "user $U: cat.bank_jobs"              "$(q "select value from game_progress where user_id='$id' and category_id='cat.bank_jobs'")" 15
 done
 eq "objective_progress matches baseline statuses (user A)" \
-   "$(q "select count(*) from objective_progress op join baseline_objective_progress b using (objective_id) where op.user_id='$A' and op.status=b.status")" 539
+   "$(q "select count(*) from objective_progress op join baseline_objective_progress b using (objective_id) where op.user_id='$A' and op.status=b.status")" $EXP_BASELINE_OBJECTIVES
 
 echo "== RLS as authenticated user A"
 step "superuser adds a pin for B" "${PSQL[@]}" -c "insert into personal_pins(user_id,label,x,y) values ('$B','B pin',1,1)"
-eq "A sees only own objective_progress" "$(as_user $A "select count(*), count(*) filter (where user_id<>'$A') from objective_progress;")" "539|0"
-eq "A sees only own game_progress"      "$(as_user $A "select count(*), count(*) filter (where user_id<>'$A') from game_progress;")" "41|0"
+eq "A sees only own objective_progress" "$(as_user $A "select count(*), count(*) filter (where user_id<>'$A') from objective_progress;")" "$EXP_OBJECTIVES|0"
+eq "A sees only own game_progress"      "$(as_user $A "select count(*), count(*) filter (where user_id<>'$A') from game_progress;")" "$EXP_BASELINE_CATEGORIES|0"
 eq "A inserts own pin"                  "$(as_user $A "insert into personal_pins(user_id,label,x,y) values ('$A','A pin',2,2) returning label;")" "A pin"
 eq "A sees only own personal_pins"      "$(as_user $A "select string_agg(label, ',') from personal_pins;")" "A pin"
 eq "A sees only own users/user_settings" "$(as_user $A "select (select count(*) from users), (select count(*) from user_settings);")" "1|1"
-eq "A can read game catalog"            "$(as_user $A "select count(*) from objectives;")" 539
+eq "A can read game catalog"            "$(as_user $A "select count(*) from objectives;")" $EXP_OBJECTIVES
 
 out="$(as_user $A "insert into personal_pins(user_id,label,x,y) values ('$B','evil',0,0);")"; denied "A cannot insert personal_pins for B" "$out" $?
 out="$(as_user $A "insert into game_progress(user_id,category_id,value,evidence) values ('$B','cat.total',1,'user_manual') on conflict do nothing;")"; denied "A cannot insert game_progress for B" "$out" $?
@@ -158,7 +171,7 @@ if [ $? -ne 0 ] && echo "$out" | grep -qiE 'permission denied|row-level security
 elif [ "$(q "select count(*) from objectives where name_en='evil'")" = 0 ]; then ok "A cannot update objectives (0 rows visible to update)";
 else bad "A cannot update objectives: $out"; fi
 out="$(as_user $A "delete from objectives;")"
-if [ "$(q "select count(*) from objectives")" = 539 ]; then ok "A cannot delete objectives"; else bad "A cannot delete objectives: $out"; fi
+if [ "$(q "select count(*) from objectives")" = "$EXP_OBJECTIVES" ]; then ok "A cannot delete objectives"; else bad "A cannot delete objectives: $out"; fi
 out="$(as_user $A "insert into activity_log(user_id,entity,entity_id) values ('$A','x','y');")"; denied "A cannot write activity_log directly" "$out" $?
 out="$(as_user $A "select bootstrap_user('$B');")"; denied "A cannot call bootstrap_user()" "$out" $?
 eq "A cannot read baseline_objective_progress (no policy)" "$(as_user $A "select count(*) from baseline_objective_progress;")" 0
@@ -168,18 +181,114 @@ echo "== activity_log on status update"
 OBJ="$(q "select objective_id from objective_progress where user_id='$A' and status='remaining' order by objective_id limit 1")"
 n0="$(q "select count(*) from activity_log where user_id='$A' and entity='objective_progress' and entity_id='$OBJ'")"
 eq "A updates own status" "$(as_user $A "update objective_progress set status='completed', evidence='user_manual', updated_at=now() where objective_id='$OBJ' returning status;")" completed
+eq "A has exactly 1 activity_log row after one status update (bootstrap added none)" "$(q "select count(*) from activity_log where user_id='$A'")" 1
 eq "activity_log row created by update" "$(q "select count(*) - $n0 from activity_log where user_id='$A' and entity='objective_progress' and entity_id='$OBJ'")" 1
 eq "activity_log old/new values" "$(q "select old_value->>'status', new_value->>'status' from activity_log where user_id='$A' and entity_id='$OBJ' and old_value is not null order by id desc limit 1")" "remaining|completed"
 eq "A can read own activity_log entry" "$(as_user $A "select count(*) from activity_log where entity_id='$OBJ' and old_value is not null;")" 1
 eq "A cannot read B's activity_log" "$(as_user $A "select count(*) from activity_log where user_id<>'$A';")" 0
 
 echo "== v_category_summary as A"
-eq "one row per category, only A's counters" "$(as_user $A "select count(*), count(distinct category_id), count(*) filter (where user_id is not null and user_id<>'$A') from v_category_summary;")" "45|45|0"
-eq "cat.gang_operations summary" "$(as_user $A "select game_counter, items_listed from v_category_summary where category_id='cat.gang_operations';")" "19|39"
+eq "one row per category, only A's counters" "$(as_user $A "select count(*), count(distinct category_id), count(*) filter (where user_id is not null and user_id<>'$A') from v_category_summary;")" "$EXP_CATEGORIES|$EXP_CATEGORIES|0"
+eq "cat.gang_operations summary" "$(as_user $A "select game_counter, items_listed from v_category_summary where category_id='cat.gang_operations';")" "19|$EXP_GANG_DETAIL"
 exp_done="$(q "select count(*) from objectives o join objective_progress op on op.objective_id=o.id where op.user_id='$A' and o.category_id='cat.gang_operations' and op.status in ('completed','previously_hit')")"
 eq "cat.gang_operations items_done matches A's progress" "$(as_user $A "select items_done from v_category_summary where category_id='cat.gang_operations';")" "$exp_done"
 eq "items_done reflects A's update" "$(as_user $A "select items_done from v_category_summary v join objectives o on o.category_id=v.category_id where o.id='$OBJ';")" \
    "$(q "select count(*) from objectives o join objective_progress op on op.objective_id=o.id where op.user_id='$A' and o.category_id=(select category_id from objectives where id='$OBJ') and op.status in ('completed','previously_hit')")"
+
+echo "== hardening (0002): privileges"
+out="$(as_user $A "truncate objectives cascade;")";           denied "authenticated cannot TRUNCATE objectives" "$out" $?
+out="$(as_user $A "truncate objective_progress;")";           denied "authenticated cannot TRUNCATE objective_progress" "$out" $?
+out="$("${PSQL[@]}" -At -c "set role anon; truncate objectives cascade;" 2>&1)"; denied "anon cannot TRUNCATE objectives" "$out" $?
+out="$("${PSQL[@]}" -At -c "set role anon; truncate sources cascade;" 2>&1)";    denied "anon cannot TRUNCATE sources" "$out" $?
+eq "catalog and progress intact after TRUNCATE attempts" "$(q "select (select count(*) from objectives), (select count(*) from objective_progress where user_id='$A')")" "$EXP_OBJECTIVES|$EXP_OBJECTIVES"
+eq "no TRUNCATE/TRIGGER/REFERENCES privilege left for anon/authenticated on any public table" \
+   "$(q "select count(*) from pg_class c cross join (values ('anon'),('authenticated')) r(role) cross join (values ('TRUNCATE'),('TRIGGER'),('REFERENCES')) p(priv) where c.relnamespace='public'::regnamespace and c.relkind in ('r','p') and has_table_privilege(r.role, c.oid, p.priv)")" 0
+step "create a new table as owner (default-privilege check)" "${PSQL[@]}" -c "create table public.zz_default_priv_probe(id int)"
+eq "new table does not regain TRUNCATE for authenticated/anon (default privileges)" \
+   "$(q "select has_table_privilege('authenticated','public.zz_default_priv_probe','TRUNCATE') or has_table_privilege('anon','public.zz_default_priv_probe','TRUNCATE') or has_table_privilege('authenticated','public.zz_default_priv_probe','TRIGGER') or has_table_privilege('anon','public.zz_default_priv_probe','REFERENCES')")" f
+step "drop probe table" "${PSQL[@]}" -c "drop table public.zz_default_priv_probe"
+out="$(as_user $A "delete from users where id='$A';")";      denied "authenticated cannot DELETE own users row" "$out" $?
+out="$(as_user $A "delete from users;")";                    denied "authenticated cannot DELETE FROM users" "$out" $?
+out="$(as_user $A "insert into users(id) values ('33333333-3333-3333-3333-333333333333');")"; denied "authenticated cannot INSERT into users" "$out" $?
+eq "users rows intact (A and B still exist, settings cascade intact)" "$(q "select (select count(*) from users), (select count(*) from user_settings)")" "2|2"
+eq "A can still SELECT own users row"   "$(as_user $A "select count(*) from users;")" 1
+eq "A can UPDATE own users row"         "$(as_user $A "with u as (update users set display_name='A' where id='$A' returning 1) select count(*) from u;" 2>&1)" 1
+eq "A update of B's users row touches 0 rows" "$(as_user $A "with u as (update users set display_name='x' where id='$B' returning 1) select count(*) from u;")" 0
+eq "anon has no privilege on psn_links" "$(q "select has_table_privilege('anon','public.psn_links','SELECT') or has_table_privilege('anon','public.psn_links','INSERT') or has_table_privilege('authenticated','public.psn_links','SELECT')")" f
+out="$(as_user $A "update user_settings set locale='en' where user_id='$B';")"
+eq "A cannot update B's user_settings" "$(q "select locale from user_settings where user_id='$B'")" ar
+eq "A cannot read B's backups/pins via own policies" "$(as_user $A "select count(*) from personal_pins where user_id='$B';")" 0
+eq "service_role keeps EXECUTE on bootstrap_user and backfill_user_progress" \
+   "$(q "select has_function_privilege('service_role','public.bootstrap_user(uuid)','EXECUTE') and has_function_privilege('service_role','public.backfill_user_progress(uuid)','EXECUTE')")" t
+eq "no client role can EXECUTE the trigger/bootstrap/backfill functions" \
+   "$(q "select count(*) from pg_proc p cross join (values ('anon'),('authenticated')) r(role) where p.pronamespace='public'::regnamespace and p.proname in ('log_objective_progress','log_game_progress','on_auth_user_created','touch_updated_at','bootstrap_user','backfill_user_progress') and has_function_privilege(r.role, p.oid, 'EXECUTE')")" 0
+out="$(as_user $A "select public.backfill_user_progress('$A');")"; denied "authenticated cannot call backfill_user_progress" "$out" $?
+out="$("${PSQL[@]}" -At -c "set role anon; select public.bootstrap_user('$A');" 2>&1)"; denied "anon cannot call bootstrap_user" "$out" $?
+out="$("${PSQL[@]}" -At -c "set role service_role; select public.bootstrap_user('$A');" 2>&1)"; rc=$?
+if [ $rc -eq 0 ]; then ok "service_role can call bootstrap_user"; else bad "service_role can call bootstrap_user: $out"; fi
+eq "re-running bootstrap_user adds no objective_progress/activity_log rows for A" \
+   "$(q "select (select count(*) from objective_progress where user_id='$A'), (select count(*) from activity_log where user_id='$A')")" "$EXP_OBJECTIVES|1"
+
+echo "== hardening (0002): indexes, policies, functions"
+eq "no foreign key in public lacks a covering index" \
+   "$(q "select count(*) from pg_constraint c where c.contype='f' and c.connamespace='public'::regnamespace and not exists (select 1 from pg_index i where i.indrelid=c.conrelid and (string_to_array(i.indkey::text,' ')::int[])[1:cardinality(c.conkey)] = c.conkey::int[])")" 0
+eq "index activity_log (user_id, at DESC)" "$(q "select count(*) from pg_indexes where schemaname='public' and tablename='activity_log' and indexdef ilike '%(user_id, at desc)%'")" 1
+for spec in objective_progress:objective_id game_progress:category_id personal_pins:user_id backups:user_id psn_trophy_state:objective_id sync_history:user_id; do
+  tb="${spec%%:*}"; col="${spec##*:}"
+  eq "index on $tb($col)" "$(q "select count(*) >= 1 from pg_index i join pg_attribute a on a.attrelid=i.indrelid and a.attnum=i.indkey[0] where i.indrelid='public.$tb'::regclass and a.attname='$col'")" t
+done
+eq "policies referencing auth.uid() exist (>= 10)" "$(q "select count(*) >= 10 from pg_policies where schemaname='public' and (qual ilike '%auth.uid()%' or with_check ilike '%auth.uid()%')")" t
+eq "every policy uses the (select auth.uid()) form" \
+   "$(q "select count(*) from pg_policies where schemaname='public' and ((qual ~* 'auth\\.uid\\(\\)' and qual !~* 'select auth\\.uid\\(\\)') or (with_check ~* 'auth\\.uid\\(\\)' and with_check !~* 'select auth\\.uid\\(\\)'))")" 0
+eq "users has exactly select+update policies (no ALL/INSERT/DELETE)" "$(q "select string_agg(cmd, ',' order by cmd) from pg_policies where schemaname='public' and tablename='users'")" "SELECT,UPDATE"
+eq "every SECURITY DEFINER function in public has search_path=''" \
+   "$(q "select count(*) from pg_proc where pronamespace='public'::regnamespace and prosecdef and not coalesce(proconfig @> array['search_path=\"\"'], false)")" 0
+eq "SECURITY DEFINER functions present (>= 5)" "$(q "select count(*) >= 5 from pg_proc where pronamespace='public'::regnamespace and prosecdef")" t
+eq "touch_updated_at has search_path=''" "$(q "select proconfig @> array['search_path=\"\"'] from pg_proc where oid='public.touch_updated_at()'::regprocedure")" t
+eq "gen_random_uuid() is built into pg_catalog (D8: pgcrypto not needed)" "$(q "select pronamespace::regnamespace from pg_proc where proname='gen_random_uuid' order by oid limit 1")" pg_catalog
+eq "map_locations.region column exists" "$(q "select count(*) from information_schema.columns where table_schema='public' and table_name='map_locations' and column_name='region'")" 1
+
+echo "== hardening (0002): updated_at touch triggers"
+for spec in "objective_progress|set evidence_note='t'|objective_id='$OBJ'" "game_progress|set evidence_note='t'|category_id='cat.bank_jobs'" "user_settings|set locale='en'|true"; do
+  IFS='|' read -r tb setc whc <<<"$spec"
+  step "backdate $tb.updated_at" "${PSQL[@]}" -c "update $tb set updated_at='2000-01-01' where user_id='$A' and $whc"
+  as_user $A "update $tb $setc where user_id='$A' and $whc;" >/dev/null
+  eq "$tb.updated_at touched by trigger without client setting it" "$(q "select updated_at > now() - interval '1 hour' from $tb where user_id='$A' and $whc")" t
+done
+
+echo "== backfill_user_progress (D12) and bootstrap/activity_log (Issue 1)"
+step "superuser adds two objectives after sign-up" "${PSQL[@]}" -c "insert into objectives(id,kind,name_en) values ('x.late1','secret','late one'),('x.late2','secret','late two')"
+eq "A has no row for the late objective yet" "$(q "select count(*) from objective_progress where user_id='$A' and objective_id like 'x.late%'")" 0
+al0="$(q "select count(*) from activity_log where user_id='$A'")"
+eq "backfill adds the 2 missing rows (as service_role)" "$("${PSQL[@]}" -At -c "set role service_role; select (public.backfill_user_progress('$A')->>'objective_progress');" 2>&1 | tail -1)" 2
+eq "backfilled rows are unknown/derived" "$(q "select string_agg(distinct status::text||'/'||evidence::text, ',') from objective_progress where user_id='$A' and objective_id like 'x.late%'")" "unknown/derived"
+eq "backfill is idempotent (2nd call inserts 0)" "$(q "select public.backfill_user_progress('$A')->>'objective_progress'")" 0
+eq "backfill wrote no activity_log rows" "$(q "select count(*) - $al0 from activity_log where user_id='$A'")" 0
+step "delete one baseline row of A" "${PSQL[@]}" -c "delete from objective_progress where user_id='$A' and objective_id='$OBJ'"
+eq "backfill restores a deleted baseline row" "$(q "select public.backfill_user_progress('$A')->>'objective_progress'")" 1
+eq "restored row carries the baseline status" "$(q "select status::text from objective_progress where user_id='$A' and objective_id='$OBJ'")" "$(q "select status::text from baseline_objective_progress where objective_id='$OBJ'")"
+KEEPOBJ="$(q "select min(objective_id) from objective_progress where user_id='$A'")"
+step "superuser sets a user_manual value on A's $KEEPOBJ" "${PSQL[@]}" -c "update objective_progress set status='previously_hit', evidence='user_manual' where user_id='$A' and objective_id='$KEEPOBJ'"
+eq "backfill does not overwrite existing progress" "$(q "select public.backfill_user_progress('$A')->>'objective_progress'; select status::text||'/'||evidence::text from objective_progress where user_id='$A' and objective_id='$KEEPOBJ'")" "0
+previously_hit/user_manual"
+eq "backfill for a non-existent user inserts nothing" "$(q "select public.backfill_user_progress('99999999-9999-9999-9999-999999999999')::text")" '{"game_progress": 0, "objective_progress": 0}'
+eq "bootstrap_user flag is transaction-local (reset to off afterwards)" "$(q "select coalesce(current_setting('app.bootstrap', true),'')")" ""
+# Normal client writes are still logged.
+eq "A inserts own progress row for late objective, via RLS (deleting first)" "$(as_user $A "delete from objective_progress where objective_id='x.late2' returning 1;" | head -1)" 1
+al1="$(q "select count(*) from activity_log where user_id='$A'")"
+eq "client INSERT into objective_progress returns row" "$(as_user $A "insert into objective_progress(user_id,objective_id,status,evidence) values ('$A','x.late2','completed','user_manual') returning status;" | head -1)" completed
+eq "client INSERT is logged (+1 activity_log)" "$(q "select count(*) - $al1 from activity_log where user_id='$A'")" 1
+gp0="$(q "select count(*) from activity_log where user_id='$A' and entity='game_progress'")"
+as_user $A "update game_progress set value=value+1 where category_id='cat.bank_jobs';" >/dev/null
+eq "client UPDATE of game_progress is logged (+1 game_progress entry)" "$(q "select count(*) - $gp0 from activity_log where user_id='$A' and entity='game_progress'")" 1
+# A brand-new user created after all of this still gets a silent bootstrap.
+C=44444444-4444-4444-4444-444444444444
+step "create auth user C" "${PSQL[@]}" -c "insert into auth.users(id,email) values ('$C','c@test.local')"
+eq "user C: bootstrap produced 0 activity_log rows" "$(q "select count(*) from activity_log where user_id='$C'")" 0
+eq "user C: objective_progress incl. late objectives (catalog size)" "$(q "select count(*) from objective_progress where user_id='$C'")" "$(q "select count(*) from objectives")"
+eq "user C: game_progress rows" "$(q "select count(*) from game_progress where user_id='$C'")" "$EXP_BASELINE_CATEGORIES"
+eq "user C: exactly 1 activity_log row after one status update" "$(as_user $C "update objective_progress set status='completed', evidence='user_manual' where objective_id='x.late1';" >/dev/null; q "select count(*) from activity_log where user_id='$C'")" 1
+step "remove late objectives" "${PSQL[@]}" -c "delete from objectives where id like 'x.late%'"
 
 echo
 echo "== summary: $PASS passed, $FAIL failed"
