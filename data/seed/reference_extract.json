@@ -1,0 +1,8952 @@
+{
+ "tabs": {
+  "100%": [
+   [
+    "السرقات",
+    [
+     {
+      "id": "bank",
+      "n": "Bank Jobs",
+      "h": 15,
+      "t": 22,
+      "o": ""
+     },
+     {
+      "id": "vault",
+      "n": "Vaults",
+      "h": 5,
+      "t": 8,
+      "o": "تُدمج مع البنوك الكبيرة"
+     },
+     {
+      "id": "gang",
+      "n": "Gang Operations",
+      "h": 19,
+      "t": 39,
+      "o": ""
+     },
+     {
+      "id": "smash",
+      "n": "Smash 'n' Grabs",
+      "h": 25,
+      "t": 34,
+      "o": "انهب خزنة الخلف"
+     },
+     {
+      "id": "stick",
+      "n": "Stick Ups",
+      "h": 11,
+      "t": 50,
+      "o": ""
+     },
+     {
+      "id": "payday",
+      "n": "Payday Loans",
+      "h": 7,
+      "t": 7,
+      "o": ""
+     },
+     {
+      "id": "optional",
+      "n": "Optional Tasks",
+      "h": 100,
+      "t": 100,
+      "o": ""
+     },
+     {
+      "id": "fenced",
+      "n": "Fencing: Drugs, Jewelry, Cash, Vehicles",
+      "h": 4,
+      "t": 4,
+      "o": ""
+     }
+    ]
+   ],
+   [
+    "جولة في الخريطة",
+    [
+     {
+      "id": "flam",
+      "n": "Cocaine Flamingos",
+      "h": 0,
+      "t": 100,
+      "o": ""
+     },
+     {
+      "id": "waink",
+      "n": "WAiNK",
+      "h": 0,
+      "t": 100,
+      "o": ""
+     },
+     {
+      "id": "anim",
+      "n": "Animals",
+      "h": 19,
+      "t": 100,
+      "o": ""
+     },
+     {
+      "id": "veh",
+      "n": "Base Vehicles",
+      "h": 183,
+      "t": 200,
+      "o": ""
+     },
+     {
+      "id": "stunt",
+      "n": "Stunts",
+      "h": 4,
+      "t": 300,
+      "o": "ابدأ بالمرور تحت الجسور"
+     },
+     {
+      "id": "hoop",
+      "n": "Basketball Hoops",
+      "h": 1,
+      "t": 90,
+      "o": ""
+     },
+     {
+      "id": "weap",
+      "n": "Weapons",
+      "h": 50,
+      "t": 50,
+      "o": ""
+     }
+    ]
+   ],
+   [
+    "التجميع",
+    [
+     {
+      "id": "under",
+      "n": "Underwater",
+      "h": 1,
+      "t": 33,
+      "o": ""
+     },
+     {
+      "id": "mag",
+      "n": "Magazines / Books",
+      "h": 8,
+      "t": 30,
+      "o": ""
+     },
+     {
+      "id": "cards",
+      "n": "Card Sets",
+      "h": 0,
+      "t": 15,
+      "o": ""
+     },
+     {
+      "id": "decks",
+      "n": "Bret's Target Decks",
+      "h": 0,
+      "t": 15,
+      "o": ""
+     },
+     {
+      "id": "med",
+      "n": "Meditation",
+      "h": 0,
+      "t": 15,
+      "o": ""
+     },
+     {
+      "id": "kenton",
+      "n": "Kenton Sets",
+      "h": 0,
+      "t": 5,
+      "o": ""
+     },
+     {
+      "id": "style",
+      "n": "Styles",
+      "h": 10,
+      "t": 70,
+      "o": ""
+     }
+    ]
+   ],
+   [
+    "المهارات",
+    [
+     {
+      "id": "range",
+      "n": "Shooting Range Gold",
+      "h": 0,
+      "t": 42,
+      "o": ""
+     },
+     {
+      "id": "drone",
+      "n": "Drone Trials",
+      "h": 1,
+      "t": 42,
+      "o": ""
+     },
+     {
+      "id": "race",
+      "n": "Unique Races",
+      "h": 0,
+      "t": 30,
+      "o": ""
+     },
+     {
+      "id": "gold",
+      "n": "Race Gold",
+      "h": 0,
+      "t": 10,
+      "o": ""
+     },
+     {
+      "id": "pool",
+      "n": "Pool",
+      "h": 0,
+      "t": 5,
+      "o": ""
+     },
+     {
+      "id": "golf",
+      "n": "Mini Golf",
+      "h": 0,
+      "t": 2,
+      "o": ""
+     },
+     {
+      "id": "games",
+      "n": "Video Games",
+      "h": 2,
+      "t": 4,
+      "o": ""
+     },
+     {
+      "id": "play",
+      "n": "Playlists",
+      "h": 0,
+      "t": 2,
+      "o": ""
+     },
+     {
+      "id": "chal",
+      "n": "Challenges",
+      "h": 18,
+      "t": 70,
+      "o": ""
+     }
+    ]
+   ]
+  ],
+  "أسرار": [
+   [
+    "من خريطتك الحين",
+    [
+     {
+      "id": "tyr",
+      "n": "Tyrone's Gift (Jason Only)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "stash",
+      "n": "Impounded Loot Bag",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     }
+    ]
+   ],
+   [
+    "سويتها",
+    [
+     {
+      "id": "ufo1",
+      "n": "UFO 1: Abduction",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "ufo2",
+      "n": "UFO 2: The Dream",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "ufo3",
+      "n": "UFO 3: The Facility",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "chimp",
+      "n": "Bring Out the Chimp",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "torn",
+      "n": "Tornado Mission (Freddie)",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     }
+    ]
+   ],
+   [
+    "تكملتها",
+    [
+     {
+      "id": "sis",
+      "n": "Sisters of the Sea",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City Oceanarium"
+     },
+     {
+      "id": "twin",
+      "n": "Twin Flames",
+      "h": 0,
+      "t": 0,
+      "o": "بعد رسالة Tyler"
+     },
+     {
+      "id": "dodo",
+      "n": "Dodo, Rise!",
+      "h": 0,
+      "t": 0,
+      "o": "Emerald Springs Zoo"
+     }
+    ]
+   ],
+   [
+    "مهمات سرية",
+    [
+     {
+      "id": "bunk",
+      "n": "President's Bunker",
+      "h": 0,
+      "t": 0,
+      "o": "يبدأ من Friends of Freedom memorial، Downtown"
+     },
+     {
+      "id": "brain",
+      "n": "Brainwashing",
+      "h": 0,
+      "t": 0,
+      "o": "بعد البنكر"
+     },
+     {
+      "id": "hell",
+      "n": "Satan Fight",
+      "h": 0,
+      "t": 0,
+      "o": "شمال Port Gellhorn، 10PM–1AM"
+     },
+     {
+      "id": "flush",
+      "n": "The Final Flush",
+      "h": 0,
+      "t": 0,
+      "o": "صوّر بوستر Stop, Don't Flush!"
+     },
+     {
+      "id": "mush",
+      "n": "Mushroom Trip",
+      "h": 0,
+      "t": 0,
+      "o": "جنوب شرق Lake Tallaloko"
+     },
+     {
+      "id": "man",
+      "n": "Manhunt",
+      "h": 0,
+      "t": 0,
+      "o": "Hyde Island. خذ القناص قبل الخروج"
+     },
+     {
+      "id": "miss",
+      "n": "Missing Persons",
+      "h": 0,
+      "t": 0,
+      "o": "بوستر Starlet Motel"
+     },
+     {
+      "id": "ghost",
+      "n": "Ghost Ship + Cursed Knife",
+      "h": 0,
+      "t": 0,
+      "o": "Little Hardin Island، بعد 10PM"
+     },
+     {
+      "id": "cabin",
+      "n": "Evergreen Cabin",
+      "h": 0,
+      "t": 0,
+      "o": "Lake Tallaloko، كود 7304"
+     },
+     {
+      "id": "verc",
+      "n": "Tommy Vercetti Portal",
+      "h": 0,
+      "t": 0,
+      "o": "12 محطة بالترتيب. التفاصيل في التقرير"
+     },
+     {
+      "id": "scar",
+      "n": "Scarface",
+      "h": 0,
+      "t": 0,
+      "o": "Sunlite Motel بعد 12 ظهراً"
+     },
+     {
+      "id": "foot",
+      "n": "Bigfoot (Kirk)",
+      "h": 0,
+      "t": 0,
+      "o": "Skeeter's Bar، ليلاً"
+     },
+     {
+      "id": "hulk",
+      "n": "Red Hulk (Kyle)",
+      "h": 0,
+      "t": 0,
+      "o": "بوستر Pilot Wanted"
+     },
+     {
+      "id": "crab",
+      "n": "Giant Crab",
+      "h": 0,
+      "t": 0,
+      "o": "محطة Pelican Valley"
+     },
+     {
+      "id": "karen",
+      "n": "Killer Karen",
+      "h": 0,
+      "t": 0,
+      "o": "Lake Bonner بعد منتصف الليل"
+     },
+     {
+      "id": "bni",
+      "n": "By Invitation Only (Capri Police)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "burg",
+      "n": "Burg Underwater Labs",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     }
+    ]
+   ],
+   [
+    "أسرار صغيرة",
+    [
+     {
+      "id": "gwoman",
+      "n": "Ghost Woman",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "penta",
+      "n": "Pentagram",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "marb",
+      "n": "Marbelle Hotel",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "space",
+      "n": "Spaceship House",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "egg",
+      "n": "Literal Easter Egg",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "mario",
+      "n": "Mario & Luigi Caps",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "parrot",
+      "n": "Talking Parrot",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "tmnt",
+      "n": "TMNT",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "ff",
+      "n": "Fast & Furious Penumbra",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "coll",
+      "n": "Collateral",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "krak",
+      "n": "Kraken",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "hat",
+      "n": "Arthur Morgan's Hat",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "pet",
+      "n": "Grayson Pet Cemetery",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "yacht",
+      "n": "Capsized Yacht",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "clown",
+      "n": "Killer Clown",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     }
+    ]
+   ],
+   [
+    "أضيفت حديثاً",
+    [
+     {
+      "id": "nancy",
+      "n": "Nancy's Crawler",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "undaunted",
+      "n": "The Undaunted",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rifles",
+      "n": "3 Washington Beach Sniper Rifles",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "selkie",
+      "n": "Selkie Hole",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cooldog",
+      "n": "Cool Dog",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "tootsie",
+      "n": "Tootsie the Cow",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "scarlet",
+      "n": "Scarlet Sun",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "sahara",
+      "n": "Sahara Crash",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wrestler",
+      "n": "Park Wrestler",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "immortal",
+      "n": "Immortal Man",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "monsters",
+      "n": "Sea Monsters (Leviathan / SOS)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "whale",
+      "n": "Exploding Whale",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "floor",
+      "n": "Jason's Floor Stash",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "dam",
+      "n": "Kalaga Reservoir",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jet",
+      "n": "Free Private Jet",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "thrax",
+      "n": "Thrax (Andrew Node)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "domesto",
+      "n": "Domestobot",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     }
+    ]
+   ],
+   [
+    "إشارات بلا مكافأة",
+    [
+     {
+      "id": "r_dex",
+      "n": "Dexter's Apartment",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "r_bel",
+      "n": "Belville House",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "r_lou",
+      "n": "The Last of Us Joke (Game Horde)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "r_bb",
+      "n": "Breaking Bad References",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "r_chi",
+      "n": "Mount Chiliad Bar Talk",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "r_myacht",
+      "n": "Michael's Yacht",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "r_ring",
+      "n": "Michael's Ringtone",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "r_fab",
+      "n": "Fabien LaRouche Magazine",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "r_book",
+      "n": "Lethal by Design Book",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "r_love",
+      "n": "Love Fist Poster",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "r_carcer",
+      "n": "Carcer City Sign",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "r_undead",
+      "n": "Undead Nightmare Sign",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "r_edge",
+      "n": "Edge of the Map",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     }
+    ]
+   ],
+   [
+    "أماكن ومخابئ",
+    [
+     {
+      "id": "b1",
+      "n": "Dolores the Snake",
+      "h": 0,
+      "t": 0,
+      "o": "📍 تحت الدرج، Key Lento"
+     },
+     {
+      "id": "b2",
+      "n": "Police-Surrounded House",
+      "h": 0,
+      "t": 0,
+      "o": "📍 بيت شاطئي، Key Lento"
+     },
+     {
+      "id": "b3",
+      "n": "Mandy's Clues",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Peach Palm Drive، Key Lento"
+     },
+     {
+      "id": "b4",
+      "n": "Secret Radio Stations",
+      "h": 0,
+      "t": 0,
+      "o": "📍 The Vault، Downtown"
+     },
+     {
+      "id": "b5",
+      "n": "Secret RV Stash",
+      "h": 0,
+      "t": 0,
+      "o": "📍 ساحة خردة Balsero"
+     },
+     {
+      "id": "b6",
+      "n": "Freddie Gibbs Compound",
+      "h": 0,
+      "t": 0,
+      "o": "📍 شمال Lake Leonida"
+     },
+     {
+      "id": "b7",
+      "n": "Backrooms",
+      "h": 0,
+      "t": 0,
+      "o": "📍 الضفة الشرقية لـ Lake Tallaloko"
+     },
+     {
+      "id": "b8",
+      "n": "Mount Kalaga Meteor",
+      "h": 0,
+      "t": 0,
+      "o": "📍 شرق الجبل"
+     },
+     {
+      "id": "b9",
+      "n": "Fire Tower Cabin",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Mount Kalaga"
+     },
+     {
+      "id": "b10",
+      "n": "Gliding Man",
+      "h": 0,
+      "t": 0,
+      "o": "📍 أبراج الحرائق، Moreau (غير محلول)"
+     },
+     {
+      "id": "b11",
+      "n": "Decor District Warehouse",
+      "h": 0,
+      "t": 0,
+      "o": "📍 NE 17th St"
+     },
+     {
+      "id": "b12",
+      "n": "Manifest Canyon Monument",
+      "h": 0,
+      "t": 0,
+      "o": "📍 شمال Port Gellhorn"
+     },
+     {
+      "id": "b13",
+      "n": "Teddy Bear Factory",
+      "h": 0,
+      "t": 0,
+      "o": "📍 جنوب شرق Hamlet"
+     },
+     {
+      "id": "b14",
+      "n": "Experimental Drug (Permanent Health)",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Mill Station Radar Base، Grassrivers"
+     },
+     {
+      "id": "b15",
+      "n": "Fountain of Youth",
+      "h": 0,
+      "t": 0,
+      "o": "📍 جنوب Capri قرب محل السلاح"
+     },
+     {
+      "id": "b16",
+      "n": "Max Manhours",
+      "h": 0,
+      "t": 0,
+      "o": "📍 جزيرة Belpoint"
+     },
+     {
+      "id": "b17",
+      "n": "J+L Carving on Old Goliath",
+      "h": 0,
+      "t": 0,
+      "o": "📍 شمال غرب Ambrosia"
+     },
+     {
+      "id": "b18",
+      "n": "MacAlister Mine",
+      "h": 0,
+      "t": 0,
+      "o": "📍 جنوب Bonanza"
+     },
+     {
+      "id": "b19",
+      "n": "Messages in Bottles",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Shoeless Keys"
+     },
+     {
+      "id": "b20",
+      "n": "Prison Escape Tunnel",
+      "h": 0,
+      "t": 0,
+      "o": "📍 شمال Leonida State Prison"
+     },
+     {
+      "id": "b21",
+      "n": "Party House Garage",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Dolphin Drive، Key Lento"
+     },
+     {
+      "id": "b22",
+      "n": "Deserted Home Safe",
+      "h": 0,
+      "t": 0,
+      "o": "📍 جنوب غرب Emerald Springs"
+     },
+     {
+      "id": "b23",
+      "n": "C0-B8 Rocket Wreck",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Featherstone Islands"
+     },
+     {
+      "id": "b24",
+      "n": "Abandoned Submarine",
+      "h": 0,
+      "t": 0,
+      "o": "📍 قبالة Watson Bay"
+     },
+     {
+      "id": "b25",
+      "n": "Driscoll Tower Rooftop",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Downtown"
+     },
+     {
+      "id": "b26",
+      "n": "Lick Toad",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Buckskin Swamp"
+     },
+     {
+      "id": "b27",
+      "n": "Black Eagle Warehouse",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Balsero"
+     },
+     {
+      "id": "b28",
+      "n": "1010 Murals",
+      "h": 0,
+      "t": 0,
+      "o": "📍 5 مواقع، Vice City"
+     },
+     {
+      "id": "b29",
+      "n": "Mermaid / Humanatee",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Vice City Oceanarium"
+     },
+     {
+      "id": "b30",
+      "n": "Birds Aren't Real Cabin",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Riquezas Keys"
+     },
+     {
+      "id": "b31",
+      "n": "Dwarf Village",
+      "h": 0,
+      "t": 0,
+      "o": "📍 جنوب غرب Grayson Assembly"
+     },
+     {
+      "id": "b32",
+      "n": "UFO Watcher's House",
+      "h": 0,
+      "t": 0,
+      "o": "📍 سطح غرب Ambrosia"
+     },
+     {
+      "id": "b33",
+      "n": "Abducted Youga",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Mount Kalaga"
+     },
+     {
+      "id": "b34",
+      "n": "Bonnie and Clyde Pistol Case",
+      "h": 0,
+      "t": 0,
+      "o": "📍 كوخ في Lummox"
+     }
+    ]
+   ],
+   [
+    "سيارات وأسلحة",
+    [
+     {
+      "id": "b37",
+      "n": "John Wick Car",
+      "h": 0,
+      "t": 0,
+      "o": "📍 حظيرة حمراء، Frogswater"
+     },
+     {
+      "id": "b40",
+      "n": "Red Apple Orchard Garage",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Kelly County"
+     },
+     {
+      "id": "b41",
+      "n": "Lucia's Pistol from the Intro",
+      "h": 0,
+      "t": 0,
+      "o": "📍 سطح Payday Loan، Little Cuba"
+     }
+    ]
+   ],
+   [
+    "لقطات ومراجع",
+    [
+     {
+      "id": "b42",
+      "n": "T2 Pistol",
+      "h": 0,
+      "t": 0,
+      "o": "📍 مهمة Discharge Time"
+     },
+     {
+      "id": "b43",
+      "n": "Christmas House",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Sunset Dr، Key Lento"
+     },
+     {
+      "id": "b44",
+      "n": "Wilson Cemetery",
+      "h": 0,
+      "t": 0,
+      "o": "📍 South Vice-Dale"
+     },
+     {
+      "id": "b45",
+      "n": "Max Payne Grave (Unconfirmed)",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Deep Roots"
+     },
+     {
+      "id": "b46",
+      "n": "Developer Memorial",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Deep Roots، Hamlet"
+     },
+     {
+      "id": "b47",
+      "n": "Looney Tunes Tunnel",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Decor District"
+     },
+     {
+      "id": "b48",
+      "n": "Cup Prank",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Big House Storage"
+     },
+     {
+      "id": "b49",
+      "n": "Platypus IV",
+      "h": 0,
+      "t": 0,
+      "o": "📍 أرصفة Millport"
+     },
+     {
+      "id": "b50",
+      "n": "Lollipop Girl",
+      "h": 0,
+      "t": 0,
+      "o": "📍 مقطورة Donnie"
+     },
+     {
+      "id": "b51",
+      "n": "Tiny Arthur Morgan",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Frontier Adventure Golf"
+     },
+     {
+      "id": "b52",
+      "n": "Rick Ross's Mansion",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Starfish Island"
+     },
+     {
+      "id": "b53",
+      "n": "GTA Songs Piano",
+      "h": 0,
+      "t": 0,
+      "o": "📍 استوديو Vespucci Island"
+     },
+     {
+      "id": "b54",
+      "n": "In the Tall Grass",
+      "h": 0,
+      "t": 0,
+      "o": "📍 حقول قصب Belville"
+     },
+     {
+      "id": "b55",
+      "n": "Fatal Incursion",
+      "h": 0,
+      "t": 0,
+      "o": "📍 جنوب غرب Key Lento"
+     }
+    ]
+   ]
+  ],
+  "كؤوس": [
+   [
+    "القصة",
+    [
+     {
+      "id": "st1",
+      "n": "Just Like Paradise",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "st2",
+      "n": "Paradise Lost",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "st3",
+      "n": "T**s Ass Drug Money",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "st4",
+      "n": "Vice City, Baby!",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "st5",
+      "n": "Trust",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "st6",
+      "n": "Break the Bank",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "st7",
+      "n": "Family Matters",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "st8",
+      "n": "DWNFALL",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "st9",
+      "n": "Hi-Jacked",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "st10",
+      "n": "Snow Storm",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "st11",
+      "n": "Top Of The World, Ma",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "st12",
+      "n": "You Gotta Know When to Get Off",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     }
+    ]
+   ],
+   [
+    "البلاتينيوم",
+    [
+     {
+      "id": "plat",
+      "n": "Vice Got a Price!",
+      "h": 0,
+      "t": 0,
+      "o": "تنفتح بعد كل الكؤوس"
+     }
+    ]
+   ],
+   [
+    "مرة واحدة",
+    [
+     {
+      "id": "t1",
+      "n": "The Truth Is Out There",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "t2",
+      "n": "Bad Luck, I Guess",
+      "h": 0,
+      "t": 0,
+      "o": "Lucia وحدها، Payday Loans في Little Cuba"
+     },
+     {
+      "id": "t3",
+      "n": "In The Beginning…",
+      "h": 0,
+      "t": 0,
+      "o": "Apple Martini في Ocean View Rooftop Bar"
+     },
+     {
+      "id": "t4",
+      "n": "Capital Offense",
+      "h": 1,
+      "t": 0,
+      "o": "Banshee الزرقاء من المعرض"
+     },
+     {
+      "id": "t5",
+      "n": "Let's Go Bowling",
+      "h": 1,
+      "t": 0,
+      "o": "بولينق Kolt & Associates"
+     },
+     {
+      "id": "t6",
+      "n": "Catch Me If You Can",
+      "h": 0,
+      "t": 0,
+      "o": "طيارة ركاب من VCIA وابعد 1 كم"
+     },
+     {
+      "id": "t7",
+      "n": "Challenging Tank",
+      "h": 0,
+      "t": 0,
+      "o": "دبابة من Mile Zero"
+     },
+     {
+      "id": "t8",
+      "n": "Gunslinger",
+      "h": 0,
+      "t": 0,
+      "o": "5 أعداء بـ Combat Focus واحد"
+     },
+     {
+      "id": "t9",
+      "n": "Sneakthief",
+      "h": 0,
+      "t": 0,
+      "o": "محل مجوهرات بدون انكشاف"
+     },
+     {
+      "id": "t10",
+      "n": "A Classic Blitz Play",
+      "h": 0,
+      "t": 0,
+      "o": "سيارة مصفحة"
+     },
+     {
+      "id": "t11",
+      "n": "Hot Together",
+      "h": 1,
+      "t": 0,
+      "o": "اهربوا من 4 نجوم"
+     },
+     {
+      "id": "t12",
+      "n": "Retail Therapy",
+      "h": 0,
+      "t": 0,
+      "o": "3 محلات متتالية"
+     },
+     {
+      "id": "t13",
+      "n": "Baited My Tackle",
+      "h": 0,
+      "t": 0,
+      "o": "تحدي الصيد مع Cal"
+     },
+     {
+      "id": "t14",
+      "n": "Stick Fiddler",
+      "h": 0,
+      "t": 0,
+      "o": "أنهِ لعبة Arcade"
+     },
+     {
+      "id": "t15",
+      "n": "Ten Pin",
+      "h": 0,
+      "t": 0,
+      "o": "الطريقة غير مؤكدة"
+     }
+    ]
+   ],
+   [
+    "مهمات جانبية",
+    [
+     {
+      "id": "s1",
+      "n": "Strangers & Freaks",
+      "h": 0,
+      "t": 0,
+      "o": "اللعبة: 62%"
+     },
+     {
+      "id": "s2",
+      "n": "Road to Rehabilitation",
+      "h": 1,
+      "t": 0,
+      "o": "آخر مهمة Andy"
+     },
+     {
+      "id": "s3",
+      "n": "This Was No Boat Accident",
+      "h": 0,
+      "t": 0,
+      "o": "آخر مهمة Kenton"
+     },
+     {
+      "id": "s4",
+      "n": "The Lone Rider",
+      "h": 1,
+      "t": 0,
+      "o": "آخر مهمة Billy"
+     },
+     {
+      "id": "s5",
+      "n": "Supply & Demand",
+      "h": 0,
+      "t": 0,
+      "o": "آخر مهمة Randy"
+     },
+     {
+      "id": "s6",
+      "n": "Spin On This!",
+      "h": 1,
+      "t": 0,
+      "o": "آخر مهمة Tyrone"
+     },
+     {
+      "id": "s7",
+      "n": "Fair Game",
+      "h": 0,
+      "t": 0,
+      "o": "حيوان فريد لـ Bret"
+     }
+    ]
+   ],
+   [
+    "تجميع وطحن (علّم اللي مفتوح عندك)",
+    [
+     {
+      "id": "g1",
+      "n": "A Long Road",
+      "h": 0,
+      "t": 0,
+      "o": "100% · اللعبة: 75%"
+     },
+     {
+      "id": "g2",
+      "n": "Cunning Stunts",
+      "h": 0,
+      "t": 0,
+      "o": "250 stunt · اللعبة: 1%"
+     },
+     {
+      "id": "g3",
+      "n": "The Shootist",
+      "h": 0,
+      "t": 0,
+      "o": "كل ذهب الرماية"
+     },
+     {
+      "id": "g4",
+      "n": "Maximum Withdrawal",
+      "h": 1,
+      "t": 0,
+      "o": "5 خزنات"
+     },
+     {
+      "id": "g5",
+      "n": "Don't Touch My Deck",
+      "h": 0,
+      "t": 0,
+      "o": "3 مجموعات بطاقات"
+     },
+     {
+      "id": "g6",
+      "n": "You WAiNKer!",
+      "h": 0,
+      "t": 0,
+      "o": "WAiNK في 100 موقع"
+     },
+     {
+      "id": "g7",
+      "n": "Master of None",
+      "h": 0,
+      "t": 0,
+      "o": "كل نشاط مرة · اللعبة: 66%"
+     },
+     {
+      "id": "g8",
+      "n": "Earn Cash, Not Kudos",
+      "h": 0,
+      "t": 0,
+      "o": "20 سباق"
+     },
+     {
+      "id": "g9",
+      "n": "Whip It Good",
+      "h": 1,
+      "t": 0,
+      "o": "100 مركبة"
+     },
+     {
+      "id": "g10",
+      "n": "The Goodtime State",
+      "h": 0,
+      "t": 0,
+      "o": "استكشف كل الخريطة"
+     },
+     {
+      "id": "g11",
+      "n": "Pest Control",
+      "h": 0,
+      "t": 0,
+      "o": "عملية لكل عصابة من 9"
+     },
+     {
+      "id": "g12",
+      "n": "Dime on the Dollar",
+      "h": 1,
+      "t": 0,
+      "o": "غسل $250,000"
+     },
+     {
+      "id": "g13",
+      "n": "Top Fun",
+      "h": 0,
+      "t": 0,
+      "o": "فز بسباق Top Fun للدرون في كل موقع · اللعبة: 7%"
+     },
+     {
+      "id": "g14",
+      "n": "Treat Yo Self",
+      "h": 1,
+      "t": 0,
+      "o": "اصرف $100,000"
+     },
+     {
+      "id": "g15",
+      "n": "Little Boxes",
+      "h": 1,
+      "t": 0,
+      "o": "8 كراجات"
+     },
+     {
+      "id": "g16",
+      "n": "On the Spot",
+      "h": 1,
+      "t": 0,
+      "o": "10 سيارات عند Moses"
+     },
+     {
+      "id": "g17",
+      "n": "One Last Thing",
+      "h": 0,
+      "t": 0,
+      "o": "50 تحدي · اللعبة: 36%"
+     },
+     {
+      "id": "g18",
+      "n": "Personal Best",
+      "h": 0,
+      "t": 0,
+      "o": "Strength كامل للاثنين"
+     },
+     {
+      "id": "g19",
+      "n": "Actions Speak Louder",
+      "h": 1,
+      "t": 0,
+      "o": "500 فعل"
+     },
+     {
+      "id": "g20",
+      "n": "Positive Mental Attitude",
+      "h": 0,
+      "t": 0,
+      "o": "كل نقاط التأمل"
+     }
+    ]
+   ]
+  ],
+  "ساعات": [
+   [
+    "34 ساعة (10 تفتح تقديم الوقت، 20 تفتح إيقافه)",
+    [
+     {
+      "id": "wt1",
+      "n": "Alcazar Salmon · Lucia",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt2",
+      "n": "Ark Royal Quantum Gray · Lucia",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt3",
+      "n": "Ark Royal Quantum Black · Jason",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt4",
+      "n": "Octane Elite (Bobby Ambrose) · Jason",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt5",
+      "n": "Ashore Chrono Blue Platinum · Lucia",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt6",
+      "n": "Argonaut Gray · Jason",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt7",
+      "n": "Ambassador Platinum Diamond · Jason",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt8",
+      "n": "Ashore Emerald · Lucia",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt9",
+      "n": "Ashore Steel Blue · Jason",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt10",
+      "n": "Octane Orca · Jason",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt11",
+      "n": "Ambassador Sprunk · Jason",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt12",
+      "n": "Haute Grandeur Blue · Jason",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt13",
+      "n": "Ashore Pink & Black · Lucia",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt14",
+      "n": "Quantum Blue Titanium · Jason",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt15",
+      "n": "Octane Kaleidoscope · Jason",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt16",
+      "n": "Ashore Chrono Pink & Blue · Lucia",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt17",
+      "n": "Ambassador Gold Diamond · Lucia",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt18",
+      "n": "Argonaut Sapphire · Jason",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt19",
+      "n": "Ashore Chrono White · Lucia",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt20",
+      "n": "Submerge Ratface · Jason",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt21",
+      "n": "Haute Grandeur Green · Jason",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt22",
+      "n": "Haute Grandeur Red · Lucia",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt23",
+      "n": "Ambassador Pink & Turquoise · Lucia",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt24",
+      "n": "Ambassador Breakfast · Lucia",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt25",
+      "n": "Argonaut Pink & Blue · Jason",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt26",
+      "n": "Ambassador Gold & White · Lucia",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt27",
+      "n": "Haute Grandeur White Gold · Jason",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt28",
+      "n": "Ashore Sapphire · Jason",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt29",
+      "n": "Submerge Yellow & Green · Lucia",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt30",
+      "n": "Octane Midas · Lucia",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt31",
+      "n": "Octane Plutus · Lucia",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt32",
+      "n": "Ashore Black Ceramic · Jason",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt33",
+      "n": "Argonaut Platinum Diamond · Lucia",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "wt34",
+      "n": "Ashore Pink & Blue · Jason",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     }
+    ]
+   ]
+  ],
+  "سيارات": [
+   [
+    "سيارات مخفية",
+    [
+     {
+      "id": "cr1",
+      "n": "Green Penumbra (Paul Walker)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "dom",
+      "n": "Dom's Charger",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "b35",
+      "n": "Dom's Chevelle",
+      "h": 0,
+      "t": 0,
+      "o": "📍 طريق مسدود غرب Capri"
+     },
+     {
+      "id": "cr2",
+      "n": "Love Fist Youga",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr3",
+      "n": "Firebug Dominator (Unconfirmed)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr4",
+      "n": "Thrax, Andrew Node (Unconfirmed)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "b36",
+      "n": "Skyline",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Gellhorn Raceway"
+     },
+     {
+      "id": "cr5",
+      "n": "Vanessa's Pink Growler (Unconfirmed)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr6",
+      "n": "Golden Lustrous Toros (Unconfirmed)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr7",
+      "n": "Golden Tempesta (Unconfirmed)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr8",
+      "n": "Gilded Dubsta (Gold)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr9",
+      "n": "Gold Rope Infernus",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr10",
+      "n": "Police Garage Infernus (Unconfirmed)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr11",
+      "n": "Mamba GT ¡Dale!",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr12",
+      "n": "Raul's Tempesta",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr13",
+      "n": "Royal Ruby Emerus",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr14",
+      "n": "Purple Drank Emerus",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr15",
+      "n": "Black Widow Emerus (Unconfirmed)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr16",
+      "n": "Honeycomb Emerus",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr17",
+      "n": "Seaspray Emerus",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr18",
+      "n": "Dolce Vita RSX",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr19",
+      "n": "1010 Cheetah (Missable)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "hermes",
+      "n": "Albany Hermes",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "pixel",
+      "n": "Pixel Elegy",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr20",
+      "n": "Oubliette Coquette",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr21",
+      "n": "Bullion Gauntlet",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "christine",
+      "n": "Christine",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp",
+      "n": "Jurassic Park Car",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr22",
+      "n": "Flying Youga",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "ghostcar",
+      "n": "Ghostbusters Car",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr23",
+      "n": "Turbo Ruiner",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr24",
+      "n": "Anime Akane (Unconfirmed)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "b38",
+      "n": "Tony Montana's Car",
+      "h": 0,
+      "t": 0,
+      "o": "📍 جنوب شرق Waxman Island"
+     },
+     {
+      "id": "cr25",
+      "n": "Golden Bourbon Windsor (Unconfirmed)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr26",
+      "n": "Charred Toros (Unconfirmed)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr27",
+      "n": "Blue Drake Penumbra (Unconfirmed)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "b39",
+      "n": "Jason's Ganado",
+      "h": 0,
+      "t": 0,
+      "o": "📍 Brian's McClane Garage"
+     },
+     {
+      "id": "cr28",
+      "n": "Sal's Chino (Unconfirmed)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr29",
+      "n": "Bonnie & Clyde Car and Gun (Missable)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cr30",
+      "n": "Banshee (Showroom Smash)",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     }
+    ]
+   ]
+  ],
+  "بطاقات": [
+   [
+    "18 مجموعة (أي 3 = كأس Don't Touch My Deck)",
+    [
+     {
+      "id": "cs1",
+      "n": "America's Next Top Hooker",
+      "h": 0,
+      "t": 24,
+      "o": ""
+     },
+     {
+      "id": "cs2",
+      "n": "Backyard Wrestling",
+      "h": 0,
+      "t": 12,
+      "o": ""
+     },
+     {
+      "id": "cs3",
+      "n": "Delights Dancers",
+      "h": 0,
+      "t": 18,
+      "o": ""
+     },
+     {
+      "id": "cs4",
+      "n": "Ed Comics Universe",
+      "h": 0,
+      "t": 36,
+      "o": ""
+     },
+     {
+      "id": "cs5",
+      "n": "Jack of Hearts Dancers",
+      "h": 0,
+      "t": 36,
+      "o": ""
+     },
+     {
+      "id": "cs6",
+      "n": "The Legends of Ratface",
+      "h": 0,
+      "t": 36,
+      "o": ""
+     },
+     {
+      "id": "cs7",
+      "n": "Liberty City Penetrators",
+      "h": 2,
+      "t": 24,
+      "o": ""
+     },
+     {
+      "id": "cs8",
+      "n": "Liberty City Swingers",
+      "h": 0,
+      "t": 24,
+      "o": ""
+     },
+     {
+      "id": "cs9",
+      "n": "Liberty City Wrath",
+      "h": 0,
+      "t": 24,
+      "o": ""
+     },
+     {
+      "id": "cs10",
+      "n": "Los Santos Corkers",
+      "h": 0,
+      "t": 24,
+      "o": ""
+     },
+     {
+      "id": "cs11",
+      "n": "Los Santos Panic",
+      "h": 0,
+      "t": 24,
+      "o": ""
+     },
+     {
+      "id": "cs12",
+      "n": "Los Santos Pounders",
+      "h": 0,
+      "t": 24,
+      "o": ""
+     },
+     {
+      "id": "cs13",
+      "n": "Nine1Nine Dancers",
+      "h": 0,
+      "t": 36,
+      "o": ""
+     },
+     {
+      "id": "cs14",
+      "n": "Right Wing",
+      "h": 0,
+      "t": 36,
+      "o": ""
+     },
+     {
+      "id": "cs15",
+      "n": "Vice City Club De Fútbol",
+      "h": 1,
+      "t": 30,
+      "o": ""
+     },
+     {
+      "id": "cs16",
+      "n": "Vice City Flamingos",
+      "h": 0,
+      "t": 24,
+      "o": ""
+     },
+     {
+      "id": "cs17",
+      "n": "Vice City Manatees",
+      "h": 0,
+      "t": 24,
+      "o": ""
+     },
+     {
+      "id": "cs18",
+      "n": "Vice City Narcos",
+      "h": 5,
+      "t": 24,
+      "o": ""
+     }
+    ]
+   ],
+   [
+    "أغلى 50 بطاقة",
+    [
+     {
+      "id": "cd1",
+      "n": "Leroy Rook Silver · Narcos · $6000",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd2",
+      "n": "Leroy Rook Bronze · Narcos · $4800",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd3",
+      "n": "Noah Marcus Gold · LC Penetrators · $3150",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd4",
+      "n": "Thien Trinh Gold · LC Wrath · $3150",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd5",
+      "n": "Mateo Caballero Gold · VC Flamingos · $2700",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd6",
+      "n": "Beverly Gold · America's Next Top Hooker · $2700",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd7",
+      "n": "Ulysses Whitlock Silver · VC Flamingos · $2600",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd8",
+      "n": "Mateo Caballero Silver · VC Flamingos · $1800",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd9",
+      "n": "Anthony Herndon Bronze · LS Corkers · $1800",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd10",
+      "n": "Ian Harris Silver · VC Club · $1350",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd11",
+      "n": "Laki Maivia Bronze · LS Pounders · $1350",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd12",
+      "n": "Elias Delgado Silver · VC Flamingos · $1200",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd13",
+      "n": "Lalo Velasco Gold · LC Swingers · $1000",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd14",
+      "n": "Ian Harris Pink · VC Club · $840",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd15",
+      "n": "Julian Cruz Gold · VC Flamingos · $800",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd16",
+      "n": "Demario Richardson Gold · LC Penetrators · $800",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd17",
+      "n": "Nicky McVee Silver · Narcos · $700",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd18",
+      "n": "Samuel Buono Blue · LS Corkers · $660",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd19",
+      "n": "Monalisa Gold · Jack of Hearts · $650",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd20",
+      "n": "Julian Cruz Silver · VC Flamingos · $500",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd21",
+      "n": "Georgie Macklerath Silver · Manatees · $500",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd22",
+      "n": "Maximus Goldbart Silver · LS Pounders · $400",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd23",
+      "n": "Jesenia Silver · Nine1Nine · $350",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd24",
+      "n": "Nikkander Orlov Silver · LS Panic · $300",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd25",
+      "n": "Drake Silver · America's Next Top Hooker · $300",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd26",
+      "n": "Remy Herbert Orange · LC Penetrators · $225",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd27",
+      "n": "Jonah Clemmons Silver · LS Corkers · $225",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd28",
+      "n": "Georgia Purple · Nine1Nine · $175",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd29",
+      "n": "Femi-Nemesis Bronze · ED Comics · $150",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd30",
+      "n": "Tusi Taufua Pink · Manatees · $130",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd31",
+      "n": "Christian Freeman Blue · LC Swingers · $125",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd32",
+      "n": "James Bowery Red · LC Wrath · $125",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd33",
+      "n": "Maximus Goldbart Red · LS Pounders · $125",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd34",
+      "n": "Christian Yee Red · LS Pounders · $125",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd35",
+      "n": "Immigrantasma Red · Right Wing · $125",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd36",
+      "n": "Kyle Lewicki Turquoise · Narcos · $115",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd37",
+      "n": "Amie Pink · Nine1Nine · $100",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd38",
+      "n": "Angel Cienfuegos Pink · VC Flamingos · $100",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd39",
+      "n": "Cherry O'Glade Common · Backyard Wrestling · $75",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd40",
+      "n": "Wokester Blue · Ratface · $75",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd41",
+      "n": "Delord Nathan Alford Common · Manatees · $60",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd42",
+      "n": "Santiago Lopez Common · LS Panic · $20",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd43",
+      "n": "Thelma Common · Delights Dancers · $20",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd44",
+      "n": "Harley Common · Delights Dancers · $20",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd45",
+      "n": "Victor Maravilla Common · LS Corkers · $20",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd46",
+      "n": "Marquise Bernard Common · LS Panic · $20",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd47",
+      "n": "J.D. Wild Common · Backyard Wrestling · $20",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd48",
+      "n": "Jude Flores Common · VC Flamingos · $20",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd49",
+      "n": "Bryson Powers Common · Narcos · $20",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "cd50",
+      "n": "Carl Kasey Common · Narcos · $20",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     }
+    ]
+   ]
+  ],
+  "سرقات": [
+   [
+    "Randy's Cars",
+    [
+     {
+      "id": "rc0",
+      "n": "Granforma Zorrusso",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc1",
+      "n": "Invetero Coquette D10",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc2",
+      "n": "Pegassi Vitello",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc3",
+      "n": "Bravado Banshee",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc4",
+      "n": "Ascot Paragon",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc5",
+      "n": "Piccia Furia",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc6",
+      "n": "Bravado Gauntlet Hellfire",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc7",
+      "n": "Pegassi Infernus",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc8",
+      "n": "Pegassi Tempesta",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc9",
+      "n": "Pegassi Toros",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc10",
+      "n": "Buckingham Windsor Drop",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc11",
+      "n": "Grotti Itali RSX",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc12",
+      "n": "Ubermacht Cypher",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc13",
+      "n": "Pfister Growler",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc14",
+      "n": "Grotti Carbonizzare",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc15",
+      "n": "Gallivanter Baller ST-D",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc16",
+      "n": "Ocelot Jugular",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc17",
+      "n": "Benefactor Dubsta",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc18",
+      "n": "Pfister Neon",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc19",
+      "n": "Buckingham Jubilee",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc20",
+      "n": "Declasse '64 Mamba GT",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "rc21",
+      "n": "Truffade Thrax",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     }
+    ]
+   ],
+   [
+    "Big Bank Jobs",
+    [
+     {
+      "id": "bb0",
+      "n": "Fleeca - Tequesta",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "bb1",
+      "n": "Lombank - Downtown",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "bb2",
+      "n": "Fleeca - Ocean Beach",
+      "h": 0,
+      "t": 0,
+      "o": "البطاقة: Cash Drawer ✓ وSafe ✓، الباقي Vault"
+     },
+     {
+      "id": "bb3",
+      "n": "Fleeca - VCIA",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "bb4",
+      "n": "Fleeca - Downtown",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "bb5",
+      "n": "Lombank - Ocean Beach",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "bb6",
+      "n": "Lombank - Ocean Beach",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "bb7",
+      "n": "ShoreFront - Ocean Beach",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     }
+    ]
+   ],
+   [
+    "Bank Jobs",
+    [
+     {
+      "id": "bk0",
+      "n": "Fleeca - Key Lento",
+      "h": 0,
+      "t": 0,
+      "o": "البطاقة: Cash Drawer وSafe ما انأخذت"
+     },
+     {
+      "id": "bk1",
+      "n": "Lombank - Ocean Beach",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "bk2",
+      "n": "Druthers State Bank",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "bk3",
+      "n": "Fleeca - Washington Beach",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "bk4",
+      "n": "Lombank - Peacock Bay",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "bk5",
+      "n": "Fleeca - Peacock Bay",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "bk6",
+      "n": "ShoreFront - Downtown",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "bk7",
+      "n": "ShoreFront - Rockridge",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "bk8",
+      "n": "ShoreFront - Watson Bay",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "bk9",
+      "n": "Lombank - Bayside",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "bk10",
+      "n": "ShoreFront - Ocean Beach",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "bk11",
+      "n": "Gibson Brothers Bank",
+      "h": 1,
+      "t": 0,
+      "o": "Previously Hit (استنتاج: قسم الباقي في لعبتك 4 فقط)"
+     },
+     {
+      "id": "bk12",
+      "n": "Fleeca - Ocean Beach",
+      "h": 1,
+      "t": 0,
+      "o": "Previously Hit (استنتاج: قسم الباقي في لعبتك 4 فقط)"
+     },
+     {
+      "id": "bk13",
+      "n": "ShoreFront - Ambrosia",
+      "h": 1,
+      "t": 0,
+      "o": "Previously Hit (استنتاج: قسم الباقي في لعبتك 4 فقط)"
+     }
+    ]
+   ],
+   [
+    "Gang Operations",
+    [
+     {
+      "id": "gn0",
+      "n": "Fishing Shacks",
+      "h": 0,
+      "t": 0,
+      "o": "Kingfishers"
+     },
+     {
+      "id": "gn1",
+      "n": "Sunrise RV Park",
+      "h": 0,
+      "t": 0,
+      "o": "Kingfishers · الكود 6769"
+     },
+     {
+      "id": "gn2",
+      "n": "Manatee Motel",
+      "h": 0,
+      "t": 0,
+      "o": "Kingfishers"
+     },
+     {
+      "id": "gn3",
+      "n": "Kingpin Bowling",
+      "h": 0,
+      "t": 0,
+      "o": "Kolt & Associates · الكود 0300"
+     },
+     {
+      "id": "gn4",
+      "n": "June Warehouse",
+      "h": 0,
+      "t": 0,
+      "o": "Kolt & Associates"
+     },
+     {
+      "id": "gn5",
+      "n": "La Cascara Motel",
+      "h": 0,
+      "t": 0,
+      "o": "Kolt & Associates · الكود 6969"
+     },
+     {
+      "id": "gn6",
+      "n": "Brooks Boatworks",
+      "h": 0,
+      "t": 0,
+      "o": "Kolt & Associates · الكود 6823"
+     },
+     {
+      "id": "gn7",
+      "n": "Stash House",
+      "h": 0,
+      "t": 0,
+      "o": "Kolt & Associates"
+     },
+     {
+      "id": "gn8",
+      "n": "M7 Compound",
+      "h": 0,
+      "t": 0,
+      "o": "M7 · الكود 7777"
+     },
+     {
+      "id": "gn9",
+      "n": "Weed Grow",
+      "h": 0,
+      "t": 0,
+      "o": "M7"
+     },
+     {
+      "id": "gn10",
+      "n": "Palmer Fishing Warehouse",
+      "h": 0,
+      "t": 0,
+      "o": "La Polilla Negra · الكود 1886"
+     },
+     {
+      "id": "gn11",
+      "n": "Watson Bay Safehouse",
+      "h": 0,
+      "t": 0,
+      "o": "La Polilla Negra · الكود 1819"
+     },
+     {
+      "id": "gn12",
+      "n": "Farm Fix Meth Lab",
+      "h": 0,
+      "t": 0,
+      "o": "Final Chapter · الكود 2121"
+     },
+     {
+      "id": "gn13",
+      "n": "Biker Hideout",
+      "h": 0,
+      "t": 0,
+      "o": "Final Chapter · الكود 1982"
+     },
+     {
+      "id": "gn14",
+      "n": "Hog Stars Garage",
+      "h": 0,
+      "t": 0,
+      "o": "Final Chapter"
+     },
+     {
+      "id": "gn15",
+      "n": "Irons Building Supply",
+      "h": 1,
+      "t": 0,
+      "o": "Final Chapter · ✓ ظهرت بطاقتها في مقطعك"
+     },
+     {
+      "id": "gn16",
+      "n": "Sound4Sound Studio",
+      "h": 0,
+      "t": 0,
+      "o": "San4San"
+     },
+     {
+      "id": "gn17",
+      "n": "La Perle Trap House",
+      "h": 1,
+      "t": 0,
+      "o": "San4San · ✓ ظهرت بطاقتها في مقطعك"
+     },
+     {
+      "id": "gn18",
+      "n": "Illegal Sneaker Trade",
+      "h": 0,
+      "t": 0,
+      "o": "San4San · الكود 4124"
+     },
+     {
+      "id": "gn19",
+      "n": "JanJak's Garage",
+      "h": 0,
+      "t": 0,
+      "o": "San4San · الكود 4444"
+     },
+     {
+      "id": "gn20",
+      "n": "Parlor Apartments",
+      "h": 0,
+      "t": 0,
+      "o": "San4San"
+     },
+     {
+      "id": "gn21",
+      "n": "Southside Trap House",
+      "h": 0,
+      "t": 0,
+      "o": "PTT Youngin$"
+     },
+     {
+      "id": "gn22",
+      "n": "Kamar Devon Community Center",
+      "h": 0,
+      "t": 0,
+      "o": "PTT Youngin$"
+     },
+     {
+      "id": "gn23",
+      "n": "Saber Shipping Yard",
+      "h": 0,
+      "t": 0,
+      "o": "The Guardia Brothers · الكود 8046"
+     },
+     {
+      "id": "gn24",
+      "n": "Casa Guardia",
+      "h": 0,
+      "t": 0,
+      "o": "The Guardia Brothers · الكود 1965"
+     },
+     {
+      "id": "gn25",
+      "n": "Saber Shipping Facility",
+      "h": 0,
+      "t": 0,
+      "o": "The Guardia Brothers · الكود 1122"
+     },
+     {
+      "id": "gn26",
+      "n": "Exotic Animals Front",
+      "h": 0,
+      "t": 0,
+      "o": "Other Criminals"
+     },
+     {
+      "id": "gn27",
+      "n": "Mill Station Radar Base",
+      "h": 0,
+      "t": 0,
+      "o": "Other Criminals"
+     },
+     {
+      "id": "gn28",
+      "n": "Industrial Weed Grow",
+      "h": 0,
+      "t": 0,
+      "o": "Other Criminals"
+     },
+     {
+      "id": "gn29",
+      "n": "Slator Towing Inc",
+      "h": 0,
+      "t": 0,
+      "o": "Other Criminals"
+     },
+     {
+      "id": "gn30",
+      "n": "Leonida Carrier Warehouse",
+      "h": 0,
+      "t": 0,
+      "o": "Other Criminals · الكود 9256"
+     },
+     {
+      "id": "gn31",
+      "n": "Cigar Import Front",
+      "h": 0,
+      "t": 0,
+      "o": "Other Criminals · الكود 1426"
+     },
+     {
+      "id": "gn32",
+      "n": "Chatfield Storage & Logistics",
+      "h": 0,
+      "t": 0,
+      "o": "Other Criminals · الكود 5800"
+     },
+     {
+      "id": "gn33",
+      "n": "Ocean Beach Lab",
+      "h": 0,
+      "t": 0,
+      "o": "Other Criminals"
+     },
+     {
+      "id": "gn34",
+      "n": "Vespucci Mansion",
+      "h": 0,
+      "t": 0,
+      "o": "Other Criminals"
+     },
+     {
+      "id": "gn35",
+      "n": "Gas Station Meth Front",
+      "h": 0,
+      "t": 0,
+      "o": "Other Criminals"
+     },
+     {
+      "id": "gn36",
+      "n": "Walker Farm",
+      "h": 0,
+      "t": 0,
+      "o": "Other Criminals"
+     },
+     {
+      "id": "gn37",
+      "n": "Backroom Weed Front",
+      "h": 0,
+      "t": 0,
+      "o": "Other Criminals"
+     },
+     {
+      "id": "gn38",
+      "n": "Carter Mining Boathouse",
+      "h": 0,
+      "t": 0,
+      "o": "Other Criminals"
+     }
+    ]
+   ],
+   [
+    "Payday Loans",
+    [
+     {
+      "id": "pd0",
+      "n": "Payday Loans Store - Southside",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "pd1",
+      "n": "Payline Loans 247",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "pd2",
+      "n": "Quick Buck - Hamlet",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "pd3",
+      "n": "Payday Loans Store - Little Cuba",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "pd4",
+      "n": "Payday Loans Store - Rockridge",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "pd5",
+      "n": "Quick Buck - La Perle",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "pd6",
+      "n": "Cash Flow",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     }
+    ]
+   ],
+   [
+    "Smash 'n' Grabs",
+    [
+     {
+      "id": "jp12",
+      "n": "Timeless Peculiars",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp15",
+      "n": "Pawn City",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp22",
+      "n": "Down Town Pawn",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp24",
+      "n": "Pawn Stash",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp2",
+      "n": "Ayoka Jewelers",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp25",
+      "n": "Blanc & Giroux",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp26",
+      "n": "Roval Jewelry",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp0",
+      "n": "Covgari",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp3",
+      "n": "Marshal's",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp4",
+      "n": "Buck's Jewelry & Pawn",
+      "h": 0,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp1",
+      "n": "The Siren's Chest",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp5",
+      "n": "Joyeria Empeños",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp6",
+      "n": "Donovan Banks & Co.",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp7",
+      "n": "Plush",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp8",
+      "n": "Hamlet Pawn",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp9",
+      "n": "ICEGEM Diamonds & Watches",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp10",
+      "n": "Richardson Jewelry & Diamonds",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp11",
+      "n": "Fast Cash",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp13",
+      "n": "Victoria Lee Jeweler",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp14",
+      "n": "Ernesto's Pawn",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp16",
+      "n": "All That Glitters",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp17",
+      "n": "Peacock",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp18",
+      "n": "The Jewelry Place",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp19",
+      "n": "Crown Jewels",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp20",
+      "n": "Dorado Pawn Shop",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp21",
+      "n": "White Sands Jewelry Pawn",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp23",
+      "n": "Vice City Pawn",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp27",
+      "n": "Casa de Empeno",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp28",
+      "n": "Rococo Rich",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp29",
+      "n": "Legendary Custom Jewelry",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp30",
+      "n": "Brilliant Cuts",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp31",
+      "n": "Skala",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp32",
+      "n": "Kowalski",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp33",
+      "n": "Avery Pawn",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     },
+     {
+      "id": "jp34",
+      "n": "Florence & Co.",
+      "h": 1,
+      "t": 0,
+      "o": ""
+     }
+    ]
+   ],
+   [
+    "Stick Ups",
+    [
+     {
+      "id": "su0",
+      "n": "Xero Food Mart - Southside",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su1",
+      "n": "Vetiver Minimarket",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su2",
+      "n": "RON Stop'N'Snack - Bayside",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su3",
+      "n": "Discount Liquors",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su4",
+      "n": "Uncle Jack's Liquor - Tequesta",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su5",
+      "n": "Liquor Store",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su6",
+      "n": "Palmis Liquor",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su7",
+      "n": "Dutch Courage",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su8",
+      "n": "Uncle Jack's Liquor - Bayside",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su9",
+      "n": "Zak's Liquor",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su10",
+      "n": "RON Stop'N'Snack - Southside",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su11",
+      "n": "Wells Rosa",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su12",
+      "n": "247 - Bayside",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su13",
+      "n": "RON Stop'N'Snack - Balsero 1",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su14",
+      "n": "RON Stop'N'Snack - Balsero 2",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su15",
+      "n": "Xero Food Mart - Buckskin Swamp 1",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su16",
+      "n": "Delgado & Sons",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su17",
+      "n": "247 - Downtown",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su18",
+      "n": "RON Stop'N'Snack - Little Cuba",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su19",
+      "n": "RON Stop'N'Snack - Salton",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su20",
+      "n": "Xero Food Mart - Salton",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su21",
+      "n": "Quick Picks Mini Mart",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su22",
+      "n": "Xero Food Mart - Tequesta",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su23",
+      "n": "Xero Food Mart - La Perle",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su24",
+      "n": "Hugo's Quick-Mart",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su25",
+      "n": "XYZ Market",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su26",
+      "n": "Xero Food Mart - Rockridge",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su27",
+      "n": "Rico's Convenience Store",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su28",
+      "n": "Emilio's Auto Center Food Store",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su29",
+      "n": "Globe Oil Food Center - Crosstown",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su30",
+      "n": "Blessed Food Market",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su31",
+      "n": "Xero Food Mart - Crosstown",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su32",
+      "n": "Xero Food Mart - Buckskin Swamp 2",
+      "h": 0,
+      "t": 0,
+      "o": "Vice City"
+     },
+     {
+      "id": "su33",
+      "n": "Ambrosia Liquors",
+      "h": 0,
+      "t": 0,
+      "o": "Ambrosia"
+     },
+     {
+      "id": "su34",
+      "n": "247 - Belville",
+      "h": 0,
+      "t": 0,
+      "o": "Ambrosia"
+     },
+     {
+      "id": "su35",
+      "n": "Cane Grocery",
+      "h": 0,
+      "t": 0,
+      "o": "Ambrosia"
+     },
+     {
+      "id": "su36",
+      "n": "Xero Food Mart - Ambrosia",
+      "h": 0,
+      "t": 0,
+      "o": "Ambrosia"
+     },
+     {
+      "id": "su37",
+      "n": "247 - Emerald Springs",
+      "h": 0,
+      "t": 0,
+      "o": "Ambrosia"
+     },
+     {
+      "id": "su38",
+      "n": "Bunch Farms Country Store",
+      "h": 0,
+      "t": 0,
+      "o": "Ambrosia"
+     },
+     {
+      "id": "su39",
+      "n": "Tucker's Citrus Farms",
+      "h": 0,
+      "t": 0,
+      "o": "Ambrosia"
+     },
+     {
+      "id": "su40",
+      "n": "Redshaw's General Store",
+      "h": 0,
+      "t": 0,
+      "o": "Ambrosia"
+     },
+     {
+      "id": "su41",
+      "n": "247 - West Kalaga",
+      "h": 0,
+      "t": 0,
+      "o": "Ambrosia"
+     },
+     {
+      "id": "su42",
+      "n": "Emerald Springs Country Store",
+      "h": 0,
+      "t": 0,
+      "o": "Ambrosia"
+     },
+     {
+      "id": "su43",
+      "n": "One Stop Liquor - Ocean Beach",
+      "h": 0,
+      "t": 0,
+      "o": "Vice Beach"
+     },
+     {
+      "id": "su44",
+      "n": "Corked Wine Bank",
+      "h": 0,
+      "t": 0,
+      "o": "Vice Beach"
+     },
+     {
+      "id": "su45",
+      "n": "Ocean Beach Liquor",
+      "h": 0,
+      "t": 0,
+      "o": "Vice Beach"
+     },
+     {
+      "id": "su46",
+      "n": "RON Stop'N'Snack - Washington Beach",
+      "h": 0,
+      "t": 0,
+      "o": "Vice Beach"
+     },
+     {
+      "id": "su47",
+      "n": "A&L Surf Mart",
+      "h": 0,
+      "t": 0,
+      "o": "Vice Beach"
+     },
+     {
+      "id": "su48",
+      "n": "247 - Ocean Beach",
+      "h": 0,
+      "t": 0,
+      "o": "Vice Beach"
+     },
+     {
+      "id": "su49",
+      "n": "LTD Food Mart - Ocean Beach",
+      "h": 0,
+      "t": 0,
+      "o": "Vice Beach"
+     },
+     {
+      "id": "su50",
+      "n": "¡Superprecios! Market",
+      "h": 0,
+      "t": 0,
+      "o": "Vice Beach"
+     },
+     {
+      "id": "su51",
+      "n": "247 - Washington Beach",
+      "h": 0,
+      "t": 0,
+      "o": "Vice Beach"
+     },
+     {
+      "id": "su52",
+      "n": "Uncle Jack's Liquor - Port Gellhorn",
+      "h": 0,
+      "t": 0,
+      "o": "Port Gellhorn"
+     },
+     {
+      "id": "su53",
+      "n": "Alpha Convenience Store - Gellhorn",
+      "h": 0,
+      "t": 0,
+      "o": "Port Gellhorn"
+     },
+     {
+      "id": "su54",
+      "n": "Sarena's Bargain Store",
+      "h": 0,
+      "t": 0,
+      "o": "Port Gellhorn"
+     },
+     {
+      "id": "su55",
+      "n": "247 - Port Gellhorn",
+      "h": 0,
+      "t": 0,
+      "o": "Port Gellhorn"
+     },
+     {
+      "id": "su56",
+      "n": "Dale's Shopwell",
+      "h": 0,
+      "t": 0,
+      "o": "Port Gellhorn"
+     },
+     {
+      "id": "su57",
+      "n": "Eager Beaver Express",
+      "h": 0,
+      "t": 0,
+      "o": "Port Gellhorn"
+     },
+     {
+      "id": "su58",
+      "n": "Huck's Pump N Go",
+      "h": 0,
+      "t": 0,
+      "o": "Port Gellhorn"
+     },
+     {
+      "id": "su59",
+      "n": "Trotman's Super Market",
+      "h": 0,
+      "t": 0,
+      "o": "Waning Sands"
+     },
+     {
+      "id": "su60",
+      "n": "247 - Waning Sands",
+      "h": 0,
+      "t": 0,
+      "o": "Waning Sands"
+     },
+     {
+      "id": "su61",
+      "n": "Xero Food Mart - Waning Sands",
+      "h": 0,
+      "t": 0,
+      "o": "Waning Sands"
+     },
+     {
+      "id": "su62",
+      "n": "Alpha Convenience Store - Belville",
+      "h": 0,
+      "t": 0,
+      "o": "Waning Sands"
+     },
+     {
+      "id": "su63",
+      "n": "Xero Food Mart - Belville",
+      "h": 0,
+      "t": 0,
+      "o": "Waning Sands"
+     },
+     {
+      "id": "su64",
+      "n": "247 - Millport",
+      "h": 0,
+      "t": 0,
+      "o": "Waning Sands"
+     },
+     {
+      "id": "su65",
+      "n": "Xero Food Mart - Millport",
+      "h": 0,
+      "t": 0,
+      "o": "Waning Sands"
+     },
+     {
+      "id": "su66",
+      "n": "Hamlet Convenience Store",
+      "h": 0,
+      "t": 0,
+      "o": "Hamlet"
+     },
+     {
+      "id": "su67",
+      "n": "Leonida Truck Stop",
+      "h": 0,
+      "t": 0,
+      "o": "Hamlet"
+     },
+     {
+      "id": "su68",
+      "n": "LTD Food Mart - Hamlet",
+      "h": 0,
+      "t": 0,
+      "o": "Hamlet"
+     },
+     {
+      "id": "su69",
+      "n": "247 - Hamlet",
+      "h": 0,
+      "t": 0,
+      "o": "Hamlet"
+     },
+     {
+      "id": "su70",
+      "n": "Ramon's Groceries",
+      "h": 0,
+      "t": 0,
+      "o": "Hamlet"
+     },
+     {
+      "id": "su71",
+      "n": "Globe Oil Food Center - Hamlet",
+      "h": 0,
+      "t": 0,
+      "o": "Hamlet"
+     },
+     {
+      "id": "su72",
+      "n": "Xero Food Mart - South Kelly County",
+      "h": 0,
+      "t": 0,
+      "o": "Capri"
+     },
+     {
+      "id": "su73",
+      "n": "LTD Food Mart - Capri",
+      "h": 0,
+      "t": 0,
+      "o": "Capri"
+     },
+     {
+      "id": "su74",
+      "n": "247 - West Vice-Dale County",
+      "h": 0,
+      "t": 0,
+      "o": "Capri"
+     },
+     {
+      "id": "su75",
+      "n": "Xero Food Mart - Capri",
+      "h": 0,
+      "t": 0,
+      "o": "Capri"
+     },
+     {
+      "id": "su76",
+      "n": "Xero Food Mart - Grassrivers 1",
+      "h": 0,
+      "t": 0,
+      "o": "Capri"
+     },
+     {
+      "id": "su77",
+      "n": "The Lock Box Gift Shoppe",
+      "h": 0,
+      "t": 0,
+      "o": "Capri"
+     },
+     {
+      "id": "su78",
+      "n": "Xero Food Mart - Grassrivers 2",
+      "h": 0,
+      "t": 0,
+      "o": "Watson Bay"
+     },
+     {
+      "id": "su79",
+      "n": "Jim's Mini Mart",
+      "h": 0,
+      "t": 0,
+      "o": "Watson Bay"
+     },
+     {
+      "id": "su80",
+      "n": "Poppers Convenience Store",
+      "h": 0,
+      "t": 0,
+      "o": "Watson Bay"
+     },
+     {
+      "id": "su81",
+      "n": "Randy's Big Gas Mart",
+      "h": 0,
+      "t": 0,
+      "o": "Watson Bay"
+     },
+     {
+      "id": "su82",
+      "n": "Xero Food Mart - Southwind",
+      "h": 0,
+      "t": 0,
+      "o": "Watson Bay"
+     },
+     {
+      "id": "su83",
+      "n": "247 - Key Lento",
+      "h": 0,
+      "t": 0,
+      "o": "Key Lento"
+     },
+     {
+      "id": "su84",
+      "n": "Leonida Key Lento Mini Mart",
+      "h": 0,
+      "t": 0,
+      "o": "Key Lento"
+     },
+     {
+      "id": "su85",
+      "n": "One Stop Liquor - Key Lento",
+      "h": 0,
+      "t": 0,
+      "o": "Key Lento"
+     },
+     {
+      "id": "su86",
+      "n": "Three Sheets Liquor",
+      "h": 0,
+      "t": 0,
+      "o": "Key Lento"
+     }
+    ]
+   ]
+  ]
+ },
+ "D": {
+  "nancy": [
+   "برج الاتصالات في Manifest Canyon",
+   [
+    "زر البرج ثم ارجع بعد نومتين أو أكثر",
+    "كود 6156: مخزن Nancy قرب Grayson"
+   ]
+  ],
+  "undaunted": [
+   "طائرة Pelican Valley ثم يخت Bobcat Key",
+   [
+    "الطائرة من مهمة Swamped",
+    "قرابة $1,800 كاش وبضاعة"
+   ]
+  ],
+  "dom": [
+   "خلف بيت في Grayson",
+   [
+    "خذ السيارة"
+   ]
+  ],
+  "jp": [
+   "حديقة أمامية في Millport",
+   [
+    "مقفلة: Slim Jim أو اكسر النافذة"
+   ]
+  ],
+  "ghostcar": [
+   "Fortuna Street، Capri",
+   [
+    "خذ السيارة من Ghosts Exposed Parkland"
+   ]
+  ],
+  "christine": [
+   "كراج صغير، شمال Leonard County",
+   [
+    "ادخل الكراج"
+   ]
+  ],
+  "pixel": [
+   "موقع بناء في Capri",
+   [
+    "Chapter 3: أزح بالجرافة واقطع القفل بـ Cut-Off Tool"
+   ]
+  ],
+  "hermes": [
+   "أرصفة Draper Island",
+   [
+    "داخل حاوية Scoop صفراء"
+   ]
+  ],
+  "rifles": [
+   "سطح كراج جنب Aichi Condominiums، Northside Ave، Washington Beach",
+   [
+    "اطلع للسطح بعد 12 الليل",
+    "شاهد الرجل في السيارة الزرقاء ينقنص ويمر UFO",
+    "FF-SR (كاتم): سطح المبنى ذي الأضواء الحمراء",
+    "SMS-01: سطح Aichi",
+    "SM-69: سطح The Wash Haus"
+   ]
+  ],
+  "selkie": [
+   "مسبح ماء غرب Emerald Springs",
+   [
+    "خذ عدة الغوص",
+    "اتبع الحبل الأصفر: سكين ونيزك"
+   ]
+  ],
+  "cooldog": [
+   "بحر بعيد",
+   [
+    "ابتعد حتى تعلق، ثم جزيرة الكلب"
+   ]
+  ],
+  "tootsie": [
+   "طرق Howe Dairy، غرب Ambrosia (Kelly County)",
+   [
+    "دوّر مزارع جنب بيك أب بمقطورة (لقاء عشوائي)",
+    "كلمه، ثم ادخل البستان المقابل واتبع صوت البقرة",
+    "اقرب بهدوء، هدّئها وربّت عليها",
+    "حررها (تطلع لك مرة ثانية) أو حمّلها ($1,000)"
+   ]
+  ],
+  "scarlet": [
+   "مواقف في Grayson",
+   [
+    "اقرأ هالتك ثم ارجع لاحقاً"
+   ]
+  ],
+  "sahara": [
+   "طرق Vice City",
+   [
+    "اسحب السائق"
+   ]
+  ],
+  "wrestler": [
+   "غرب Hamlet",
+   [
+    "بشخصية Jason: اغلب Gentrifier",
+    "قناع Luchador وبطاقة"
+   ]
+  ],
+  "immortal": [
+   "برج قرب مقطورة Donnie، Key Lento",
+   [
+    "اغلبه بالأيدي",
+    "قرابة $2,000"
+   ]
+  ],
+  "monsters": [
+   "غرب Bobcat Key، وجنوب شرق Gloriana Key",
+   [
+    "غوص وجزيرة SOS"
+   ]
+  ],
+  "whale": [
+   "شاطئ شمال Capri",
+   [
+    "اقترب منه: أكياس بضاعة"
+   ]
+  ],
+  "floor": [
+   "أنقاض البيت، Key Lento",
+   [
+    "Chapter 3 بعد زوال الشرطة: $5,000"
+   ]
+  ],
+  "dam": [
+   "مبنى Dawson Dam",
+   [
+    "فرّغ الخزان وارجع بعد يوم أو يومين"
+   ]
+  ],
+  "jet": [
+   "مهمات Andy",
+   [
+    "أنهِ مهماته الخمس بشخصية Lucia"
+   ]
+  ],
+  "thrax": [
+   "Vice Beach",
+   [
+    "صوّر 10 علامات No Flusher زرقاء بـ WAiNK"
+   ]
+  ],
+  "domesto": [
+   "NW 17th Street، Salton",
+   [
+    "Lock on وأشّر له بالأصبع الأوسط",
+    "قرابة $1,400 وساعة"
+   ]
+  ],
+  "yacht": [
+   "الطرف الجنوبي لجزيرة Belpoint، غرب Capri",
+   [
+    "رح بقارب أو jet ski",
+    "ادخل اليخت من الخلف",
+    "كود الخزنة 731997 (مصدر نادر يقول 4242)",
+    "المكافأة: ساعة وكاش"
+   ]
+  ],
+  "clown": [
+   "مبنى Haymarket، غرب Ocean Beach",
+   [
+    "رح بعد منتصف الليل",
+    "من الاستقبال يساراً إلى المصاعد",
+    "المصعد الأيسر معطل وعليه بالون أحمر",
+    "اطلب المصعد الأيمن واركب. مشهد فقط"
+   ]
+  ],
+  "bunk": [
+   "Friends of Freedom memorial، Catalan Boulevard، Downtown",
+   [
+    "كلم Jose Bermudez: What really happened? ثم Russo?",
+    "افحص شقته: المبنى السلموني بأعلام كوبية، NW 4th Ave",
+    "بالقارب إلى Sharktooth Island، المدخل الشمالي، كود 010317",
+    "الخزنة 2975",
+    "غابة قرب Big Pine: فتحة أرضية، كود 085355، خذ كشافاً"
+   ]
+  ],
+  "brain": [
+   "البنكر الثاني",
+   [
+    "اجلس على الكرسي المقابل للتلفزيون",
+    "الخطوات الطويلة في التقرير. كود الباب 090607"
+   ]
+  ],
+  "hell": [
+   "بيت Circles of Hell، شمال Port Gellhorn، جنوب خزان الماء",
+   [
+    "رح بين 10PM و1AM",
+    "صاحب Dave و Beelzebub إلى المخيم",
+    "أطلق على Satan لما يحمر شريطه",
+    "خذ الشوزن من جنب العرش"
+   ]
+  ],
+  "flush": [
+   "بوستر Stop, Don't Flush!: حمام Corsair Key، مخيم Watson Bay، نادي Nine1Nine",
+   [
+    "صوّره بـ WAiNK ورد TRUTH",
+    "قابله ليلاً في Frank's Waffles (Tequesta)",
+    "اتبع الفان، الأزرار الثلاثة خضراء، اسحب الذراع"
+   ]
+  ],
+  "mush": [
+   "مخيم بناء جنوب شرق Lake Tallaloko",
+   [
+    "الحاوية البرتقالية الوسطى",
+    "تفاعل مع الطرد واعبر المتاهة"
+   ]
+  ],
+  "man": [
+   "مرسى Moreau River ← Hyde Island",
+   [
+    "خذ القارب",
+    "اجمع العتاد، اقتل الكلب ثم Hunter",
+    "خذ القناص قبل ما تطلع"
+   ]
+  ],
+  "miss": [
+   "استقبال Starlet Motel",
+   [
+    "شوف البوستر",
+    "المستودع مقابل كراج Moses من الخلف",
+    "صوّر 3 أدلة واتبع الجثث"
+   ]
+  ],
+  "ghost": [
+   "منارة Little Hardin Island",
+   [
+    "رح بعد 10PM بقارب وعدة غوص",
+    "المذكرة: الجزيرة الصغيرة شمال غرب",
+    "أبحر شرقاً حتى يطفي المحرك، وغص"
+   ]
+  ],
+  "cabin": [
+   "Evergreen Cabin، Lake Tallaloko",
+   [
+    "بعد Chapter 2",
+    "اسبح حول السور",
+    "كيبورد الطابق العلوي: 7304"
+   ]
+  ],
+  "verc": [
+   "Badger R&D Tower، Key Lento",
+   [
+    "اسحب ذراع غرفة التلفزيون واضغط زر السيرفر",
+    "12 محطة كهرباء بالترتيب (الجدول في التقرير)",
+    "ليلاً 7PM–6AM: Reactor 2"
+   ]
+  ],
+  "scar": [
+   "Sunlite Motel، Ocean Beach، الدور الثاني",
+   [
+    "رح بعد 12 ظهراً مباشرة"
+   ]
+  ],
+  "foot": [
+   "Skeeter's Bar، Hamlet",
+   [
+    "شوف إعلان Kirk",
+    "اتصل بالرقم. المهمة ليلية"
+   ]
+  ],
+  "hulk": [
+   "Starlet Motel",
+   [
+    "بوستر Pilot Wanted",
+    "ساعد Kyle. بين الخطوات أسابيع داخل اللعبة"
+   ]
+  ],
+  "crab": [
+   "محطة الأبحاث المهجورة، Pelican Valley",
+   [
+    "شغّل القاطع",
+    "اقرأ الباسوورد بأرض غرفة النوم",
+    "اقرأ ملاحظات الكمبيوتر"
+   ]
+  ],
+  "karen": [
+   "حول Lake Bonner",
+   [
+    "بعد منتصف الليل ومعك Cut-Off Tool",
+    "اقرأ أوراق الضحايا الأربع",
+    "ادخل بيت Karen من الباب الجانبي"
+   ]
+  ],
+  "bni": [
+   "Beacon Circle pavilion، وسط Capri",
+   [
+    "Chapter 3",
+    "خلّ شرطة Capri تقبض عليك، أو استسلم بنجمة أو نجمتين",
+    "اهرب من القفص. المكافأة: شوزن CPD Moreland 850"
+   ]
+  ],
+  "burg": [
+   "تحت الماء، شرق Little Hardin Island (5 مختبرات)",
+   [
+    "خذ عدة الغوص",
+    "اجمع الأرقام: كود غرفة Evergreen Cabin"
+   ]
+  ],
+  "sis": [
+   "Vice City Oceanarium",
+   [
+    "كلم Rosebud",
+    "اقتحم ليلاً، خذ الكريستال وشاحنة الأوركا"
+   ]
+  ],
+  "twin": [
+   "Watson Bay",
+   [
+    "انتظر رسالة Tyler",
+    "خرّب موقع Fracking"
+   ]
+  ],
+  "dodo": [
+   "Emerald Springs Zoo",
+   [
+    "انتظر رسالة من رقم مجهول",
+    "اتبع ملصقات Sprunk الخضراء",
+    "خذ البيضة واحمِ الطائر"
+   ]
+  ],
+  "gwoman": [
+   "شمال Killtelligence Provisions",
+   [
+    "1–4AM وحدك",
+    "انزل لما تتعطل السيارة، Call Out، اركب"
+   ]
+  ],
+  "penta": [
+   "مستودع شمال Capri",
+   [
+    "احفظ أولاً",
+    "ضع شخصاً مغمى عليه على الرسم"
+   ]
+  ],
+  "marb": [
+   "جنوب Crosstown",
+   [
+    "من الخلف إلى السطح"
+   ]
+  ],
+  "space": [
+   "Cedar St، Ambrosia",
+   [
+    "آخر الليل: WAiNK ثم كرسي السطح"
+   ]
+  ],
+  "egg": [
+   "Bluegrass Antenna",
+   [
+    "اصعد 6–7 دقائق وارمِ البيضة"
+   ]
+  ],
+  "mario": [
+   "أطلال Lawton Paper Mill",
+   [
+    "اضرب المكعب الشفاف"
+   ]
+  ],
+  "parrot": [
+   "Three Sheets Liquor",
+   [
+    "قد يشترط مشوار Shirley's Rum"
+   ]
+  ],
+  "tmnt": [
+   "مجاري قرب Tallaloko Dam",
+   [
+    "زيارة فقط"
+   ]
+  ],
+  "ff": [
+   "قصر Vespucci Island",
+   [
+    "اقتحم من الكراج"
+   ]
+  ],
+  "coll": [
+   "Vice Beach",
+   [
+    "Chapter 3+: انتظر المسلح ونفّذ أوامره"
+   ]
+  ],
+  "krak": [
+   "سفينة غارقة جنوب Catalan Bay",
+   [
+    "غوص"
+   ]
+  ],
+  "hat": [
+   "Yard sale في Port Gellhorn",
+   [
+    "اشترِها بـ $35"
+   ]
+  ],
+  "pet": [
+   "Grayson Pet Cemetery",
+   [
+    "WAiNK على المذبح"
+   ]
+  ],
+  "tyr": [
+   "بيت Tyrone، Vice City (علامة TR البنفسجية على خريطتك)",
+   [
+    "بدّل على Jason",
+    "اضغط علامة TR ثم Set Destination",
+    "استلم الهدية (مكافأة تنظيف عملية Kitty Litter)"
+   ]
+  ],
+  "stash": [
+   "Vice City (علامة الشنطة وعليها درع شرطة)",
+   [
+    "اضغط العلامة على خريطة اللعبة ثم Set Destination",
+    "استرجع الشنطة. مكتوب عليها Impounded (محجوزة)"
+   ]
+  ],
+  "op0": [
+   "Port Gellhorn (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة واضغط العلامة (ما عليها ✓)",
+    "Set Destination ورح لها",
+    "نظّف المكان واجمع كل الغنائم لين تطلع ✓"
+   ]
+  ],
+  "op1": [
+   "Port Gellhorn (مكانها محدد على خريطتك)",
+   [
+    "خلصانة: عليها ✓ في خريطة اللعبة"
+   ]
+  ],
+  "op2": [
+   "Port Gellhorn (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة واضغط العلامة (ما عليها ✓)",
+    "Set Destination ورح لها",
+    "نظّف المكان واجمع كل الغنائم لين تطلع ✓"
+   ]
+  ],
+  "op3": [
+   "Port Gellhorn (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة واضغط العلامة (ما عليها ✓)",
+    "Set Destination ورح لها",
+    "نظّف المكان واجمع كل الغنائم لين تطلع ✓"
+   ]
+  ],
+  "op4": [
+   "Port Gellhorn (مكانها محدد على خريطتك)",
+   [
+    "خلصانة: عليها ✓ في خريطة اللعبة"
+   ]
+  ],
+  "op5": [
+   "Port Gellhorn (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة واضغط العلامة (ما عليها ✓)",
+    "Set Destination ورح لها",
+    "نظّف المكان واجمع كل الغنائم لين تطلع ✓"
+   ]
+  ],
+  "op6": [
+   "Ambrosia (مكانها محدد على خريطتك)",
+   [
+    "خلصانة: عليها ✓ في خريطة اللعبة"
+   ]
+  ],
+  "op7": [
+   "Lake Leonida (مكانها محدد على خريطتك)",
+   [
+    "خلصانة: عليها ✓ في خريطة اللعبة"
+   ]
+  ],
+  "op8": [
+   "Leonard County (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة واضغط العلامة (ما عليها ✓)",
+    "Set Destination ورح لها",
+    "نظّف المكان واجمع كل الغنائم لين تطلع ✓"
+   ]
+  ],
+  "op9": [
+   "غرب Belville (مكانها محدد على خريطتك)",
+   [
+    "خلصانة: عليها ✓ في خريطة اللعبة"
+   ]
+  ],
+  "op10": [
+   "شمال Vice City (مكانها محدد على خريطتك)",
+   [
+    "خلصانة: عليها ✓ في خريطة اللعبة"
+   ]
+  ],
+  "op11": [
+   "شمال Vice City (مكانها محدد على خريطتك)",
+   [
+    "خلصانة: عليها ✓ في خريطة اللعبة"
+   ]
+  ],
+  "op12": [
+   "Vice Beach (مكانها محدد على خريطتك)",
+   [
+    "خلصانة: عليها ✓ في خريطة اللعبة"
+   ]
+  ],
+  "op13": [
+   "غرب Vice City (مكانها محدد على خريطتك)",
+   [
+    "خلصانة: عليها ✓ في خريطة اللعبة"
+   ]
+  ],
+  "op14": [
+   "Vice City (مكانها محدد على خريطتك)",
+   [
+    "خلصانة: عليها ✓ في خريطة اللعبة"
+   ]
+  ],
+  "op15": [
+   "Vice City (مكانها محدد على خريطتك)",
+   [
+    "خلصانة: عليها ✓ في خريطة اللعبة"
+   ]
+  ],
+  "op16": [
+   "Vice City (مكانها محدد على خريطتك)",
+   [
+    "خلصانة: عليها ✓ في خريطة اللعبة"
+   ]
+  ],
+  "op17": [
+   "شرق Vice City (مكانها محدد على خريطتك)",
+   [
+    "خلصانة: عليها ✓ في خريطة اللعبة"
+   ]
+  ],
+  "op18": [
+   "جنوب Vice City (مكانها محدد على خريطتك)",
+   [
+    "خلصانة: عليها ✓ في خريطة اللعبة"
+   ]
+  ],
+  "op19": [
+   "جنوب Vice City (مكانها محدد على خريطتك)",
+   [
+    "خلصانة: عليها ✓ في خريطة اللعبة"
+   ]
+  ],
+  "op20": [
+   "Hamlet (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة واضغط العلامة (ما عليها ✓)",
+    "Set Destination ورح لها",
+    "نظّف المكان واجمع كل الغنائم لين تطلع ✓"
+   ]
+  ],
+  "op21": [
+   "Watson Bay (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة واضغط العلامة (عليها ؟)",
+    "Set Destination ورح لها",
+    "نظّف المكان واجمع كل الغنائم لين تطلع ✓"
+   ]
+  ],
+  "op22": [
+   "شرق Watson Bay (مكانها محدد على خريطتك)",
+   [
+    "خلصانة: عليها ✓ في خريطة اللعبة"
+   ]
+  ],
+  "op23": [
+   "Wetman Bay (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة واضغط العلامة (ما عليها ✓)",
+    "Set Destination ورح لها",
+    "نظّف المكان واجمع كل الغنائم لين تطلع ✓"
+   ]
+  ],
+  "op24": [
+   "Cottonmouth Lake (مكانها محدد على خريطتك)",
+   [
+    "خلصانة: عليها ✓ في خريطة اللعبة"
+   ]
+  ],
+  "rc0": [
+   "مواقف Hathaway Apartments، Ocean Beach",
+   [
+    "عليها علامة في خريطة Randy",
+    "سيارة قصة: اقفز من البوابة الحمراء",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc1": [
+   "الأرصفة المحمية، Waxman Island",
+   [
+    "عليها علامة في خريطة Randy",
+    "صفراء جنب حاوية حمراء. فيه مسلحين",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc2": [
+   "كراج قصر في Flamingo Pkwy، Waning Sands شرق Belville",
+   [
+    "عليها علامة في خريطة Randy",
+    "الكراج الأقرب للبيت، على اليمين",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc3": [
+   "داخل Sunrise Premium Autos، Southside",
+   [
+    "عليها علامة في خريطة Randy",
+    "اطلع بها من الزجاج",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc4": [
+   "كراج Chateau Cellerica، شمال Belville، جنب طيارة",
+   [
+    "عليها علامة في خريطة Randy",
+    "طيّح البستاني. الكسر يشغل الإنذار",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc5": [
+   "كراج قصر في Palladia Ln، Peacock Estates",
+   [
+    "عليها علامة في خريطة Randy",
+    "حراس مسلحين. ادخل من فوق السياج يسار",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc6": [
+   "خلف M7 Nova Auto Junkyard، Hamlet",
+   [
+    "عليها علامة في خريطة Randy",
+    "ادخل من الشمال",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc7": [
+   "الدور 7 بمواقف Crosstown Police Station، NW 9th St",
+   [
+    "عليها علامة في خريطة Randy",
+    "المصعد الأصفر في الزاوية الجنوبية الغربية",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc8": [
+   "ثاني شاليه بعد ملاعب التنس، Tallaloko، East Lummox County",
+   [
+    "عليها علامة في خريطة Randy",
+    "ادخل من فتحة المجرى في السور",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc9": [
+   "Pegassi Residences (مساءً)، Starfish Island، Ocean Beach",
+   [
+    "بدون علامة: ممكن ما تلقاها من أول مرة",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc10": [
+   "خلف معرض Status Auto Imports، أو شمال Capri",
+   [
+    "بدون علامة: ممكن ما تلقاها من أول مرة",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc11": [
+   "بيوت Rialto Islands، أو Status Auto Imports",
+   [
+    "بدون علامة: ممكن ما تلقاها من أول مرة",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc12": [
+   "برا وكالة Ubermacht في Southside، أو Leaf Links",
+   [
+    "بدون علامة: ممكن ما تلقاها من أول مرة",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc13": [
+   "Marlin Motors شمال Southside، أو شمال Capri",
+   [
+    "بدون علامة: ممكن ما تلقاها من أول مرة",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc14": [
+   "زقاق تحت Aurum Condominiums، Tequesta",
+   [
+    "بدون علامة: ممكن ما تلقاها من أول مرة",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc15": [
+   "وكالة Gallivanter في Southside، أو Capri Country Club",
+   [
+    "بدون علامة: ممكن ما تلقاها من أول مرة",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc16": [
+   "مواقف المدرج جنوب Gloriana Key، أو Forbes Marine",
+   [
+    "بدون علامة: ممكن ما تلقاها من أول مرة",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc17": [
+   "برا N1N Club في Downtown، أو قرب VCIA",
+   [
+    "بدون علامة: ممكن ما تلقاها من أول مرة",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc18": [
+   "قصر على البحيرة شمال Belville، أو Peacock Estates",
+   [
+    "بدون علامة: ممكن ما تلقاها من أول مرة",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc19": [
+   "بيوت Belville الفخمة، أو Rialto Islands",
+   [
+    "بدون علامة: ممكن ما تلقاها من أول مرة",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc20": [
+   "قصر محروس في Leaf Links",
+   [
+    "متأخرة: ينتظر اتصال Randy",
+    "Key Cloner ما يشتغل. Snap Gun على الباب، والمفتاح في صحن خلف الكنبة",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "rc21": [
+   "عبّارة من Waxman Island إلى Dalton Island Club",
+   [
+    "متأخرة: ينتظر اتصال Randy",
+    "فيه حراس. ما تقعد عندك",
+    "امسحها بـ WAiNK للتأكد",
+    "سلمها لـ Randy في Leonida Auto World ثم علّمها ✓"
+   ]
+  ],
+  "jb_bank_0": [
+   "Belville (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة، اضغط العلامة الخضراء ثم Set Destination",
+    "بعد ما تخلص علّمها ✓"
+   ]
+  ],
+  "jb_bank_1": [
+   "Capri (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة، اضغط العلامة الخضراء ثم Set Destination",
+    "بعد ما تخلص علّمها ✓"
+   ]
+  ],
+  "jb_bank_2": [
+   "Key Lento (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة، اضغط العلامة الخضراء ثم Set Destination",
+    "بعد ما تخلص علّمها ✓"
+   ]
+  ],
+  "jb_bank_3": [
+   "VCIA (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_bank_4": [
+   "VCIA (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_bank_5": [
+   "VCIA (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_bank_6": [
+   "Vice Beach (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة، اضغط العلامة الخضراء ثم Set Destination",
+    "بعد ما تخلص علّمها ✓"
+   ]
+  ],
+  "jb_bank_7": [
+   "Vice Beach (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_bank_8": [
+   "Vice City (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة، اضغط العلامة الخضراء ثم Set Destination",
+    "بعد ما تخلص علّمها ✓"
+   ]
+  ],
+  "jb_bank_9": [
+   "Vice City (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_bank_10": [
+   "Watson Bay (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة، اضغط العلامة الخضراء ثم Set Destination",
+    "بعد ما تخلص علّمها ✓"
+   ]
+  ],
+  "jb_bigbank_0": [
+   "VCIA (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_bigbank_1": [
+   "VCIA (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_bigbank_2": [
+   "VCIA (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة، اضغط العلامة الخضراء ثم Set Destination",
+    "بعد ما تخلص علّمها ✓"
+   ]
+  ],
+  "jb_bigbank_3": [
+   "Vice Beach (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_bigbank_4": [
+   "Vice Beach (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_bigbank_5": [
+   "Vice Beach (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة، اضغط العلامة الخضراء ثم Set Destination",
+    "بعد ما تخلص علّمها ✓"
+   ]
+  ],
+  "jb_bigbank_6": [
+   "Vice City (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_bigbank_7": [
+   "Vice City (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة، اضغط العلامة الخضراء ثم Set Destination",
+    "بعد ما تخلص علّمها ✓"
+   ]
+  ],
+  "jb_hand_0": [
+   "Hamlet (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_hand_1": [
+   "Hamlet (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_hand_2": [
+   "VCIA (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_hand_3": [
+   "VCIA (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_hand_4": [
+   "Vice City (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_hand_5": [
+   "Vice City (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_hand_6": [
+   "Vice City (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_jewel_0": [
+   "Belville (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_jewel_1": [
+   "Key Lento (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة، اضغط العلامة الخضراء ثم Set Destination",
+    "بعد ما تخلص علّمها ✓"
+   ]
+  ],
+  "jb_jewel_2": [
+   "Vice Beach (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة، اضغط العلامة الخضراء ثم Set Destination",
+    "بعد ما تخلص علّمها ✓"
+   ]
+  ],
+  "jb_jewel_3": [
+   "Vice Beach (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة، اضغط العلامة الخضراء ثم Set Destination",
+    "بعد ما تخلص علّمها ✓"
+   ]
+  ],
+  "jb_jewel_4": [
+   "Vice Beach (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_jewel_5": [
+   "Vice City (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_jewel_6": [
+   "Vice City (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة، اضغط العلامة الخضراء ثم Set Destination",
+    "بعد ما تخلص علّمها ✓"
+   ]
+  ],
+  "jb_jewel_7": [
+   "Vice City (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة، اضغط العلامة الخضراء ثم Set Destination",
+    "بعد ما تخلص علّمها ✓"
+   ]
+  ],
+  "jb_jewel_8": [
+   "Vice City (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_scales_0": [
+   "Ambrosia (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_scales_1": [
+   "Port Gellhorn (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_scales_2": [
+   "Port Gellhorn (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة، اضغط العلامة الخضراء ثم Set Destination",
+    "بعد ما تخلص علّمها ✓"
+   ]
+  ],
+  "jb_scales_3": [
+   "VCIA (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة، اضغط العلامة الخضراء ثم Set Destination",
+    "بعد ما تخلص علّمها ✓"
+   ]
+  ],
+  "jb_scales_4": [
+   "VCIA (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_scales_5": [
+   "Vice City (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_scales_6": [
+   "Vice City (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_scales_7": [
+   "Vice City (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة، اضغط العلامة الخضراء ثم Set Destination",
+    "بعد ما تخلص علّمها ✓"
+   ]
+  ],
+  "jb_scales_8": [
+   "Vice City (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_scales_9": [
+   "Vice City (مكانها محدد على خريطتك)",
+   [
+    "Previously Hit: علامتها بيضاء"
+   ]
+  ],
+  "jb_scales_10": [
+   "Watson Bay (مكانها محدد على خريطتك)",
+   [
+    "افتح خريطة اللعبة، اضغط العلامة الخضراء ثم Set Destination",
+    "بعد ما تخلص علّمها ✓"
+   ]
+  ],
+  "bb0": [
+   "خريطة اللعبة ← Robberies ← Big Bank Jobs",
+   [
+    "اختر \"Fleeca - Tequesta\" من القائمة",
+    "اضغط ✕ (Set Destination)",
+    "خذ Cash Drawer وSafe وVault"
+   ]
+  ],
+  "bb1": [
+   "خريطة اللعبة ← Robberies ← Big Bank Jobs",
+   [
+    "اختر \"Lombank - Downtown\" من القائمة",
+    "اضغط ✕ (Set Destination)",
+    "خذ Cash Drawer وSafe وVault"
+   ]
+  ],
+  "bb2": [
+   "خريطة اللعبة ← Robberies ← Big Bank Jobs",
+   [
+    "اختر \"Fleeca - Ocean Beach\" من القائمة",
+    "اضغط ✕ (Set Destination)",
+    "خذ Cash Drawer وSafe وVault"
+   ]
+  ],
+  "bb3": [
+   "خريطة اللعبة ← Robberies ← Big Bank Jobs",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "bb4": [
+   "خريطة اللعبة ← Robberies ← Big Bank Jobs",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "bb5": [
+   "خريطة اللعبة ← Robberies ← Big Bank Jobs",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "bb6": [
+   "خريطة اللعبة ← Robberies ← Big Bank Jobs",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "bb7": [
+   "خريطة اللعبة ← Robberies ← Big Bank Jobs",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "bk0": [
+   "خريطة اللعبة ← Robberies ← Bank Jobs",
+   [
+    "اختر \"Fleeca - Key Lento\" من القائمة",
+    "اضغط ✕ (Set Destination)",
+    "خذ Cash Drawer وSafe"
+   ]
+  ],
+  "bk1": [
+   "خريطة اللعبة ← Robberies ← Bank Jobs",
+   [
+    "اختر \"Lombank - Ocean Beach\" من القائمة",
+    "اضغط ✕ (Set Destination)",
+    "خذ Cash Drawer وSafe"
+   ]
+  ],
+  "bk2": [
+   "خريطة اللعبة ← Robberies ← Bank Jobs",
+   [
+    "اختر \"Druthers State Bank\" من القائمة",
+    "اضغط ✕ (Set Destination)",
+    "خذ Cash Drawer وSafe"
+   ]
+  ],
+  "bk3": [
+   "خريطة اللعبة ← Robberies ← Bank Jobs",
+   [
+    "اختر \"Fleeca - Washington Beach\" من القائمة",
+    "اضغط ✕ (Set Destination)",
+    "خذ Cash Drawer وSafe"
+   ]
+  ],
+  "bk4": [
+   "خريطة اللعبة ← Robberies ← Bank Jobs",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "bk5": [
+   "خريطة اللعبة ← Robberies ← Bank Jobs",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "bk6": [
+   "خريطة اللعبة ← Robberies ← Bank Jobs",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "bk7": [
+   "خريطة اللعبة ← Robberies ← Bank Jobs",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "bk8": [
+   "خريطة اللعبة ← Robberies ← Bank Jobs",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "bk9": [
+   "خريطة اللعبة ← Robberies ← Bank Jobs",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "bk10": [
+   "خريطة اللعبة ← Robberies ← Bank Jobs",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "bk11": [
+   "خريطة اللعبة ← Robberies ← Bank Jobs",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "bk12": [
+   "خريطة اللعبة ← Robberies ← Bank Jobs",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "bk13": [
+   "خريطة اللعبة ← Robberies ← Bank Jobs",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "pd0": [
+   "خريطة اللعبة ← Robberies ← Payday Loans",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "pd1": [
+   "خريطة اللعبة ← Robberies ← Payday Loans",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "pd2": [
+   "خريطة اللعبة ← Robberies ← Payday Loans",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "pd3": [
+   "خريطة اللعبة ← Robberies ← Payday Loans",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "pd4": [
+   "خريطة اللعبة ← Robberies ← Payday Loans",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "pd5": [
+   "خريطة اللعبة ← Robberies ← Payday Loans",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "pd6": [
+   "خريطة اللعبة ← Robberies ← Payday Loans",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp12": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "اختر \"Timeless Peculiars\" من القائمة",
+    "اضغط ✕ (Set Destination)",
+    "اسرق المحل واهرب"
+   ]
+  ],
+  "jp15": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "اختر \"Pawn City\" من القائمة",
+    "اضغط ✕ (Set Destination)",
+    "اسرق المحل واهرب"
+   ]
+  ],
+  "jp22": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "اختر \"Down Town Pawn\" من القائمة",
+    "اضغط ✕ (Set Destination)",
+    "اسرق المحل واهرب"
+   ]
+  ],
+  "jp24": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "اختر \"Pawn Stash\" من القائمة",
+    "اضغط ✕ (Set Destination)",
+    "اسرق المحل واهرب"
+   ]
+  ],
+  "jp2": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "اختر \"Ayoka Jewelers\" من القائمة",
+    "اضغط ✕ (Set Destination)",
+    "اسرق المحل واهرب"
+   ]
+  ],
+  "jp25": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "اختر \"Blanc & Giroux\" من القائمة",
+    "اضغط ✕ (Set Destination)",
+    "اسرق المحل واهرب"
+   ]
+  ],
+  "jp26": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "اختر \"Roval Jewelry\" من القائمة",
+    "اضغط ✕ (Set Destination)",
+    "اسرق المحل واهرب"
+   ]
+  ],
+  "jp0": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "اختر \"Covgari\" من القائمة",
+    "اضغط ✕ (Set Destination)",
+    "اسرق المحل واهرب"
+   ]
+  ],
+  "jp3": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "اختر \"Marshal's\" من القائمة",
+    "اضغط ✕ (Set Destination)",
+    "اسرق المحل واهرب"
+   ]
+  ],
+  "jp4": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "اختر \"Buck's Jewelry & Pawn\" من القائمة",
+    "اضغط ✕ (Set Destination)",
+    "اسرق المحل واهرب"
+   ]
+  ],
+  "jp1": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp5": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp6": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp7": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp8": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp9": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp10": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp11": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp13": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp14": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp16": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp17": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp18": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp19": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp20": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp21": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp23": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp27": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp28": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp29": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp30": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp31": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp32": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp33": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "jp34": [
+   "خريطة اللعبة ← Robberies ← قائمة المجوهرات والرهونات",
+   [
+    "Previously Hit"
+   ]
+  ],
+  "gn0": [
+   "جزيرة وسط Wetman Bay، الرصيف الغربي",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn1": [
+   "شمال Cottonmouth Lake، جنوب غرب Hamlet",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn2": [
+   "شمال شرق Cottonmouth Lake، جنوب Hamlet",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn3": [
+   "صالة البولنج جنوب Port Gellhorn",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn4": [
+   "Port Gellhorn، غرب Delights",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn5": [
+   "غرب Port Gellhorn قرب سكة Draper Island",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn6": [
+   "ورشة القوارب شمال Port Gellhorn بعد جسر Draper",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn7": [
+   "بيوت شمال Port Gellhorn، شرق Brooks",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn8": [
+   "تشليح Nova Auto Junkyard في Hamlet",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn9": [
+   "مجمع قرب Tallaloko، East Lummox County",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn10": [
+   "جنوب Bobcat Key، غرب Watson Bay",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn11": [
+   "بيت كبير على البحر شرق Watson Bay",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn12": [
+   "مزرعة شمال الشارع الرئيسي في Belville",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn13": [
+   "بار جنوب Lake Leonida، شرق Ambrosia",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn14": [
+   "كراج في Ambrosia شرق Irons Building Supply",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn15": [
+   "Ambrosia، جنوب غرب Lake Leonida",
+   [
+    "خلصانة"
+   ]
+  ],
+  "gn16": [
+   "تحت تقاطع الطريق السريع في La Perle",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn17": [
+   "شمال غرب La Perle، جنوب Zak's Liquor",
+   [
+    "خلصانة"
+   ]
+  ],
+  "gn18": [
+   "خلف Drip Drops وسط La Perle",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn19": [
+   "جنوب La Perle قرب Rockridge",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn20": [
+   "شقق V في Rockridge قرب Northbrook Drive",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn21": [
+   "Southside، عند محطة Xero قرب المستشفى",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn22": [
+   "شمال Southside، مقابل مستودع Bonus",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn23": [
+   "غرب Little Cuba، ساحة الشحن عند النهر",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn24": [
+   "شمال شرق Little Cuba على البحر قرب الطريق السريع",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn25": [
+   "Balsero، عبر النهر من ساحة Little Cuba",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn26": [
+   "خلف محل Three Sheets، Key Lento",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn27": [
+   "محطة الرادار على طريق Watson Bay الشمالي، شرق المدرج",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn28": [
+   "شمال غرب Breakwater Quarry عند نهر Nehrling",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn29": [
+   "ساحة السحب في Salton بين SW 7th و SW 8th",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn30": [
+   "مستودع Balsero عند تقاطع US-35 و I-404",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn31": [
+   "الغرفة الخلفية في Palmis Liquor، La Perle",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn32": [
+   "رصيف التخزين في Waxman Island",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn33": [
+   "مكتب خلف صالون عند Atlantic Avenue، Ocean Beach",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn34": [
+   "Neptune Circle، Vespucci Island",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn35": [
+   "محطة بنزين شمال شرق Emerald Springs",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn36": [
+   "مزرعة على النهر في Frogswater، شمال غرب Dino Golf",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn37": [
+   "خلف صالون Pearl House قرب Kingpin Bowling",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "gn38": [
+   "الساحل الشمالي لـ Bonanza",
+   [
+    "روح للمكان (يبان على خريطة اللعبة بعد ما تقرب منه)",
+    "نظّف المكان واجمع كل الغنائم",
+    "لما تطلع All key valuables found علّمها"
+   ]
+  ],
+  "su0": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su1": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su2": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su3": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su4": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su5": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su6": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su7": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su8": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su9": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su10": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su11": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su12": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su13": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su14": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su15": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su16": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su17": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su18": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su19": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su20": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su21": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su22": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su23": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su24": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su25": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su26": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su27": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su28": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su29": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su30": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su31": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su32": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su33": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su34": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su35": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su36": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su37": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su38": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su39": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su40": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su41": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su42": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su43": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su44": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su45": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su46": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su47": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su48": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su49": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su50": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su51": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su52": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su53": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su54": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su55": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su56": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su57": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su58": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su59": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su60": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su61": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su62": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su63": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su64": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su65": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su66": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su67": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su68": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su69": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su70": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su71": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su72": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su73": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su74": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su75": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su76": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su77": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su78": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su79": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su80": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su81": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su82": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su83": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su84": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su85": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ],
+  "su86": [
+   "خريطة اللعبة (الأسماء من دليل على النت)",
+   [
+    "ابحث عن المحل في خريطة اللعبة",
+    "ارفع السلاح على الكاشير وخذ الفلوس",
+    "علّمه لما يخلص"
+   ]
+  ]
+ },
+ "NL": {
+  "Big Bank Jobs": [
+   [
+    "bb0",
+    "Fleeca - Tequesta",
+    0,
+    ""
+   ],
+   [
+    "bb1",
+    "Lombank - Downtown",
+    0,
+    ""
+   ],
+   [
+    "bb2",
+    "Fleeca - Ocean Beach",
+    0,
+    "البطاقة: Cash Drawer ✓ وSafe ✓، الباقي Vault"
+   ],
+   [
+    "bb3",
+    "Fleeca - VCIA",
+    1,
+    ""
+   ],
+   [
+    "bb4",
+    "Fleeca - Downtown",
+    1,
+    ""
+   ],
+   [
+    "bb5",
+    "Lombank - Ocean Beach",
+    1,
+    ""
+   ],
+   [
+    "bb6",
+    "Lombank - Ocean Beach",
+    1,
+    ""
+   ],
+   [
+    "bb7",
+    "ShoreFront - Ocean Beach",
+    1,
+    ""
+   ]
+  ],
+  "Bank Jobs": [
+   [
+    "bk0",
+    "Fleeca - Key Lento",
+    0,
+    "البطاقة: Cash Drawer وSafe ما انأخذت"
+   ],
+   [
+    "bk1",
+    "Lombank - Ocean Beach",
+    0,
+    ""
+   ],
+   [
+    "bk2",
+    "Druthers State Bank",
+    0,
+    ""
+   ],
+   [
+    "bk3",
+    "Fleeca - Washington Beach",
+    0,
+    ""
+   ],
+   [
+    "bk4",
+    "Lombank - Peacock Bay",
+    1,
+    ""
+   ],
+   [
+    "bk5",
+    "Fleeca - Peacock Bay",
+    1,
+    ""
+   ],
+   [
+    "bk6",
+    "ShoreFront - Downtown",
+    1,
+    ""
+   ],
+   [
+    "bk7",
+    "ShoreFront - Rockridge",
+    1,
+    ""
+   ],
+   [
+    "bk8",
+    "ShoreFront - Watson Bay",
+    1,
+    ""
+   ],
+   [
+    "bk9",
+    "Lombank - Bayside",
+    1,
+    ""
+   ],
+   [
+    "bk10",
+    "ShoreFront - Ocean Beach",
+    1,
+    ""
+   ],
+   [
+    "bk11",
+    "Gibson Brothers Bank",
+    1,
+    "Previously Hit (استنتاج: قسم الباقي في لعبتك 4 فقط)"
+   ],
+   [
+    "bk12",
+    "Fleeca - Ocean Beach",
+    1,
+    "Previously Hit (استنتاج: قسم الباقي في لعبتك 4 فقط)"
+   ],
+   [
+    "bk13",
+    "ShoreFront - Ambrosia",
+    1,
+    "Previously Hit (استنتاج: قسم الباقي في لعبتك 4 فقط)"
+   ]
+  ],
+  "Payday Loans": [
+   [
+    "pd0",
+    "Payday Loans Store - Southside",
+    1,
+    ""
+   ],
+   [
+    "pd1",
+    "Payline Loans 247",
+    1,
+    ""
+   ],
+   [
+    "pd2",
+    "Quick Buck - Hamlet",
+    1,
+    ""
+   ],
+   [
+    "pd3",
+    "Payday Loans Store - Little Cuba",
+    1,
+    ""
+   ],
+   [
+    "pd4",
+    "Payday Loans Store - Rockridge",
+    1,
+    ""
+   ],
+   [
+    "pd5",
+    "Quick Buck - La Perle",
+    1,
+    ""
+   ],
+   [
+    "pd6",
+    "Cash Flow",
+    1,
+    ""
+   ]
+  ],
+  "Smash 'n' Grabs": [
+   [
+    "jp12",
+    "Timeless Peculiars",
+    0,
+    ""
+   ],
+   [
+    "jp15",
+    "Pawn City",
+    0,
+    ""
+   ],
+   [
+    "jp22",
+    "Down Town Pawn",
+    0,
+    ""
+   ],
+   [
+    "jp24",
+    "Pawn Stash",
+    0,
+    ""
+   ],
+   [
+    "jp2",
+    "Ayoka Jewelers",
+    0,
+    ""
+   ],
+   [
+    "jp25",
+    "Blanc & Giroux",
+    0,
+    ""
+   ],
+   [
+    "jp26",
+    "Roval Jewelry",
+    0,
+    ""
+   ],
+   [
+    "jp0",
+    "Covgari",
+    0,
+    ""
+   ],
+   [
+    "jp3",
+    "Marshal's",
+    0,
+    ""
+   ],
+   [
+    "jp4",
+    "Buck's Jewelry & Pawn",
+    0,
+    ""
+   ],
+   [
+    "jp1",
+    "The Siren's Chest",
+    1,
+    ""
+   ],
+   [
+    "jp5",
+    "Joyeria Empeños",
+    1,
+    ""
+   ],
+   [
+    "jp6",
+    "Donovan Banks & Co.",
+    1,
+    ""
+   ],
+   [
+    "jp7",
+    "Plush",
+    1,
+    ""
+   ],
+   [
+    "jp8",
+    "Hamlet Pawn",
+    1,
+    ""
+   ],
+   [
+    "jp9",
+    "ICEGEM Diamonds & Watches",
+    1,
+    ""
+   ],
+   [
+    "jp10",
+    "Richardson Jewelry & Diamonds",
+    1,
+    ""
+   ],
+   [
+    "jp11",
+    "Fast Cash",
+    1,
+    ""
+   ],
+   [
+    "jp13",
+    "Victoria Lee Jeweler",
+    1,
+    ""
+   ],
+   [
+    "jp14",
+    "Ernesto's Pawn",
+    1,
+    ""
+   ],
+   [
+    "jp16",
+    "All That Glitters",
+    1,
+    ""
+   ],
+   [
+    "jp17",
+    "Peacock",
+    1,
+    ""
+   ],
+   [
+    "jp18",
+    "The Jewelry Place",
+    1,
+    ""
+   ],
+   [
+    "jp19",
+    "Crown Jewels",
+    1,
+    ""
+   ],
+   [
+    "jp20",
+    "Dorado Pawn Shop",
+    1,
+    ""
+   ],
+   [
+    "jp21",
+    "White Sands Jewelry Pawn",
+    1,
+    ""
+   ],
+   [
+    "jp23",
+    "Vice City Pawn",
+    1,
+    ""
+   ],
+   [
+    "jp27",
+    "Casa de Empeno",
+    1,
+    ""
+   ],
+   [
+    "jp28",
+    "Rococo Rich",
+    1,
+    ""
+   ],
+   [
+    "jp29",
+    "Legendary Custom Jewelry",
+    1,
+    ""
+   ],
+   [
+    "jp30",
+    "Brilliant Cuts",
+    1,
+    ""
+   ],
+   [
+    "jp31",
+    "Skala",
+    1,
+    ""
+   ],
+   [
+    "jp32",
+    "Kowalski",
+    1,
+    ""
+   ],
+   [
+    "jp33",
+    "Avery Pawn",
+    1,
+    ""
+   ],
+   [
+    "jp34",
+    "Florence & Co.",
+    1,
+    ""
+   ]
+  ],
+  "Gang Operations": [
+   [
+    "gn0",
+    "Fishing Shacks",
+    2,
+    "Kingfishers"
+   ],
+   [
+    "gn1",
+    "Sunrise RV Park",
+    2,
+    "Kingfishers · الكود 6769"
+   ],
+   [
+    "gn2",
+    "Manatee Motel",
+    2,
+    "Kingfishers"
+   ],
+   [
+    "gn3",
+    "Kingpin Bowling",
+    2,
+    "Kolt & Associates · الكود 0300"
+   ],
+   [
+    "gn4",
+    "June Warehouse",
+    2,
+    "Kolt & Associates"
+   ],
+   [
+    "gn5",
+    "La Cascara Motel",
+    2,
+    "Kolt & Associates · الكود 6969"
+   ],
+   [
+    "gn6",
+    "Brooks Boatworks",
+    2,
+    "Kolt & Associates · الكود 6823"
+   ],
+   [
+    "gn7",
+    "Stash House",
+    2,
+    "Kolt & Associates"
+   ],
+   [
+    "gn8",
+    "M7 Compound",
+    2,
+    "M7 · الكود 7777"
+   ],
+   [
+    "gn9",
+    "Weed Grow",
+    2,
+    "M7"
+   ],
+   [
+    "gn10",
+    "Palmer Fishing Warehouse",
+    2,
+    "La Polilla Negra · الكود 1886"
+   ],
+   [
+    "gn11",
+    "Watson Bay Safehouse",
+    2,
+    "La Polilla Negra · الكود 1819"
+   ],
+   [
+    "gn12",
+    "Farm Fix Meth Lab",
+    2,
+    "Final Chapter · الكود 2121"
+   ],
+   [
+    "gn13",
+    "Biker Hideout",
+    2,
+    "Final Chapter · الكود 1982"
+   ],
+   [
+    "gn14",
+    "Hog Stars Garage",
+    2,
+    "Final Chapter"
+   ],
+   [
+    "gn15",
+    "Irons Building Supply",
+    1,
+    "Final Chapter · ✓ ظهرت بطاقتها في مقطعك"
+   ],
+   [
+    "gn16",
+    "Sound4Sound Studio",
+    2,
+    "San4San"
+   ],
+   [
+    "gn17",
+    "La Perle Trap House",
+    1,
+    "San4San · ✓ ظهرت بطاقتها في مقطعك"
+   ],
+   [
+    "gn18",
+    "Illegal Sneaker Trade",
+    2,
+    "San4San · الكود 4124"
+   ],
+   [
+    "gn19",
+    "JanJak's Garage",
+    2,
+    "San4San · الكود 4444"
+   ],
+   [
+    "gn20",
+    "Parlor Apartments",
+    2,
+    "San4San"
+   ],
+   [
+    "gn21",
+    "Southside Trap House",
+    2,
+    "PTT Youngin$"
+   ],
+   [
+    "gn22",
+    "Kamar Devon Community Center",
+    2,
+    "PTT Youngin$"
+   ],
+   [
+    "gn23",
+    "Saber Shipping Yard",
+    2,
+    "The Guardia Brothers · الكود 8046"
+   ],
+   [
+    "gn24",
+    "Casa Guardia",
+    2,
+    "The Guardia Brothers · الكود 1965"
+   ],
+   [
+    "gn25",
+    "Saber Shipping Facility",
+    2,
+    "The Guardia Brothers · الكود 1122"
+   ],
+   [
+    "gn26",
+    "Exotic Animals Front",
+    2,
+    "Other Criminals"
+   ],
+   [
+    "gn27",
+    "Mill Station Radar Base",
+    2,
+    "Other Criminals"
+   ],
+   [
+    "gn28",
+    "Industrial Weed Grow",
+    2,
+    "Other Criminals"
+   ],
+   [
+    "gn29",
+    "Slator Towing Inc",
+    2,
+    "Other Criminals"
+   ],
+   [
+    "gn30",
+    "Leonida Carrier Warehouse",
+    2,
+    "Other Criminals · الكود 9256"
+   ],
+   [
+    "gn31",
+    "Cigar Import Front",
+    2,
+    "Other Criminals · الكود 1426"
+   ],
+   [
+    "gn32",
+    "Chatfield Storage & Logistics",
+    2,
+    "Other Criminals · الكود 5800"
+   ],
+   [
+    "gn33",
+    "Ocean Beach Lab",
+    2,
+    "Other Criminals"
+   ],
+   [
+    "gn34",
+    "Vespucci Mansion",
+    2,
+    "Other Criminals"
+   ],
+   [
+    "gn35",
+    "Gas Station Meth Front",
+    2,
+    "Other Criminals"
+   ],
+   [
+    "gn36",
+    "Walker Farm",
+    2,
+    "Other Criminals"
+   ],
+   [
+    "gn37",
+    "Backroom Weed Front",
+    2,
+    "Other Criminals"
+   ],
+   [
+    "gn38",
+    "Carter Mining Boathouse",
+    2,
+    "Other Criminals"
+   ]
+  ],
+  "Stick Ups": [
+   [
+    "su0",
+    "Xero Food Mart - Southside",
+    2,
+    "Vice City"
+   ],
+   [
+    "su1",
+    "Vetiver Minimarket",
+    2,
+    "Vice City"
+   ],
+   [
+    "su2",
+    "RON Stop'N'Snack - Bayside",
+    2,
+    "Vice City"
+   ],
+   [
+    "su3",
+    "Discount Liquors",
+    2,
+    "Vice City"
+   ],
+   [
+    "su4",
+    "Uncle Jack's Liquor - Tequesta",
+    2,
+    "Vice City"
+   ],
+   [
+    "su5",
+    "Liquor Store",
+    2,
+    "Vice City"
+   ],
+   [
+    "su6",
+    "Palmis Liquor",
+    2,
+    "Vice City"
+   ],
+   [
+    "su7",
+    "Dutch Courage",
+    2,
+    "Vice City"
+   ],
+   [
+    "su8",
+    "Uncle Jack's Liquor - Bayside",
+    2,
+    "Vice City"
+   ],
+   [
+    "su9",
+    "Zak's Liquor",
+    2,
+    "Vice City"
+   ],
+   [
+    "su10",
+    "RON Stop'N'Snack - Southside",
+    2,
+    "Vice City"
+   ],
+   [
+    "su11",
+    "Wells Rosa",
+    2,
+    "Vice City"
+   ],
+   [
+    "su12",
+    "247 - Bayside",
+    2,
+    "Vice City"
+   ],
+   [
+    "su13",
+    "RON Stop'N'Snack - Balsero 1",
+    2,
+    "Vice City"
+   ],
+   [
+    "su14",
+    "RON Stop'N'Snack - Balsero 2",
+    2,
+    "Vice City"
+   ],
+   [
+    "su15",
+    "Xero Food Mart - Buckskin Swamp 1",
+    2,
+    "Vice City"
+   ],
+   [
+    "su16",
+    "Delgado & Sons",
+    2,
+    "Vice City"
+   ],
+   [
+    "su17",
+    "247 - Downtown",
+    2,
+    "Vice City"
+   ],
+   [
+    "su18",
+    "RON Stop'N'Snack - Little Cuba",
+    2,
+    "Vice City"
+   ],
+   [
+    "su19",
+    "RON Stop'N'Snack - Salton",
+    2,
+    "Vice City"
+   ],
+   [
+    "su20",
+    "Xero Food Mart - Salton",
+    2,
+    "Vice City"
+   ],
+   [
+    "su21",
+    "Quick Picks Mini Mart",
+    2,
+    "Vice City"
+   ],
+   [
+    "su22",
+    "Xero Food Mart - Tequesta",
+    2,
+    "Vice City"
+   ],
+   [
+    "su23",
+    "Xero Food Mart - La Perle",
+    2,
+    "Vice City"
+   ],
+   [
+    "su24",
+    "Hugo's Quick-Mart",
+    2,
+    "Vice City"
+   ],
+   [
+    "su25",
+    "XYZ Market",
+    2,
+    "Vice City"
+   ],
+   [
+    "su26",
+    "Xero Food Mart - Rockridge",
+    2,
+    "Vice City"
+   ],
+   [
+    "su27",
+    "Rico's Convenience Store",
+    2,
+    "Vice City"
+   ],
+   [
+    "su28",
+    "Emilio's Auto Center Food Store",
+    2,
+    "Vice City"
+   ],
+   [
+    "su29",
+    "Globe Oil Food Center - Crosstown",
+    2,
+    "Vice City"
+   ],
+   [
+    "su30",
+    "Blessed Food Market",
+    2,
+    "Vice City"
+   ],
+   [
+    "su31",
+    "Xero Food Mart - Crosstown",
+    2,
+    "Vice City"
+   ],
+   [
+    "su32",
+    "Xero Food Mart - Buckskin Swamp 2",
+    2,
+    "Vice City"
+   ],
+   [
+    "su33",
+    "Ambrosia Liquors",
+    2,
+    "Ambrosia"
+   ],
+   [
+    "su34",
+    "247 - Belville",
+    2,
+    "Ambrosia"
+   ],
+   [
+    "su35",
+    "Cane Grocery",
+    2,
+    "Ambrosia"
+   ],
+   [
+    "su36",
+    "Xero Food Mart - Ambrosia",
+    2,
+    "Ambrosia"
+   ],
+   [
+    "su37",
+    "247 - Emerald Springs",
+    2,
+    "Ambrosia"
+   ],
+   [
+    "su38",
+    "Bunch Farms Country Store",
+    2,
+    "Ambrosia"
+   ],
+   [
+    "su39",
+    "Tucker's Citrus Farms",
+    2,
+    "Ambrosia"
+   ],
+   [
+    "su40",
+    "Redshaw's General Store",
+    2,
+    "Ambrosia"
+   ],
+   [
+    "su41",
+    "247 - West Kalaga",
+    2,
+    "Ambrosia"
+   ],
+   [
+    "su42",
+    "Emerald Springs Country Store",
+    2,
+    "Ambrosia"
+   ],
+   [
+    "su43",
+    "One Stop Liquor - Ocean Beach",
+    2,
+    "Vice Beach"
+   ],
+   [
+    "su44",
+    "Corked Wine Bank",
+    2,
+    "Vice Beach"
+   ],
+   [
+    "su45",
+    "Ocean Beach Liquor",
+    2,
+    "Vice Beach"
+   ],
+   [
+    "su46",
+    "RON Stop'N'Snack - Washington Beach",
+    2,
+    "Vice Beach"
+   ],
+   [
+    "su47",
+    "A&L Surf Mart",
+    2,
+    "Vice Beach"
+   ],
+   [
+    "su48",
+    "247 - Ocean Beach",
+    2,
+    "Vice Beach"
+   ],
+   [
+    "su49",
+    "LTD Food Mart - Ocean Beach",
+    2,
+    "Vice Beach"
+   ],
+   [
+    "su50",
+    "¡Superprecios! Market",
+    2,
+    "Vice Beach"
+   ],
+   [
+    "su51",
+    "247 - Washington Beach",
+    2,
+    "Vice Beach"
+   ],
+   [
+    "su52",
+    "Uncle Jack's Liquor - Port Gellhorn",
+    2,
+    "Port Gellhorn"
+   ],
+   [
+    "su53",
+    "Alpha Convenience Store - Gellhorn",
+    2,
+    "Port Gellhorn"
+   ],
+   [
+    "su54",
+    "Sarena's Bargain Store",
+    2,
+    "Port Gellhorn"
+   ],
+   [
+    "su55",
+    "247 - Port Gellhorn",
+    2,
+    "Port Gellhorn"
+   ],
+   [
+    "su56",
+    "Dale's Shopwell",
+    2,
+    "Port Gellhorn"
+   ],
+   [
+    "su57",
+    "Eager Beaver Express",
+    2,
+    "Port Gellhorn"
+   ],
+   [
+    "su58",
+    "Huck's Pump N Go",
+    2,
+    "Port Gellhorn"
+   ],
+   [
+    "su59",
+    "Trotman's Super Market",
+    2,
+    "Waning Sands"
+   ],
+   [
+    "su60",
+    "247 - Waning Sands",
+    2,
+    "Waning Sands"
+   ],
+   [
+    "su61",
+    "Xero Food Mart - Waning Sands",
+    2,
+    "Waning Sands"
+   ],
+   [
+    "su62",
+    "Alpha Convenience Store - Belville",
+    2,
+    "Waning Sands"
+   ],
+   [
+    "su63",
+    "Xero Food Mart - Belville",
+    2,
+    "Waning Sands"
+   ],
+   [
+    "su64",
+    "247 - Millport",
+    2,
+    "Waning Sands"
+   ],
+   [
+    "su65",
+    "Xero Food Mart - Millport",
+    2,
+    "Waning Sands"
+   ],
+   [
+    "su66",
+    "Hamlet Convenience Store",
+    2,
+    "Hamlet"
+   ],
+   [
+    "su67",
+    "Leonida Truck Stop",
+    2,
+    "Hamlet"
+   ],
+   [
+    "su68",
+    "LTD Food Mart - Hamlet",
+    2,
+    "Hamlet"
+   ],
+   [
+    "su69",
+    "247 - Hamlet",
+    2,
+    "Hamlet"
+   ],
+   [
+    "su70",
+    "Ramon's Groceries",
+    2,
+    "Hamlet"
+   ],
+   [
+    "su71",
+    "Globe Oil Food Center - Hamlet",
+    2,
+    "Hamlet"
+   ],
+   [
+    "su72",
+    "Xero Food Mart - South Kelly County",
+    2,
+    "Capri"
+   ],
+   [
+    "su73",
+    "LTD Food Mart - Capri",
+    2,
+    "Capri"
+   ],
+   [
+    "su74",
+    "247 - West Vice-Dale County",
+    2,
+    "Capri"
+   ],
+   [
+    "su75",
+    "Xero Food Mart - Capri",
+    2,
+    "Capri"
+   ],
+   [
+    "su76",
+    "Xero Food Mart - Grassrivers 1",
+    2,
+    "Capri"
+   ],
+   [
+    "su77",
+    "The Lock Box Gift Shoppe",
+    2,
+    "Capri"
+   ],
+   [
+    "su78",
+    "Xero Food Mart - Grassrivers 2",
+    2,
+    "Watson Bay"
+   ],
+   [
+    "su79",
+    "Jim's Mini Mart",
+    2,
+    "Watson Bay"
+   ],
+   [
+    "su80",
+    "Poppers Convenience Store",
+    2,
+    "Watson Bay"
+   ],
+   [
+    "su81",
+    "Randy's Big Gas Mart",
+    2,
+    "Watson Bay"
+   ],
+   [
+    "su82",
+    "Xero Food Mart - Southwind",
+    2,
+    "Watson Bay"
+   ],
+   [
+    "su83",
+    "247 - Key Lento",
+    2,
+    "Key Lento"
+   ],
+   [
+    "su84",
+    "Leonida Key Lento Mini Mart",
+    2,
+    "Key Lento"
+   ],
+   [
+    "su85",
+    "One Stop Liquor - Key Lento",
+    2,
+    "Key Lento"
+   ],
+   [
+    "su86",
+    "Three Sheets Liquor",
+    2,
+    "Key Lento"
+   ]
+  ]
+ },
+ "GD": {
+  "gn0": "جزيرة وسط Wetman Bay، الرصيف الغربي",
+  "gn1": "شمال Cottonmouth Lake، جنوب غرب Hamlet",
+  "gn2": "شمال شرق Cottonmouth Lake، جنوب Hamlet",
+  "gn3": "صالة البولنج جنوب Port Gellhorn",
+  "gn4": "Port Gellhorn، غرب Delights",
+  "gn5": "غرب Port Gellhorn قرب سكة Draper Island",
+  "gn6": "ورشة القوارب شمال Port Gellhorn بعد جسر Draper",
+  "gn7": "بيوت شمال Port Gellhorn، شرق Brooks",
+  "gn8": "تشليح Nova Auto Junkyard في Hamlet",
+  "gn9": "مجمع قرب Tallaloko، East Lummox County",
+  "gn10": "جنوب Bobcat Key، غرب Watson Bay",
+  "gn11": "بيت كبير على البحر شرق Watson Bay",
+  "gn12": "مزرعة شمال الشارع الرئيسي في Belville",
+  "gn13": "بار جنوب Lake Leonida، شرق Ambrosia",
+  "gn14": "كراج في Ambrosia شرق Irons Building Supply",
+  "gn15": "Ambrosia، جنوب غرب Lake Leonida",
+  "gn16": "تحت تقاطع الطريق السريع في La Perle",
+  "gn17": "شمال غرب La Perle، جنوب Zak's Liquor",
+  "gn18": "خلف Drip Drops وسط La Perle",
+  "gn19": "جنوب La Perle قرب Rockridge",
+  "gn20": "شقق V في Rockridge قرب Northbrook Drive",
+  "gn21": "Southside، عند محطة Xero قرب المستشفى",
+  "gn22": "شمال Southside، مقابل مستودع Bonus",
+  "gn23": "غرب Little Cuba، ساحة الشحن عند النهر",
+  "gn24": "شمال شرق Little Cuba على البحر قرب الطريق السريع",
+  "gn25": "Balsero، عبر النهر من ساحة Little Cuba",
+  "gn26": "خلف محل Three Sheets، Key Lento",
+  "gn27": "محطة الرادار على طريق Watson Bay الشمالي، شرق المدرج",
+  "gn28": "شمال غرب Breakwater Quarry عند نهر Nehrling",
+  "gn29": "ساحة السحب في Salton بين SW 7th و SW 8th",
+  "gn30": "مستودع Balsero عند تقاطع US-35 و I-404",
+  "gn31": "الغرفة الخلفية في Palmis Liquor، La Perle",
+  "gn32": "رصيف التخزين في Waxman Island",
+  "gn33": "مكتب خلف صالون عند Atlantic Avenue، Ocean Beach",
+  "gn34": "Neptune Circle، Vespucci Island",
+  "gn35": "محطة بنزين شمال شرق Emerald Springs",
+  "gn36": "مزرعة على النهر في Frogswater، شمال غرب Dino Golf",
+  "gn37": "خلف صالون Pearl House قرب Kingpin Bowling",
+  "gn38": "الساحل الشمالي لـ Bonanza"
+ },
+ "NOTE": {
+  "Bank Jobs": "كل الأسماء الـ14 موجودة. 3 منها من دليل على النت (ما ظهرت في صورتك).",
+  "Smash 'n' Grabs": "حسب صورتك (14 ديسمبر 3:45): باقي 10، وPreviously Hit ‏25. ترتيب الباقي مثل اللعبة.",
+  "Gang Operations": "الأسماء الـ39 من النت. 2 بس ظهرت بطاقتهم ✓ في مقطعك، والباقي ما أعرف حالته. أماكن الباقي عليك في تبويب عصابات.",
+  "Stick Ups": "87 محل من دليل على النت، واللعبة تعد 91. ما أعرف أي 11 خلصت. المطلوب 50."
+ },
+ "OPS": [
+  [
+   "op0",
+   "KX Gang · Port Gellhorn 1",
+   0,
+   "Port Gellhorn",
+   26.2,
+   28.7,
+   0
+  ],
+  [
+   "op1",
+   "KX Gang · Port Gellhorn 2",
+   1,
+   "Port Gellhorn",
+   27.7,
+   28.8,
+   1
+  ],
+  [
+   "op2",
+   "KX Gang · Port Gellhorn 3",
+   0,
+   "Port Gellhorn",
+   23.9,
+   30.7,
+   0
+  ],
+  [
+   "op3",
+   "KX Gang · Port Gellhorn 4",
+   0,
+   "Port Gellhorn",
+   26.7,
+   32.8,
+   0
+  ],
+  [
+   "op4",
+   "Mask Gang · Port Gellhorn 1",
+   1,
+   "Port Gellhorn",
+   28,
+   34.3,
+   1
+  ],
+  [
+   "op5",
+   "KX Gang · Port Gellhorn 5",
+   0,
+   "Port Gellhorn",
+   27.5,
+   34.6,
+   0
+  ],
+  [
+   "op6",
+   "Hood Gang · Ambrosia 1",
+   1,
+   "Ambrosia",
+   53.5,
+   30.6,
+   1
+  ],
+  [
+   "op7",
+   "Hood Gang · Lake Leonida 1",
+   1,
+   "Lake Leonida",
+   61.2,
+   30.8,
+   1
+  ],
+  [
+   "op8",
+   "Hood Gang · Leonard County 1",
+   0,
+   "Leonard County",
+   67.6,
+   31.8,
+   0
+  ],
+  [
+   "op9",
+   "Mask Gang · West Belville 1",
+   1,
+   "غرب Belville",
+   50.7,
+   36.7,
+   1
+  ],
+  [
+   "op10",
+   "S Gang · North Vice City 1",
+   1,
+   "شمال Vice City",
+   70.7,
+   42.2,
+   1
+  ],
+  [
+   "op11",
+   "Mask Gang · North Vice City 1",
+   1,
+   "شمال Vice City",
+   68.5,
+   44.6,
+   1
+  ],
+  [
+   "op12",
+   "Mask Gang · Vice Beach 1",
+   1,
+   "Vice Beach",
+   80.5,
+   45,
+   1
+  ],
+  [
+   "op13",
+   "Mask Gang · West Vice City 1",
+   1,
+   "غرب Vice City",
+   58.4,
+   47.4,
+   1
+  ],
+  [
+   "op14",
+   "Rooster Gang · Vice City 1",
+   1,
+   "Vice City",
+   64.8,
+   48.1,
+   1
+  ],
+  [
+   "op15",
+   "Rooster Gang · Vice City 2",
+   1,
+   "Vice City",
+   65.8,
+   50.5,
+   1
+  ],
+  [
+   "op16",
+   "Rooster Gang · Vice City 3",
+   1,
+   "Vice City",
+   68,
+   49.1,
+   1
+  ],
+  [
+   "op17",
+   "Mask Gang · East Vice City 1",
+   1,
+   "شرق Vice City",
+   77.7,
+   49.4,
+   1
+  ],
+  [
+   "op18",
+   "S Gang · South Vice City 1",
+   1,
+   "جنوب Vice City",
+   57.3,
+   55.4,
+   1
+  ],
+  [
+   "op19",
+   "Mask Gang · South Vice City 1",
+   1,
+   "جنوب Vice City",
+   65.5,
+   58.3,
+   1
+  ],
+  [
+   "op20",
+   "M7 Gang · Hamlet 1",
+   0,
+   "Hamlet",
+   57,
+   69.4,
+   0
+  ],
+  [
+   "op21",
+   "Butterfly Gang · Watson Bay 1",
+   0,
+   "Watson Bay",
+   34.4,
+   69.4,
+   2
+  ],
+  [
+   "op22",
+   "Butterfly Gang · East Watson Bay 1",
+   1,
+   "شرق Watson Bay",
+   40.8,
+   68.2,
+   1
+  ],
+  [
+   "op23",
+   "Gator Gang · Wetman Bay 1",
+   0,
+   "Wetman Bay",
+   40,
+   75.3,
+   0
+  ],
+  [
+   "op24",
+   "Gator Gang · Cottonmouth Lake 1",
+   1,
+   "Cottonmouth Lake",
+   48.6,
+   75.7,
+   1
+  ]
+ ],
+ "JR": [
+  [
+   "jb_bank_0",
+   "Bank Job · Belville 1",
+   0,
+   "Belville",
+   66,
+   36.7,
+   "bank"
+  ],
+  [
+   "jb_bank_1",
+   "Bank Job · Capri 1",
+   0,
+   "Capri",
+   22.6,
+   50.3,
+   "bank"
+  ],
+  [
+   "jb_bank_2",
+   "Bank Job · Key Lento 1",
+   0,
+   "Key Lento",
+   54.9,
+   85.3,
+   "bank"
+  ],
+  [
+   "jb_bank_3",
+   "Bank Job · VCIA 1",
+   1,
+   "VCIA",
+   65.9,
+   56.4,
+   "bank"
+  ],
+  [
+   "jb_bank_4",
+   "Bank Job · VCIA 2",
+   1,
+   "VCIA",
+   66.4,
+   61,
+   "bank"
+  ],
+  [
+   "jb_bank_5",
+   "Bank Job · VCIA 3",
+   1,
+   "VCIA",
+   67,
+   61.8,
+   "bank"
+  ],
+  [
+   "jb_bank_6",
+   "Bank Job · Vice Beach 1",
+   0,
+   "Vice Beach",
+   90.2,
+   44.9,
+   "bank"
+  ],
+  [
+   "jb_bank_7",
+   "Bank Job · Vice Beach 2",
+   1,
+   "Vice Beach",
+   90.5,
+   49.1,
+   "bank"
+  ],
+  [
+   "jb_bank_8",
+   "Bank Job · Vice City 1",
+   0,
+   "Vice City",
+   66.4,
+   47.4,
+   "bank"
+  ],
+  [
+   "jb_bank_9",
+   "Bank Job · Vice City 2",
+   1,
+   "Vice City",
+   70.8,
+   52.8,
+   "bank"
+  ],
+  [
+   "jb_bank_10",
+   "Bank Job · Watson Bay 1",
+   0,
+   "Watson Bay",
+   36.7,
+   70.5,
+   "bank"
+  ],
+  [
+   "jb_bigbank_0",
+   "Big Bank · VCIA 1",
+   1,
+   "VCIA",
+   63.3,
+   54,
+   "bigbank"
+  ],
+  [
+   "jb_bigbank_1",
+   "Big Bank · VCIA 2",
+   1,
+   "VCIA",
+   63.7,
+   54.3,
+   "bigbank"
+  ],
+  [
+   "jb_bigbank_2",
+   "Big Bank · VCIA 3",
+   0,
+   "VCIA",
+   69.5,
+   57.2,
+   "bigbank"
+  ],
+  [
+   "jb_bigbank_3",
+   "Big Bank · Vice Beach 1",
+   1,
+   "Vice Beach",
+   90.8,
+   45.6,
+   "bigbank"
+  ],
+  [
+   "jb_bigbank_4",
+   "Big Bank · Vice Beach 2",
+   1,
+   "Vice Beach",
+   87.6,
+   49.8,
+   "bigbank"
+  ],
+  [
+   "jb_bigbank_5",
+   "Big Bank · Vice Beach 3",
+   0,
+   "Vice Beach",
+   89.7,
+   51.4,
+   "bigbank"
+  ],
+  [
+   "jb_bigbank_6",
+   "Big Bank · Vice City 1",
+   1,
+   "Vice City",
+   71.2,
+   52.4,
+   "bigbank"
+  ],
+  [
+   "jb_bigbank_7",
+   "Big Bank · Vice City 2",
+   0,
+   "Vice City",
+   72.2,
+   53.1,
+   "bigbank"
+  ],
+  [
+   "jb_hand_0",
+   "Payday Loan · Hamlet 1",
+   1,
+   "Hamlet",
+   59,
+   69,
+   "hand"
+  ],
+  [
+   "jb_hand_1",
+   "Payday Loan · Hamlet 2",
+   1,
+   "Hamlet",
+   56.4,
+   71.1,
+   "hand"
+  ],
+  [
+   "jb_hand_2",
+   "Payday Loan · VCIA 1",
+   1,
+   "VCIA",
+   60.5,
+   56.4,
+   "hand"
+  ],
+  [
+   "jb_hand_3",
+   "Payday Loan · VCIA 2",
+   1,
+   "VCIA",
+   63.8,
+   62.4,
+   "hand"
+  ],
+  [
+   "jb_hand_4",
+   "Payday Loan · Vice City 1",
+   1,
+   "Vice City",
+   72,
+   43,
+   "hand"
+  ],
+  [
+   "jb_hand_5",
+   "Payday Loan · Vice City 2",
+   1,
+   "Vice City",
+   68,
+   46.3,
+   "hand"
+  ],
+  [
+   "jb_hand_6",
+   "Payday Loan · Vice City 3",
+   1,
+   "Vice City",
+   66.9,
+   49.4,
+   "hand"
+  ],
+  [
+   "jb_jewel_0",
+   "Jewelry Store · Belville 1",
+   1,
+   "Belville",
+   75.8,
+   30.6,
+   "jewel"
+  ],
+  [
+   "jb_jewel_1",
+   "Jewelry Store · Key Lento 1",
+   0,
+   "Key Lento",
+   50.7,
+   88.5,
+   "jewel"
+  ],
+  [
+   "jb_jewel_2",
+   "Jewelry Store · Vice Beach 1",
+   0,
+   "Vice Beach",
+   89.6,
+   44.8,
+   "jewel"
+  ],
+  [
+   "jb_jewel_3",
+   "Jewelry Store · Vice Beach 2",
+   0,
+   "Vice Beach",
+   91.9,
+   44.9,
+   "jewel"
+  ],
+  [
+   "jb_jewel_4",
+   "Jewelry Store · Vice Beach 3",
+   1,
+   "Vice Beach",
+   90.3,
+   48.4,
+   "jewel"
+  ],
+  [
+   "jb_jewel_5",
+   "Jewelry Store · Vice City 1",
+   1,
+   "Vice City",
+   55.3,
+   47.7,
+   "jewel"
+  ],
+  [
+   "jb_jewel_6",
+   "Jewelry Store · Vice City 2",
+   0,
+   "Vice City",
+   65.3,
+   48.7,
+   "jewel"
+  ],
+  [
+   "jb_jewel_7",
+   "Jewelry Store · Vice City 3",
+   0,
+   "Vice City",
+   66.2,
+   48.9,
+   "jewel"
+  ],
+  [
+   "jb_jewel_8",
+   "Jewelry Store · Vice City 4",
+   1,
+   "Vice City",
+   74.4,
+   51.1,
+   "jewel"
+  ],
+  [
+   "jb_scales_0",
+   "Pawn Shop · Ambrosia 1",
+   1,
+   "Ambrosia",
+   55.3,
+   27.4,
+   "scales"
+  ],
+  [
+   "jb_scales_1",
+   "Pawn Shop · Port Gellhorn 1",
+   1,
+   "Port Gellhorn",
+   27.7,
+   31.3,
+   "scales"
+  ],
+  [
+   "jb_scales_2",
+   "Pawn Shop · Port Gellhorn 2",
+   0,
+   "Port Gellhorn",
+   27.3,
+   35.5,
+   "scales"
+  ],
+  [
+   "jb_scales_3",
+   "Pawn Shop · VCIA 1",
+   0,
+   "VCIA",
+   65.5,
+   54.7,
+   "scales"
+  ],
+  [
+   "jb_scales_4",
+   "Pawn Shop · VCIA 2",
+   1,
+   "VCIA",
+   62.9,
+   63.3,
+   "scales"
+  ],
+  [
+   "jb_scales_5",
+   "Pawn Shop · Vice City 1",
+   1,
+   "Vice City",
+   71.7,
+   45.5,
+   "scales"
+  ],
+  [
+   "jb_scales_6",
+   "Pawn Shop · Vice City 2",
+   1,
+   "Vice City",
+   67.8,
+   45.7,
+   "scales"
+  ],
+  [
+   "jb_scales_7",
+   "Pawn Shop · Vice City 3",
+   0,
+   "Vice City",
+   70.9,
+   46.9,
+   "scales"
+  ],
+  [
+   "jb_scales_8",
+   "Pawn Shop · Vice City 4",
+   1,
+   "Vice City",
+   67.7,
+   47.9,
+   "scales"
+  ],
+  [
+   "jb_scales_9",
+   "Pawn Shop · Vice City 5",
+   1,
+   "Vice City",
+   67.5,
+   50.3,
+   "scales"
+  ],
+  [
+   "jb_scales_10",
+   "Pawn Shop · Watson Bay 1",
+   0,
+   "Watson Bay",
+   38.2,
+   71.5,
+   "scales"
+  ]
+ ],
+ "JOBS": [
+  [
+   "Randy's Cars",
+   null,
+   null,
+   "سيارات قائمة Randy"
+  ],
+  [
+   "Big Bank Jobs",
+   "bigbank",
+   "vault",
+   "البنك الكبير (أعمدة و$): ادخل بقناع وسلاح، افتح الخزنة، واهرب من الشرطة"
+  ],
+  [
+   "Bank Jobs",
+   "bank",
+   "bank",
+   "البنك الصغير: ادخل بقناع وسلاح، خذ الفلوس واهرب"
+  ],
+  [
+   "Gang Operations",
+   null,
+   "gang",
+   "نظّف المكان واجمع كل الغنائم"
+  ],
+  [
+   "Payday Loans",
+   "hand",
+   "payday",
+   "محل القروض: اسرق الخزنة واهرب"
+  ],
+  [
+   "Smash 'n' Grabs",
+   null,
+   "smash",
+   "انهب خزنة الخلف في المحل واهرب"
+  ],
+  [
+   "Stick Ups",
+   null,
+   "stick",
+   "ارفع السلاح على الكاشير وخذ الفلوس"
+  ]
+ ],
+ "RC": [
+  [
+   "rc0",
+   "Granforma Zorrusso",
+   "مواقف Hathaway Apartments، Ocean Beach",
+   "عليها علامة في خريطة Randy",
+   "سيارة قصة: اقفز من البوابة الحمراء"
+  ],
+  [
+   "rc1",
+   "Invetero Coquette D10",
+   "الأرصفة المحمية، Waxman Island",
+   "عليها علامة في خريطة Randy",
+   "صفراء جنب حاوية حمراء. فيه مسلحين"
+  ],
+  [
+   "rc2",
+   "Pegassi Vitello",
+   "كراج قصر في Flamingo Pkwy، Waning Sands شرق Belville",
+   "عليها علامة في خريطة Randy",
+   "الكراج الأقرب للبيت، على اليمين"
+  ],
+  [
+   "rc3",
+   "Bravado Banshee",
+   "داخل Sunrise Premium Autos، Southside",
+   "عليها علامة في خريطة Randy",
+   "اطلع بها من الزجاج"
+  ],
+  [
+   "rc4",
+   "Ascot Paragon",
+   "كراج Chateau Cellerica، شمال Belville، جنب طيارة",
+   "عليها علامة في خريطة Randy",
+   "طيّح البستاني. الكسر يشغل الإنذار"
+  ],
+  [
+   "rc5",
+   "Piccia Furia",
+   "كراج قصر في Palladia Ln، Peacock Estates",
+   "عليها علامة في خريطة Randy",
+   "حراس مسلحين. ادخل من فوق السياج يسار"
+  ],
+  [
+   "rc6",
+   "Bravado Gauntlet Hellfire",
+   "خلف M7 Nova Auto Junkyard، Hamlet",
+   "عليها علامة في خريطة Randy",
+   "ادخل من الشمال"
+  ],
+  [
+   "rc7",
+   "Pegassi Infernus",
+   "الدور 7 بمواقف Crosstown Police Station، NW 9th St",
+   "عليها علامة في خريطة Randy",
+   "المصعد الأصفر في الزاوية الجنوبية الغربية"
+  ],
+  [
+   "rc8",
+   "Pegassi Tempesta",
+   "ثاني شاليه بعد ملاعب التنس، Tallaloko، East Lummox County",
+   "عليها علامة في خريطة Randy",
+   "ادخل من فتحة المجرى في السور"
+  ],
+  [
+   "rc9",
+   "Pegassi Toros",
+   "Pegassi Residences (مساءً)، Starfish Island، Ocean Beach",
+   "بدون علامة: ممكن ما تلقاها من أول مرة",
+   ""
+  ],
+  [
+   "rc10",
+   "Buckingham Windsor Drop",
+   "خلف معرض Status Auto Imports، أو شمال Capri",
+   "بدون علامة: ممكن ما تلقاها من أول مرة",
+   ""
+  ],
+  [
+   "rc11",
+   "Grotti Itali RSX",
+   "بيوت Rialto Islands، أو Status Auto Imports",
+   "بدون علامة: ممكن ما تلقاها من أول مرة",
+   ""
+  ],
+  [
+   "rc12",
+   "Ubermacht Cypher",
+   "برا وكالة Ubermacht في Southside، أو Leaf Links",
+   "بدون علامة: ممكن ما تلقاها من أول مرة",
+   ""
+  ],
+  [
+   "rc13",
+   "Pfister Growler",
+   "Marlin Motors شمال Southside، أو شمال Capri",
+   "بدون علامة: ممكن ما تلقاها من أول مرة",
+   ""
+  ],
+  [
+   "rc14",
+   "Grotti Carbonizzare",
+   "زقاق تحت Aurum Condominiums، Tequesta",
+   "بدون علامة: ممكن ما تلقاها من أول مرة",
+   ""
+  ],
+  [
+   "rc15",
+   "Gallivanter Baller ST-D",
+   "وكالة Gallivanter في Southside، أو Capri Country Club",
+   "بدون علامة: ممكن ما تلقاها من أول مرة",
+   ""
+  ],
+  [
+   "rc16",
+   "Ocelot Jugular",
+   "مواقف المدرج جنوب Gloriana Key، أو Forbes Marine",
+   "بدون علامة: ممكن ما تلقاها من أول مرة",
+   ""
+  ],
+  [
+   "rc17",
+   "Benefactor Dubsta",
+   "برا N1N Club في Downtown، أو قرب VCIA",
+   "بدون علامة: ممكن ما تلقاها من أول مرة",
+   ""
+  ],
+  [
+   "rc18",
+   "Pfister Neon",
+   "قصر على البحيرة شمال Belville، أو Peacock Estates",
+   "بدون علامة: ممكن ما تلقاها من أول مرة",
+   ""
+  ],
+  [
+   "rc19",
+   "Buckingham Jubilee",
+   "بيوت Belville الفخمة، أو Rialto Islands",
+   "بدون علامة: ممكن ما تلقاها من أول مرة",
+   ""
+  ],
+  [
+   "rc20",
+   "Declasse '64 Mamba GT",
+   "قصر محروس في Leaf Links",
+   "متأخرة: ينتظر اتصال Randy",
+   "Key Cloner ما يشتغل. Snap Gun على الباب، والمفتاح في صحن خلف الكنبة"
+  ],
+  [
+   "rc21",
+   "Truffade Thrax",
+   "عبّارة من Waxman Island إلى Dalton Island Club",
+   "متأخرة: ينتظر اتصال Randy",
+   "فيه حراس. ما تقعد عندك"
+  ]
+ ],
+ "EN": {
+  "fenced": "Fencing: Drugs, Jewelry, Cash, Vehicles",
+  "ufo1": "UFO 1: Abduction",
+  "ufo2": "UFO 2: The Dream",
+  "ufo3": "UFO 3: The Facility",
+  "torn": "Tornado Mission (Freddie)",
+  "hell": "Satan Fight",
+  "bni": "By Invitation Only (Capri Police)",
+  "burg": "Burg Underwater Labs",
+  "mario": "Mario & Luigi Caps",
+  "hat": "Arthur Morgan's Hat",
+  "yacht": "Capsized Yacht",
+  "clown": "Killer Clown",
+  "nancy": "Nancy's Crawler",
+  "undaunted": "The Undaunted",
+  "rifles": "3 Washington Beach Sniper Rifles",
+  "tootsie": "Tootsie the Cow",
+  "sahara": "Sahara Crash",
+  "wrestler": "Park Wrestler",
+  "monsters": "Sea Monsters (Leviathan / SOS)",
+  "whale": "Exploding Whale",
+  "floor": "Jason's Floor Stash",
+  "dam": "Kalaga Reservoir",
+  "jet": "Free Private Jet",
+  "thrax": "Thrax (Andrew Node)",
+  "r_dex": "Dexter's Apartment",
+  "r_bel": "Belville House",
+  "r_lou": "The Last of Us Joke (Game Horde)",
+  "r_bb": "Breaking Bad References",
+  "r_chi": "Mount Chiliad Bar Talk",
+  "r_myacht": "Michael's Yacht",
+  "r_ring": "Michael's Ringtone",
+  "r_fab": "Fabien LaRouche Magazine",
+  "r_book": "Lethal by Design Book",
+  "r_love": "Love Fist Poster",
+  "r_carcer": "Carcer City Sign",
+  "r_undead": "Undead Nightmare Sign",
+  "r_edge": "Edge of the Map",
+  "b2": "Police-Surrounded House",
+  "b3": "Mandy's Clues",
+  "b4": "Secret Radio Stations",
+  "b5": "Secret RV Stash",
+  "b6": "Freddie Gibbs Compound",
+  "b8": "Mount Kalaga Meteor",
+  "b9": "Fire Tower Cabin",
+  "b11": "Decor District Warehouse",
+  "b13": "Teddy Bear Factory",
+  "b14": "Experimental Drug (Permanent Health)",
+  "b17": "J+L Carving on Old Goliath",
+  "b18": "MacAlister Mine",
+  "b19": "Messages in Bottles",
+  "b20": "Prison Escape Tunnel",
+  "b21": "Party House Garage",
+  "b22": "Deserted Home Safe",
+  "b23": "C0-B8 Rocket Wreck",
+  "b24": "Abandoned Submarine",
+  "b25": "Driscoll Tower Rooftop",
+  "b26": "Lick Toad",
+  "b27": "Black Eagle Warehouse",
+  "b28": "1010 Murals",
+  "b29": "Mermaid / Humanatee",
+  "b30": "Birds Aren't Real Cabin",
+  "b31": "Dwarf Village",
+  "b32": "UFO Watcher's House",
+  "b33": "Abducted Youga",
+  "b34": "Bonnie and Clyde Pistol Case",
+  "b37": "John Wick Car",
+  "b40": "Red Apple Orchard Garage",
+  "b41": "Lucia's Pistol from the Intro",
+  "b42": "T2 Pistol",
+  "b43": "Christmas House",
+  "b44": "Wilson Cemetery",
+  "b45": "Max Payne Grave (Unconfirmed)",
+  "b46": "Developer Memorial",
+  "b47": "Looney Tunes Tunnel",
+  "b48": "Cup Prank",
+  "b50": "Lollipop Girl",
+  "b52": "Rick Ross's Mansion",
+  "b53": "GTA Songs Piano",
+  "s1": "Strangers & Freaks",
+  "tyr": "Tyrone's Gift (Jason Only)",
+  "stash": "Impounded Loot Bag",
+  "cr1": "Green Penumbra (Paul Walker)",
+  "dom": "Dom's Charger",
+  "b36": "Skyline",
+  "cr3": "Firebug Dominator (Unconfirmed)",
+  "cr4": "Thrax, Andrew Node (Unconfirmed)",
+  "cr5": "Vanessa's Pink Growler (Unconfirmed)",
+  "cr6": "Golden Lustrous Toros (Unconfirmed)",
+  "cr7": "Golden Tempesta (Unconfirmed)",
+  "cr8": "Gilded Dubsta (Gold)",
+  "cr10": "Police Garage Infernus (Unconfirmed)",
+  "cr15": "Black Widow Emerus (Unconfirmed)",
+  "cr19": "1010 Cheetah (Missable)",
+  "hermes": "Albany Hermes",
+  "pixel": "Pixel Elegy",
+  "christine": "Christine",
+  "jp": "Jurassic Park Car",
+  "cr22": "Flying Youga",
+  "ghostcar": "Ghostbusters Car",
+  "cr24": "Anime Akane (Unconfirmed)",
+  "b38": "Tony Montana's Car",
+  "cr25": "Golden Bourbon Windsor (Unconfirmed)",
+  "cr26": "Charred Toros (Unconfirmed)",
+  "cr27": "Blue Drake Penumbra (Unconfirmed)",
+  "cr28": "Sal's Chino (Unconfirmed)",
+  "cr29": "Bonnie & Clyde Car and Gun (Missable)",
+  "cr30": "Banshee (Showroom Smash)"
+ },
+ "CW": [
+  [
+   "تيتانيوم أزرق",
+   "Blue Titanium"
+  ],
+  [
+   "بلاتين ألماس",
+   "Platinum Diamond"
+  ],
+  [
+   "وردي وفيروزي",
+   "Pink & Turquoise"
+  ],
+  [
+   "سيراميك أسود",
+   "Black Ceramic"
+  ],
+  [
+   "أزرق بلاتين",
+   "Blue Platinum"
+  ],
+  [
+   "أزرق فولاذي",
+   "Steel Blue"
+  ],
+  [
+   "وردي وأسود",
+   "Pink & Black"
+  ],
+  [
+   "وردي وأزرق",
+   "Pink & Blue"
+  ],
+  [
+   "ياقوت أزرق",
+   "Sapphire"
+  ],
+  [
+   "أصفر وأخضر",
+   "Yellow & Green"
+  ],
+  [
+   "ذهب ألماس",
+   "Gold Diamond"
+  ],
+  [
+   "ذهب وأبيض",
+   "Gold & White"
+  ],
+  [
+   "أبيض ذهب",
+   "White Gold"
+  ],
+  [
+   "برتقالي",
+   "Orange"
+  ],
+  [
+   "تركوازي",
+   "Turquoise"
+  ],
+  [
+   "برونزي",
+   "Bronze"
+  ],
+  [
+   "بنفسجي",
+   "Purple"
+  ],
+  [
+   "سلمون",
+   "Salmon"
+  ],
+  [
+   "رمادي",
+   "Gray"
+  ],
+  [
+   "أسود",
+   "Black"
+  ],
+  [
+   "زمرد",
+   "Emerald"
+  ],
+  [
+   "أبيض",
+   "White"
+  ],
+  [
+   "أخضر",
+   "Green"
+  ],
+  [
+   "أحمر",
+   "Red"
+  ],
+  [
+   "أزرق",
+   "Blue"
+  ],
+  [
+   "ذهبي",
+   "Gold"
+  ],
+  [
+   "وردي",
+   "Pink"
+  ],
+  [
+   "عادي",
+   "Common"
+  ],
+  [
+   "فضي",
+   "Silver"
+  ]
+ ],
+ "MAP": "https://www.gtaboss.gg/gta-6/map",
+ "PL": [
+  [
+   "Mile Zero",
+   15.5,
+   89.5
+  ],
+  [
+   "Key Lento",
+   56.7,
+   85
+  ],
+  [
+   "Watson Bay",
+   38.2,
+   70.4
+  ],
+  [
+   "Bobcat Key",
+   27,
+   63.8
+  ],
+  [
+   "Hamlet",
+   56,
+   69.5
+  ],
+  [
+   "Pelican Valley",
+   46,
+   73.5
+  ],
+  [
+   "VCIA",
+   60.8,
+   57.5
+  ],
+  [
+   "Vice Beach",
+   89,
+   47
+  ],
+  [
+   "Vice City",
+   69,
+   48
+  ],
+  [
+   "Capri",
+   22.7,
+   50.3
+  ],
+  [
+   "Port Gellhorn",
+   26.3,
+   30.5
+  ],
+  [
+   "Ambrosia",
+   54.8,
+   30.3
+  ],
+  [
+   "Belville",
+   67,
+   35
+  ],
+  [
+   "Emerald Springs",
+   43,
+   41
+  ],
+  [
+   "Grassrivers",
+   41,
+   65.5
+  ],
+  [
+   "Kelly County",
+   33,
+   44
+  ]
+ ]
+}

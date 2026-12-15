@@ -1,0 +1,254 @@
+أنا ألعب GTA VI على PS5 وأبي 100% والبلاتينيوم وكل الأسرار. ابنِ لي صفحة HTML وحدة تتبع تقدمي. نفّذ بنفسك بدون أسئلة، وقدّم لي الملف جاهز.
+
+# الشكل
+- ملف index.html واحد، RTL، عربي بلهجة بسيطة. جوال أولاً (390px)، مظهر داكن احترافي.
+- أسماء المهام بالإنجليزي مثل اللعبة بالضبط. الشرح والخطوات بالعربي.
+- التبويبات: الخريطة، خريطتي، 100%، أسرار، كؤوس، ساعات، سيارات، بطاقات، سرقات.
+- كل عنصر: زر "خلصت / ✓ تم" وتراجع. بالضغط على الاسم تظهر "كيف تروح" و"كيف تبدأ" بخطوات مرقمة.
+- العناصر اللي لها عدد تأخذ خانة رقم قابلة للتعديل وشريط تقدم.
+- الحفظ دائم (قاعدة بيانات أو localStorage مع try/catch). ما يضيع بعد الإغلاق.
+- تبويب الخريطة: خريطة تفاعلية لفايس سيتي بأيقونات تضغط عليها تفتح اسم العنصر وكيف تروح له. تبويب خريطتي: أحط عليها دبابيس بنفسي.
+- أضف الأشياء الناقصة والخطوات تلقائياً بدون ما أطلب.
+
+# قواعد الدقة (مهمة)
+- ممنوع تخمين حالة أي عنصر. اللي ما أعرف حالته اكتبه "غير معروف".
+- في قائمة Robberies باللعبة: أخضر = باقي، أبيض = Previously Hit (خلصان).
+- تعليم عنصر معروف الحالة يرفع عداد القسم. تعليم عنصر "غير معروف" ما يرفعه (اللعبة تحسبه من قبل) لكن يظهر "علّمت بنفسك X من Y".
+- لا تعتمد على موقع واحد. قارن بين المصادر (game8، PowerPyx، finalboss.io، allgtaworld، gtadb.net) وإذا اختلفت اكتب "غير مؤكد".
+
+# عدادات اللعبة (من شاشة 100%)
+- Gang Operations: 19 من 39
+- Bank Jobs: 15 من 22 (المجموع للبنوك الصغيرة والكبيرة)
+- Vaults (Big Bank): 5 من 8
+- Payday Loans: 7 من 7
+- Smash 'n' Grabs: 25 من 34 (المطلوب 34 من 35 اسم)
+- Stick Ups: 11 من 50 (المطلوب 50، الأسماء 87)
+- Randy's Cars: 0 من 22
+- الكؤوس: 26 من 55 مفتوحة
+
+# تبويب سرقات: كل قسم يفتح قائمة بنفس الأسماء، مقسمة: باقي / حالتها غير معروفة / Previously Hit
+
+### Big Bank Jobs (8)
+- Fleeca - Tequesta | باقي
+- Lombank - Downtown | باقي
+- Fleeca - Ocean Beach | باقي
+- Fleeca - VCIA | خلصان (Previously Hit)
+- Fleeca - Downtown | خلصان (Previously Hit)
+- Lombank - Ocean Beach | خلصان (Previously Hit)
+- Lombank - Ocean Beach | خلصان (Previously Hit)
+- ShoreFront - Ocean Beach | خلصان (Previously Hit)
+
+### Bank Jobs (14)
+- Fleeca - Key Lento | باقي
+- Lombank - Ocean Beach | باقي
+- Druthers State Bank | باقي
+- Fleeca - Washington Beach | باقي
+- Lombank - Peacock Bay | خلصان (Previously Hit)
+- Fleeca - Peacock Bay | خلصان (Previously Hit)
+- ShoreFront - Downtown | خلصان (Previously Hit)
+- ShoreFront - Rockridge | خلصان (Previously Hit)
+- ShoreFront - Watson Bay | خلصان (Previously Hit)
+- Lombank - Bayside | خلصان (Previously Hit)
+- ShoreFront - Ocean Beach | خلصان (Previously Hit)
+- Gibson Brothers Bank | خلصان (Previously Hit)
+- Fleeca - Ocean Beach | خلصان (Previously Hit)
+- ShoreFront - Ambrosia | خلصان (Previously Hit)
+
+### Payday Loans (7)
+- Payday Loans Store - Southside | خلصان (Previously Hit)
+- Payline Loans 247 | خلصان (Previously Hit)
+- Quick Buck - Hamlet | خلصان (Previously Hit)
+- Payday Loans Store - Little Cuba | خلصان (Previously Hit)
+- Payday Loans Store - Rockridge | خلصان (Previously Hit)
+- Quick Buck - La Perle | خلصان (Previously Hit)
+- Cash Flow | خلصان (Previously Hit)
+
+### Smash 'n' Grabs (35)
+- Timeless Peculiars | باقي
+- Pawn City | باقي
+- Down Town Pawn | باقي
+- Pawn Stash | باقي
+- Ayoka Jewelers | باقي
+- Blanc & Giroux | باقي
+- Roval Jewelry | باقي
+- Covgari | باقي
+- Marshal's | باقي
+- Buck's Jewelry & Pawn | باقي
+- The Siren's Chest | خلصان (Previously Hit)
+- Joyeria Empeños | خلصان (Previously Hit)
+- Donovan Banks & Co. | خلصان (Previously Hit)
+- Plush | خلصان (Previously Hit)
+- Hamlet Pawn | خلصان (Previously Hit)
+- ICEGEM Diamonds & Watches | خلصان (Previously Hit)
+- Richardson Jewelry & Diamonds | خلصان (Previously Hit)
+- Fast Cash | خلصان (Previously Hit)
+- Victoria Lee Jeweler | خلصان (Previously Hit)
+- Ernesto's Pawn | خلصان (Previously Hit)
+- All That Glitters | خلصان (Previously Hit)
+- Peacock | خلصان (Previously Hit)
+- The Jewelry Place | خلصان (Previously Hit)
+- Crown Jewels | خلصان (Previously Hit)
+- Dorado Pawn Shop | خلصان (Previously Hit)
+- White Sands Jewelry Pawn | خلصان (Previously Hit)
+- Vice City Pawn | خلصان (Previously Hit)
+- Casa de Empeno | خلصان (Previously Hit)
+- Rococo Rich | خلصان (Previously Hit)
+- Legendary Custom Jewelry | خلصان (Previously Hit)
+- Brilliant Cuts | خلصان (Previously Hit)
+- Skala | خلصان (Previously Hit)
+- Kowalski | خلصان (Previously Hit)
+- Avery Pawn | خلصان (Previously Hit)
+- Florence & Co. | خلصان (Previously Hit)
+
+### Gang Operations (39)
+- Fishing Shacks | غير معروف | المكان: جزيرة وسط Wetman Bay، الرصيف الغربي | Kingfishers
+- Sunrise RV Park | غير معروف | المكان: شمال Cottonmouth Lake، جنوب غرب Hamlet | Kingfishers · الكود 6769
+- Manatee Motel | غير معروف | المكان: شمال شرق Cottonmouth Lake، جنوب Hamlet | Kingfishers
+- Kingpin Bowling | غير معروف | المكان: صالة البولنج جنوب Port Gellhorn | Kolt & Associates · الكود 0300
+- June Warehouse | غير معروف | المكان: Port Gellhorn، غرب Delights | Kolt & Associates
+- La Cascara Motel | غير معروف | المكان: غرب Port Gellhorn قرب سكة Draper Island | Kolt & Associates · الكود 6969
+- Brooks Boatworks | غير معروف | المكان: ورشة القوارب شمال Port Gellhorn بعد جسر Draper | Kolt & Associates · الكود 6823
+- Stash House | غير معروف | المكان: بيوت شمال Port Gellhorn، شرق Brooks | Kolt & Associates
+- M7 Compound | غير معروف | المكان: تشليح Nova Auto Junkyard في Hamlet | M7 · الكود 7777
+- Weed Grow | غير معروف | المكان: مجمع قرب Tallaloko، East Lummox County | M7
+- Palmer Fishing Warehouse | غير معروف | المكان: جنوب Bobcat Key، غرب Watson Bay | La Polilla Negra · الكود 1886
+- Watson Bay Safehouse | غير معروف | المكان: بيت كبير على البحر شرق Watson Bay | La Polilla Negra · الكود 1819
+- Farm Fix Meth Lab | غير معروف | المكان: مزرعة شمال الشارع الرئيسي في Belville | Final Chapter · الكود 2121
+- Biker Hideout | غير معروف | المكان: بار جنوب Lake Leonida، شرق Ambrosia | Final Chapter · الكود 1982
+- Hog Stars Garage | غير معروف | المكان: كراج في Ambrosia شرق Irons Building Supply | Final Chapter
+- Irons Building Supply | خلصان (Previously Hit) | المكان: Ambrosia، جنوب غرب Lake Leonida | Final Chapter · ✓ ظهرت بطاقتها في مقطعك
+- Sound4Sound Studio | غير معروف | المكان: تحت تقاطع الطريق السريع في La Perle | San4San
+- La Perle Trap House | خلصان (Previously Hit) | المكان: شمال غرب La Perle، جنوب Zak's Liquor | San4San · ✓ ظهرت بطاقتها في مقطعك
+- Illegal Sneaker Trade | غير معروف | المكان: خلف Drip Drops وسط La Perle | San4San · الكود 4124
+- JanJak's Garage | غير معروف | المكان: جنوب La Perle قرب Rockridge | San4San · الكود 4444
+- Parlor Apartments | غير معروف | المكان: شقق V في Rockridge قرب Northbrook Drive | San4San
+- Southside Trap House | غير معروف | المكان: Southside، عند محطة Xero قرب المستشفى | PTT Youngin$
+- Kamar Devon Community Center | غير معروف | المكان: شمال Southside، مقابل مستودع Bonus | PTT Youngin$
+- Saber Shipping Yard | غير معروف | المكان: غرب Little Cuba، ساحة الشحن عند النهر | The Guardia Brothers · الكود 8046
+- Casa Guardia | غير معروف | المكان: شمال شرق Little Cuba على البحر قرب الطريق السريع | The Guardia Brothers · الكود 1965
+- Saber Shipping Facility | غير معروف | المكان: Balsero، عبر النهر من ساحة Little Cuba | The Guardia Brothers · الكود 1122
+- Exotic Animals Front | غير معروف | المكان: خلف محل Three Sheets، Key Lento | Other Criminals
+- Mill Station Radar Base | غير معروف | المكان: محطة الرادار على طريق Watson Bay الشمالي، شرق المدرج | Other Criminals
+- Industrial Weed Grow | غير معروف | المكان: شمال غرب Breakwater Quarry عند نهر Nehrling | Other Criminals
+- Slator Towing Inc | غير معروف | المكان: ساحة السحب في Salton بين SW 7th و SW 8th | Other Criminals
+- Leonida Carrier Warehouse | غير معروف | المكان: مستودع Balsero عند تقاطع US-35 و I-404 | Other Criminals · الكود 9256
+- Cigar Import Front | غير معروف | المكان: الغرفة الخلفية في Palmis Liquor، La Perle | Other Criminals · الكود 1426
+- Chatfield Storage & Logistics | غير معروف | المكان: رصيف التخزين في Waxman Island | Other Criminals · الكود 5800
+- Ocean Beach Lab | غير معروف | المكان: مكتب خلف صالون عند Atlantic Avenue، Ocean Beach | Other Criminals
+- Vespucci Mansion | غير معروف | المكان: Neptune Circle، Vespucci Island | Other Criminals
+- Gas Station Meth Front | غير معروف | المكان: محطة بنزين شمال شرق Emerald Springs | Other Criminals
+- Walker Farm | غير معروف | المكان: مزرعة على النهر في Frogswater، شمال غرب Dino Golf | Other Criminals
+- Backroom Weed Front | غير معروف | المكان: خلف صالون Pearl House قرب Kingpin Bowling | Other Criminals
+- Carter Mining Boathouse | غير معروف | المكان: الساحل الشمالي لـ Bonanza | Other Criminals
+
+### Stick Ups (87)
+- Xero Food Mart - Southside | غير معروف
+- Vetiver Minimarket | غير معروف
+- RON Stop'N'Snack - Bayside | غير معروف
+- Discount Liquors | غير معروف
+- Uncle Jack's Liquor - Tequesta | غير معروف
+- Liquor Store | غير معروف
+- Palmis Liquor | غير معروف
+- Dutch Courage | غير معروف
+- Uncle Jack's Liquor - Bayside | غير معروف
+- Zak's Liquor | غير معروف
+- RON Stop'N'Snack - Southside | غير معروف
+- Wells Rosa | غير معروف
+- 247 - Bayside | غير معروف
+- RON Stop'N'Snack - Balsero 1 | غير معروف
+- RON Stop'N'Snack - Balsero 2 | غير معروف
+- Xero Food Mart - Buckskin Swamp 1 | غير معروف
+- Delgado & Sons | غير معروف
+- 247 - Downtown | غير معروف
+- RON Stop'N'Snack - Little Cuba | غير معروف
+- RON Stop'N'Snack - Salton | غير معروف
+- Xero Food Mart - Salton | غير معروف
+- Quick Picks Mini Mart | غير معروف
+- Xero Food Mart - Tequesta | غير معروف
+- Xero Food Mart - La Perle | غير معروف
+- Hugo's Quick-Mart | غير معروف
+- XYZ Market | غير معروف
+- Xero Food Mart - Rockridge | غير معروف
+- Rico's Convenience Store | غير معروف
+- Emilio's Auto Center Food Store | غير معروف
+- Globe Oil Food Center - Crosstown | غير معروف
+- Blessed Food Market | غير معروف
+- Xero Food Mart - Crosstown | غير معروف
+- Xero Food Mart - Buckskin Swamp 2 | غير معروف
+- Ambrosia Liquors | غير معروف
+- 247 - Belville | غير معروف
+- Cane Grocery | غير معروف
+- Xero Food Mart - Ambrosia | غير معروف
+- 247 - Emerald Springs | غير معروف
+- Bunch Farms Country Store | غير معروف
+- Tucker's Citrus Farms | غير معروف
+- Redshaw's General Store | غير معروف
+- 247 - West Kalaga | غير معروف
+- Emerald Springs Country Store | غير معروف
+- One Stop Liquor - Ocean Beach | غير معروف
+- Corked Wine Bank | غير معروف
+- Ocean Beach Liquor | غير معروف
+- RON Stop'N'Snack - Washington Beach | غير معروف
+- A&L Surf Mart | غير معروف
+- 247 - Ocean Beach | غير معروف
+- LTD Food Mart - Ocean Beach | غير معروف
+- ¡Superprecios! Market | غير معروف
+- 247 - Washington Beach | غير معروف
+- Uncle Jack's Liquor - Port Gellhorn | غير معروف
+- Alpha Convenience Store - Gellhorn | غير معروف
+- Sarena's Bargain Store | غير معروف
+- 247 - Port Gellhorn | غير معروف
+- Dale's Shopwell | غير معروف
+- Eager Beaver Express | غير معروف
+- Huck's Pump N Go | غير معروف
+- Trotman's Super Market | غير معروف
+- 247 - Waning Sands | غير معروف
+- Xero Food Mart - Waning Sands | غير معروف
+- Alpha Convenience Store - Belville | غير معروف
+- Xero Food Mart - Belville | غير معروف
+- 247 - Millport | غير معروف
+- Xero Food Mart - Millport | غير معروف
+- Hamlet Convenience Store | غير معروف
+- Leonida Truck Stop | غير معروف
+- LTD Food Mart - Hamlet | غير معروف
+- 247 - Hamlet | غير معروف
+- Ramon's Groceries | غير معروف
+- Globe Oil Food Center - Hamlet | غير معروف
+- Xero Food Mart - South Kelly County | غير معروف
+- LTD Food Mart - Capri | غير معروف
+- 247 - West Vice-Dale County | غير معروف
+- Xero Food Mart - Capri | غير معروف
+- Xero Food Mart - Grassrivers 1 | غير معروف
+- The Lock Box Gift Shoppe | غير معروف
+- Xero Food Mart - Grassrivers 2 | غير معروف
+- Jim's Mini Mart | غير معروف
+- Poppers Convenience Store | غير معروف
+- Randy's Big Gas Mart | غير معروف
+- Xero Food Mart - Southwind | غير معروف
+- 247 - Key Lento | غير معروف
+- Leonida Key Lento Mini Mart | غير معروف
+- One Stop Liquor - Key Lento | غير معروف
+- Three Sheets Liquor | غير معروف
+
+# الأسرار (أضف لكل واحد "كيف تروح" و"كيف تبدأ")
+Ghost Ship + Cursed Knife (Little Hardin Island بعد 10PM)، Bigfoot/Kirk (Skeeter's Bar في Hamlet ليلاً)، Tommy Vercetti Portal (Badger R&D Tower، 12 محطة كهرباء)، Scarface (Sunlite Motel بعد 12 ظهراً)، Evergreen Cabin (Lake Tallaloko، كود 7304)، Red Hulk/Kyle (بوستر Pilot Wanted، Starlet Motel)، Giant Crab (Pelican Valley)، Killer Karen (Lake Bonner بعد منتصف الليل)، By Invitation Only (Beacon Circle، Capri)، Tootsie the Cow، Washington Beach Sniper Rifles، Exploding Whale، Free Private Jet، Kalaga Reservoir، Sea Monsters، Thrax (Andrew Node)، وكل الأسرار الصغيرة والإشارات. ابحث عن الباقي وأضفه.
+
+# ساعات وسيارات وبطاقات
+- 34 ساعة نادرة (10 تفتح تقديم الوقت، 20 تفتح إيقافه).
+- السيارات المخفية: Penumbra الخضراء، Dom's Charger، Dom's Chevelle، Skyline، Love Fist Youga، وغيرها.
+- 50 بطاقة جمع (Collectible Cards) مع أماكنها.
+ابحث عن القوائم الكاملة بأسمائها الرسمية وأماكنها وأضفها.
+
+# الاختبار قبل التسليم (إلزامي)
+1. شغّل Playwright على الصفحة بحجم جوال.
+2. جرّب كل زر 3 مرات على الأقل: خلصت، تراجع، فتح الخطوات، كل تبويب، كل قسم سرقات.
+3. أخطاء الـconsole لازم تكون صفر، وما يكون فيه id مكرر.
+4. صوّر الشاشة وراجع الصور بعينك. لا تسلّم قبل ما تنجح كل الاختبارات.
+5. في النهاية قلّي بالعربي بإيجاز: وش تم، وأي أسماء أو حالات مو متأكد منها.
+
+# ملفات مرفقة بالمجلد (اقرأها كلها قبل ما تبدأ)
+- reference/index.html: نسخة الصفحة الحالية الشغالة. خذها كأساس وطوّرها.
+- reference/map.jpg: صورة الخريطة.
+- data/01_watches_34.md، data/02_hidden_cars_16.md، data/03_cards_instructions.md، data/04_stickups_87.md: القوائم اللي لقيناها من النت.
+- photos/: صور من اللعبة (قوائم Robberies، شاشة 100%، الكؤوس، الخريطة).
+- videos/: أربع مقاطع مضغوطة من اللعبة (IMG_1905 و1906 و1915 و1920). افتح كل مقطع بـffmpeg واستخرج لقطات (frame كل ثانيتين) وراجعها بعينك. فيها عدادات 100% وأيقونات الخريطة.
