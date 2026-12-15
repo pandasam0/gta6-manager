@@ -342,7 +342,7 @@
    "sort_order": 7,
    "confidence": "official",
    "source_id": "video.1906",
-   "notes": "91 names known (87 from the package + 4 from web guides, docs/reports/research.md §2); game counts 91; 50 required."
+   "notes": "91 = game counter. 87 names from the package + 4 candidates from web guides (docs/reports/research.md §2); 91 is inferred by arithmetic, no source lists the full 91, and Frank's Waffles is unconfirmed; 50 required."
   },
   {
    "id": "cat.narcotics_fenced",
@@ -1087,7 +1087,7 @@
    "is_duplicate_of": null,
    "legacy_id": "bb5",
    "extra": {
-    "note": "First \"Lombank - Ocean Beach\" in the in-game Big Bank Jobs list. Research found two separate Lombank vaults in Ocean Beach (FinalBoss: https://finalboss.io/gta-6-bank-jobs-vaults), so these are two real branches, not a duplicate. Which entry is which branch is not known (research.md §3)."
+    "note": "First \"Lombank - Ocean Beach\" in the in-game Big Bank Jobs list. Research found two separate Lombank vaults in Ocean Beach (FinalBoss: https://finalboss.io/gta-6-bank-jobs-vaults), so these are two real branches, not a duplicate. Which entry is which branch is not known (research.md §3). A THIRD Lombank in Ocean Beach exists as a small bank (subtype \"bank\", id rob.bank.lombank-ocean-beach, same name_en): distinguish by subtype and id, never by name (supervisor-research.md correction 3)."
    },
    "sort_order": 5,
    "sources": [
@@ -1125,7 +1125,7 @@
    "is_duplicate_of": null,
    "legacy_id": "bb6",
    "extra": {
-    "note": "Second \"Lombank - Ocean Beach\" in the in-game Big Bank Jobs list. Research found two separate Lombank vaults in Ocean Beach (FinalBoss: https://finalboss.io/gta-6-bank-jobs-vaults), so these are two real branches, not a duplicate. Which entry is which branch is not known (research.md §3)."
+    "note": "Second \"Lombank - Ocean Beach\" in the in-game Big Bank Jobs list. Research found two separate Lombank vaults in Ocean Beach (FinalBoss: https://finalboss.io/gta-6-bank-jobs-vaults), so these are two real branches, not a duplicate. Which entry is which branch is not known (research.md §3). A THIRD Lombank in Ocean Beach exists as a small bank (subtype \"bank\", id rob.bank.lombank-ocean-beach, same name_en): distinguish by subtype and id, never by name (supervisor-research.md correction 3)."
    },
    "sort_order": 6,
    "sources": [
@@ -7442,7 +7442,9 @@
    "legacy_id": null,
    "extra": {
     "added_from": "docs/reports/research.md §2",
-    "note": "Not in the user package (87 names). Added from web guides; no source shows the full in-game list of 91."
+    "note": "UNCONFIRMED candidate. Only allthings.how lists it as a stick-up (Tequesta). gtaboss lists it as a Cafe in Vice-Dale County with no robbery claim; libertycity.net lists fast food only; meowdb lacks it. It is a candidate: the figure 91 is inferred (87 package names + 4 candidates), not a verified list (research.md §2, supervisor-research.md correction 2).",
+    "unconfirmed": true,
+    "region_conflict": "allthings.how: Tequesta; gtaboss: Vice-Dale County"
    },
    "sort_order": 193,
    "sources": [
@@ -7450,6 +7452,10 @@
     {
      "source_id": "web.libertycity",
      "note": "Lists it as fast food in Tequesta; does not say it can be robbed (not counted as a confirming source)"
+    },
+    {
+     "source_id": "map.gtaboss",
+     "note": "https://www.gtaboss.gg/gta-6/map/food-frank-s-waffles: category \"Cafes & Takeout\", Vice-Dale County; no robbery claim"
     }
    ],
    "detail": {
@@ -8687,8 +8693,10 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "مهمة UFO الأولى",
+   "how_to_start": [
+    "خلصت، الكأس عندك"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -8719,10 +8727,14 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Payday Loans في Little Cuba، بعد Credit Check",
+   "how_to_start": [
+    "روح بـ Lucia وحدها",
+    "فضّ 3 أدراج",
+    "اهرب على رجلك، مو بالسيارة"
+   ],
    "code": null,
-   "character_req": null,
+   "character_req": "lucia",
    "missable": null,
    "counts_for_100": null,
    "counts_for_platinum": true,
@@ -8731,7 +8743,8 @@
    "legacy_id": "t2",
    "extra": {
     "note": "Lucia وحدها، Payday Loans في Little Cuba",
-    "trigger_caveat": "Trigger described by PowerPyx only (\"rob the same Payday Loans again on foot\"); Gameleap gives none. Unverified."
+    "trigger_caveat": "Trigger described by PowerPyx only (\"rob the same Payday Loans again on foot\"); Gameleap gives none. Unverified.",
+    "character_req_evidence": "Lucia وحدها"
    },
    "sort_order": 230,
    "sources": [
@@ -8754,8 +8767,14 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Ocean View Hotel، Ocean Drive (Ocean Beach)",
+   "how_to_start": [
+    "ادخل ساحة المسبح، ثم الباب الزجاجي OCEAN VIEW ROOFTOP BAR",
+    "اطلع بالمصعد للسطح",
+    "اضغط L2 على البارتندر واختر ORDER",
+    "اشتر Apple Martini ($10)",
+    "اضغط R1 لتشربه"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -8788,8 +8807,12 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "معرض سيارات جنوب Vice City",
+   "how_to_start": [
+    "خذ Key Cloner أول",
+    "اختَرق Banshee الزرقاء",
+    "اكسر الواجهة بها"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -8822,9 +8845,13 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
-   "code": null,
+   "location_text": "Kingpin Bowling، Port Gellhorn",
+   "how_to_start": [
+    "خذ الأغراض الثلاثة المهمة",
+    "كود الخزنة 0300",
+    "اهرب من الشرطة"
+   ],
+   "code": "0300",
    "character_req": null,
    "missable": null,
    "counts_for_100": null,
@@ -8834,7 +8861,10 @@
    "legacy_id": "t5",
    "extra": {
     "note": "بولينق Kolt & Associates",
-    "trigger_caveat": "PowerPyx and Gameleap: steal the 3 key valuables at Kingpin Bowling; OfZenAndComputing says \"bowl at the Kolt alley\". Trigger conflict."
+    "trigger_caveat": "PowerPyx and Gameleap: steal the 3 key valuables at Kingpin Bowling; OfZenAndComputing says \"bowl at the Kolt alley\". Trigger conflict.",
+    "codes": [
+     "0300"
+    ]
    },
    "sort_order": 233,
    "sources": [
@@ -8857,8 +8887,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "مطار VCIA، بوابة E3/E4",
+   "how_to_start": [
+    "اسرق طيارة ركاب كبيرة موصولة بالجسر",
+    "طر قرابة 1 كم"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -8891,8 +8924,12 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Mile Zero Air Station",
+   "how_to_start": [
+    "احفظ أولاً",
+    "اسرق الدبابة",
+    "اضرب فيها الأعداء"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -8925,8 +8962,12 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "أي اشتباك، مثلاً تجمع الدبابين قرب Irons Building Supply",
+   "how_to_start": [
+    "خذ درع و Adrenaline",
+    "فعّل Combat Focus",
+    "طيّح 5 أعداء بمرة وحدة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -8959,8 +9000,12 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "محل مجوهرات، بعد Yasmani's Jewelry Jobs",
+   "how_to_start": [
+    "ادخل بـ Snap Gun بهدوء",
+    "عطل الإنذار والتسجيل من الغرفة الخلفية",
+    "خذ المجوهرات واطلع"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -8993,8 +9038,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "سيارة مصفحة",
+   "how_to_start": [
+    "اسرقها واهرب",
+    "سرقة خزنة بنك كبيرة تنحسب أيضاً"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9027,8 +9075,12 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "مع الشريك",
+   "how_to_start": [
+    "وصلوا 4 نجوم",
+    "اهربوا من المنطقة الحمراء",
+    "نفق القطار شمال Ambrosia يساعد"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9061,8 +9113,12 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "محلات المجوهرات شمال Vice City",
+   "how_to_start": [
+    "مع الشريك",
+    "اسرق 3 محلات ورا بعض بدون ما تضيع المطاردة",
+    "الكأس بعد الثالث بـ 30 ثانية"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9095,8 +9151,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "غرب Key Lento، بعد مهمة Feng Shui",
+   "how_to_start": [
+    "انتظر رسالة Cal",
+    "تغلب عليه بتحدي الصيد"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9129,8 +9188,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "تلفزيون البيت أو صالة Arcade",
+   "how_to_start": [
+    "اختر أي لعبة",
+    "أنهها كاملة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9163,8 +9225,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "على دراجة (مصادر مختلفة)",
+   "how_to_start": [
+    "ارفس 10 مشاة خلال 60 ثانية",
+    "اختر مكان زحمة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9197,8 +9262,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "مهمات Strangers",
+   "how_to_start": [
+    "خلص 8 من: Kirk, Kyle, Alvan, Yago, Pilot Pete, Dr. Merle, Freddie, Papa Audacity, Dodos Rising",
+    "مهمات Moses و Tyrone و Andy و Billy ما تنحسب"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9231,8 +9299,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Belville، بعد Chapter 3",
+   "how_to_start": [
+    "خلص مهمات Andy الخمس بـ Lucia",
+    "آخرها Puff Puff Pass"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9265,8 +9336,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "مهمات Kenton الثلاث",
+   "how_to_start": [
+    "اتصل على Brian بـ Jason في Chapter 2 يسرّعها",
+    "آخرها Maritime Dispute"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9299,8 +9373,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Thrillbillies Mud Club، Kelly County",
+   "how_to_start": [
+    "خلص مهمات Billy الخمس",
+    "آخرها Hometown Heroes"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9333,8 +9410,12 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "قائمة Randy (سيارات Randy في تبويب سرقات)",
+   "how_to_start": [
+    "امسح السيارة بـ WAiNK للتأكد",
+    "سلمها لـ Randy",
+    "آخرها Delivery Day"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9367,10 +9448,13 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Vice City، بـ Jason فقط",
+   "how_to_start": [
+    "دمر معامل Kitty Litter",
+    "مهمة Tyrone الثانية تنفتح بعد عدد كافي"
+   ],
    "code": null,
-   "character_req": null,
+   "character_req": "jason",
    "missable": null,
    "counts_for_100": null,
    "counts_for_platinum": true,
@@ -9378,7 +9462,8 @@
    "is_duplicate_of": null,
    "legacy_id": "s6",
    "extra": {
-    "note": "آخر مهمة Tyrone"
+    "note": "آخر مهمة Tyrone",
+    "character_req_evidence": "بـ Jason فقط"
    },
    "sort_order": 249,
    "sources": [
@@ -9401,8 +9486,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "مهمات Bret",
+   "how_to_start": [
+    "خلص Target Decks الـ15",
+    "أو صِد حيوان فريد وصوّر جثته لـ Bret"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9435,8 +9523,10 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Progress ← Stats ← 100% Completion",
+   "how_to_start": [
+    "أكمل كل الفئات في تبويب 100%"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9469,8 +9559,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Progress ← Activities ← Stunts",
+   "how_to_start": [
+    "250 من 397",
+    "ابدأ بالطيران تحت الجسور"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9503,8 +9596,10 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "12 ميدان رماية",
+   "how_to_start": [
+    "ذهب كل التحديات الـ42"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9537,8 +9632,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Big Bank Jobs",
+   "how_to_start": [
+    "5 خزنات من 8 مع الهروب",
+    "اشتر معلومة المصفحة من Yasmani"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9571,8 +9669,10 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "تبويب «بطاقات»",
+   "how_to_start": [
+    "أكمل أي 3 مجموعات من 18"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9605,8 +9705,10 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "تطبيق WAiNK",
+   "how_to_start": [
+    "امسح أي 100 غرض (معالم، لوحات، منحوتات)"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9639,8 +9741,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "9 أنشطة",
+   "how_to_start": [
+    "صيد سمك، قنص، جولف، رماية، بلياردو، سلة",
+    "Arcade، سباق، stunt: كل واحد مرة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9673,8 +9778,10 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "40 سباق",
+   "how_to_start": [
+    "افز بـ 20 سباق مختلف"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9707,8 +9814,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "WAiNK أسرع طريقة",
+   "how_to_start": [
+    "اكتشف 100 مركبة",
+    "Progress ← Vehicles"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9741,8 +9851,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "كل الخريطة",
+   "how_to_start": [
+    "افتح الضباب كله",
+    "الطيارة أسرع"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9775,8 +9888,10 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "9 عصابات",
+   "how_to_start": [
+    "اسرق عملية غير قانونية واحدة لكل عصابة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9809,8 +9924,12 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "بعد Credit Check",
+   "how_to_start": [
+    "اسرق بنوك و Payday Loans",
+    "بع الأوراق المعلمة، Yasmani يدفع أكثر",
+    "المجموع $250,000"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9843,8 +9962,10 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "14 موقع درون",
+   "how_to_start": [
+    "افز بكل الـ42 سباق"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9877,8 +9998,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "كل المحلات",
+   "how_to_start": [
+    "اصرف $100,000",
+    "السلاح والتعديلات والوشوم أسرع"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9911,8 +10035,10 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "تطبيق Vice City Real Estate، بعد Daily Driver",
+   "how_to_start": [
+    "اشتر 8 كراجات (قرابة $160,000)"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9945,8 +10071,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Moses، Port Gellhorn",
+   "how_to_start": [
+    "اشتر كراجات أول",
+    "سجل 10 سيارات من تطبيق Scooter Bros"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -9979,8 +10108,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "80 تحدي",
+   "how_to_start": [
+    "خلص 50",
+    "اتركها للأخير"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -10013,8 +10145,10 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "الجيم",
+   "how_to_start": [
+    "ارفع Strength للاثنين للآخر"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -10047,8 +10181,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "اللعب العادي",
+   "how_to_start": [
+    "500 فعل يغير Criminal Profile",
+    "إذا ناقصك: اصدم بالسيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -10081,8 +10218,11 @@
    "category_id": "cat.trophies",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "18 نقطة تأمل",
+   "how_to_start": [
+    "تأمل بالشخصيتين في كل نقطة",
+    "شوف أماكنها في 100% ← Meditation"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -10122,14 +10262,16 @@
     "استلم الهدية (مكافأة تنظيف عملية Kitty Litter)"
    ],
    "code": null,
-   "character_req": null,
+   "character_req": "jason",
    "missable": null,
    "counts_for_100": null,
    "counts_for_platinum": null,
    "confidence": "community_report",
    "is_duplicate_of": null,
    "legacy_id": "tyr",
-   "extra": {},
+   "extra": {
+    "character_req_evidence": "Jason Only"
+   },
    "sort_order": 271,
    "sources": [
     "pkg.reference",
@@ -10180,8 +10322,12 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "طريق شمال غرب Starlet Motel، Kelly County",
+   "how_to_start": [
+    "روح وحدك بعد 2AM",
+    "اتبع السيارة اللي تومض ثم أثر الغابة",
+    "رجّع المرأة لسيارتها"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -10209,8 +10355,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "نوم الشخصية المختطفة",
+   "how_to_start": [
+    "ازحف عند البيض وحل الألغاز",
+    "سجل الكود (الخطوط = أرقام)"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -10238,8 +10387,12 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "مجمع في المستنقع جنوب Hamlet",
+   "how_to_start": [
+    "ادخل بسيارة كبيرة، أدخل الكود، انزل بالمصعد",
+    "خل الأضواء كلها حمراء ثم الزرين 2 و4",
+    "حط milk في الجهاز وحرر الكائن"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -10267,8 +10420,12 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "سلسلة Dodos Rising",
+   "how_to_start": [
+    "بعد Sisters of the Sea (Rosebud عند Oceanarium)",
+    "نفذ Bring Out the Chimp",
+    "بعدها تنتظر رسالة Tyler لمهمة Twin Flames"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -10296,8 +10453,10 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "مهمة Freddie",
+   "how_to_start": [
+    "انتهت، ما لها تكملة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -10808,9 +10967,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "Sunlite Motel، Ocean Beach، الدور الثاني",
+   "location_text": "Sunlite Motel، شقة 3C، جنوب Ocean Beach",
    "how_to_start": [
-    "رح بعد 12 ظهراً مباشرة"
+    "رح بعد 12 الظهر",
+    "ادخل الغرفة لمشهد المنشار",
+    "خذ السلاح والكاش"
    ],
    "code": null,
    "character_req": null,
@@ -11098,9 +11259,10 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "جنوب Crosstown",
+   "location_text": "فندق مهجور، جنوب Crosstown",
    "how_to_start": [
-    "من الخلف إلى السطح"
+    "اطلع الدرج الخلفي",
+    "ادخل من الباب اللي ينفتح لحاله"
    ],
    "code": null,
    "character_req": null,
@@ -11129,9 +11291,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "Cedar St، Ambrosia",
+   "location_text": "غرب Ambrosia قرب محل الخمور",
    "how_to_start": [
-    "آخر الليل: WAiNK ثم كرسي السطح"
+    "بعد 2AM اطلع السلم الخلفي",
+    "اقعد على كرسي السطح",
+    "يمر UFO، بدون مكافأة"
    ],
    "code": null,
    "character_req": null,
@@ -11160,9 +11324,10 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "Bluegrass Antenna",
+   "location_text": "هوائي Bluegrass، جنوب المطار",
    "how_to_start": [
-    "اصعد 6–7 دقائق وارمِ البيضة"
+    "اطلع لأعلى الهوائي (6-7 دقائق)",
+    "ارمِ البيضة من العش"
    ],
    "code": null,
    "character_req": null,
@@ -11191,9 +11356,10 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "أطلال Lawton Paper Mill",
+   "location_text": "Lawton Co. Paper Mill، جنوب Moreau",
    "how_to_start": [
-    "اضرب المكعب الشفاف"
+    "استخدم البونج على الغطاء البنفسجي عند جدار النهر",
+    "اضرب المكعب ? اللي يطلع"
    ],
    "code": null,
    "character_req": null,
@@ -11222,9 +11388,10 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "Three Sheets Liquor",
+   "location_text": "Three Sheets Liquor، Key Lento",
    "how_to_start": [
-    "قد يشترط مشوار Shirley's Rum"
+    "اسأل الموظف عن أصوات الحيوان",
+    "تسلق السور الجانبي للحوش"
    ],
    "code": null,
    "character_req": null,
@@ -11253,8 +11420,9 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "مجاري قرب Tallaloko Dam",
+   "location_text": "مصرف شمال Millport، طريق Lake Tallaloko",
    "how_to_start": [
+    "دوّر على سائل أخضر من شق الجدار",
     "زيارة فقط"
    ],
    "code": null,
@@ -11284,9 +11452,10 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "قصر Vespucci Island",
+   "location_text": "كراج فيلا في Vespucci Island",
    "how_to_start": [
-    "اقتحم من الكراج"
+    "اقتحم من الكراج",
+    "خذ Penumbra الخضراء"
    ],
    "code": null,
    "character_req": null,
@@ -11315,9 +11484,10 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "Vice Beach",
+   "location_text": "Vice Beach، بعد Chapter 3",
    "how_to_start": [
-    "Chapter 3+: انتظر المسلح ونفّذ أوامره"
+    "انتظر المسلح",
+    "نفذ أوامره، وخذ الكاش والبضاعة"
    ],
    "code": null,
    "character_req": null,
@@ -11346,9 +11516,10 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "سفينة غارقة جنوب Catalan Bay",
+   "location_text": "جنوب شرق أرصفة Gloriana Key",
    "how_to_start": [
-    "غوص"
+    "خذ قارب والبس عدة الغوص",
+    "غص للسفينة الغارقة لين تطلع الأذرع"
    ],
    "code": null,
    "character_req": null,
@@ -11377,9 +11548,10 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "Yard sale في Port Gellhorn",
+   "location_text": "yard sale جنوب Port Gellhorn",
    "how_to_start": [
-    "اشترِها بـ $35"
+    "دوّر على جيتار جنب كنبة بيضاء",
+    "اشتر القبعة بـ $35"
    ],
    "code": null,
    "character_req": null,
@@ -11408,9 +11580,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "Grayson Pet Cemetery",
+   "location_text": "الغابة جنوب Grayson",
    "how_to_start": [
-    "WAiNK على المذبح"
+    "اتبع القط الأسود الشبح من محل الطعوم للقبور",
+    "امسح المذبح بـ WAiNK",
+    "امسح المجلة في المبنى القريب لوشم Zombie Deer"
    ],
    "code": null,
    "character_req": null,
@@ -11652,9 +11826,10 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "بحر بعيد",
+   "location_text": "Gambit Bay، غرب Key Lento",
    "how_to_start": [
-    "ابتعد حتى تعلق، ثم جزيرة الكلب"
+    "اسبح وحدك بعيداً في البحر",
+    "كلب على جت سكي ينقذك"
    ],
    "code": null,
    "character_req": null,
@@ -11717,9 +11892,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "مواقف في Grayson",
+   "location_text": "عرافة تحت مظلة ملونة، الشارع الرئيسي في Grayson",
    "how_to_start": [
-    "اقرأ هالتك ثم ارجع لاحقاً"
+    "خذ قراءة",
+    "انتظر أيام لين توصلك رسالتها",
+    "ارجع وحدك: Return to Scarlet"
    ],
    "code": null,
    "character_req": null,
@@ -11748,19 +11925,21 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "طرق Vice City",
+   "location_text": "على الطريق (غير مؤكد)",
    "how_to_start": [
-    "اسحب السائق"
+    "إذا صادفت الحادث اسحب السائق"
    ],
    "code": null,
    "character_req": null,
    "missable": null,
    "counts_for_100": null,
    "counts_for_platinum": null,
-   "confidence": "community_report",
+   "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "sahara",
-   "extra": {},
+   "extra": {
+    "unconfirmed_marker": "غير مؤكد"
+   },
    "sort_order": 321,
    "sources": [
     "pkg.reference",
@@ -11843,19 +12022,22 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "غرب Bobcat Key، وجنوب شرق Gloriana Key",
+   "location_text": "قاع البحر غرب Bobcat Key (إشاعة)",
    "how_to_start": [
-    "غوص وجزيرة SOS"
+    "غص ودوّر على هيكل Leviathan",
+    "غير مؤكد"
    ],
    "code": null,
    "character_req": null,
    "missable": null,
    "counts_for_100": null,
    "counts_for_platinum": null,
-   "confidence": "community_report",
+   "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "monsters",
-   "extra": {},
+   "extra": {
+    "unconfirmed_marker": "إشاعة"
+   },
    "sort_order": 324,
    "sources": [
     "pkg.reference",
@@ -11874,19 +12056,22 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "شاطئ شمال Capri",
+   "location_text": "شاطئ قرب Gellhorn Raceway (غير مؤكد)",
    "how_to_start": [
-    "اقترب منه: أكياس بضاعة"
+    "اقترب من الحوت",
+    "طريقة ظهوره غير معروفة"
    ],
    "code": null,
    "character_req": null,
    "missable": null,
    "counts_for_100": null,
    "counts_for_platinum": null,
-   "confidence": "community_report",
+   "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "whale",
-   "extra": {},
+   "extra": {
+    "unconfirmed_marker": "غير مؤكد"
+   },
    "sort_order": 325,
    "sources": [
     "pkg.reference",
@@ -11905,9 +12090,10 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "أنقاض البيت، Key Lento",
+   "location_text": "غرفة Jason، Key Lento",
    "how_to_start": [
-    "Chapter 3 بعد زوال الشرطة: $5,000"
+    "انتظر الشرطة تخلي المنطقة (منتصف Chapter 3)",
+    "فتش الأرضية: $5,000"
    ],
    "code": null,
    "character_req": null,
@@ -11936,9 +12122,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "مبنى Dawson Dam",
+   "location_text": "Dawson Dam، مبنى مقفل",
    "how_to_start": [
-    "فرّغ الخزان وارجع بعد يوم أو يومين"
+    "انزل من فتحة السطح",
+    "حط اللوحة على Low واسحب الذراع",
+    "ارجع بعد يوم أو يومين"
    ],
    "code": null,
    "character_req": null,
@@ -11967,19 +12155,22 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "مهمات Andy",
+   "location_text": "مهمات Andy الخمس، تبدأ Chapter 3",
    "how_to_start": [
-    "أنهِ مهماته الخمس بشخصية Lucia"
+    "خلصها بـ Lucia لين Puff Puff Pass",
+    "الطيارة تصير لك"
    ],
    "code": null,
-   "character_req": null,
+   "character_req": "lucia",
    "missable": null,
    "counts_for_100": null,
    "counts_for_platinum": null,
    "confidence": "community_report",
    "is_duplicate_of": null,
    "legacy_id": "jet",
-   "extra": {},
+   "extra": {
+    "character_req_evidence": "خلصها بـ Lucia"
+   },
    "sort_order": 328,
    "sources": [
     "pkg.reference",
@@ -11998,9 +12189,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "Vice Beach",
+   "location_text": "10 علامات No Flusher زرقاء، Vice Beach",
    "how_to_start": [
-    "صوّر 10 علامات No Flusher زرقاء بـ WAiNK"
+    "امسحها بـ WAiNK",
+    "رد Yes على رسائل القروب",
+    "رح للمخبأ في Starfish Island"
    ],
    "code": null,
    "character_req": null,
@@ -12061,8 +12254,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "مبنى في Washington Island قرب Top Fun Drones",
+   "how_to_start": [
+    "ما تقدر تدخله",
+    "عدة القتل على السطح والقارب عند الرصيف"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12090,8 +12286,10 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "كراج في حي Belville",
+   "how_to_start": [
+    "اقرأ ملاحظات عن شخصية تظن إنها داخل محاكاة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12119,8 +12317,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Port Gellhorn",
+   "how_to_start": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12148,8 +12349,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "أماكن متفرقة",
+   "how_to_start": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12177,17 +12381,22 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "بار (غير مؤكد)",
+   "how_to_start": [
+    "اسمع حديث Mount Chiliad",
+    "ما تأكدت منه المصادر"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
    "counts_for_100": null,
    "counts_for_platinum": null,
-   "confidence": "community_report",
+   "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "r_chi",
-   "extra": {},
+   "extra": {
+    "unconfirmed_marker": "غير مؤكد"
+   },
    "sort_order": 335,
    "sources": [
     "pkg.reference",
@@ -12206,8 +12415,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "حديقة بيت Jason",
+   "how_to_start": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12235,8 +12447,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "تسمعها أثناء اللعب",
+   "how_to_start": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12264,8 +12479,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Chapter 1",
+   "how_to_start": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12293,8 +12511,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Chapter 1",
+   "how_to_start": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12322,8 +12543,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Starlet Motel",
+   "how_to_start": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12351,8 +12575,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "غرب Key Lento",
+   "how_to_start": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12380,8 +12607,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Rialto Islands",
+   "how_to_start": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12409,8 +12639,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "أطراف الخريطة",
+   "how_to_start": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12439,7 +12672,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "تحت الدرج، Key Lento",
-   "how_to_start": [],
+   "how_to_start": [
+    "بعد Chapter 1 انزل تحت درج البيت المحروق",
+    "تلقى الحية وبيضها. ما تنأخذ"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12468,7 +12704,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "بيت شاطئي، Key Lento",
-   "how_to_start": [],
+   "how_to_start": [
+    "بيت شاطئي قريب من بيت Jason، مفتوح من البداية",
+    "فيه شريط شرطة وتجميعة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12497,7 +12736,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "Peach Palm Drive، Key Lento",
-   "how_to_start": [],
+   "how_to_start": [
+    "في مهمة Pipework (Chapter 1) زر Mandy",
+    "افحص صندوق السيارة الخضراء في ممرها"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12526,7 +12768,11 @@
    "name_ar": null,
    "region": null,
    "location_text": "The Vault، Downtown",
-   "how_to_start": [],
+   "how_to_start": [
+    "ادخل نادي The Vault",
+    "صور ملصق قناع الغاز الأحمر بـ WAiNK",
+    "تنفتح محطة Vault Radio"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12555,7 +12801,11 @@
    "name_ar": null,
    "region": null,
    "location_text": "ساحة خردة Balsero",
-   "how_to_start": [],
+   "how_to_start": [
+    "ساحة خردة جنوب غرب Griffin Shooting Range",
+    "ادخل الـ RV ذا الهوائيات وافتح فتحة الأرضية",
+    "خذ Conspiracist Type 9 وقاذف صواريخ"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12584,7 +12834,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "شمال Lake Leonida",
-   "how_to_start": [],
+   "how_to_start": [
+    "شمال Lake Leonida، الطريق بعد One-Eyed Willie's",
+    "سور كهربائي. طريقة الدخول غير متوفرة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12613,7 +12866,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "الضفة الشرقية لـ Lake Tallaloko",
-   "how_to_start": [],
+   "how_to_start": [
+    "موقع حفر شرق Lake Tallaloko، شمال Millport",
+    "حاوية برتقالية مفتوحة فيها عنصر ???"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12642,7 +12898,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "شرق الجبل",
-   "how_to_start": [],
+   "how_to_start": [
+    "شرق Mount Kalaga جنوب Dawson Dam",
+    "ابحث عن خيمة مسطحة وحفرة تدخن. الهليكوبتر أسهل"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12671,8 +12930,12 @@
    "name_ar": null,
    "region": null,
    "location_text": "Mount Kalaga",
-   "how_to_start": [],
-   "code": null,
+   "how_to_start": [
+    "اطلع برج مراقبة الحرائق",
+    "خذ الكود 69185 من الورقة فوق",
+    "افتح الكوخ تحت"
+   ],
+   "code": "69185",
    "character_req": null,
    "missable": null,
    "counts_for_100": null,
@@ -12680,7 +12943,11 @@
    "confidence": "community_report",
    "is_duplicate_of": null,
    "legacy_id": "b9",
-   "extra": {},
+   "extra": {
+    "codes": [
+     "69185"
+    ]
+   },
    "sort_order": 352,
    "sources": [
     "pkg.reference",
@@ -12700,16 +12967,22 @@
    "name_ar": null,
    "region": null,
    "location_text": "أبراج الحرائق، Moreau (غير محلول)",
-   "how_to_start": [],
+   "how_to_start": [
+    "اقرأ السجلات في 4 أبراج حرائق حول Mount Kalaga",
+    "ما أحد لقاه للآن"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
    "counts_for_100": null,
    "counts_for_platinum": null,
-   "confidence": "unverified",
+   "confidence": "community_report",
    "is_duplicate_of": null,
    "legacy_id": "b10",
-   "extra": {},
+   "extra": {
+    "unsolved": true,
+    "note": "Marked \"غير محلول\" (unsolved) in the previous tracker: nobody has found it yet; the place itself is not in doubt."
+   },
    "sort_order": 353,
    "sources": [
     "pkg.reference",
@@ -12729,7 +13002,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "NE 17th St",
-   "how_to_start": [],
+   "how_to_start": [
+    "كراج NE 17th Street قرب ATM وموقف باص",
+    "طريقة الدخول غير متوفرة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12758,7 +13034,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "شمال Port Gellhorn",
-   "how_to_start": [],
+   "how_to_start": [
+    "النصب (4 خيول وكرة) شمال Port Gellhorn",
+    "يعطيك الرقم الأخير من كود Tallaloko ‏7304"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12787,7 +13066,11 @@
    "name_ar": null,
    "region": null,
    "location_text": "جنوب شرق Hamlet",
-   "how_to_start": [],
+   "how_to_start": [
+    "مستودع Apollo Aggregates الأحمر",
+    "اكسر الباب الرمادي الجانبي",
+    "افتح خزنة المكتب: بطاقة قرابة $6,000"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12816,7 +13099,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "Mill Station Radar Base، Grassrivers",
-   "how_to_start": [],
+   "how_to_start": [
+    "من Watson Bay شمالاً إلى Grassrivers",
+    "ادخل Mill Station Radar Base (محروسة)"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12845,7 +13131,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "جنوب Capri قرب محل السلاح",
-   "how_to_start": [],
+   "how_to_start": [
+    "نافورة شرب قرب محل السلاح",
+    "تعيد الصحة والطاقة مؤقتاً. ترجع بعد أيام"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12874,16 +13163,21 @@
    "name_ar": null,
    "region": null,
    "location_text": "جزيرة Belpoint",
-   "how_to_start": [],
+   "how_to_start": [
+    "رح للجزيرة بقارب",
+    "مسرح حفلة ومنارة. طريقة التفعيل غير معروفة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
    "counts_for_100": null,
    "counts_for_platinum": null,
-   "confidence": "community_report",
+   "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "b16",
-   "extra": {},
+   "extra": {
+    "unconfirmed_marker": "غير معروف"
+   },
    "sort_order": 359,
    "sources": [
     "pkg.reference",
@@ -12903,7 +13197,11 @@
    "name_ar": null,
    "region": null,
    "location_text": "شمال غرب Ambrosia",
-   "how_to_start": [],
+   "how_to_start": [
+    "حديقة محاطة بحبل قرب Magnolia Rd",
+    "روح بـ Jason و Lucia مع بعض",
+    "انقشوا J+L"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12932,7 +13230,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "جنوب Bonanza",
-   "how_to_start": [],
+   "how_to_start": [
+    "ادخل نفق المنجم بفلاش",
+    "عند المنعطف البعيد ناظر فوق: أثر دم"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12961,7 +13262,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "Shoeless Keys",
-   "how_to_start": [],
+   "how_to_start": [
+    "6 زجاجات على شواطئ Shoeless Keys",
+    "كل وحدة جنب مخلفات"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -12990,8 +13294,11 @@
    "name_ar": null,
    "region": null,
    "location_text": "شمال Leonida State Prison",
-   "how_to_start": [],
-   "code": null,
+   "how_to_start": [
+    "ادخل النفق القديم",
+    "آخره بطاقة، خلفها كود كراج 120113"
+   ],
+   "code": "120113",
    "character_req": null,
    "missable": null,
    "counts_for_100": null,
@@ -12999,7 +13306,11 @@
    "confidence": "community_report",
    "is_duplicate_of": null,
    "legacy_id": "b20",
-   "extra": {},
+   "extra": {
+    "codes": [
+     "120113"
+    ]
+   },
    "sort_order": 363,
    "sources": [
     "pkg.reference",
@@ -13019,8 +13330,11 @@
    "name_ar": null,
    "region": null,
    "location_text": "Dolphin Drive، Key Lento",
-   "how_to_start": [],
-   "code": null,
+   "how_to_start": [
+    "البيت قرب تمثال أخضر على رأسه قمع",
+    "الكراج تحت، الكود 092319"
+   ],
+   "code": "092319",
    "character_req": null,
    "missable": null,
    "counts_for_100": null,
@@ -13028,7 +13342,11 @@
    "confidence": "community_report",
    "is_duplicate_of": null,
    "legacy_id": "b21",
-   "extra": {},
+   "extra": {
+    "codes": [
+     "092319"
+    ]
+   },
    "sort_order": 364,
    "sources": [
     "pkg.reference",
@@ -13048,7 +13366,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "جنوب غرب Emerald Springs",
-   "how_to_start": [],
+   "how_to_start": [
+    "كوخ مغطى بالنباتات شمال لافتة Camp Moonflower",
+    "الخزنة داخل، الدخول من السطح"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13077,7 +13398,12 @@
    "name_ar": null,
    "region": null,
    "location_text": "Featherstone Islands",
-   "how_to_start": [],
+   "how_to_start": [
+    "3 مسحات WAiNK",
+    "Debris: جزيرة صغيرة شمال غرب Grayson",
+    "Fairing: غرب الجزيرة الشرقية الكبيرة",
+    "Engine: جبال Moreau"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13106,7 +13432,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "قبالة Watson Bay",
-   "how_to_start": [],
+   "how_to_start": [
+    "بالقارب إلى المياه الضحلة",
+    "افتح الفتحة العلوية"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13135,7 +13464,11 @@
    "name_ar": null,
    "region": null,
    "location_text": "Downtown",
-   "how_to_start": [],
+   "how_to_start": [
+    "ادخل من الأبواب الجنوبية",
+    "المصعد لآخر دور ثم الدرج للمهبط",
+    "خذ المظلة والبطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13164,7 +13497,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "Buckskin Swamp",
-   "how_to_start": [],
+   "how_to_start": [
+    "جزيرة صغيرة شمال شرق المستنقع",
+    "المخدرات على المدخل"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13193,8 +13529,12 @@
    "name_ar": null,
    "region": null,
    "location_text": "Balsero",
-   "how_to_start": [],
-   "code": null,
+   "how_to_start": [
+    "ادخل المستودع جنب Black Eagle Ammu-Nation",
+    "خذ كود 789987 من دفتر الغرفة الخلفية",
+    "سلاحين مجاناً"
+   ],
+   "code": "789987",
    "character_req": null,
    "missable": null,
    "counts_for_100": null,
@@ -13202,7 +13542,11 @@
    "confidence": "community_report",
    "is_duplicate_of": null,
    "legacy_id": "b27",
-   "extra": {},
+   "extra": {
+    "codes": [
+     "789987"
+    ]
+   },
    "sort_order": 370,
    "sources": [
     "pkg.reference",
@@ -13222,7 +13566,11 @@
    "name_ar": null,
    "region": null,
    "location_text": "5 مواقع، Vice City",
-   "how_to_start": [],
+   "how_to_start": [
+    "قف على علامة كل جدارية",
+    "صور بكاميرا الجوال (مو WAiNK)",
+    "2 Downtown، و1 في Rockridge وOcean Beach وCrosstown"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13251,7 +13599,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "Vice City Oceanarium",
-   "how_to_start": [],
+   "how_to_start": [
+    "خلف الأوشنريوم، مستودع التحميل الشرقي",
+    "امسح الحورية والخروف البحري بـ WAiNK"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13280,7 +13631,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "Riquezas Keys",
-   "how_to_start": [],
+   "how_to_start": [
+    "غرب Mile Zero Air Station",
+    "جنب الرادوم، أكواخ مسورة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13309,7 +13663,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "جنوب غرب Grayson Assembly",
-   "how_to_start": [],
+   "how_to_start": [
+    "شرق Grayson Pay n Spray",
+    "امش الممر وامسح بيوت الأقزام"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13338,7 +13695,11 @@
    "name_ar": null,
    "region": null,
    "location_text": "سطح غرب Ambrosia",
-   "how_to_start": [],
+   "how_to_start": [
+    "بعد 2AM اطلع السلم الخلفي",
+    "اقعد على كرسي السطح",
+    "يمر UFO. بدون مكافأة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13367,7 +13728,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "Mount Kalaga",
-   "how_to_start": [],
+   "how_to_start": [
+    "مخيم مهجور في تلال Mount Kalaga",
+    "سيارة فقط، بدون تفعيل معروف"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13396,7 +13760,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "كوخ في Lummox",
-   "how_to_start": [],
+   "how_to_start": [
+    "فتش كوخ Lummox",
+    "خذ المسدسات. المخبأ الثاني غرب Bonanza"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13424,8 +13791,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "حظيرة حمراء، Frogswater",
-   "how_to_start": [],
+   "location_text": "حظيرة حمراء في Frogswater، مقابل لافتة Pilot Wanted",
+   "how_to_start": [
+    "ادخل من الباب الجانبي جنب الحاوية الزرقاء",
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13453,9 +13823,12 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "Kelly County",
-   "how_to_start": [],
-   "code": null,
+   "location_text": "Father Scrumpy's، غرب Manifest Canyon",
+   "how_to_start": [
+    "الكود 360782 (من مجلة في علية الحظيرة)",
+    "افتح الكراج"
+   ],
+   "code": "360782",
    "character_req": null,
    "missable": null,
    "counts_for_100": null,
@@ -13463,7 +13836,11 @@
    "confidence": "community_report",
    "is_duplicate_of": null,
    "legacy_id": "b40",
-   "extra": {},
+   "extra": {
+    "codes": [
+     "360782"
+    ]
+   },
    "sort_order": 379,
    "sources": [
     "pkg.reference",
@@ -13482,8 +13859,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "سطح Payday Loan، Little Cuba",
-   "how_to_start": [],
+   "location_text": "سطح Payday Loans، Little Cuba",
+   "how_to_start": [
+    "اطلع للسطح",
+    "خذ المسدس"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13511,8 +13891,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "مهمة Discharge Time",
-   "how_to_start": [],
+   "location_text": "نهاية Chapter 1، مهمة Discharge Time",
+   "how_to_start": [
+    "مشهد ضمن القصة: مهاجم يطلع شوزن من علبة ورد",
+    "ما يحتاج تسوي شي"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13540,8 +13923,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "Sunset Dr، Key Lento",
-   "how_to_start": [],
+   "location_text": "Sunset Dr، Key Lento، غرب بنك Fleeca",
+   "how_to_start": [
+    "بيت وردي وأبيض على أعمدة",
+    "مشاهدة فقط"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13569,17 +13955,21 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "South Vice-Dale",
-   "how_to_start": [],
+   "location_text": "مقبرة South Vice-Dale (غير مؤكد)",
+   "how_to_start": [
+    "دوّر شاهد باسم Wilson وجنبه كرة طائرة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
    "counts_for_100": null,
    "counts_for_platinum": null,
-   "confidence": "community_report",
+   "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "b44",
-   "extra": {},
+   "extra": {
+    "unconfirmed_marker": "غير مؤكد"
+   },
    "sort_order": 383,
    "sources": [
     "pkg.reference",
@@ -13598,8 +13988,10 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "Deep Roots",
-   "how_to_start": [],
+   "location_text": "قرب Deep Roots، Hamlet (غير مؤكد)",
+   "how_to_start": [
+    "دوّر شاهد باسم PAYNE"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13608,7 +14000,9 @@
    "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "b45",
-   "extra": {},
+   "extra": {
+    "unconfirmed_marker": "Unconfirmed"
+   },
    "sort_order": 384,
    "sources": [
     "pkg.reference",
@@ -13627,8 +14021,10 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "Deep Roots، Hamlet",
-   "how_to_start": [],
+   "location_text": "Deep Roots Memorial، شمال شرق Hamlet",
+   "how_to_start": [
+    "دوّر جدران اللوحات الرخامية بالأسماء"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13656,8 +14052,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "Decor District",
-   "how_to_start": [],
+   "location_text": "Decor District قرب Stockyard",
+   "how_to_start": [
+    "جدار مرسوم كأنه نفق",
+    "الهاربين يصدمون فيه"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13685,8 +14084,10 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "Big House Storage",
-   "how_to_start": [],
+   "location_text": "Big House Storage، Vice City",
+   "how_to_start": [
+    "دوّر الباب الأزرق عليه ملصق أحمر صغير جنب لوحة الأرقام"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13715,7 +14116,10 @@
    "name_ar": null,
    "region": null,
    "location_text": "أرصفة Millport",
-   "how_to_start": [],
+   "how_to_start": [
+    "دوّر سفينة الشحن Platypus IV",
+    "مشاهدة فقط"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13743,8 +14147,10 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "مقطورة Donnie",
-   "how_to_start": [],
+   "location_text": "مقطورة Donnie، Key Lento",
+   "how_to_start": [
+    "شوف رسمة الحورية على المقطورة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13772,8 +14178,10 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "Frontier Adventure Golf",
-   "how_to_start": [],
+   "location_text": "مدخل Frontier Adventure Golf، جنوب Waning Sands",
+   "how_to_start": [
+    "دوّر كلب شيواوا عليه راعي بقر صغير"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13801,8 +14209,10 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "Starfish Island",
-   "how_to_start": [],
+   "location_text": "طريق Starfish Island الداخلي، الجنوب",
+   "how_to_start": [
+    "دوّر الواجهة الزجاجية والمسبح والسيارة المنقطة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13830,8 +14240,11 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "استوديو Vespucci Island",
-   "how_to_start": [],
+   "location_text": "استوديو منزلي مخفي، Vespucci Island",
+   "how_to_start": [
+    "اضغط زر Demo على البيانو",
+    "تسمع نغمات GTA IV و Vice City"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13859,17 +14272,22 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "حقول قصب Belville",
-   "how_to_start": [],
+   "location_text": "حقول القصب شمال Belville (غير مؤكد)",
+   "how_to_start": [
+    "روح مشي 3-4 الفجر",
+    "اتبع صوت الطفل"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
    "counts_for_100": null,
    "counts_for_platinum": null,
-   "confidence": "community_report",
+   "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "b54",
-   "extra": {},
+   "extra": {
+    "unconfirmed_marker": "غير مؤكد"
+   },
    "sort_order": 393,
    "sources": [
     "pkg.reference",
@@ -13888,8 +14306,10 @@
    "category_id": "cat.secrets",
    "name_ar": null,
    "region": null,
-   "location_text": "جنوب غرب Key Lento",
-   "how_to_start": [],
+   "location_text": "طرف جنوب غرب Key Lento، غرب Barnacle Beauties",
+   "how_to_start": [
+    "دوّر تماثيل بيض بوجه مهرج ومزار بشموع"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -13918,7 +14338,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Key Lento، البيت الأصفر في Dolphin Drive، طاولة غرفة النوم",
-   "how_to_start": [],
+   "how_to_start": [
+    "على الطاولة في غرفة النوم"
+   ],
    "code": null,
    "character_req": "lucia",
    "missable": null,
@@ -13927,7 +14349,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt1",
-   "extra": {},
+   "extra": {
+    "reference_location": "Key Lento، بيت أصفر Dolphin Dr"
+   },
    "sort_order": 395,
    "sources": [
     "pkg.watches"
@@ -13948,7 +14372,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "بيت قرب Key Lento Marina بعد لقاء لاعب VR عشوائي، خزنة صغيرة",
-   "how_to_start": [],
+   "how_to_start": [
+    "قابل اللاعب أولاً ثم الخزنة (يظهر عشوائياً)"
+   ],
    "code": null,
    "character_req": "lucia",
    "missable": null,
@@ -13957,7 +14383,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt2",
-   "extra": {},
+   "extra": {
+    "reference_location": "Key Lento، بيت لاعب VR"
+   },
    "sort_order": 396,
    "sources": [
     "pkg.watches"
@@ -13978,7 +14406,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Watson Bay Safehouse، مكتب فيه شاشات مراقبة (كود الخزنة 1819)",
-   "how_to_start": [],
+   "how_to_start": [
+    "مكتب الكاميرات فوق"
+   ],
    "code": "1819",
    "character_req": "jason",
    "missable": null,
@@ -13990,7 +14420,8 @@
    "extra": {
     "codes": [
      "1819"
-    ]
+    ],
+    "reference_location": "Watson Bay، مخبأ La Polilla Negra"
    },
    "sort_order": 397,
    "sources": [
@@ -14049,7 +14480,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Ravella Drive، جنوب Capri، طاولة قرب شباك غرفة النوم",
-   "how_to_start": [],
+   "how_to_start": [
+    "طاولة غرفة النوم العلوية"
+   ],
    "code": null,
    "character_req": "lucia",
    "missable": null,
@@ -14058,7 +14491,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt5",
-   "extra": {},
+   "extra": {
+    "reference_location": "جنوب Capri، Ravella Drive"
+   },
    "sort_order": 399,
    "sources": [
     "pkg.watches"
@@ -14079,7 +14514,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Clovis Way، شمال غرب Capri، سرير الغرفة الرئيسية",
-   "how_to_start": [],
+   "how_to_start": [
+    "سرير البيت الأصفر"
+   ],
    "code": null,
    "character_req": "jason",
    "missable": null,
@@ -14088,7 +14525,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt6",
-   "extra": {},
+   "extra": {
+    "reference_location": "شمال غرب Capri، Clovis Way"
+   },
    "sort_order": 400,
    "sources": [
     "pkg.watches"
@@ -14109,7 +14548,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Coconut Cove Court، غرب Capri، حامل التلفزيون",
-   "how_to_start": [],
+   "how_to_start": [
+    "طاولة التلفزيون فوق"
+   ],
    "code": null,
    "character_req": "jason",
    "missable": null,
@@ -14118,7 +14559,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt7",
-   "extra": {},
+   "extra": {
+    "reference_location": "Coconut Cove Ct، Capri"
+   },
    "sort_order": 401,
    "sources": [
     "pkg.watches"
@@ -14139,7 +14582,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Coconut Cove Court، طاولة جنب السرير",
-   "how_to_start": [],
+   "how_to_start": [
+    "الطاولة جنب السرير"
+   ],
    "code": null,
    "character_req": "lucia",
    "missable": null,
@@ -14148,7 +14593,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt8",
-   "extra": {},
+   "extra": {
+    "reference_location": "Coconut Cove Ct، Capri"
+   },
    "sort_order": 402,
    "sources": [
     "pkg.watches"
@@ -14169,7 +14616,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "يخت مقلوب جنوب Belpoint Island، خزنة (كود 731997)",
-   "how_to_start": [],
+   "how_to_start": [
+    "خزنة، الكود 731997"
+   ],
    "code": "731997",
    "character_req": "jason",
    "missable": null,
@@ -14181,7 +14630,8 @@
    "extra": {
     "codes": [
      "731997"
-    ]
+    ],
+    "reference_location": "يخت Belpoint المقلوب"
    },
    "sort_order": 403,
    "sources": [
@@ -14203,7 +14653,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Kingpin Bowling، طاولة قرب الباب في المكتب (كود الخزنة 0300)",
-   "how_to_start": [],
+   "how_to_start": [
+    "طاولة بنية قرب المكتب"
+   ],
    "code": "0300",
    "character_req": "jason",
    "missable": null,
@@ -14215,7 +14667,8 @@
    "extra": {
     "codes": [
      "0300"
-    ]
+    ],
+    "reference_location": "Kingpin Bowling، Port Gellhorn"
    },
    "sort_order": 404,
    "sources": [
@@ -14237,7 +14690,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Mamey Circle، جنوب Waning Sands",
-   "how_to_start": [],
+   "how_to_start": [
+    "مقابل السرير"
+   ],
    "code": null,
    "character_req": "lucia",
    "missable": null,
@@ -14246,7 +14701,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt13",
-   "extra": {},
+   "extra": {
+    "reference_location": "Mamey Circle، Waning Sands"
+   },
    "sort_order": 405,
    "sources": [
     "pkg.watches"
@@ -14267,7 +14724,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "كوخ غرب Lake Tallaloko",
-   "how_to_start": [],
+   "how_to_start": [
+    "غرفة النوم العلوية"
+   ],
    "code": null,
    "character_req": "jason",
    "missable": null,
@@ -14276,7 +14735,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt11",
-   "extra": {},
+   "extra": {
+    "reference_location": "كوخ غرب Lake Tallaloko"
+   },
    "sort_order": 406,
    "sources": [
     "pkg.watches"
@@ -14297,7 +14758,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "حاوية صفراء عالية في ساحة حاويات Millport (تحتاج Cut-Off Tool)",
-   "how_to_start": [],
+   "how_to_start": [
+    "الحاوية الصفراء، تحتاج Cut-Off Tool"
+   ],
    "code": null,
    "character_req": "jason",
    "missable": null,
@@ -14306,7 +14769,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt12",
-   "extra": {},
+   "extra": {
+    "reference_location": "ساحة حاويات Millport"
+   },
    "sort_order": 407,
    "sources": [
     "pkg.watches"
@@ -14327,7 +14792,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Delamore Drive، Leaf Links، خزانة الكراج",
-   "how_to_start": [],
+   "how_to_start": [
+    "خزانة الكراج"
+   ],
    "code": null,
    "character_req": "jason",
    "missable": null,
@@ -14336,7 +14803,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt14",
-   "extra": {},
+   "extra": {
+    "reference_location": "Delamore Dr، Leaf Links"
+   },
    "sort_order": 408,
    "sources": [
     "pkg.watches"
@@ -14357,7 +14826,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "شمال Casanova Island، طاولة غرفة النوم العلوية",
-   "how_to_start": [],
+   "how_to_start": [
+    "طاولة دائرية في غرفة النوم"
+   ],
    "code": null,
    "character_req": "jason",
    "missable": null,
@@ -14366,7 +14837,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt15",
-   "extra": {},
+   "extra": {
+    "reference_location": "شمال Casanova Island"
+   },
    "sort_order": 409,
    "sources": [
     "pkg.watches"
@@ -14387,7 +14860,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Neptune Circle، Vespucci Island",
-   "how_to_start": [],
+   "how_to_start": [
+    "طاولة غرفة النوم"
+   ],
    "code": null,
    "character_req": "lucia",
    "missable": null,
@@ -14396,7 +14871,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt16",
-   "extra": {},
+   "extra": {
+    "reference_location": "Neptune Circle، Vespucci Island"
+   },
    "sort_order": 410,
    "sources": [
     "pkg.watches"
@@ -14417,7 +14894,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "شمال غرب Neptune Circle، Vespucci Island",
-   "how_to_start": [],
+   "how_to_start": [
+    "طاولة التلفزيون فوق"
+   ],
    "code": null,
    "character_req": "lucia",
    "missable": null,
@@ -14426,7 +14905,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt17",
-   "extra": {},
+   "extra": {
+    "reference_location": "شمال غرب Neptune Circle"
+   },
    "sort_order": 411,
    "sources": [
     "pkg.watches"
@@ -14447,7 +14928,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Ocean Sound Road، Catalan Key، كنبة الشرفة",
-   "how_to_start": [],
+   "how_to_start": [
+    "كنبة زرقاء في البلكونة العلوية"
+   ],
    "code": null,
    "character_req": "jason",
    "missable": null,
@@ -14456,7 +14939,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt18",
-   "extra": {},
+   "extra": {
+    "reference_location": "جنوب Catalan Key"
+   },
    "sort_order": 412,
    "sources": [
     "pkg.watches"
@@ -14477,7 +14962,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "شاطئ Dalton Island قرب Catterline Residence",
-   "how_to_start": [],
+   "how_to_start": [
+    "الصبح وبدون الشريك"
+   ],
    "code": null,
    "character_req": "lucia",
    "missable": null,
@@ -14486,7 +14973,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt19",
-   "extra": {},
+   "extra": {
+    "reference_location": "شاطئ Dalton Island"
+   },
    "sort_order": 413,
    "sources": [
     "pkg.watches"
@@ -14507,7 +14996,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Luxx Artemis Heights، Ocean Beach، شرفة البنتهاوس",
-   "how_to_start": [],
+   "how_to_start": [
+    "كنبة التراس في البنتهاوس"
+   ],
    "code": null,
    "character_req": "jason",
    "missable": null,
@@ -14516,7 +15007,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt20",
-   "extra": {},
+   "extra": {
+    "reference_location": "Luxx Artemis Heights، Ocean Beach"
+   },
    "sort_order": 414,
    "sources": [
     "pkg.watches"
@@ -14537,7 +15030,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "عمارة Condatis، Koko Boulevard، سطح",
-   "how_to_start": [],
+   "how_to_start": [
+    "كنبة السطح"
+   ],
    "code": null,
    "character_req": "jason",
    "missable": null,
@@ -14546,7 +15041,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt21",
-   "extra": {},
+   "extra": {
+    "reference_location": "مبنى Condatis، Ocean Beach"
+   },
    "sort_order": 415,
    "sources": [
     "pkg.watches"
@@ -14567,7 +15064,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "لقاء Naked Gene العشوائي، اختر \"Cover for Gene\"",
-   "how_to_start": [],
+   "how_to_start": [
+    "مساءً، اختر Cover for Gene. احفظ قبلها"
+   ],
    "code": null,
    "character_req": "lucia",
    "missable": null,
@@ -14576,7 +15075,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt22",
-   "extra": {},
+   "extra": {
+    "reference_location": "Ocean Beach، لقاء Naked Gene"
+   },
    "sort_order": 416,
    "sources": [
     "pkg.watches"
@@ -14597,7 +15098,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Terminal E، Port Vice City، غرفة تخزين الأمتعة",
-   "how_to_start": [],
+   "how_to_start": [
+    "غرفة الأمتعة"
+   ],
    "code": null,
    "character_req": "lucia",
    "missable": null,
@@ -14606,7 +15109,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt23",
-   "extra": {},
+   "extra": {
+    "reference_location": "Terminal E، Port Vice City"
+   },
    "sort_order": 417,
    "sources": [
     "pkg.watches"
@@ -14627,7 +15132,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Marbelle Hotel، Crosstown، داخل الخزنة (كود 955214)",
-   "how_to_start": [],
+   "how_to_start": [
+    "خزنة، الكود 955214"
+   ],
    "code": "955214",
    "character_req": "lucia",
    "missable": null,
@@ -14639,7 +15146,8 @@
    "extra": {
     "codes": [
      "955214"
-    ]
+    ],
+    "reference_location": "Marbelle Hotel، Crosstown"
    },
    "sort_order": 418,
    "sources": [
@@ -14661,7 +15169,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Augie's Accounting Solutions، Rockridge، خزنة المكتب الخلفي",
-   "how_to_start": [],
+   "how_to_start": [
+    "خزنة المكتب الخلفي"
+   ],
    "code": null,
    "character_req": "jason",
    "missable": null,
@@ -14670,7 +15180,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt25",
-   "extra": {},
+   "extra": {
+    "reference_location": "Augie's Accounting، Rockridge"
+   },
    "sort_order": 419,
    "sources": [
     "pkg.watches"
@@ -14691,7 +15203,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Casa Guardia، Little Cuba، طاولة عمل علوية (كود 1965)",
-   "how_to_start": [],
+   "how_to_start": [
+    "طاولة العمل قرب السلم"
+   ],
    "code": "1965",
    "character_req": "lucia",
    "missable": null,
@@ -14703,7 +15217,8 @@
    "extra": {
     "codes": [
      "1965"
-    ]
+    ],
+    "reference_location": "Casa Guardia، Little Cuba"
    },
    "sort_order": 420,
    "sources": [
@@ -14762,7 +15277,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Saber Shipping Facility، Balsero (كود 1122)",
-   "how_to_start": [],
+   "how_to_start": [
+    "المكتب العلوي"
+   ],
    "code": "1122",
    "character_req": "jason",
    "missable": null,
@@ -14774,7 +15291,8 @@
    "extra": {
     "codes": [
      "1122"
-    ]
+    ],
+    "reference_location": "Saber Shipping، Balsero"
    },
    "sort_order": 422,
    "sources": [
@@ -14796,7 +15314,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Domestobot في Level-Headed Machining بين Salton وBalsero",
-   "how_to_start": [],
+   "how_to_start": [
+    "صندوق Domestobot: بدون سلاح وأشّر بالأصبع الأوسط"
+   ],
    "code": null,
    "character_req": "lucia",
    "missable": null,
@@ -14805,7 +15325,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt29",
-   "extra": {},
+   "extra": {
+    "reference_location": "Level-Headed Machining، Salton"
+   },
    "sort_order": 423,
    "sources": [
     "pkg.watches"
@@ -14826,7 +15348,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Leonida Carrier Warehouse، Balsero (كود 9256)",
-   "how_to_start": [],
+   "how_to_start": [
+    "طاولة مكتب الكراج"
+   ],
    "code": "9256",
    "character_req": "lucia",
    "missable": null,
@@ -14838,7 +15362,8 @@
    "extra": {
     "codes": [
      "9256"
-    ]
+    ],
+    "reference_location": "Leonida Carrier Warehouse، Balsero"
    },
    "sort_order": 424,
    "sources": [
@@ -14860,7 +15385,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Park Apartments، شقة الدور العلوي",
-   "how_to_start": [],
+   "how_to_start": [
+    "شقة علوية، ادخل من الشباك"
+   ],
    "code": null,
    "character_req": "lucia",
    "missable": null,
@@ -14869,7 +15396,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt31",
-   "extra": {},
+   "extra": {
+    "reference_location": "Park Apartments قرب المطار"
+   },
    "sort_order": 425,
    "sources": [
     "pkg.watches"
@@ -14890,7 +15419,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "VCIA، غرفة Lost & Found",
-   "how_to_start": [],
+   "how_to_start": [
+    "غرفة الأمتعة خلف Lost & Found"
+   ],
    "code": null,
    "character_req": "jason",
    "missable": null,
@@ -14899,7 +15430,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt32",
-   "extra": {},
+   "extra": {
+    "reference_location": "مطار VCIA"
+   },
    "sort_order": 426,
    "sources": [
     "pkg.watches"
@@ -14957,7 +15490,9 @@
    "name_ar": null,
    "region": null,
    "location_text": "Southside Trap House، كاونتر المطبخ",
-   "how_to_start": [],
+   "how_to_start": [
+    "كاونتر المطبخ"
+   ],
    "code": null,
    "character_req": "jason",
    "missable": null,
@@ -14966,7 +15501,9 @@
    "confidence": "single_source",
    "is_duplicate_of": null,
    "legacy_id": "wt34",
-   "extra": {},
+   "extra": {
+    "reference_location": "Southside Trap House"
+   },
    "sort_order": 428,
    "sources": [
     "pkg.watches"
@@ -14986,8 +15523,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": "كراج فيلا في Vespucci Island: الباب الجانبي، عطّل لوحة الإنذار، وسرقها",
-   "how_to_start": [],
+   "location_text": "Vespucci Island، Neptune Circle",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15018,8 +15557,9 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": "خلف بيت في Grayson",
+   "location_text": "خلف بيت Sid Thompson، Grayson",
    "how_to_start": [
+    "دوّر على السقيفة المفتوحة",
     "خذ السيارة"
    ],
    "code": null,
@@ -15048,8 +15588,11 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": "طريق مسدود غرب Capri",
-   "how_to_start": [],
+   "location_text": "طريق مسدود غرب Capri، قصر على البحر (Chapter 2+)",
+   "how_to_start": [
+    "روح للسيارة الحمراء",
+    "خذها"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15076,8 +15619,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": "هنقر في VCIA",
-   "how_to_start": [],
+   "location_text": "مطار VCIA، الهنقر الشمالي",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15108,8 +15653,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": "La Cascara Motel قرب Port Gellhorn (عصابة Kolt)",
-   "how_to_start": [],
+   "location_text": "La Cascara Motel، Port Gellhorn",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15140,8 +15687,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": "كراج قصر قرب Sabal Circle جنوب Starfish Island",
-   "how_to_start": [],
+   "location_text": "Starfish Island، Sabal Circle",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15172,8 +15721,11 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": "Gellhorn Raceway",
-   "how_to_start": [],
+   "location_text": "كراج خلفي، Gellhorn Raceway",
+   "how_to_start": [
+    "ادخل الكراج",
+    "خذها، ممكن فيها جهاز تتبع"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15200,8 +15752,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": "كراج جنب Auntie's Place في La Perle، كود 92665 من لابتوب Vanessa في Chapter 3",
-   "how_to_start": [],
+   "location_text": "La Perle، جنب Auntie's Place",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": "92665",
    "character_req": null,
    "missable": null,
@@ -15235,8 +15789,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Casanova Island",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15263,8 +15819,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Cirque de Cuisine، Ocean Beach",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15291,8 +15849,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "شمال غرب Starfish Island",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15319,8 +15879,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Reservoir St، Ambrosia",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15347,8 +15909,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Crosstown Police، NW 9th St",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15375,8 +15939,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Leaf Links",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15403,8 +15969,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "مكافأة Wish List",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15431,8 +15999,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": "كراج Vespucci Mansion، Rialto Islands، حراسة",
-   "how_to_start": [],
+   "location_text": "Vespucci Mansion، Neptune Circle",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15463,8 +16033,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": "Chatfield Storage & Logistics، Waxman Island، حراسة",
-   "how_to_start": [],
+   "location_text": "غرب Waxman Island",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15495,8 +16067,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "أرصفة Port Vice City",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15523,8 +16097,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Dolos Rental، Crosstown",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15551,8 +16127,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "شمال غرب Capri",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15579,8 +16157,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "شمال Vespucci Island",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15607,19 +16187,26 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": "مكافأة حل ألغاز Snapmatic",
-   "how_to_start": [],
+   "location_text": "Southside Storage",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": true,
    "counts_for_100": null,
    "counts_for_platinum": null,
-   "confidence": "community_report",
+   "confidence": "unverified",
    "is_duplicate_of": null,
    "legacy_id": "cr19",
    "extra": {
     "alt_name": "1010 Cheetah",
-    "alt_location": "مكافأة حل ألغاز Snapmatic"
+    "alt_location": "مكافأة حل ألغاز Snapmatic",
+    "location_conflict": {
+     "package_md": "مكافأة حل ألغاز Snapmatic",
+     "previous_tracker_final": "Southside Storage",
+     "note": "Conflict: data/package/02_hidden_cars_16.md says it is the reward for the Snapmatic puzzles; the previous tracker (final text) says Southside Storage (\"take the car\"). location_text keeps the previous tracker value; neither is verified."
+    }
    },
    "sort_order": 450,
    "sources": [
@@ -15639,9 +16226,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": "أرصفة Draper Island",
+   "location_text": "أرصفة Draper Island، شمال غرب Port Gellhorn (بعد Chapter 3)",
    "how_to_start": [
-    "داخل حاوية Scoop صفراء"
+    "دوّر حاوية SCOOP صفراء",
+    "افتحها وخذ السيارة"
    ],
    "code": null,
    "character_req": null,
@@ -15669,9 +16257,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": "موقع بناء في Capri",
+   "location_text": "موقع بناء Capri عند الرصيف (بعد Chapter 3)",
    "how_to_start": [
-    "Chapter 3: أزح بالجرافة واقطع القفل بـ Cut-Off Tool"
+    "أزح العوائق بالجرافة",
+    "اقطع القفل بـ Cut-Off Tool"
    ],
    "code": null,
    "character_req": null,
@@ -15699,8 +16288,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "حاوية SCOOP، La Perle",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15727,8 +16318,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "ساحة حاويات Millport",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15755,9 +16348,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": "كراج صغير، شمال Leonard County",
+   "location_text": "كراج مزرعة، شمال Leonard County",
    "how_to_start": [
-    "ادخل الكراج"
+    "ادخل الكراج",
+    "خذ السيارة"
    ],
    "code": null,
    "character_req": null,
@@ -15785,9 +16379,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": "حديقة أمامية في Millport",
+   "location_text": "Millport، حوش بيت جنب الطريق السريع",
    "how_to_start": [
-    "مقفلة: Slim Jim أو اكسر النافذة"
+    "مقفلة: Slim Jim أو اكسر النافذة",
+    "خذها"
    ],
    "code": null,
    "character_req": null,
@@ -15815,8 +16410,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "مخيم مهجور، جنوب غرب Mount Kalaga",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15843,9 +16440,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": "Fortuna Street، Capri",
+   "location_text": "بيت مزين بالهالوين، Capri",
    "how_to_start": [
-    "خذ السيارة من Ghosts Exposed Parkland"
+    "روح للسيارة",
+    "خذها"
    ],
    "code": null,
    "character_req": null,
@@ -15877,8 +16475,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Surfside Drive، Key Lento",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15905,8 +16505,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "شمال شرق Key Lento",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15933,8 +16535,11 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": "جنوب شرق Waxman Island",
-   "how_to_start": [],
+   "location_text": "زاوية جنوب شرق Waxman Island، قرب The Savannah",
+   "how_to_start": [
+    "السيارة الحمراء المكشوفة عند الماء",
+    "خذها"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15961,8 +16566,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Sound4Sound، Stockyard",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -15989,8 +16596,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "San4San، NW 10th Ave",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -16017,8 +16626,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "حاوية SCOOP، Gellhorn Raceway",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -16045,8 +16656,11 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": "Brian's McClane Garage",
-   "how_to_start": [],
+   "location_text": "كراج Brian's McClane، Hamlet (Chapter 5+)",
+   "how_to_start": [
+    "زقاق Palmetto Ave",
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -16073,8 +16687,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Port Gellhorn",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -16101,8 +16717,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Lummox، غرب Bonanza",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": true,
@@ -16129,8 +16747,10 @@
    "category_id": "cat.hidden_vehicles",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Sunrise Premium Autos، Southside",
+   "how_to_start": [
+    "خذ السيارة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -16940,8 +17560,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Hamlet، خزنة الغرفة الخلفية بمستودع المخدرات",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -16973,8 +17595,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Watson Bay، خزنة مستودع Royal Bay Marina",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17006,8 +17630,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Riquezas Keys، برج المراقبة",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17039,8 +17665,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Watson Bay، برج Bitehouse",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17072,8 +17700,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Watson Bay، فوق خزان ماء",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17105,8 +17735,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Riquezas Keys، كرسي شاطئ بالجزيرة",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17138,8 +17770,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Tequesta، سطح Penny Haus",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17171,8 +17805,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "La Perle، بيت شمال Zenon's Pawn",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17204,8 +17840,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Frogswater، كراج Ambrosia Farmhouse",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17237,8 +17875,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Ocean Beach، كشك المنقذ",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17270,8 +17910,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Grassrivers، خزنة في مقطورة",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17303,8 +17945,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Watson Bay، كراج Beaumont Ave",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17336,8 +17980,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Capri، كراج بيت شاطئي",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17369,8 +18015,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Ocean Beach، Adella Whittaker Condominium",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17402,8 +18050,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Little Cuba، مكتب Spire Theatre",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17435,8 +18085,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Port Gellhorn، Buck's Jewelry and Pawn",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17468,8 +18120,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Watson Bay، Stash House",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17501,8 +18155,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Watson Bay، مدخل بيت Seabell Ave",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17534,8 +18190,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Abismo Key، تحت كرسي قرب قارب (جزيرة جنوب شرق)",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17567,8 +18225,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Watson Bay، بلكونة خلف مبنى Sweetbay Rd",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17600,8 +18260,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Key Lento، بيت على البحر",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17633,8 +18295,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Southwind، بيت ساحلي",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17666,8 +18330,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Permit Keys، طاولة بمظلة على رملة شمالية",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17699,8 +18365,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Watson Bay، كراج",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17732,8 +18400,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Key Lento، مخيم الجزيرة",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17765,8 +18435,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Key Lento، ملعب Crastenburg Hotel",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17798,8 +18470,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Watson Bay، غرفة نوم في بيت",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17831,8 +18505,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Key Lento، مخزن خلف Steven Strachan Construction",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17864,8 +18540,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Maroon Key، البرج الصدئ (منطقة ممنوعة)",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17897,8 +18575,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Tequesta، جيم Grand Majestic Aparthotel",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17930,8 +18610,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Watson Bay، Longship Dr",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17963,8 +18645,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Southside، حديقة قرب Ernesto's Pawn",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -17996,8 +18680,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Salton، مدخل Parking Department",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -18029,8 +18715,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Hamlet، مكتب 24/7",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -18062,8 +18750,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Abismo Key، حمام النساء العام",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -18095,8 +18785,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Bayside، Dynamix Fitness",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -18128,8 +18820,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Key Lento، حمام الرجال Rusty Anchor",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -18161,8 +18855,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Abismo Key، على الديك",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -18194,8 +18890,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "شمال Mariana، مقطورة على السكة",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -18227,8 +18925,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Key Lento، مقعد قرب Wonder Whale",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -18260,8 +18960,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Belville، سطح موتيل مهجور",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -18293,8 +18995,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Key Lento، غرفة نوم مقطورة قرب صندوق ذخيرة",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -18326,8 +19030,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Key Lento، طاولة غرفة تحكم Badger R&D Tower",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -18359,8 +19065,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Port Gellhorn، مقعد داخل Delights Cabaret",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -18392,8 +19100,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Port Gellhorn، ثلاجة مطبخ Starlet Motel",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -18425,8 +19135,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Key Lento، برميل Kenton's Island Dreams",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -18458,8 +19170,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Grassrivers، جنب تمساح مقطوع الرأس، Aminita Rd",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -18491,8 +19205,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Key Lento، شقق Bugners Getaway",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -18524,8 +19240,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Port Gellhorn، غرفة غسيل Starlet Motel",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -18557,8 +19275,10 @@
    "category_id": "cat.collectible_cards",
    "name_ar": null,
    "region": null,
-   "location_text": null,
-   "how_to_start": [],
+   "location_text": "Key Lento، ملعب السلة",
+   "how_to_start": [
+    "رح للمكان وخذ البطاقة"
+   ],
    "code": null,
    "character_req": null,
    "missable": null,
@@ -23643,7 +24363,7 @@
    "objective_id": "trophy.vice-got-a-price",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.the-truth-is-out-there",
@@ -23655,13 +24375,13 @@
    "objective_id": "trophy.bad-luck-i-guess",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.in-the-beginning",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.capital-offense",
@@ -23679,31 +24399,31 @@
    "objective_id": "trophy.catch-me-if-you-can",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.challenging-tank",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.gunslinger",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.sneakthief",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.a-classic-blitz-play",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.hot-together",
@@ -23715,31 +24435,31 @@
    "objective_id": "trophy.retail-therapy",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.baited-my-tackle",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.stick-fiddler",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.ten-pin",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.strangers-and-freaks",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.road-to-rehabilitation",
@@ -23751,7 +24471,7 @@
    "objective_id": "trophy.this-was-no-boat-accident",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.the-lone-rider",
@@ -23763,7 +24483,7 @@
    "objective_id": "trophy.supply-and-demand",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.spin-on-this",
@@ -23775,25 +24495,25 @@
    "objective_id": "trophy.fair-game",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.a-long-road",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.cunning-stunts",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.the-shootist",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.maximum-withdrawal",
@@ -23805,25 +24525,25 @@
    "objective_id": "trophy.dont-touch-my-deck",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.you-wainker",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.master-of-none",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.earn-cash-not-kudos",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.whip-it-good",
@@ -23835,13 +24555,13 @@
    "objective_id": "trophy.the-goodtime-state",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.pest-control",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.dime-on-the-dollar",
@@ -23853,7 +24573,7 @@
    "objective_id": "trophy.top-fun",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.treat-yo-self",
@@ -23877,13 +24597,13 @@
    "objective_id": "trophy.one-last-thing",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.personal-best",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "trophy.actions-speak-louder",
@@ -23895,7 +24615,7 @@
    "objective_id": "trophy.positive-mental-attitude",
    "status": "remaining",
    "evidence": "derived",
-   "evidence_note": "Trophies 26/55: the 26 earned are listed"
+   "evidence_note": "Derived: the 26 ticks from the previous tracker are assumed accurate; counter Trophies 26/55 (the 29 not ticked are remaining)"
   },
   {
    "objective_id": "secret.tyrones-gift-jason-only",

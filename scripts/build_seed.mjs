@@ -13,9 +13,9 @@ const read = f => fs.readFileSync(path.join(PKG, f), 'utf8');
 const slug = s => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/&/g, 'and').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // All door/safe/hatch/keyboard codes (4-6 digits) in a text, in order of appearance, without repeats.
-// Keywords: الكود / كود [الخزنة|الفتحة|الباب] (code [safe|hatch|door]), الخزنة / الفتحة (safe / hatch),
+// Keywords: الكود / كود [الخزنة|الفتحة|الباب|الكراج|كراج] (code [safe|hatch|door]), الخزنة / الفتحة (safe / hatch),
 // كيبورد ... : (keyboard ...:). A number with no keyword in front (e.g. "مصدر نادر يقول 4242") is not taken.
-const CODE_RE = /(?:الكود|كود(?:\s+(?:الخزنة|الفتحة|الباب))?|الخزنة|الفتحة|كيبورد[^:\d\n|]{0,30}:)\s*(\d{4,6})(?!\d)/g;
+const CODE_RE = /(?:الكود|كود(?:\s+(?:الخزنة|الفتحة|الباب|الكراج|كراج))?|الخزنة|الفتحة|كيبورد[^:\d\n|]{0,30}:)\s*(\d{4,6})(?!\d)/g;
 const codesOf = s => [...new Set([...(s || '').matchAll(CODE_RE)].map(m => m[1]))];
 // Adds every code found in `text` to `extra.codes` (unique, in order) and sets `code` to the first one.
 const addCodes = (o, text) => {
@@ -144,7 +144,8 @@ EXTRA_CATS.forEach(([id, name_en, section, , required, unit, src, c100], i) => c
 categories.find(c => c.id === 'cat.card_sets').notes = '18 sets exist; 15 required for 100% (video).';
 categories.find(c => c.id === 'cat.smash_n_grabs').notes = '35 names in the in-game list; 34 required.';
 categories.find(c => c.id === 'cat.stick_ups').notes =
-  '91 names known (87 from the package + 4 from web guides, docs/reports/research.md §2); game counts 91; 50 required.';
+  '91 = game counter. 87 names from the package + 4 candidates from web guides (docs/reports/research.md §2); 91 is inferred ' +
+  'by arithmetic, no source lists the full 91, and Frank\'s Waffles is unconfirmed; 50 required.';
 categories.find(c => c.id === 'cat.bank_jobs').notes =
   '14 small banks + 8 big banks. Big banks also count in cat.vaults (see objective_categories).';
 categories.find(c => c.id === 'cat.vaults').notes = 'One vault per big bank (8).';
@@ -213,7 +214,11 @@ function add(o) {
 }
 const status = (objective_id, s, evidence, evidence_note = null) => baselineObj.push({ objective_id, status: s, evidence, evidence_note });
 const D = ref.D;
-const det = legacy => D[legacy] ? { location_text: D[legacy][0] || null, how_to_start: D[legacy][1] || [] } : {};
+// ref.D is the page's FINAL D (extract_reference.mjs). Entries the page synthesises itself (placeholder text, see
+// _meta.fallbackKeys) are not data and are ignored.
+const FALLBACK = new Set(ref._meta.fallbackKeys);
+const det = legacy => D[legacy] && !FALLBACK.has(legacy) ? { location_text: D[legacy][0] || null, how_to_start: D[legacy][1] || [] } : {};
+const finalText = id => (D[id] && !FALLBACK.has(id) ? [D[id][0], ...(D[id][1] || [])] : []).join(' | ');
 
 // --- robberies (PROMPT.txt lists == reference NL)
 const ROB = {
@@ -244,7 +249,9 @@ for (const [sec, [type, cat, prefix]] of Object.entries(ROB)) {
         x.confidence = 'cross_checked';
         x.extra.note = `${which} "Lombank - Ocean Beach" in the in-game Big Bank Jobs list. Research found two separate ` +
           'Lombank vaults in Ocean Beach (FinalBoss: https://finalboss.io/gta-6-bank-jobs-vaults), so these are ' +
-          'two real branches, not a duplicate. Which entry is which branch is not known (research.md §3).';
+          'two real branches, not a duplicate. Which entry is which branch is not known (research.md §3). ' +
+          'A THIRD Lombank in Ocean Beach exists as a small bank (subtype "bank", id rob.bank.lombank-ocean-beach, ' +
+          'same name_en): distinguish by subtype and id, never by name (supervisor-research.md correction 3).';
         x.sources.push({ source_id: 'web.finalboss', note: 'https://finalboss.io/gta-6-bank-jobs-vaults: two Lombank vaults in Ocean Beach' });
       }
     } else firstByName[name] = o.id;
@@ -311,8 +318,16 @@ for (const [name, area, srcs] of EXTRA_STICKUPS) {
       'no source shows the full in-game list of 91.' },
     detail: { table: 'robberies', robbery_type: 'stick_up', brand: null },
   });
-  if (name === "Frank's Waffles") o.sources.push({ source_id: 'web.libertycity',
-    note: 'Lists it as fast food in Tequesta; does not say it can be robbed (not counted as a confirming source)' });
+  if (name === "Frank's Waffles") {
+    o.sources.push({ source_id: 'web.libertycity',
+      note: 'Lists it as fast food in Tequesta; does not say it can be robbed (not counted as a confirming source)' },
+    { source_id: 'map.gtaboss', note: 'https://www.gtaboss.gg/gta-6/map/food-frank-s-waffles: category "Cafes & Takeout", Vice-Dale County; no robbery claim' });
+    o.extra.unconfirmed = true;
+    o.extra.region_conflict = 'allthings.how: Tequesta; gtaboss: Vice-Dale County';
+    o.extra.note = 'UNCONFIRMED candidate. Only allthings.how lists it as a stick-up (Tequesta). gtaboss lists it as a Cafe in ' +
+      'Vice-Dale County with no robbery claim; libertycity.net lists fast food only; meowdb lacks it. It is a candidate: ' +
+      'the figure 91 is inferred (87 package names + 4 candidates), not a verified list (research.md §2, supervisor-research.md correction 2).';
+  }
   status(o.id, 'unknown', 'user_baseline', 'Counter 11/50 does not say which');
 }
 
@@ -339,6 +354,8 @@ const TROPHY_CAVEAT = {
   'Bad Luck, I Guess': 'Trigger described by PowerPyx only ("rob the same Payday Loans again on foot"); Gameleap gives none. Unverified.',
   "Let's Go Bowling": 'PowerPyx and Gameleap: steal the 3 key valuables at Kingpin Bowling; OfZenAndComputing says "bowl at the Kolt alley". Trigger conflict.',
 };
+// N3: character restriction for trophies, only where the final reference text states it.
+const TROPHY_CHAR = { t2: ['lucia', /Lucia وحدها|روح بـ Lucia وحدها/], s6: ['jason', /بـ Jason فقط/] };
 const TGROUP = { 'القصة': 'story', 'البلاتينيوم': 'platinum', 'مرة واحدة': 'one_time', 'مهمات جانبية': 'side' };
 for (const [sec, items] of ref.tabs['كؤوس']) {
   const group = TGROUP[sec] || 'grind';
@@ -346,22 +363,41 @@ for (const [sec, items] of ref.tabs['كؤوس']) {
     const caveat = TROPHY_CAVEAT[it.n];
     const o = add({
       id: `trophy.${slug(it.n)}`, kind: 'trophy', category_id: 'cat.trophies', name_en: it.n, legacy_id: it.id,
-      counts_for_platinum: true, confidence: caveat ? 'single_source' : 'cross_checked',
+      counts_for_platinum: true, confidence: caveat ? 'single_source' : 'cross_checked', ...det(it.id),
+      character_req: TROPHY_CHAR[it.id]?.[0] ?? null,
       sources: ['pkg.reference', 'web.powerpyx', 'web.gameleap', 'web.ofzen'],
       extra: { ...(it.o ? { note: it.o } : {}), ...(caveat ? { trigger_caveat: caveat } : {}) },
       detail: { table: 'trophies', grade: gradeOfTrophy(it.n), group_name: group },
     });
+    if (TROPHY_CHAR[it.id]) {
+      const m = TROPHY_CHAR[it.id][1].exec([it.o, finalText(it.id)].join(' | '));
+      if (!m) throw new Error(`character_req evidence missing for ${it.id}`);
+      o.extra.character_req_evidence = m[0];
+    }
+    addCodes(o, finalText(it.id));
     status(o.id, it.h ? 'completed' : 'remaining', it.h ? 'user_previous_tracker' : 'derived',
-      it.h ? 'Ticked in previous tracker' : 'Trophies 26/55: the 26 earned are listed');
+      it.h ? 'Ticked in previous tracker' : 'Derived: the 26 ticks from the previous tracker are assumed accurate; ' +
+        'counter Trophies 26/55 (the 29 not ticked are remaining)');
   }
 }
 
 // --- secrets (reference tab أسرار)
+// N3: character restriction, only where the FINAL reference text states it (the regex is asserted on that text).
+// [character, evidence phrase]. Jason's Floor Stash ("غرفة Jason" = Jason's room, a place, not a restriction) stays null.
+const SECRET_CHAR = {
+  tyr: ['jason', /Jason Only|بدّل على Jason/],
+  jet: ['lucia', /خلصها بـ Lucia/],
+};
+const UNCONFIRMED_RE = /Unconfirmed|غير مؤكد|إشاعة|ما تأكدت|غير معروف/;
 const SGROUP = { 'سويتها': 'done', 'تكملتها': 'in_progress' };
 for (const [sec, items] of ref.tabs['أسرار']) {
   for (const it of items) {
-    const unconfirmed = /Unconfirmed|غير مؤكد|غير محلول/.test(it.n + it.o);
     const d = det(it.id);
+    // N2: confidence from the FINAL reference text (name, note, location and steps): unconfirmed / rumour / not
+    // confirmed by sources / trigger unknown. "غير محلول" (unsolved) is not doubt about the place: kept as extra.unsolved.
+    const finalAll = [it.n, it.o, finalText(it.id)].join(' | ');
+    const unconfirmed = UNCONFIRMED_RE.test(finalAll);
+    const unsolved = /غير محلول/.test(finalAll);
     const text = (d.how_to_start || []).join(' ') + ' ' + it.o;
     const base = {
       kind: 'secret', category_id: 'cat.secrets',
@@ -373,10 +409,16 @@ for (const [sec, items] of ref.tabs['أسرار']) {
     // legacy_id stay on the first; the source gives one location and one step list for both.
     const split = it.id === 'ghost';
     const o = add({ ...base, id: `secret.${slug(it.n)}`, name_en: split ? 'Ghost Ship' : it.n, legacy_id: it.id,
-      how_to_start: d.how_to_start || [],
+      how_to_start: d.how_to_start || [], character_req: SECRET_CHAR[it.id]?.[0] ?? null,
       extra: split ? { split_from: it.n, related_ids: ['secret.cursed-knife'],
         note: 'Was one item "Ghost Ship + Cursed Knife" in the previous tracker; the steps below cover both.' } : {} });
+    if (SECRET_CHAR[it.id] && !SECRET_CHAR[it.id][1].test(finalAll)) throw new Error(`character_req evidence missing for ${it.id}`);
+    if (SECRET_CHAR[it.id]) SECRET_CHAR[it.id][1] = SECRET_CHAR[it.id][1].exec(finalAll)[0];
     addCodes(o, text);
+    if (unsolved) { o.extra.unsolved = true;
+      o.extra.note = 'Marked "غير محلول" (unsolved) in the previous tracker: nobody has found it yet; the place itself is not in doubt.'; }
+    if (unconfirmed) o.extra.unconfirmed_marker = (UNCONFIRMED_RE.exec(finalAll) || [])[0];
+    if (o.character_req) o.extra.character_req_evidence = SECRET_CHAR[it.id][1];
     const alt = /مصدر نادر يقول\s*(\d{4,6})/.exec(text);
     if (alt) o.extra.alt_codes = [{ code: alt[1], note: 'Rare source says this code (مصدر نادر يقول); unverified' }];
     const g = SGROUP[sec];
@@ -434,6 +476,9 @@ read('01_watches_34.md').split('\n').filter(l => /^\d+\. /.test(l)).forEach(l =>
     usedLegacy.add(link);
     if (rw.character !== o.character_req) throw new Error(`watch ${num} vs ${link}: character differs`);
     const modelTokens = strip(m[2]).split(/[^a-z0-9]+/).filter(t => t && !['ark', 'royal'].includes(t));
+    o.how_to_start = det(link).how_to_start || [];
+    o.extra.reference_location = det(link).location_text || null;
+    addCodes(o, finalText(link));
     if (!modelTokens.every(t => strip(rw.name).includes(t))) throw new Error(`watch ${num} vs ${link}: model differs`);
     if (/chrono/.test(strip(m[2])) !== /chrono/.test(strip(rw.name))) throw new Error(`watch ${num} vs ${link}: Chrono differs`);
   } else {
@@ -469,6 +514,14 @@ read('02_hidden_cars_16.md').split('\n').filter(l => /^\d+\. /.test(l)).forEach(
     if (!hit.location_text) hit.location_text = loc;
     addCodes(hit, loc);
     if (hit.confidence === 'unverified') hit.confidence = 'single_source';
+    if (hit.legacy_id === 'cr19') {
+      // N4: the two sources give different places for this car. Both kept; confidence lowered to unverified.
+      hit.confidence = 'unverified';
+      hit.extra.location_conflict = { package_md: loc, previous_tracker_final: hit.location_text,
+        note: 'Conflict: data/package/02_hidden_cars_16.md says it is the reward for the Snapmatic puzzles; the previous ' +
+          'tracker (final text) says Southside Storage ("take the car"). location_text keeps the previous tracker value; ' +
+          'neither is verified.' };
+    }
     return;
   }
   const o = add({
@@ -530,7 +583,7 @@ for (const it of cardsSec[1]) {
   const o = add({
     id: `card.${slug(it.n.replace(/ · \$\d+/, ''))}`, kind: 'card', category_id: 'cat.collectible_cards',
     name_en: `${person} (${rarity})`, legacy_id: it.id, confidence: 'single_source', sources: ['pkg.reference'],
-    extra: { set_id: set.id, collection_short: shortSet },
+    ...det(it.id), extra: { set_id: set.id, collection_short: shortSet },
     detail: { table: 'collectibles', collection: set.name_en, rarity, value_usd: +price.replace(/\D/g, '') },
   });
   status(o.id, it.h ? 'completed' : 'unknown', 'user_previous_tracker', it.h ? 'Ticked in previous tracker' : 'Not ticked');
@@ -682,6 +735,64 @@ for (const o of objectives) if ((o.extra.codes?.[0] ?? null) !== o.code) throw n
 }
 expect('split secrets', JSON.stringify(['secret.ghost-ship-cursed-knife', 'secret.cursed-knife'].map(id => objectives.find(o => o.id === id)?.name_en)), JSON.stringify(['Ghost Ship', 'Cursed Knife']));
 expect('ghost legacy_id stays on first', objectives.find(o => o.id === 'secret.ghost-ship-cursed-knife').legacy_id, 'ghost');
+// ---- Round 2 assertions (final reference D)
+expect('extractor: D keys (page final D)', Object.keys(D).length, 634);
+expect('extractor: skipped statements', ref._meta.skipped.length, 0);
+{
+  const of = k => objectives.filter(o => o.kind === k);
+  const byId = id => objectives.find(o => o.id === id);
+  // Steps: every secret has >= 1 step, except the explicitly listed ones.
+  const STEPLESS = { 'secret.cursed-knife': 'split from Ghost Ship; the steps are stored on secret.ghost-ship-cursed-knife (extra.related_ids)' };
+  const noSteps = of('secret').filter(o => !o.how_to_start.length).map(o => o.id);
+  expect('secrets without steps = listed stepless', JSON.stringify(noSteps), JSON.stringify(Object.keys(STEPLESS)));
+  expect('secrets with steps', of('secret').filter(o => o.how_to_start.length).length, 123);
+  expect('secrets without location', of('secret').filter(o => !o.location_text).length, 0);
+  expect('secrets with legacy ref steps = 123', of('secret').filter(o => o.legacy_id && o.how_to_start.length).length, 123);
+  // Trophies: real steps for all but the 13 the page itself fills with placeholders (st1..st12, plat).
+  const trophyNoSteps = of('trophy').filter(o => !o.how_to_start.length).map(o => o.legacy_id).sort();
+  expect('trophies without steps (placeholders in the page)', JSON.stringify(trophyNoSteps),
+    JSON.stringify([...Array.from({ length: 12 }, (_, i) => 'st' + (i + 1)), 'plat'].sort()));
+  expect('trophies with steps', of('trophy').filter(o => o.how_to_start.length).length, 42);
+  // Cards and watches and vehicles
+  expect('cards with location and steps', of('card').filter(o => o.location_text && o.how_to_start.length).length, 50);
+  expect('watches with steps (linked)', of('watch').filter(o => o.how_to_start.length).length, 31);
+  expect('vehicles with legacy_id all have steps', of('vehicle').filter(o => o.legacy_id && !o.how_to_start.length).length, 0);
+  // Lost codes recovered
+  for (const [id, code] of [['secret.fire-tower-cabin', '69185'], ['secret.prison-escape-tunnel', '120113'], ['secret.party-house-garage', '092319'],
+    ['secret.black-eagle-warehouse', '789987'], ['secret.red-apple-orchard-garage', '360782'], ['trophy.lets-go-bowling', '0300']]) {
+    const o = byId(id);
+    if (!o || o.code !== code || !o.extra.codes.includes(code)) throw new Error(`code ${code} not on ${id}`);
+  }
+  // Stale 27 entries use the final values
+  expect('whale final', byId('secret.exploding-whale').location_text, 'شاطئ قرب Gellhorn Raceway (غير مؤكد)');
+  expect('sea monsters final', byId('secret.sea-monsters-leviathan-sos').location_text, 'قاع البحر غرب Bobcat Key (إشاعة)');
+  if (!/Gloriana Key/.test(byId('secret.kraken').location_text)) throw new Error('kraken stale');
+  if (byId('secret.thrax-andrew-node') && byId('secret.thrax-andrew-node').how_to_start.length < 3) throw new Error('thrax stale');
+  if (byId('secret.scarface').how_to_start.length < 3) throw new Error('scarface stale');
+  if (!/Capri/.test(byId('veh.ghostbusters-car').location_text) || !/هالوين/.test(byId('veh.ghostbusters-car').location_text)) throw new Error('ghostbusters car stale');
+  // N2: confidence
+  for (const id of ['exploding-whale', 'sea-monsters-leviathan-sos', 'sahara-crash', 'mount-chiliad-bar-talk', 'wilson-cemetery', 'in-the-tall-grass', 'max-manhours'])
+    expect(`unverified secret.${id}`, byId('secret.' + id).confidence, 'unverified');
+  expect('gliding-man stays community_report', byId('secret.gliding-man').confidence, 'community_report');
+  expect('gliding-man unsolved note', byId('secret.gliding-man').extra.unsolved, true);
+  expect('unverified secrets', of('secret').filter(o => o.confidence === 'unverified').length, 8);
+  // N3
+  expect('tyrone jason', byId('secret.tyrones-gift-jason-only').character_req, 'jason');
+  expect('bad luck lucia', byId('trophy.bad-luck-i-guess').character_req, 'lucia');
+  expect('jet lucia', byId('secret.free-private-jet').character_req, 'lucia');
+  expect('floor stash null', byId('secret.jasons-floor-stash').character_req, null);
+  // N4
+  expect('cheetah confidence', byId('veh.1010-cheetah').confidence, 'unverified');
+  if (!byId('veh.1010-cheetah').extra.location_conflict || byId('veh.1010-cheetah').extra.alt_location !== 'مكافأة حل ألغاز Snapmatic') throw new Error('cheetah conflict');
+  // N5
+  expect('29 remaining trophies with the derived note', baselineObj.filter(b => b.evidence === 'derived' && /26 ticks from the previous tracker are assumed accurate; counter Trophies 26\/55/.test(b.evidence_note || '')).length, 29);
+  // Research corrections
+  expect('Frank unconfirmed flag', byId('stick.franks-waffles').extra.unconfirmed, true);
+  if (!/91 is inferred/.test(byId('stick.franks-waffles').extra.note)) throw new Error('Frank note');
+  for (const id of ['rob.bigbank.lombank-ocean-beach', 'rob.bigbank.lombank-ocean-beach-2'])
+    if (!/THIRD Lombank/.test(byId(id).extra.note)) throw new Error('Lombank note ' + id);
+  expect('third Lombank is a small bank', byId('rob.bank.lombank-ocean-beach').subtype, 'bank');
+}
 // every status has exactly one baseline row
 expect('baseline_objective_progress rows', baselineObj.length, objectives.length);
 

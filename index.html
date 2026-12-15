@@ -33,7 +33,7 @@
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body {
+  body { overflow-wrap: anywhere;
     margin: 0;
     min-height: 100vh;
     font-family: var(--font);
@@ -79,6 +79,8 @@
   /* ---------- Layout ---------- */
   main { max-width: 1120px; margin: 0 auto; padding: 16px 16px calc(var(--nav-h) + 32px + env(safe-area-inset-bottom)); }
   .view[hidden] { display: none; }
+  .bnav[hidden], #app-state[hidden] { display: none; }
+  .url-plain, .src-card a { overflow-wrap: anywhere; }
   .view-title { font-size: 20px; margin: 4px 0 4px; font-weight: 800; }
   .view-lead { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
   .card {
@@ -141,13 +143,13 @@
   .section-head { display: flex; flex-direction: column; gap: 2px; margin: 0 2px 10px; }
   .section-head h2 { margin: 0; font-size: 16px; font-weight: 800; }
   .section-head .count { font-size: 12px; color: var(--faint); }
-  .cat-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-  .cat { padding: 12px 14px; }
+  .cat-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .cat { padding: 12px 14px; min-width: 0; }
   .cat.has-conflict { border-color: rgba(255, 179, 71, 0.45); }
   .cat-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
   .cat-name { font-weight: 700; font-size: 14.5px; overflow-wrap: anywhere; min-width: 0; }
   .cat-name-ar { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
-  .cat-val { text-align: end; white-space: nowrap; font-weight: 800; font-size: 16px; }
+  .cat-val { text-align: end; white-space: normal; min-width: 0; max-width: 60%; font-weight: 800; font-size: 16px; }
   .cat-val .req { color: var(--faint); font-weight: 600; font-size: 13px; }
   .cat-val.none { color: var(--faint); font-weight: 600; font-size: 13px; }
   .bar { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin: 10px 0 8px; }
@@ -155,7 +157,7 @@
   html[dir="rtl"] .bar > span { background: linear-gradient(270deg, var(--pink), var(--orange)); margin-inline-start: 0; }
   .bar.full > span { background: var(--gold); }
   .cat-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11.5px; color: var(--muted); }
-  .tag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .tag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 11px; color: var(--muted); max-width: 100%; overflow-wrap: anywhere; }
   .tag.warn { border-color: rgba(255, 179, 71, 0.6); color: var(--warn); }
   .tag.ev { border-style: dashed; }
   .items-stats { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 12px; color: var(--muted); }
@@ -197,6 +199,7 @@
     background: var(--card); border: 1px solid var(--line-2); color: var(--text); font-size: 13px; white-space: nowrap;
   }
   .chip .c { color: var(--faint); font-size: 11.5px; margin: 0 6px; }
+  .active-filter .chip { white-space: normal; max-width: 100%; text-align: start; border-radius: 18px; }
   .chip[aria-pressed="true"] { background: linear-gradient(90deg, rgba(255, 61, 154, 0.9), rgba(255, 138, 61, 0.9)); border-color: transparent; color: #fff; font-weight: 700; }
   .chip[aria-pressed="true"] .c { color: rgba(255, 255, 255, 0.85); }
   .chip.dot::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-inline-end: 6px; vertical-align: middle; }
@@ -249,7 +252,7 @@
   .empty { text-align: center; padding: 32px 12px; color: var(--muted); }
 
   /* ---------- Sources ---------- */
-  .src-grid { display: grid; gap: 10px; grid-template-columns: 1fr; }
+  .src-grid { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
   .src-card h3 { margin: 0; font-size: 14.5px; overflow-wrap: anywhere; }
   .src-card p { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
   .src-card .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 12px; }
@@ -278,15 +281,15 @@
 
   @media (min-width: 720px) {
     main { padding-inline: 24px; }
-    .cat-grid { grid-template-columns: repeat(2, 1fr); }
-    .src-grid { grid-template-columns: repeat(2, 1fr); }
+    .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .src-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hero { padding: 24px; }
     .chips { flex-wrap: wrap; overflow: visible; }
   }
   @media (min-width: 1040px) {
-    .cat-grid { grid-template-columns: repeat(3, 1fr); }
-    .src-grid { grid-template-columns: repeat(3, 1fr); }
-    .obj-list { grid-template-columns: repeat(2, 1fr); align-items: start; }
+    .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .src-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .obj-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -347,11 +350,33 @@
     const res = await fetch(SEED_URL, { cache: "no-cache" });
     if (!res.ok) throw new Error("HTTP " + res.status + " عند تحميل " + SEED_URL);
     const raw = await res.json();
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("ملف البيانات غير صالح: يجب أن يكون كائنًا (object).");
+    for (const k of ["categories", "objectives"]) {
+      if (!Array.isArray(raw[k]) || raw[k].length === 0) throw new Error("ملف البيانات غير صالح: الحقل «" + k + "» يجب أن يكون مصفوفة غير فارغة.");
+      if (!raw[k].every((x) => x && typeof x === "object" && !Array.isArray(x))) throw new Error("ملف البيانات غير صالح: عناصر «" + k + "» يجب أن تكون كائنات.");
+    }
     return normalize(raw);
+  }
+
+  // Only http(s) URLs may become links. Returns the normalized href or null.
+  function safeUrl(u) {
+    if (typeof u !== "string") return null;
+    const t = u.trim();
+    if (t.length > MAX_TEXT) return null; // would be clipped by esc(); never emit a truncated href
+    if (!/^https?:\/\//i.test(t)) return null;
+    try { const p = new URL(t); return p.protocol === "http:" || p.protocol === "https:" ? p.href : null; } catch { return null; }
   }
 
   function normalize(raw) {
     const arr = (k) => (Array.isArray(raw[k]) ? raw[k] : []);
+    // Defensive typing: optional fields of the wrong type are coerced so rendering never throws.
+    const isObj = (x) => x && typeof x === "object" && !Array.isArray(x);
+    for (const o of arr("objectives")) {
+      if (!Array.isArray(o.how_to_start)) o.how_to_start = [];
+      if (!Array.isArray(o.sources)) o.sources = [];
+      if (!isObj(o.detail)) o.detail = {};
+      if (!isObj(o.extra)) o.extra = {};
+    }
     const categories = arr("categories").slice().sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
     const objectives = arr("objectives").slice().sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
     const catById = new Map(categories.map((c) => [c.id, c]));
@@ -446,7 +471,10 @@
     if (unit === "percent") return nf.format(n) + "%";
     return nf.format(n);
   }
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Display-only cap: strings longer than MAX_TEXT are clipped with an ellipsis (very long unbroken strings make browser layout quadratic).
+  const MAX_TEXT = 2000;
+  const clip = (s) => { s = String(s ?? ""); return s.length > MAX_TEXT ? s.slice(0, MAX_TEXT) + "…" : s; };
+  const esc = (s) => clip(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const en = (s) => `<bdi dir="auto">${esc(s)}</bdi>`;
   // Mixed Arabic/English text: isolate each segment around arrows so "A ← B ← C" keeps its order in RTL.
   const mixed = (s) => String(s ?? "").split(/(\s*[←→]\s*)/).map((part) => /^\s*[←→]\s*$/.test(part) ? ` ${esc(part.trim())} ` : `<bdi dir="auto">${esc(part)}</bdi>`).join("");
@@ -582,7 +610,7 @@
       const done = s.completed + s.previously_hit;
       items = `<div class="items-stats" data-role="item-stats">
         <span>مُدرجة <b class="num">${s.listed}</b></span>
-        <span>منجزة معروفة <b class="num">${done}</b>${s.previously_hit && s.completed ? ` <span class="faint">(${s.completed} مكتمل + ${s.previously_hit} سبق ضربه)</span>` : s.previously_hit ? ` <span class="faint">(سبق ضربه)</span>` : ""}</span>
+        <span>منجزة أو Previously Hit <b class="num">${done}</b>${s.previously_hit && s.completed ? ` <span class="faint">(${s.completed} مكتمل + ${s.previously_hit} سبق ضربه)</span>` : s.previously_hit ? ` <span class="faint">(سبق ضربه)</span>` : ""}</span>
         <span>متبقية <b class="num">${s.remaining}</b></span>
         <span>غير معروفة <b class="num">${s.unknown}</b></span>
         <span class="sp"></span>
@@ -810,7 +838,7 @@
           ${s.notes ? `<p>${en(s.notes)}</p>` : ""}
           <div class="row">
             <span class="tag">يُستشهد به في <span class="num">${cites.get(s.id) || 0}</span></span>
-            ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(s.url.replace(/^https?:\/\//, ""))}</a>` : `<span class="faint">ملف محلي</span>`}
+            ${(() => { const h = safeUrl(s.url); return h ? `<a href="${esc(h)}" target="_blank" rel="noopener noreferrer nofollow" dir="ltr">${esc(h.replace(/^https?:\/\//i, ""))}</a>` : s.url ? `<span class="faint url-plain" dir="ltr">${esc(s.url)}</span>` : `<span class="faint">ملف محلي</span>`; })()}
           </div>
         </article>`).join("")}</div>
       </section>`;
@@ -851,29 +879,54 @@
   /* =====================================================================
      Boot
      ===================================================================== */
+  const NAV = document.querySelector(".bnav");
+  let wired = false;
+  function setNavEnabled(on) {
+    NAV.hidden = !on;
+    document.querySelectorAll(".tab").forEach((t) => { t.disabled = !on; });
+  }
+  function showLoadError(state, err) {
+    for (const v of VIEWS) { const el = $("#view-" + v); el.hidden = true; el.innerHTML = ""; }
+    setNavEnabled(false);
+    state.hidden = false;
+    state.className = "state card error-box";
+    state.setAttribute("role", "alert");
+    state.innerHTML = `<b>تعذّر تحميل البيانات.</b><br><span class="small muted">افتح الصفحة عبر خادم محلي (وليس file://) وتأكد من وجود <code dir="ltr">${esc(SEED_URL)}</code>.</span><br><code dir="ltr">${esc(err && err.message)}</code><br><button type="button" class="link-btn" id="retry-btn">إعادة المحاولة</button>`;
+    $("#retry-btn").addEventListener("click", boot);
+  }
   async function boot() {
     const state = $("#app-state");
+    state.hidden = false;
+    state.className = "state";
+    state.setAttribute("role", "status");
+    state.innerHTML = `<div class="spinner" aria-hidden="true"></div> جاري تحميل قاعدة البيانات…`;
+    setNavEnabled(false);
     try {
       DB = await loadData();
+      ui.category = null; ui.kind = "all"; ui.status = "all"; ui.q = ""; ui.limit = PAGE;
+      renderOverview();
+      renderCatalogShell();
+      renderCatalogList();
+      renderSources();
     } catch (err) {
-      state.classList.add("card", "error-box");
-      state.setAttribute("role", "alert");
-      state.innerHTML = `<b>تعذّر تحميل البيانات.</b><br><span class="small muted">افتح الصفحة عبر خادم محلي (وليس file://) وتأكد من وجود <code dir="ltr">${esc(SEED_URL)}</code>.</span><br><code dir="ltr">${esc(err && err.message)}</code>`;
+      DB = null;
+      showLoadError(state, err);
       console.warn("loadData failed:", err);
       return;
     }
-    state.remove();
-    renderOverview();
-    renderCatalogShell();
-    renderCatalogList();
-    renderSources();
-    $("#view-overview").addEventListener("click", (e) => {
-      const b = e.target.closest("[data-open-cat]");
-      if (!b) return;
-      ui.category = b.dataset.openCat; ui.kind = "all"; ui.status = "all"; ui.q = ""; ui.limit = PAGE;
-      $("#q").value = ""; syncChips(); renderCatalogList();
-      go("catalog");
-    });
+    state.hidden = true;
+    state.innerHTML = "";
+    setNavEnabled(true);
+    if (!wired) {
+      wired = true;
+      $("#view-overview").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-open-cat]");
+        if (!b) return;
+        ui.category = b.dataset.openCat; ui.kind = "all"; ui.status = "all"; ui.q = ""; ui.limit = PAGE;
+        $("#q").value = ""; syncChips(); renderCatalogList();
+        go("catalog");
+      });
+    }
     show(location.hash.slice(1) || "overview");
   }
   boot();
