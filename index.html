@@ -354,6 +354,20 @@
      ===================================================================== */
   const SEED_URL = "data/seed/seed.json";
 
+  /* Supabase wiring (publishable key is public by design; RLS protects data).
+     Catalog still renders from the static seed; this only probes the real database and reports status in the sources view. */
+  const SB_URL = "https://tzhrbyfmsxwpjcueyyud.supabase.co";
+  const SB_KEY = "sb_publishable_lzniEqYlS4OC57rcnQaHPw_bfkioOlD";
+  async function probeDb() {
+    try {
+      const r = await fetch(SB_URL + "/rest/v1/objectives?select=id", { method: "HEAD", headers: { apikey: SB_KEY, Prefer: "count=exact", Range: "0-0" } });
+      if (r.status === 401 || r.status === 403) return { state: "locked", text: "قاعدة البيانات متصلة، القراءة العامة مغلقة (تتطلب تسجيل دخول)" };
+      if (!r.ok) return { state: "error", text: "تعذّر الاتصال بقاعدة البيانات (HTTP " + r.status + ")" };
+      const m = /\/(\d+)$/.exec(r.headers.get("content-range") || "");
+      return { state: "ok", text: "قاعدة البيانات متصلة: " + (m ? m[1] : "؟") + " عنصر" };
+    } catch (e) { return { state: "error", text: "تعذّر الاتصال بقاعدة البيانات" }; }
+  }
+
   async function loadData() {
     const res = await fetch(SEED_URL, { cache: "no-cache" });
     if (!res.ok) throw new Error("HTTP " + res.status + " عند تحميل " + SEED_URL);
@@ -955,6 +969,8 @@
       renderCatalogList();
       renderSources();
       renderMap();
+      { const box = document.createElement("div"); box.className = "small muted"; box.innerHTML = `<button type="button" class="link-btn" id="db-probe">فحص اتصال قاعدة البيانات</button> <span id="db-status" role="status"></span>`; $("#view-sources").prepend(box);
+        $("#db-probe").addEventListener("click", async () => { const p = await probeDb(); const el = $("#db-status"); el.dataset.state = p.state; el.textContent = p.text; }); }
     } catch (err) {
       DB = null;
       showLoadError(state, err);
