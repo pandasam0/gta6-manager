@@ -309,7 +309,7 @@
       <span class="brand-mark">GTA VI</span>
       <span class="brand-sub">ULTIMATE TRACKER</span>
     </div>
-    <span class="phase-pill">قراءة فقط · المرحلة 1</span>
+    <span class="phase-pill" id="phase-pill">جاري التحميل…</span>
   </div>
 </header>
 
@@ -759,7 +759,7 @@
 
     root.innerHTML = `<h1 class="view-title" id="h-catalog">الكتالوج</h1>
       <p class="view-lead">كل الأهداف المستوردة من قاعدة البيانات، بالأسماء الرسمية.</p>
-      <div class="card notice"><span aria-hidden="true">ⓘ</span><span>الحالة المعروضة هي <b>آخر حالة مؤكدة</b> من بيانات البداية، للقراءة فقط في هذه المرحلة. «غير معروف» يعني لا يوجد دليل، وليس «متبقي».</span></div>
+      <div class="card notice"><span aria-hidden="true">ⓘ</span><span>الحالة تبدأ من <b>آخر حالة مؤكدة</b> في بيانات البداية، وبعد تسجيل الدخول تقدر تعدّلها وتُحفظ. «غير معروف» يعني لا يوجد دليل، وليس «متبقي».</span></div>
       <div class="search-wrap">
         <label for="q" class="sr-only">ابحث بالاسم أو الموقع أو الكود</label>
         <input id="q" type="search" placeholder="ابحث بالاسم أو الموقع أو الكود…" autocomplete="off" spellcheck="false" dir="auto">
@@ -1160,6 +1160,7 @@
     setNavEnabled(false);
     try {
       DB = await loadData();
+      { const pill = $("#phase-pill"); if (pill) pill.textContent = ME ? "مسجّل · الحفظ مفعّل" : "زائر · سجّل دخولك للحفظ"; }
       ui.category = null; ui.kind = "all"; ui.status = "all"; ui.q = ""; ui.limit = PAGE;
       renderOverview();
       renderCatalogShell();
