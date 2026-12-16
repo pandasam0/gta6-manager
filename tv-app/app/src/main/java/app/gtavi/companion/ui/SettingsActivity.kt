@@ -29,7 +29,19 @@ class SettingsActivity : AppCompatActivity() {
         root.addView(Ui.button(this, "التشغيل التلقائي مع التلفزيون: " + if (store.autoStart) "نعم" else "لا") {}.also { b ->
             b.setOnClickListener { store.autoStart = !store.autoStart; b.text = "التشغيل التلقائي مع التلفزيون: " + if (store.autoStart) "نعم" else "لا" }
         })
+        root.addView(Ui.text(this, "العرض فوق اللعبة: حجم الخط، الشفافية (0-1)، العرض (0-1)، الارتفاع من الأسفل (px)", 16f))
+        val orow = Ui.row(this)
+        val eSp = Ui.edit(this, "", store.overlayTextSp.toString(), decimal = true)
+        val eOp = Ui.edit(this, "", store.overlayOpacity.toString(), decimal = true)
+        val eW = Ui.edit(this, "", store.overlayWidthFrac.toString(), decimal = true)
+        val eB = Ui.edit(this, "", store.overlayBottomPx.toString(), number = true)
+        for (e in listOf(eSp, eOp, eW, eB)) orow.addView(e, android.widget.LinearLayout.LayoutParams(Ui.dp(this, 110), -2))
+        root.addView(orow)
         root.addView(Ui.button(this, "حفظ") {
+            eSp.text.toString().toFloatOrNull()?.let { store.overlayTextSp = it.coerceIn(12f, 60f) }
+            eOp.text.toString().toFloatOrNull()?.let { store.overlayOpacity = it.coerceIn(0f, 1f) }
+            eW.text.toString().toFloatOrNull()?.let { store.overlayWidthFrac = it.coerceIn(0.2f, 1f) }
+            eB.text.toString().toIntOrNull()?.let { store.overlayBottomPx = it.coerceIn(0, 800) }
             val defaults = Regions.defaults().associateBy { it.id }
             for ((id, eds) in fields) {
                 val v = eds.map { it.text.toString().toFloatOrNull()?.coerceIn(0f, 1f) }

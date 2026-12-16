@@ -34,6 +34,12 @@ class MainActivity : AppCompatActivity() {
         bar.addView(Ui.button(this, "تسجيل الـ PS5") { startActivity(Intent(this, RegistActivity::class.java)) })
         bar.addView(Ui.button(this, "تشغيل") { CompanionService.start(this) })
         bar.addView(Ui.button(this, "إيقاف") { CompanionService.stop(this); AppState.status.value = "متوقف" })
+        bar.addView(Ui.button(this, "صلاحية العرض فوق التطبيقات") {
+            if (!android.provider.Settings.canDrawOverlays(this)) runCatching {
+                startActivity(Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, android.net.Uri.parse("package:$packageName")))
+            }.onFailure { status.text = "افتح الإعدادات يدويًا، أو نفّذ: adb shell appops set $packageName SYSTEM_ALERT_WINDOW allow" }
+            else status.text = "صلاحية العرض ممنوحة"
+        })
         bar.addView(Ui.button(this, "الإعدادات") { startActivity(Intent(this, SettingsActivity::class.java)) })
         root.addView(android.widget.HorizontalScrollView(this).apply { addView(bar) })
 
@@ -52,6 +58,12 @@ class MainActivity : AppCompatActivity() {
         lifecycleScope.launch { AppState.status.collect { status.text = it } }
         lifecycleScope.launch {
             AppState.frames.collect { stats.text = "إطارات: $it | عمر آخر إطار: ${AppState.lastFrameAgeMs.value} ms | ${AppState.detail.value}" }
+        }
+        lifecycleScope.launch {
+            AppState.translations.collect { t ->
+                val v = views[t.regionId] ?: return@collect
+                v.txt.text = v.txt.text.toString().substringBefore("\n→") + "\n→ " + t.ar + "\n(" + t.source + ": ترجمة " + t.translateMs + " ms | المجموع " + (t.readMs + t.translateMs) + " ms)"
+            }
         }
         lifecycleScope.launch {
             AppState.readings.collect { r ->

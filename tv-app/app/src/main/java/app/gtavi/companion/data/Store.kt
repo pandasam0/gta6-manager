@@ -65,4 +65,17 @@ class Store(ctx: Context) {
     var resolutionPreset: Int
         get() = plain.getInt("res_preset", 2)
         set(v) { plain.edit().putInt("res_preset", v).apply() }
+
+    var overlayTextSp: Float
+        get() = plain.getFloat("ov_sp", 26f)
+        set(v) { plain.edit().putFloat("ov_sp", v).apply() }
+    var overlayOpacity: Float
+        get() = plain.getFloat("ov_op", 0.7f)
+        set(v) { plain.edit().putFloat("ov_op", v).apply() }
+    var overlayWidthFrac: Float
+        get() = plain.getFloat("ov_w", 0.7f)
+        set(v) { plain.edit().putFloat("ov_w", v).apply() }
+    var overlayBottomPx: Int
+        get() = plain.getInt("ov_bottom", 90)
+        set(v) { plain.edit().putInt("ov_bottom", v).apply() }
 }

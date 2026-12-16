@@ -17,6 +17,7 @@ import kotlinx.coroutines.cancel
 class CompanionService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var manager: SessionManager? = null
+    private var controller: Controller? = null
     private var lock: WifiManager.MulticastLock? = null
 
     override fun onBind(i: Intent?): IBinder? = null
@@ -28,12 +29,13 @@ class CompanionService : Service() {
             .setContentTitle("رفيق ليونيدا يعمل").setOngoing(true).build()
         startForeground(1, n)
         lock = (applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager).createMulticastLock("rp").apply { setReferenceCounted(false); acquire() }
+        if (controller == null) controller = Controller(applicationContext, scope).also { it.start() }
         if (manager == null) manager = SessionManager(applicationContext, scope).also { it.start() }
         return START_STICKY
     }
 
     override fun onDestroy() {
-        manager?.stop(); scope.cancel(); lock?.release(); super.onDestroy()
+        manager?.stop(); controller?.stop(); scope.cancel(); lock?.release(); super.onDestroy()
     }
 
     companion object {

@@ -14,6 +14,8 @@ data class Reading(
     val crop: Bitmap? = null
 )
 
+data class TranslationEvent(val regionId: String, val en: String, val ar: String, val source: String, val readMs: Long, val translateMs: Long)
+
 /** Process-wide state shared by the service and the UI. */
 object AppState {
     val status = MutableStateFlow("غير متصل")
@@ -22,5 +24,8 @@ object AppState {
     val lastFrameAgeMs = MutableStateFlow(-1L)
     private val _readings = MutableSharedFlow<Reading>(extraBufferCapacity = 64)
     val readings = _readings.asSharedFlow()
+    private val _tr = MutableSharedFlow<TranslationEvent>(extraBufferCapacity = 64)
+    val translations = _tr.asSharedFlow()
+    fun emitTranslation(t: TranslationEvent) { _tr.tryEmit(t) }
     fun emit(r: Reading) { _readings.tryEmit(r) }
 }
