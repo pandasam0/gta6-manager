@@ -20,6 +20,9 @@ data class TranslationEvent(val regionId: String, val en: String, val ar: String
 object AppState {
     val status = MutableStateFlow("غير متصل")
     val detail = MutableStateFlow("")
+    val trackerInfo = MutableStateFlow("")
+    val learnKey = MutableStateFlow(false)
+    val panelToggle = MutableSharedFlow<Unit>(extraBufferCapacity = 4)
     val frames = MutableStateFlow(0L)
     val lastFrameAgeMs = MutableStateFlow(-1L)
     private val _readings = MutableSharedFlow<Reading>(extraBufferCapacity = 64)

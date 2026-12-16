@@ -78,4 +78,18 @@ class Store(ctx: Context) {
     var overlayBottomPx: Int
         get() = plain.getInt("ov_bottom", 90)
         set(v) { plain.edit().putInt("ov_bottom", v).apply() }
+
+    /** Random 256-bit link token for the tracker (encrypted at rest). Only sha256(token) is stored server side. */
+    var trackerToken: String?
+        get() = secure.getString("tracker_token", null)
+        set(v) { secure.edit().apply { if (v == null) remove("tracker_token") else putString("tracker_token", v) }.apply() }
+
+    /** Token created for a pairing that is not yet approved. */
+    var pendingToken: String?
+        get() = secure.getString("pending_token", null)
+        set(v) { secure.edit().apply { if (v == null) remove("pending_token") else putString("pending_token", v) }.apply() }
+
+    var panelKey: Int
+        get() = plain.getInt("panel_key", android.view.KeyEvent.KEYCODE_PROG_YELLOW)
+        set(v) { plain.edit().putInt("panel_key", v).apply() }
 }

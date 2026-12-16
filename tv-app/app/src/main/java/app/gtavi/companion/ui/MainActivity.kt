@@ -20,6 +20,7 @@ class MainActivity : AppCompatActivity() {
     private val views = HashMap<String, RegionView>()
     private lateinit var status: TextView
     private lateinit var stats: TextView
+    private lateinit var tracker: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,6 +29,7 @@ class MainActivity : AppCompatActivity() {
         root.addView(Ui.text(this, "رفيق ليونيدا: شاشة التجربة", 26f, true))
         status = Ui.text(this, "", 20f, true); root.addView(status)
         stats = Ui.text(this, "", 15f); root.addView(stats)
+        tracker = Ui.text(this, "", 15f); root.addView(tracker)
 
         val bar = Ui.row(this)
         bar.addView(Ui.button(this, "ربط حساب PSN") { startActivity(Intent(this, PsnLoginActivity::class.java).putExtra("label", "الحساب ${store.profiles().size + 1}")) })
@@ -39,6 +41,12 @@ class MainActivity : AppCompatActivity() {
                 startActivity(Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, android.net.Uri.parse("package:$packageName")))
             }.onFailure { status.text = "افتح الإعدادات يدويًا، أو نفّذ: adb shell appops set $packageName SYSTEM_ALERT_WINDOW allow" }
             else status.text = "صلاحية العرض ممنوحة"
+        })
+        bar.addView(Ui.button(this, "ربط المتتبع") { startActivity(Intent(this, LinkActivity::class.java)) })
+        bar.addView(Ui.button(this, "تعيين زر اللوحة") {
+            AppState.learnKey.value = true
+            status.text = "اضغط الآن الزر المطلوب في الريموت (يلزم تفعيل خدمة إمكانية الوصول لرفيق ليونيدا)"
+            runCatching { startActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
         })
         bar.addView(Ui.button(this, "الإعدادات") { startActivity(Intent(this, SettingsActivity::class.java)) })
         root.addView(android.widget.HorizontalScrollView(this).apply { addView(bar) })
@@ -56,6 +64,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(android.widget.ScrollView(this).apply { addView(root) })
 
         lifecycleScope.launch { AppState.status.collect { status.text = it } }
+        lifecycleScope.launch { AppState.trackerInfo.collect { tracker.text = it } }
         lifecycleScope.launch {
             AppState.frames.collect { stats.text = "إطارات: $it | عمر آخر إطار: ${AppState.lastFrameAgeMs.value} ms | ${AppState.detail.value}" }
         }
