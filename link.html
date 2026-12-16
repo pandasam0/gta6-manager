@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ربط التلفزيون بالمتتبع</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#0e1116;color:#e6edf3;margin:0;padding:16px;max-width:560px;margin-inline:auto}
+  h1{font-size:20px} h2{font-size:16px;margin-top:24px}
+  input,button{font-size:16px;padding:10px;border-radius:8px;border:1px solid #30363d;background:#161b22;color:#e6edf3}
+  input{width:100%;box-sizing:border-box;margin:6px 0}
+  button{cursor:pointer;margin:4px 0} button.p{background:#ff3d81;border-color:#ff3d81;color:#fff}
+  .card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:12px;margin:8px 0}
+  .m{color:#8b949e;font-size:13px} #msg{margin:10px 0;min-height:1.4em}
+  a{color:#58a6ff}
+</style>
+</head>
+<body>
+<h1>ربط التلفزيون بالمتتبع</h1>
+<div id="msg"></div>
+<div id="need" hidden class="card">سجّل دخولك في المتتبع أولًا، ثم ارجع لهذه الصفحة. <a href="/">فتح المتتبع</a></div>
+<div id="app" hidden>
+  <div class="card">
+    <div>أدخل الكود الظاهر على شاشة التلفزيون:</div>
+    <input id="code" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="مثال: 3F9A12BC" dir="ltr">
+    <input id="label" maxlength="40" placeholder="اسم الجهاز (اختياري)" value="تلفزيون الصالة">
+    <button class="p" id="go">ربط</button>
+  </div>
+  <h2>الأجهزة المربوطة</h2><div id="devs"></div>
+  <h2>أحداث من التلفزيون بانتظار اعتمادك</h2>
+  <div class="m">لا يتغير تقدمك إلا بعد أن تضغط "اعتماد".</div>
+  <div id="inbox"></div>
+</div>
+<script>
+(() => {
+  const SB_URL = "https://tzhrbyfmsxwpjcueyyud.supabase.co";
+  const SB_KEY = "sb_publishable_lzniEqYlS4OC57rcnQaHPw_bfkioOlD"; // publishable key, public by design (same as index.html)
+  const SESS_KEY = "gta6.session";
+  const $ = (id) => document.getElementById(id);
+  const msg = (t, bad) => { $("msg").textContent = t; $("msg").style.color = bad ? "#ff7b72" : "#3fb950"; };
+  const getSess = () => { try { return JSON.parse(localStorage.getItem(SESS_KEY) || "null"); } catch { return null; } };
+  const setSess = (s) => s ? localStorage.setItem(SESS_KEY, JSON.stringify(s)) : localStorage.removeItem(SESS_KEY);
+  async function token() {
+    const s = getSess(); if (!s) return null;
+    if (s.expires_at - 60 > Date.now() / 1000) return s.access_token;
+    const r = await fetch(SB_URL + "/auth/v1/token?grant_type=refresh_token", { method: "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: s.refresh_token }) });
+    if (!r.ok) { setSess(null); return null; }
+    const j = await r.json();
+    setSess({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now() / 1000) + (j.expires_in || 3600) });
+    return j.access_token;
+  }
+  async function api(path, opts = {}) {
+    const t = await token();
+    return fetch(SB_URL + path, { ...opts, headers: { apikey: SB_KEY, Authorization: "Bearer " + t, "Content-Type": "application/json", ...(opts.headers || {}) } });
+  }
+  const rpc = (fn, args) => api("/rest/v1/rpc/" + fn, { method: "POST", body: JSON.stringify(args) });
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function describe(e) {
+    const p = e.payload || {};
+    if (e.type === "mission_passed") return "اكتملت مهمة: " + esc(p.name || "(بدون اسم)");
+    if (e.type === "counter") return "عدّاد: " + esc(p.category_name || p.category_id) + " = " + esc(p.current) + "/" + esc(p.total);
+    if (e.type === "money") return "الفلوس: $" + esc(p.amount);
+    return esc(e.type);
+  }
+  async function load() {
+    const d = await api("/rest/v1/tv_links?select=id,label,created_at,last_seen_at,revoked_at&approved_at=not.is.null&order=created_at.desc");
+    const devs = d.ok ? await d.json() : [];
+    $("devs").innerHTML = devs.length ? devs.map((x) => `<div class="card">${esc(x.label)} ${x.revoked_at ? "(ملغي)" : ""}<div class="m">آخر ظهور: ${x.last_seen_at ? new Date(x.last_seen_at).toLocaleString("ar") : "لم يظهر بعد"}</div>${x.revoked_at ? "" : `<button data-rev="${x.id}">إلغاء الربط</button>`}</div>`).join("") : '<div class="m">لا يوجد</div>';
+    const i = await api("/rest/v1/tv_events?select=id,type,payload,created_at&status=eq.pending&order=created_at.desc&limit=50");
+    const ev = i.ok ? await i.json() : [];
+    $("inbox").innerHTML = ev.length ? ev.map((e) => `<div class="card">${describe(e)}<div class="m">${new Date(e.created_at).toLocaleString("ar")}</div><button class="p" data-ap="${e.id}">اعتماد</button> <button data-dis="${e.id}">تجاهل</button></div>`).join("") : '<div class="m">لا يوجد</div>';
+  }
+  document.addEventListener("click", async (ev) => {
+    const t = ev.target;
+    if (t.dataset.rev) { await rpc("tv_link_revoke", { p_id: t.dataset.rev }); load(); }
+    if (t.dataset.ap) { await rpc("tv_event_apply", { p_id: Number(t.dataset.ap) }); load(); }
+    if (t.dataset.dis) { await rpc("tv_event_dismiss", { p_id: Number(t.dataset.dis) }); load(); }
+  });
+  $("go").onclick = async () => {
+    const code = $("code").value.trim();
+    if (!/^[0-9A-Za-z]{8}$/.test(code)) return msg("الكود 8 خانات", true);
+    const r = await rpc("tv_link_approve", { p_code: code, p_label: $("label").value });
+    const ok = r.ok && (await r.json()) === true;
+    msg(ok ? "تم الربط. التلفزيون سيكتمل خلال ثوانٍ." : "الكود غير صحيح أو انتهت صلاحيته. أعد توليده من التلفزيون.", !ok);
+    if (ok) { $("code").value = ""; load(); }
+  };
+  (async () => {
+    const q = new URLSearchParams(location.search).get("code"); if (q) $("code").value = q.slice(0, 8);
+    if (!(await token())) { $("need").hidden = false; return; }
+    $("app").hidden = false; load();
+  })();
+})();
+</script>
+</body>
+</html>

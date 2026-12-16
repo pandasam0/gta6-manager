@@ -1,0 +1,55 @@
+name: tv-app
+
+on:
+  push:
+    branches: ["claude/project-thread-3vwtas"]
+    paths: ["tv-app/**", ".github/workflows/tv-app.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tv-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: tv-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+      - name: Host tools for libchiaki (protoc, nanopb generator)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq protobuf-compiler python3-protobuf python3-grpc-tools perl make
+          python3 -c "import google.protobuf; print('protobuf', google.protobuf.__version__)"
+      - name: Fetch chiaki-ng
+        run: ./scripts/fetch-chiaki.sh
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build release APK
+        env:
+          TV_KEYSTORE: ${{ runner.temp }}/none
+        run: ./gradlew --no-daemon assembleRelease -PappVersionCode=${{ github.run_number }} -PappVersionName=0.1.${{ github.run_number }}
+      - name: Collect APK
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/release/*.apk out/leonida.apk
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: leonida-apk, path: tv-app/out/leonida.apk }
+      - name: Publish pre-release (tv-latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view tv-latest >/dev/null 2>&1 || gh release create tv-latest --prerelease --title "Leonida Companion (latest build)" --notes "Auto-built from ${GITHUB_REF_NAME}. Not for production." --target "$GITHUB_SHA"
+          gh release upload tv-latest out/leonida.apk --clobber
