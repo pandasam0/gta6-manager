@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0820">
+<title>GTA VI ULTIMATE TRACKER</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg-0: #07051a;
+    --bg-1: #0e0a2a;
+    --bg-2: #171039;
+    --card: rgba(255, 255, 255, 0.045);
+    --card-2: rgba(255, 255, 255, 0.075);
+    --line: rgba(255, 255, 255, 0.09);
+    --line-2: rgba(255, 255, 255, 0.16);
+    --text: #f3f0ff;
+    --muted: #a9a2cc;
+    --faint: #7a72a3;
+    --pink: #ff3d9a;
+    --orange: #ff8a3d;
+    --cyan: #4de1ff;
+    --gold: #f6c95c;
+    --green: #3ddc84;
+    --white: #f5f5f7;
+    --warn: #ffb347;
+    --radius: 16px;
+    --nav-h: 64px;
+    --font: "Segoe UI", "Noto Sans Arabic", "Noto Sans", Tahoma, "DejaVu Sans", system-ui, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { overflow-wrap: anywhere;
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text);
+    background:
+      radial-gradient(120% 60% at 100% 0%, rgba(255, 61, 154, 0.16), transparent 60%),
+      radial-gradient(90% 50% at 0% 10%, rgba(77, 225, 255, 0.08), transparent 60%),
+      radial-gradient(120% 80% at 50% 120%, rgba(255, 138, 61, 0.10), transparent 60%),
+      linear-gradient(180deg, var(--bg-1), var(--bg-0));
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+  bdi, .en { unicode-bidi: isolate; }
+  a { color: var(--cyan); }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 8px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* ---------- Header ---------- */
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    padding: 14px 16px 12px;
+    background: linear-gradient(180deg, rgba(10, 7, 32, 0.96), rgba(10, 7, 32, 0.82));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: flex; align-items: baseline; gap: 8px; direction: ltr; white-space: nowrap; min-width: 0; }
+  .brand-mark {
+    font-weight: 900; font-size: 22px; letter-spacing: 0.5px; font-style: italic;
+    background: linear-gradient(90deg, var(--pink), var(--orange));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .brand-sub { font-size: 10.5px; letter-spacing: 1.6px; color: var(--muted); font-weight: 600; }
+  .phase-pill {
+    font-size: 11px; color: var(--muted); border: 1px solid var(--line-2);
+    padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+  }
+
+  /* ---------- Layout ---------- */
+  main { max-width: 1120px; margin: 0 auto; padding: 16px 16px calc(var(--nav-h) + 32px + env(safe-area-inset-bottom)); }
+  .view[hidden] { display: none; }
+  .bnav[hidden], #app-state[hidden] { display: none; }
+  .url-plain, .src-card a { overflow-wrap: anywhere; }
+  .view-title { font-size: 20px; margin: 4px 0 4px; font-weight: 800; }
+  .view-lead { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+  .muted { color: var(--muted); }
+  .faint { color: var(--faint); }
+  .small { font-size: 12px; }
+  .num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+  /* ---------- State boxes ---------- */
+  .state { text-align: center; padding: 48px 16px; color: var(--muted); }
+  .spinner { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--line-2); border-top-color: var(--pink); margin: 0 auto 12px; animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .error-box { border-color: rgba(255, 61, 154, 0.5); background: rgba(255, 61, 154, 0.08); color: var(--text); text-align: start; }
+  .error-box code { font-family: var(--mono); font-size: 12px; }
+
+  /* ---------- Hero (100%) ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    padding: 18px 16px;
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(255, 61, 154, 0.28), transparent 55%),
+      radial-gradient(120% 120% at 0% 100%, rgba(255, 138, 61, 0.22), transparent 55%),
+      var(--card-2);
+    border: 1px solid rgba(255, 61, 154, 0.25);
+  }
+  .hero-row { display: flex; align-items: center; gap: 16px; }
+  .ring { --p: 0; width: 96px; height: 96px; flex: 0 0 96px; border-radius: 50%;
+    background: conic-gradient(var(--pink) calc(var(--p) * 1%), var(--orange) calc(var(--p) * 1%), rgba(255,255,255,0.08) 0);
+    display: grid; place-items: center;
+    -webkit-mask: radial-gradient(circle, transparent 38px, #000 39px); mask: radial-gradient(circle, transparent 38px, #000 39px);
+  }
+  .ring-wrap { position: relative; width: 96px; height: 96px; flex: 0 0 96px; }
+  .ring-label { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: 20px; }
+  .hero h2 { margin: 0 0 4px; font-size: 16px; }
+  .hero p { margin: 0; }
+
+  /* ---------- Legend ---------- */
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--muted); }
+  .legend li { display: flex; align-items: center; gap: 6px; }
+
+  /* ---------- Conflicts ---------- */
+  .conflicts { margin-top: 16px; border-color: rgba(255, 179, 71, 0.45); background: rgba(255, 179, 71, 0.06); }
+  .conflicts h2 { margin: 0 0 10px; font-size: 15px; color: var(--warn); display: flex; align-items: center; gap: 8px; }
+  .conflict + .conflict { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line-2); }
+  .conflict-title { font-weight: 700; margin-bottom: 8px; }
+  .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: stretch; }
+  .vs-side { background: rgba(0, 0, 0, 0.22); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; min-width: 0; }
+  .vs-val { font-size: 22px; font-weight: 800; }
+  .vs-ev { font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+  .vs-mid { align-self: center; font-size: 12px; color: var(--warn); font-weight: 700; }
+  .conflict-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+
+  /* ---------- Sections / category rows ---------- */
+  .section { margin-top: 22px; }
+  .section-head { display: flex; flex-direction: column; gap: 2px; margin: 0 2px 10px; }
+  .section-head h2 { margin: 0; font-size: 16px; font-weight: 800; }
+  .section-head .count { font-size: 12px; color: var(--faint); }
+  .cat-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .cat { padding: 12px 14px; min-width: 0; }
+  .cat.has-conflict { border-color: rgba(255, 179, 71, 0.45); }
+  .cat-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .cat-name { font-weight: 700; font-size: 14.5px; overflow-wrap: anywhere; min-width: 0; }
+  .cat-name-ar { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+  .cat-val { text-align: end; white-space: normal; min-width: 0; max-width: 60%; font-weight: 800; font-size: 16px; }
+  .cat-val .req { color: var(--faint); font-weight: 600; font-size: 13px; }
+  .cat-val.none { color: var(--faint); font-weight: 600; font-size: 13px; }
+  .bar { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin: 10px 0 8px; }
+  .bar > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--pink), var(--orange)); }
+  html[dir="rtl"] .bar > span { background: linear-gradient(270deg, var(--pink), var(--orange)); margin-inline-start: 0; }
+  .bar.full > span { background: var(--gold); }
+  .cat-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11.5px; color: var(--muted); }
+  .tag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 11px; color: var(--muted); max-width: 100%; overflow-wrap: anywhere; }
+  .tag.warn { border-color: rgba(255, 179, 71, 0.6); color: var(--warn); }
+  .tag.ev { border-style: dashed; }
+  .items-stats { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 12px; color: var(--muted); }
+  .items-stats b { color: var(--text); font-weight: 700; }
+  .items-stats .sp { flex: 1 1 auto; }
+  .link-btn {
+    background: transparent; border: 1px solid rgba(77, 225, 255, 0.4); color: var(--cyan);
+    border-radius: 999px; padding: 4px 12px; font-size: 12px; cursor: pointer; min-height: 30px;
+  }
+  .link-btn:hover { background: rgba(77, 225, 255, 0.08); }
+  .cat-conflict { margin-top: 8px; font-size: 12px; color: var(--warn); }
+  .cat-conflict ul { margin: 4px 0 0; padding-inline-start: 18px; color: var(--muted); }
+  .cat-conflict b { color: var(--text); }
+
+  /* ---------- Status badges ---------- */
+  .st { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; border: 1px solid transparent; }
+  .st::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .st-remaining { color: var(--green); background: rgba(61, 220, 132, 0.12); border-color: rgba(61, 220, 132, 0.45); }
+  .st-previously_hit { color: #15122b; background: var(--white); border-color: var(--white); }
+  .st-previously_hit::before { background: #15122b; }
+  .st-completed { color: var(--gold); background: rgba(246, 201, 92, 0.12); border-color: rgba(246, 201, 92, 0.5); }
+  .st-unknown { color: var(--muted); background: transparent; border: 1px dashed var(--line-2); }
+  .st-unknown::before { background: transparent; border: 1px solid currentColor; }
+
+  /* ---------- Catalog controls ---------- */
+  .notice { font-size: 12.5px; color: var(--muted); padding: 10px 12px; margin-bottom: 12px; display: flex; gap: 8px; align-items: flex-start; }
+  .notice b { color: var(--text); }
+  .search-wrap { position: relative; margin-bottom: 12px; }
+  .search-wrap input {
+    width: 100%; min-height: 46px; padding: 10px 42px 10px 14px; border-radius: 14px;
+    background: rgba(0, 0, 0, 0.3); border: 1px solid var(--line-2); outline: none;
+  }
+  .search-wrap input:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(255, 61, 154, 0.2); }
+  .search-wrap svg { position: absolute; top: 50%; inset-inline-start: 14px; transform: translateY(-50%); color: var(--faint); pointer-events: none; }
+  .filter-label { font-size: 11.5px; color: var(--faint); margin: 0 2px 6px; font-weight: 600; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; margin: 0 -2px 6px; scrollbar-width: thin; }
+  .chip {
+    flex: 0 0 auto; min-height: 36px; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    background: var(--card); border: 1px solid var(--line-2); color: var(--text); font-size: 13px; white-space: nowrap;
+  }
+  .chip .c { color: var(--faint); font-size: 11.5px; margin: 0 6px; }
+  .active-filter .chip { white-space: normal; max-width: 100%; text-align: start; border-radius: 18px; }
+  .chip[aria-pressed="true"] { background: linear-gradient(90deg, rgba(255, 61, 154, 0.9), rgba(255, 138, 61, 0.9)); border-color: transparent; color: #fff; font-weight: 700; }
+  .chip[aria-pressed="true"] .c { color: rgba(255, 255, 255, 0.85); }
+  .chip.dot::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-inline-end: 6px; vertical-align: middle; }
+  .chip.dot-remaining::before { background: var(--green); }
+  .chip.dot-previously_hit::before { background: var(--white); }
+  .chip.dot-completed::before { background: var(--gold); }
+  .chip.dot-unknown::before { border: 1px dashed var(--muted); }
+  .active-filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 12.5px; color: var(--muted); }
+  .result-line { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--muted); margin: 4px 2px 10px; }
+
+  /* ---------- Objective list ---------- */
+  .obj-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .obj { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .obj[open] { border-color: rgba(255, 61, 154, 0.35); background: var(--card-2); }
+  .obj > summary { list-style: none; cursor: pointer; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; min-height: 48px; }
+  .obj > summary::-webkit-details-marker { display: none; }
+  .obj-main { flex: 1 1 auto; min-width: 0; }
+  .obj-name { font-weight: 700; font-size: 14.5px; overflow-wrap: anywhere; }
+  .obj-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  .obj-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: 0 0 auto; }
+  .chev { color: var(--faint); transition: transform 0.2s; }
+  .obj[open] .chev { transform: rotate(180deg); }
+  .dup { color: var(--warn); border-color: rgba(255, 179, 71, 0.6); }
+  .obj-body { padding: 0 14px 14px; border-top: 1px solid var(--line); }
+  .blk { margin-top: 12px; }
+  .blk h3 { margin: 0 0 6px; font-size: 12.5px; color: var(--pink); font-weight: 800; letter-spacing: 0.2px; }
+  .blk p { margin: 0; overflow-wrap: anywhere; }
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 6px; }
+  .steps li { counter-increment: s; display: flex; gap: 10px; align-items: flex-start; overflow-wrap: anywhere; }
+  .steps li::before {
+    content: counter(s); flex: 0 0 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 12px; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--pink), var(--orange)); margin-top: 1px;
+  }
+  .code { font-family: var(--mono); font-size: 16px; letter-spacing: 3px; padding: 4px 12px; border-radius: 10px; background: rgba(77, 225, 255, 0.1); border: 1px solid rgba(77, 225, 255, 0.35); color: var(--cyan); direction: ltr; display: inline-block; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 13px; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; overflow-wrap: anywhere; min-width: 0; }
+  .conf { font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line-2); }
+  .conf-official, .conf-confirmed { color: var(--green); border-color: rgba(61, 220, 132, 0.5); }
+  .conf-single_source { color: var(--cyan); border-color: rgba(77, 225, 255, 0.45); }
+  .conf-community_report { color: var(--orange); border-color: rgba(255, 138, 61, 0.5); }
+  .conf-unverified { color: var(--pink); border-color: rgba(255, 61, 154, 0.5); }
+  .src-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .more-wrap { text-align: center; margin-top: 14px; }
+  .btn {
+    min-height: 44px; padding: 10px 20px; border-radius: 14px; cursor: pointer;
+    background: var(--card-2); border: 1px solid var(--line-2); color: var(--text); font-weight: 700;
+  }
+  .btn:hover { border-color: var(--pink); }
+  .empty { text-align: center; padding: 32px 12px; color: var(--muted); }
+
+  /* ---------- Sources ---------- */
+  .src-grid { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+  .src-card h3 { margin: 0; font-size: 14.5px; overflow-wrap: anywhere; }
+  .src-card p { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+  .src-card .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 12px; }
+  .src-card a { overflow-wrap: anywhere; font-size: 12.5px; }
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+  .stat { text-align: center; padding: 12px 6px; }
+  .stat b { display: block; font-size: 20px; }
+  .stat span { font-size: 11.5px; color: var(--muted); }
+
+  .plain-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+  .plain-list li { display: flex; justify-content: space-between; }
+  .st-note { width: 100%; margin-top: 8px; padding: 8px; border-radius: 10px; border: 1px solid var(--line); background: transparent; }
+  .map-box { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 10px 0; background: #000; }
+  .map-box iframe { display: block; width: 100%; height: 60vh; min-height: 320px; border: 0; }
+
+  /* ---------- Bottom nav ---------- */
+  .bnav {
+    position: fixed; z-index: 30; inset-inline: 0; bottom: 0;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(10, 7, 32, 0.75), rgba(10, 7, 32, 0.97));
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+  }
+  .bnav-inner { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .tab {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 48px; border-radius: 14px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 600;
+  }
+  .tab svg { width: 22px; height: 22px; }
+  .tab[aria-current="page"] { color: #fff; background: linear-gradient(135deg, rgba(255, 61, 154, 0.22), rgba(255, 138, 61, 0.16)); }
+  .tab[aria-current="page"] svg { color: var(--pink); }
+
+  @media (min-width: 720px) {
+    main { padding-inline: 24px; }
+    .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .src-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero { padding: 24px; }
+    .chips { flex-wrap: wrap; overflow: visible; }
+  }
+  @media (min-width: 1040px) {
+    .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .src-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .obj-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand" aria-label="GTA VI Ultimate Tracker">
+      <span class="brand-mark">GTA VI</span>
+      <span class="brand-sub">ULTIMATE TRACKER</span>
+    </div>
+    <span class="phase-pill">قراءة فقط · المرحلة 1</span>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div id="app-state" class="state" role="status" aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    جاري تحميل قاعدة البيانات…
+  </div>
+
+  <section id="view-overview" class="view" hidden aria-labelledby="h-overview"></section>
+  <section id="view-catalog" class="view" hidden aria-labelledby="h-catalog"></section>
+  <section id="view-sources" class="view" hidden aria-labelledby="h-sources"></section>
+  <section id="view-map" class="view" hidden aria-labelledby="h-map"></section>
+</main>
+
+<nav class="bnav" aria-label="التنقل الرئيسي">
+  <div class="bnav-inner">
+    <button type="button" class="tab" data-view="overview" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9v9z"/><path d="M12 3a9 9 0 0 1 9 9h-9"/></svg>
+      <span>نظرة عامة</span>
+    </button>
+    <button type="button" class="tab" data-view="catalog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+      <span>الكتالوج</span>
+    </button>
+    <button type="button" class="tab" data-view="sources">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+      <span>المصادر</span>
+    </button>
+    <button type="button" class="tab" data-view="map">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
+      <span>الخريطة</span>
+    </button>
+  </div>
+</nav>
+
+<script src="js/dbshape.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  /* =====================================================================
+     DATA LAYER — the only place that knows where data comes from.
+     Phase 1: static seed file. Later phases: replace the body of
+     loadData() with Supabase queries returning the same shape.
+     ===================================================================== */
+  const SEED_URL = "data/seed/seed.json";
+
+  /* Supabase wiring (publishable key is public by design; RLS protects data).
+     Catalog still renders from the static seed; this only probes the real database and reports status in the sources view. */
+  let dataSource = "seed";
+  const SB_URL = "https://tzhrbyfmsxwpjcueyyud.supabase.co";
+  const SB_KEY = "sb_publishable_lzniEqYlS4OC57rcnQaHPw_bfkioOlD";
+  async function probeDb() {
+    try {
+      const r = await fetch(SB_URL + "/rest/v1/objectives?select=id", { method: "HEAD", headers: { apikey: SB_KEY, Prefer: "count=exact", Range: "0-0" } });
+      if (r.status === 401 || r.status === 403) return { state: "locked", text: "قاعدة البيانات متصلة، القراءة العامة مغلقة (تتطلب تسجيل دخول)" };
+      if (!r.ok) return { state: "error", text: "تعذّر الاتصال بقاعدة البيانات (HTTP " + r.status + ")" };
+      const m = /\/(\d+)$/.exec(r.headers.get("content-range") || "");
+      return { state: "ok", text: "قاعدة البيانات متصلة: " + (m ? m[1] : "؟") + " عنصر" };
+    } catch (e) { return { state: "error", text: "تعذّر الاتصال بقاعدة البيانات" }; }
+  }
+
+  const DB_TABLES = ["sources", "completion_categories", "objectives", "objective_sources", "objective_categories", "map_locations", "robberies", "gang_operations", "trophies", "secrets", "watches", "vehicles", "collectibles", "animals", "weapons"];
+  const IS_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  /* ---- Supabase Auth (email magic link, implicit flow) + authed REST. Session lives in localStorage; tokens are never logged. ---- */
+  const SESS_KEY = "gta6.session";
+  const getSess = () => { try { return JSON.parse(localStorage.getItem(SESS_KEY) || "null"); } catch { return null; } };
+  const setSess = (s) => { if (s) localStorage.setItem(SESS_KEY, JSON.stringify(s)); else localStorage.removeItem(SESS_KEY); };
+  (function captureHashSession() {
+    const h = location.hash.slice(1);
+    if (!/(^|&)access_token=/.test(h)) return;
+    const p = new URLSearchParams(h);
+    const at = p.get("access_token"), rt = p.get("refresh_token");
+    if (at && rt) setSess({ access_token: at, refresh_token: rt, expires_at: Math.floor(Date.now() / 1000) + Number(p.get("expires_in") || 3600) });
+    history.replaceState(null, "", location.pathname + location.search + "#overview");
+  })();
+  const jwtSub = (t) => { try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).sub; } catch { return null; } };
+  async function accessToken() {
+    const s = getSess();
+    if (!s) return null;
+    if (s.expires_at - 60 > Date.now() / 1000) return s.access_token;
+    try {
+      const r = await fetch(SB_URL + "/auth/v1/token?grant_type=refresh_token", { method: "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: s.refresh_token }) });
+      if (!r.ok) { setSess(null); return null; }
+      const j = await r.json();
+      setSess({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now() / 1000) + (j.expires_in || 3600) });
+      return j.access_token;
+    } catch { return null; }
+  }
+  async function sb(path, opts = {}) {
+    const tok = await accessToken();
+    const headers = Object.assign({ apikey: SB_KEY, Authorization: "Bearer " + (tok || SB_KEY) }, opts.headers || {});
+    return fetch(SB_URL + path, Object.assign({}, opts, { headers }));
+  }
+  let ME = null; // { id, settings, psn: Map(objective_id -> {earned, earned_at, synced_at}) } when signed in
+
+  // Reads the game catalog from Supabase (public read, see supabase/optional/0005). Returns null on any problem -> static seed is used.
+  async function loadFromDb(staticSeed) {
+    if (IS_LOCAL || !window.DBShape) return null;
+    try {
+      const signed = !!(await accessToken());
+      const own = signed ? ["objective_progress", "game_progress", "psn_trophy_state", "user_settings"] : [];
+      const got = await Promise.all(DB_TABLES.concat(own).map(async (t) => {
+        const r = await sb("/rest/v1/" + t + "?select=*&limit=5000");
+        if (!r.ok) throw new Error(t + " " + r.status);
+        return [t, await r.json()];
+      }));
+      const rows = Object.fromEntries(got);
+      const out = window.DBShape.buildSeed(rows, staticSeed);
+      if (out.objectives.length < staticSeed.objectives.length) return null; // incomplete DB: keep static
+      if (signed) {
+        out.baseline_objective_progress = rows.objective_progress.map((r) => ({ objective_id: r.objective_id, status: r.status, evidence: r.evidence, evidence_note: r.evidence_note }));
+        out.baseline_category_progress = rows.game_progress.map((r) => ({ category_id: r.category_id, value: Number(r.value), evidence: r.evidence, evidence_note: r.evidence_note }));
+        const tok = await accessToken();
+        ME = { id: jwtSub(tok), settings: rows.user_settings[0] || null, psn: new Map(rows.psn_trophy_state.map((r) => [r.objective_id, r])) };
+      }
+      return out;
+    } catch (e) { return null; }
+  }
+  async function loadData() {
+    const res = await fetch(SEED_URL, { cache: "no-cache" });
+    if (!res.ok) throw new Error("HTTP " + res.status + " عند تحميل " + SEED_URL);
+    let raw = await res.json();
+    if (raw && typeof raw === "object" && Array.isArray(raw.objectives)) { const fromDb = await loadFromDb(raw); if (fromDb) { raw = fromDb; dataSource = "db"; } }
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("ملف البيانات غير صالح: يجب أن يكون كائنًا (object).");
+    for (const k of ["categories", "objectives"]) {
+      if (!Array.isArray(raw[k]) || raw[k].length === 0) throw new Error("ملف البيانات غير صالح: الحقل «" + k + "» يجب أن يكون مصفوفة غير فارغة.");
+      // One bad element must not fail the whole app: drop non-object elements, then re-check the array is still non-empty.
+      raw[k] = raw[k].filter((x) => x && typeof x === "object" && !Array.isArray(x));
+      if (raw[k].length === 0) throw new Error("ملف البيانات غير صالح: عناصر «" + k + "» يجب أن تكون كائنات.");
+    }
+    return normalize(raw);
+  }
+
+  // Only http(s) URLs may become links. Returns the normalized href or null.
+  function safeUrl(u) {
+    if (typeof u !== "string") return null;
+    const t = u.trim();
+    if (t.length > MAX_TEXT) return null; // would be clipped by esc(); never emit a truncated href
+    if (!/^https?:\/\//i.test(t)) return null;
+    try { const p = new URL(t); return p.protocol === "http:" || p.protocol === "https:" ? p.href : null; } catch { return null; }
+  }
+
+  function normalize(raw) {
+    // Defensive typing: optional fields of the wrong type are coerced so rendering never throws.
+    const isObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
+    const OBJ_ARRAYS = new Set(["categories", "objectives", "sources", "baseline_category_progress", "baseline_objective_progress", "baseline_conflicts", "map_locations"]);
+    const arr = (k) => (Array.isArray(raw[k]) ? (OBJ_ARRAYS.has(k) ? raw[k].filter(isObj) : raw[k]) : []);
+    // A source reference is a string id or {source_id, note}; anything else is skipped.
+    const srcRef = (x) => {
+      if (typeof x === "string") return x ? { id: x, note: "" } : null;
+      if (typeof x === "number" && Number.isFinite(x)) return { id: String(x), note: "" };
+      if (!isObj(x)) return null;
+      const id = x.source_id ?? x.id;
+      if (typeof id !== "string" && !(typeof id === "number" && Number.isFinite(id))) return null;
+      if (id === "") return null;
+      return { id: String(id), note: typeof x.note === "string" ? x.note : "" };
+    };
+    for (const o of arr("objectives")) {
+      if (!Array.isArray(o.how_to_start)) o.how_to_start = [];
+      o.sources = (Array.isArray(o.sources) ? o.sources : []).map(srcRef).filter(Boolean);
+      if (!isObj(o.detail)) o.detail = {};
+      if (!isObj(o.extra)) o.extra = {};
+    }
+    const categories = arr("categories").slice().sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
+    const objectives = arr("objectives").slice().sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
+    const catById = new Map(categories.map((c) => [c.id, c]));
+    const objById = new Map(objectives.map((o) => [o.id, o]));
+    const catProgress = new Map(arr("baseline_category_progress").map((p) => [p.category_id, p]));
+    const objProgress = new Map(arr("baseline_objective_progress").map((p) => [p.objective_id, p]));
+    const sources = arr("sources");
+    const sourceById = new Map(sources.map((s) => [s.id, s]));
+    const conflicts = arr("baseline_conflicts");
+    return {
+      categories, objectives, catById, objById, catProgress, objProgress,
+      conflicts, sources, sourceById,
+      mapLocations: arr("map_locations"),
+      generatedFrom: arr("generated_from"),
+    };
+  }
+
+  /* =====================================================================
+     Labels & formatting
+     ===================================================================== */
+  const SECTION_LABELS = {
+    total: "الإنجاز الكلي",
+    story_tasks: "مهام القصة",
+    exploration: "الاستكشاف",
+    discovery: "الاكتشاف",
+    trophies: "الكؤوس",
+    side: "قوائم جانبية",
+    stats: "إحصائيات الشخصيات",
+  };
+  const SECTION_NOTES = {
+    trophies: "خارج شاشة 100% في اللعبة",
+    side: "قوائم مساعدة، لا تُحتسب في شاشة 100%",
+    stats: "من إحصائيات Jason و Lucia، لا تُحتسب في 100%",
+  };
+  const KIND_LABELS = {
+    gang_operation: "عمليات العصابات",
+    robbery: "السرقات",
+    stick_up: "سرقة المحلات",
+    secret: "الأسرار",
+    watch: "الساعات",
+    vehicle: "السيارات المخفية",
+    randy_car: "سيارات Randy",
+    trophy: "الكؤوس",
+    card_set: "مجموعات البطاقات",
+    card: "البطاقات",
+  };
+  const KIND_ORDER = ["gang_operation", "robbery", "stick_up", "secret", "watch", "vehicle", "randy_car", "trophy", "card_set", "card"];
+  const SUBTYPE_LABELS = { bank: "بنك", big_bank: "بنك كبير (خزنة)", payday: "قروض Payday", smash: "Smash 'n' Grab" };
+  const STATUS = {
+    completed: "مكتمل",
+    remaining: "متبقي",
+    previously_hit: "سبق ضربه",
+    unknown: "غير معروف",
+  };
+  const STATUS_ORDER = ["completed", "remaining", "previously_hit", "unknown"];
+  const EVIDENCE = {
+    user_video: "فيديو من اللعبة",
+    user_screenshot: "لقطة شاشة من اللعبة",
+    user_baseline: "أرقام البداية المؤكدة",
+    user_previous_tracker: "المتتبع السابق",
+    derived: "مُستنتج",
+    user_manual: "تحديث يدوي",
+    psn: "PlayStation",
+  };
+  const CONFIDENCE = {
+    official: "رسمي",
+    confirmed: "مؤكد",
+    single_source: "مصدر واحد",
+    community_report: "بلاغ مجتمعي",
+    unverified: "غير متحقق",
+  };
+  const SOURCE_KINDS = {
+    user_package: "حزمة المستخدم",
+    web_map: "خريطة ويب",
+    web_guide: "دليل ويب",
+  };
+  const DETAIL_LABELS = {
+    gang: "العصابة", brand: "العلامة", manufacturer: "الشركة", model: "الموديل", variant: "النسخة",
+    collection: "المجموعة", rarity: "الندرة", value_usd: "القيمة", set_size: "حجم المجموعة",
+    group_name: "التصنيف", grade: "الدرجة", vehicle_class: "الفئة",
+  };
+  const EXTRA_LABELS = {
+    tip: "نصيحة", marker: "العلامة", note: "ملاحظة", alt_name: "اسم آخر", alt_location: "موقع بديل",
+    cards_found: "بطاقات موجودة", duplicate_note: "ملاحظة التكرار",
+  };
+  const CHAR = { jason: "Jason", lucia: "Lucia" };
+
+  const nf = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+  function fmt(value, unit) {
+    if (value === null || value === undefined || value === "") return "—";
+    const n = Number(value);
+    if (!Number.isFinite(n)) return String(value);
+    if (unit === "usd") return "$" + nf.format(n);
+    if (unit === "percent") return nf.format(n) + "%";
+    return nf.format(n);
+  }
+  // Display-only cap: strings longer than MAX_TEXT are clipped with an ellipsis (very long unbroken strings make browser layout quadratic).
+  const MAX_TEXT = 2000;
+  const clip = (s) => { s = String(s ?? ""); return s.length > MAX_TEXT ? s.slice(0, MAX_TEXT) + "…" : s; };
+  const esc = (s) => clip(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Readable text for detail/extra values that may be arrays or objects (never "[object Object]").
+  function valText(v, depth = 0) {
+    if (v === null || v === undefined) return "";
+    if (typeof v !== "object") return String(v);
+    if (depth > 3) return "…";
+    if (Array.isArray(v)) return v.map((x) => valText(x, depth + 1)).filter((x) => x !== "").join("، ");
+    return Object.entries(v).map(([k, x]) => { const t = valText(x, depth + 1); return t === "" ? "" : k + ": " + t; }).filter(Boolean).join(" · ");
+  }
+  const en = (s) => `<bdi dir="auto">${esc(s)}</bdi>`;
+  // Mixed Arabic/English text: isolate each segment around arrows so "A ← B ← C" keeps its order in RTL.
+  const mixed = (s) => String(s ?? "").split(/(\s*[←→]\s*)/).map((part) => /^\s*[←→]\s*$/.test(part) ? ` ${esc(part.trim())} ` : `<bdi dir="auto">${esc(part)}</bdi>`).join("");
+  const pct100 = `<span class="num">100%</span>`;
+  // "user_baseline (SPEC §9 …)" → "أرقام البداية المؤكدة (SPEC §9 …)"
+  const prettyEv = (s) => {
+    const m = String(s ?? "").match(/^([a-z_]+)\s*(.*)$/);
+    if (m && EVIDENCE[m[1]]) return `${esc(EVIDENCE[m[1]])}${m[2] ? ` ${en(m[2])}` : ""}`;
+    return en(s);
+  };
+  const statusBadge = (st) => `<span class="st st-${esc(st)}">${esc(STATUS[st] || st)}</span>`;
+  const evidenceText = (p) => p ? `${esc(EVIDENCE[p.evidence] || p.evidence)}${p.evidence_note ? ` · ${en(p.evidence_note)}` : ""}` : "";
+
+  /* =====================================================================
+     App state
+     ===================================================================== */
+  let DB = null;
+  const ui = { view: "overview", kind: "all", status: "all", category: null, q: "", limit: 40 };
+  const PAGE = 40;
+  const $ = (sel, root = document) => root.querySelector(sel);
+
+  function statusOf(o) {
+    const p = DB.objProgress.get(o.id);
+    return p && STATUS[p.status] ? p.status : "unknown";
+  }
+
+  function catItemStats(catId) {
+    const list = DB.objectives.filter((o) => o.category_id === catId);
+    const s = { listed: list.length, completed: 0, previously_hit: 0, remaining: 0, unknown: 0 };
+    for (const o of list) s[statusOf(o)]++;
+    return s;
+  }
+
+  /* =====================================================================
+     Overview
+     ===================================================================== */
+  function renderOverview() {
+    const root = $("#view-overview");
+    const total = DB.categories.find((c) => c.section === "total");
+    const totalP = total ? DB.catProgress.get(total.id) : null;
+    const pct = totalP ? Math.max(0, Math.min(100, Number(totalP.value))) : 0;
+
+    const conflictsByCat = new Map();
+    for (const c of DB.conflicts) if (c.category_id) conflictsByCat.set(c.category_id, c);
+
+    let html = `<h1 class="view-title" id="h-overview">نظرة عامة</h1>
+      <p class="view-lead">العدادات كما ظهرت في شاشة ${pct100} وأرقام البداية المؤكدة. لا توجد نسب محسوبة من عندنا.</p>`;
+
+    if (total) {
+      html += `<div class="card hero">
+        <div class="hero-row">
+          <div class="ring-wrap" role="img" aria-label="نسبة الإنجاز الكلي ${esc(fmt(totalP?.value, "percent"))}">
+            <div class="ring" style="--p:${pct}"></div>
+            <div class="ring-label"><span class="num">${esc(fmt(totalP?.value, "percent"))}</span></div>
+          </div>
+          <div>
+            <h2>${en(total.name_en)}</h2>
+            <p class="small muted">آخر قيمة مؤكدة من اللعبة</p>
+            ${totalP ? `<p class="small faint">الدليل: ${evidenceText(totalP)}</p>` : ""}
+          </div>
+        </div>
+        <ul class="legend" aria-label="دليل ألوان الحالة">
+          ${STATUS_ORDER.map((s) => `<li>${statusBadge(s)}</li>`).join("")}
+        </ul>
+      </div>`;
+    }
+
+    if (DB.conflicts.length) {
+      html += `<div class="card conflicts" role="region" aria-labelledby="h-conflicts">
+        <h2 id="h-conflicts"><span aria-hidden="true">⚠</span> تعارض في البيانات (${DB.conflicts.length})</h2>
+        ${DB.conflicts.map((c) => {
+          const cat = DB.catById.get(c.category_id);
+          const obj = c.objective_id ? DB.objById.get(c.objective_id) : null;
+          const unit = cat?.unit;
+          return `<div class="conflict" data-conflict="${esc(c.category_id || c.objective_id)}">
+            <div class="conflict-title">${en(cat?.name_en || obj?.name_en || c.category_id || c.objective_id)}${cat?.name_ar ? ` <span class="muted small">(${esc(cat.name_ar)})</span>` : ""}</div>
+            <div class="vs">
+              <div class="vs-side"><div class="vs-val num" data-side="a">${esc(fmt(c.value_a, unit))}</div><div class="vs-ev">${prettyEv(c.evidence_a)}</div></div>
+              <div class="vs-mid">مقابل</div>
+              <div class="vs-side"><div class="vs-val num" data-side="b">${esc(fmt(c.value_b, unit))}</div><div class="vs-ev">${prettyEv(c.evidence_b)}</div></div>
+            </div>
+            ${c.note ? `<p class="conflict-note">${en(c.note)}</p>` : ""}
+          </div>`;
+        }).join("")}
+      </div>`;
+    }
+
+    const sections = [];
+    for (const c of DB.categories) {
+      if (c.section === "total") continue;
+      let sec = sections.find((s) => s.id === c.section);
+      if (!sec) { sec = { id: c.section, cats: [] }; sections.push(sec); }
+      sec.cats.push(c);
+    }
+
+    for (const sec of sections) {
+      html += `<section class="section" aria-labelledby="sec-${esc(sec.id)}">
+        <div class="section-head">
+          <h2 id="sec-${esc(sec.id)}">${esc(SECTION_LABELS[sec.id] || sec.id)}</h2>
+          <span class="count">${SECTION_NOTES[sec.id] ? esc(SECTION_NOTES[sec.id]).replace("100%", pct100) + " · " : ""}<span class="num">${sec.cats.length}</span> عدّاد</span>
+        </div>
+        <div class="cat-grid">${sec.cats.map((c) => catCard(c, conflictsByCat.get(c.id))).join("")}</div>
+      </section>`;
+    }
+    {
+      const MANUAL_KINDS = ["secret", "watch", "vehicle", "randy_car", "card_set", "card"];
+      const rows = MANUAL_KINDS.map((k) => { const l = DB.objectives.filter((o) => o.kind === k); return l.length ? `<li><span>${esc(KIND_LABELS[k] || k)}</span> <b class="num">${l.filter((o) => statusOf(o) === "completed").length}/${l.length}</b></li>` : ""; }).join("");
+      if (rows) html += `<section class="card" id="manual-counters" aria-labelledby="h-manual"><h2 id="h-manual">تتبع يدوي (بدون تروفي رسمي)</h2><p class="small muted">الأسرار والتجميعات والأحداث المخفية: علّم كل عنصر من الكتالوج (بعد تسجيل الدخول) وأضف ملاحظة.</p><ul class="plain-list">${rows}</ul></section>`;
+    }
+    root.innerHTML = html;
+  }
+
+  function catCard(c, conflict) {
+    const p = DB.catProgress.get(c.id);
+    const hasReq = Number(c.required) > 0;
+    let valHtml;
+    if (p && hasReq) {
+      valHtml = `<div class="cat-val"><span class="num" data-role="counter">${esc(fmt(p.value, c.unit))}<span class="req"> / ${esc(fmt(c.required, c.unit))}</span></span></div>`;
+    } else if (p) {
+      valHtml = `<div class="cat-val"><span class="num" data-role="counter">${esc(fmt(p.value, c.unit))}</span></div>`;
+    } else {
+      valHtml = `<div class="cat-val none">لا يوجد عدّاد</div>`;
+    }
+    let bar = "";
+    if (p && hasReq) {
+      const ratio = Math.max(0, Math.min(1, Number(p.value) / Number(c.required)));
+      bar = `<div class="bar${ratio >= 1 ? " full" : ""}" role="progressbar" aria-label="${esc(c.name_en)}" aria-valuemin="0" aria-valuemax="${esc(c.required)}" aria-valuenow="${esc(Math.min(Number(p.value), Number(c.required)))}"><span style="width:${(ratio * 100).toFixed(1)}%"></span></div>`;
+    }
+    const tags = [];
+    if (p) tags.push(`<span class="tag ev">الدليل: ${evidenceText(p)}</span>`);
+    if (c.total_known && Number(c.total_known) !== Number(c.required)) tags.push(`<span class="tag">المعروف في اللعبة: <span class="num">${esc(fmt(c.total_known, c.unit))}</span></span>`);
+    if (c.counts_for_100 === false && c.section !== "total") tags.push(`<span class="tag">لا يُحتسب في ${pct100}</span>`);
+    if (conflict) tags.push(`<span class="tag warn">تعارض</span>`);
+
+    const s = catItemStats(c.id);
+    let items = "";
+    if (s.listed) {
+      const done = s.completed + s.previously_hit;
+      items = `<div class="items-stats" data-role="item-stats">
+        <span>مُدرجة <b class="num">${s.listed}</b></span>
+        <span>منجزة أو Previously Hit <b class="num">${done}</b>${s.previously_hit && s.completed ? ` <span class="faint">(${s.completed} مكتمل + ${s.previously_hit} سبق ضربه)</span>` : s.previously_hit ? ` <span class="faint">(سبق ضربه)</span>` : ""}</span>
+        <span>متبقية <b class="num">${s.remaining}</b></span>
+        <span>غير معروفة <b class="num">${s.unknown}</b></span>
+        <span class="sp"></span>
+        <button type="button" class="link-btn" data-open-cat="${esc(c.id)}" aria-label="عرض عناصر ${esc(c.name_en)} في الكتالوج">عرض العناصر</button>
+      </div>`;
+    }
+    const conflictHtml = conflict
+      ? `<div class="cat-conflict">قيمتان متعارضتان (الاثنتان محفوظتان):<ul>
+          <li><b class="num">${esc(fmt(conflict.value_a, c.unit))}</b> — ${prettyEv(conflict.evidence_a)}</li>
+          <li><b class="num">${esc(fmt(conflict.value_b, c.unit))}</b> — ${prettyEv(conflict.evidence_b)}</li></ul></div>`
+      : "";
+
+    return `<article class="card cat${conflict ? " has-conflict" : ""}" data-cat="${esc(c.id)}">
+      <div class="cat-top">
+        <div class="cat-name">${en(c.name_en)}${c.name_ar ? `<span class="cat-name-ar">${esc(c.name_ar)}</span>` : ""}</div>
+        ${valHtml}
+      </div>
+      ${bar || `<div style="height:8px"></div>`}
+      <div class="cat-meta">${tags.join("")}</div>
+      ${conflictHtml}
+      ${items}
+    </article>`;
+  }
+
+  /* =====================================================================
+     Catalog
+     ===================================================================== */
+  function renderCatalogShell() {
+    const root = $("#view-catalog");
+    const kinds = KIND_ORDER.filter((k) => DB.objectives.some((o) => o.kind === k))
+      .concat([...new Set(DB.objectives.map((o) => o.kind))].filter((k) => !KIND_ORDER.includes(k)));
+    const kindCount = (k) => DB.objectives.filter((o) => o.kind === k).length;
+
+    root.innerHTML = `<h1 class="view-title" id="h-catalog">الكتالوج</h1>
+      <p class="view-lead">كل الأهداف المستوردة من قاعدة البيانات، بالأسماء الرسمية.</p>
+      <div class="card notice"><span aria-hidden="true">ⓘ</span><span>الحالة المعروضة هي <b>آخر حالة مؤكدة</b> من بيانات البداية، للقراءة فقط في هذه المرحلة. «غير معروف» يعني لا يوجد دليل، وليس «متبقي».</span></div>
+      <div class="search-wrap">
+        <label for="q" class="sr-only">ابحث بالاسم أو الموقع أو الكود</label>
+        <input id="q" type="search" placeholder="ابحث بالاسم أو الموقع أو الكود…" autocomplete="off" spellcheck="false" dir="auto">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </div>
+      <div class="filter-label" id="lbl-kind">النوع</div>
+      <div class="chips" role="group" aria-labelledby="lbl-kind" data-group="kind">
+        <button type="button" class="chip" data-kind="all" aria-pressed="true">الكل<span class="c num">${DB.objectives.length}</span></button>
+        ${kinds.map((k) => `<button type="button" class="chip" data-kind="${esc(k)}" aria-pressed="false">${esc(KIND_LABELS[k] || k)}<span class="c num">${kindCount(k)}</span></button>`).join("")}
+      </div>
+      <div class="filter-label" id="lbl-status">آخر حالة مؤكدة</div>
+      <div class="chips" role="group" aria-labelledby="lbl-status" data-group="status">
+        <button type="button" class="chip" data-status="all" aria-pressed="true">كل الحالات</button>
+        ${STATUS_ORDER.map((s) => `<button type="button" class="chip dot dot-${s}" data-status="${s}" aria-pressed="false">${esc(STATUS[s])}</button>`).join("")}
+      </div>
+      <div class="active-filter" id="cat-filter" hidden></div>
+      <div class="result-line"><span id="result-count" role="status" aria-live="polite"></span></div>
+      <ul class="obj-list" id="obj-list"></ul>
+      <div class="more-wrap" id="more-wrap" hidden><button type="button" class="btn" id="more-btn">عرض المزيد</button></div>`;
+
+    const q = $("#q");
+    let t = 0;
+    q.addEventListener("input", () => {
+      clearTimeout(t);
+      t = setTimeout(() => { ui.q = q.value.trim(); ui.limit = PAGE; renderCatalogList(); }, 120);
+    });
+    root.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (chip && chip.dataset.kind) { ui.kind = chip.dataset.kind; ui.limit = PAGE; syncChips(); renderCatalogList(); return; }
+      if (chip && chip.dataset.status) { ui.status = chip.dataset.status; ui.limit = PAGE; syncChips(); renderCatalogList(); return; }
+      if (e.target.closest("#clear-cat")) { ui.category = null; ui.limit = PAGE; renderCatalogList(); return; }
+      if (e.target.closest("#more-btn")) { ui.limit += PAGE; renderCatalogList(); return; }
+    });
+    $("#obj-list").addEventListener("toggle", (e) => {
+      const d = e.target;
+      if (d.matches && d.matches("details.obj") && d.open && !d.dataset.filled) {
+        const o = DB.objById.get(d.dataset.id);
+        if (o) { d.querySelector(".obj-body").innerHTML = objBody(o); d.dataset.filled = "1"; }
+      }
+    }, true);
+  }
+
+  function syncChips() {
+    document.querySelectorAll("#view-catalog .chip[data-kind]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kind === ui.kind)));
+    document.querySelectorAll("#view-catalog .chip[data-status]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.status === ui.status)));
+  }
+
+  function haystack(o) {
+    if (o._hay) return o._hay;
+    const parts = [o.name_en, o.name_ar, o.location_text, o.region, o.code, o.id, KIND_LABELS[o.kind],
+      ...(o.how_to_start || []), ...Object.values(o.detail || {}), ...Object.values(o.extra || {})];
+    o._hay = parts.filter((x) => x !== null && x !== undefined).join(" \u0001 ").toLowerCase();
+    return o._hay;
+  }
+
+  function filtered() {
+    const terms = ui.q.toLowerCase().split(/\s+/).filter(Boolean);
+    return DB.objectives.filter((o) => {
+      if (ui.kind !== "all" && o.kind !== ui.kind) return false;
+      if (ui.status !== "all" && statusOf(o) !== ui.status) return false;
+      if (ui.category && o.category_id !== ui.category) return false;
+      if (terms.length) { const h = haystack(o); return terms.every((t) => h.includes(t)); }
+      return true;
+    });
+  }
+
+  function renderCatalogList() {
+    const list = filtered();
+    const shown = list.slice(0, ui.limit);
+    const cf = $("#cat-filter");
+    if (ui.category) {
+      const cat = DB.catById.get(ui.category);
+      cf.hidden = false;
+      cf.innerHTML = `<span>الفئة:</span><button type="button" class="chip" id="clear-cat" aria-pressed="true" aria-label="إزالة فلتر الفئة ${esc(cat?.name_en || ui.category)}">${en(cat?.name_en || ui.category)} <span aria-hidden="true">✕</span></button>`;
+    } else { cf.hidden = true; cf.innerHTML = ""; }
+
+    $("#result-count").textContent = list.length
+      ? `${list.length} عنصر${list.length > shown.length ? ` · معروض ${shown.length}` : ""}`
+      : "لا توجد نتائج";
+    $("#obj-list").innerHTML = shown.length
+      ? shown.map(objRow).join("")
+      : `<li class="empty">لا توجد عناصر تطابق البحث أو الفلاتر.</li>`;
+    const mw = $("#more-wrap");
+    mw.hidden = list.length <= shown.length;
+    if (!mw.hidden) $("#more-btn").textContent = `عرض المزيد (${list.length - shown.length} متبقية)`;
+  }
+
+  function objRow(o) {
+    const st = statusOf(o);
+    const sub = [];
+    sub.push(`<span>${esc(KIND_LABELS[o.kind] || o.kind)}${o.subtype ? ` · ${esc(SUBTYPE_LABELS[o.subtype] || o.subtype)}` : ""}</span>`);
+    if (o.region) sub.push(`<span>${en(o.region)}</span>`);
+    if (o.character_req) sub.push(`<span>${en(CHAR[o.character_req] || o.character_req)} فقط</span>`);
+    if (o.code) sub.push(`<span>الكود <span class="num">${esc(o.code)}</span></span>`);
+    const badges = [];
+    if (o.is_duplicate_of) badges.push(`<span class="tag dup">مكرر</span>`);
+    else if (o.extra && o.extra.possible_duplicate_of) badges.push(`<span class="tag dup">مكرر محتمل</span>`);
+    return `<li><details class="obj" data-id="${esc(o.id)}" data-status="${esc(st)}">
+      <summary>
+        <div class="obj-main">
+          <div class="obj-name">${en(o.name_en)}</div>
+          ${o.name_ar ? `<div class="small muted">${esc(o.name_ar)}</div>` : ""}
+          <div class="obj-sub">${sub.join("")}</div>
+        </div>
+        <div class="obj-side">${statusBadge(st)}${badges.join("")}
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+      </summary>
+      <div class="obj-body"></div>
+    </details></li>`;
+  }
+
+  function objBody(o) {
+    const st = statusOf(o);
+    const p = DB.objProgress.get(o.id);
+    const cat = DB.catById.get(o.category_id);
+    let h = "";
+
+    h += `<div class="blk"><h3>آخر حالة مؤكدة</h3><p>${statusBadge(st)} <span class="small muted">${p ? "· " + evidenceText(p) : "· لا يوجد دليل"}</span></p></div>`;
+    h += manualEditor(o) + psnBadge(o);
+
+    if (o.is_duplicate_of || (o.extra && o.extra.possible_duplicate_of)) {
+      const ref = o.is_duplicate_of || o.extra.possible_duplicate_of;
+      const other = DB.objById.get(ref);
+      h += `<div class="blk"><h3>${o.is_duplicate_of ? "عنصر مكرر" : "تكرار محتمل"}</h3><p class="small">${o.is_duplicate_of ? "مكرر من" : "قد يكون نفس"}: ${en(other ? other.name_en : ref)}${o.extra?.duplicate_note ? `<br><span class="muted">${en(o.extra.duplicate_note)}</span>` : ""}</p></div>`;
+    }
+
+    h += `<div class="blk"><h3>كيف تروح</h3><p>${o.location_text ? mixed(o.location_text) : `<span class="muted">لا يوجد موقع مسجل بعد.</span>`}</p>${o.region ? `<p class="small muted">المنطقة: ${en(o.region)}</p>` : ""}</div>`;
+
+    const steps = (o.how_to_start || []).filter(Boolean);
+    h += `<div class="blk"><h3>كيف تبدأ</h3>${steps.length
+      ? `<ol class="steps">${steps.map((s) => `<li><span>${mixed(s)}</span></li>`).join("")}</ol>`
+      : `<p class="muted small">لا توجد خطوات مسجلة بعد.</p>`}</div>`;
+
+    if (o.code) h += `<div class="blk"><h3>الكود</h3><span class="code">${esc(o.code)}</span></div>`;
+    if (o.character_req) h += `<div class="blk"><h3>الشخصية المطلوبة</h3><p>${en(CHAR[o.character_req] || o.character_req)}</p></div>`;
+
+    const kv = [];
+    for (const [k, v] of Object.entries(o.detail || {})) {
+      if (k === "table" || k === "robbery_type" || v === null || v === "") continue;
+      kv.push(`<dt>${esc(DETAIL_LABELS[k] || k)}</dt><dd>${k === "value_usd" ? `<span class="num">${esc(fmt(v, "usd"))}</span>` : en(valText(v))}</dd>`);
+    }
+    for (const [k, v] of Object.entries(o.extra || {})) {
+      if (k === "duplicate_note" || k === "possible_duplicate_of" || v === null || v === "") continue;
+      if ((k === "tip" || k === "marker") && steps.includes(v)) continue;
+      kv.push(`<dt>${esc(EXTRA_LABELS[k] || k)}</dt><dd>${en(valText(v))}</dd>`);
+    }
+    if (cat) kv.push(`<dt>العدّاد</dt><dd>${en(cat.name_en)}</dd>`);
+    if (kv.length) h += `<div class="blk"><h3>تفاصيل</h3><dl class="kv">${kv.join("")}</dl></div>`;
+
+    h += `<div class="blk"><h3>الموثوقية والمصادر</h3>
+      <p><span class="conf conf-${esc(o.confidence)}">${esc(CONFIDENCE[o.confidence] || o.confidence || "غير محدد")}</span></p>
+      <div class="src-list" style="margin-top:6px">${(o.sources || []).map((ref) => {
+        const s = DB.sourceById.get(ref.id);
+        return `<span class="tag">${en(s ? s.name : ref.id)}${ref.note ? ` <span class="faint src-note">— ${en(ref.note)}</span>` : ""}</span>`;
+      }).join("") || `<span class="muted small">بدون مصدر</span>`}</div></div>`;
+    return h;
+  }
+
+  /* =====================================================================
+     Sources
+     ===================================================================== */
+  function renderSources() {
+    const root = $("#view-sources");
+    const cites = new Map();
+    for (const o of DB.objectives) for (const r of o.sources || []) cites.set(r.id, (cites.get(r.id) || 0) + 1);
+    for (const c of DB.categories) if (c.source_id) cites.set(c.source_id, (cites.get(c.source_id) || 0) + 1);
+
+    const groups = [];
+    for (const s of DB.sources) {
+      let g = groups.find((x) => x.kind === s.kind);
+      if (!g) { g = { kind: s.kind, items: [] }; groups.push(g); }
+      g.items.push(s);
+    }
+    let html = `<h1 class="view-title" id="h-sources">المصادر</h1>
+      <p class="view-lead">من أين جاءت كل معلومة في قاعدة البيانات.</p>
+      <div class="stats-row">
+        <div class="card stat"><b class="num">${DB.objectives.length}</b><span>هدف</span></div>
+        <div class="card stat"><b class="num">${DB.categories.length}</b><span>عدّاد</span></div>
+        <div class="card stat"><b class="num">${DB.sources.length}</b><span>مصدر</span></div>
+      </div>`;
+    if (DB.generatedFrom.length) {
+      html += `<div class="card notice"><span aria-hidden="true">ⓘ</span><span>بُنيت قاعدة البيانات من: ${DB.generatedFrom.map((g) => en(g)).join("، ")}. مواقع الخريطة (<span class="num">${DB.mapLocations.length}</span>) ستظهر في مرحلة الخريطة.</span></div>`;
+    }
+    for (const g of groups) {
+      html += `<section class="section" aria-labelledby="src-${esc(g.kind)}">
+        <div class="section-head"><h2 id="src-${esc(g.kind)}">${esc(SOURCE_KINDS[g.kind] || g.kind)}</h2><span class="count">${g.items.length}</span></div>
+        <div class="src-grid">${g.items.map((s) => `<article class="card src-card" data-source="${esc(s.id)}">
+          <h3>${en(s.name)}</h3>
+          ${s.notes ? `<p>${en(s.notes)}</p>` : ""}
+          <div class="row">
+            <span class="tag">يُستشهد به في <span class="num">${cites.get(s.id) || 0}</span></span>
+            ${(() => { const h = safeUrl(s.url); return h ? `<a href="${esc(h)}" target="_blank" rel="noopener noreferrer nofollow" dir="ltr">${esc(h.replace(/^https?:\/\//i, ""))}</a>` : s.url ? `<span class="faint url-plain" dir="ltr">${esc(s.url)}</span>` : `<span class="faint">ملف محلي</span>`; })()}
+          </div>
+        </article>`).join("")}</div>
+      </section>`;
+    }
+    root.innerHTML = html;
+  }
+
+  /* Map: vice-map.com is the primary embed (allows framing, see docs/reports/map-embed-test.md);
+     thegta6map.com is the fallback link. The iframe loads only when the tab is opened. */
+  function renderMap() {
+    const root = $("#view-map");
+    root.innerHTML = `<h2 id="h-map">الخريطة التفاعلية</h2>
+      <p class="small muted">المصدر الأساسي: vice-map.com. لا يُحمَّل أي موقع خارجي إلا بعد الضغط على الزر. إذا لم تظهر الخريطة افتح البديل في تبويب جديد.</p>
+      <div class="map-box" id="map-box"><button type="button" class="link-btn" id="map-load">تحميل الخريطة</button></div>
+      <p class="small"><a href="https://vice-map.com/" target="_blank" rel="noopener noreferrer nofollow" dir="ltr">vice-map.com</a> · <a href="https://thegta6map.com/" target="_blank" rel="noopener noreferrer nofollow" dir="ltr">thegta6map.com (بديل)</a></p>`;
+    $("#map-load").addEventListener("click", () => {
+      const f = document.createElement("iframe");
+      f.title = "خريطة GTA VI"; f.referrerPolicy = "no-referrer";
+      f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups");
+      f.src = "https://vice-map.com/";
+      $("#map-box").replaceChildren(f);
+    });
+  }
+
+  /* Account (email magic link) */
+  function renderAccount() {
+    const root = $("#view-sources");
+    const box = document.createElement("section");
+    box.className = "card"; box.id = "account-card";
+    const signed = !!getSess();
+    box.innerHTML = `<h2 id="h-account">الحساب وحفظ التقدم</h2>` + (signed
+      ? `<p class="small" id="acc-state">${ME ? "مسجّل الدخول. تقدمك الشخصي يُحفظ في قاعدة البيانات." : "جلسة محفوظة لكن تعذّر تحميل بياناتك. أعد المحاولة أو سجّل الخروج."}</p><button type="button" class="link-btn" id="acc-out">تسجيل الخروج</button>`
+      : `<p class="small muted">أدخل بريدك لاستلام رابط دخول. بدون حساب تُعرض البيانات للقراءة فقط.</p>
+         <input id="acc-email" type="email" autocomplete="email" placeholder="email" dir="ltr" aria-label="البريد الإلكتروني">
+         <button type="button" class="link-btn" id="acc-in">أرسل رابط الدخول</button> <span class="small" id="acc-msg" role="status"></span>`);
+    root.prepend(box);
+    const out = box.querySelector("#acc-out");
+    if (out) out.addEventListener("click", () => { setSess(null); location.hash = "#overview"; location.reload(); });
+    const inn = box.querySelector("#acc-in");
+    if (inn) inn.addEventListener("click", async () => {
+      const email = box.querySelector("#acc-email").value.trim(), msg = box.querySelector("#acc-msg");
+      if (!/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = "بريد غير صالح."; return; }
+      msg.textContent = "جاري الإرسال…";
+      try {
+        const r = await fetch(SB_URL + "/auth/v1/otp", { method: "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ email, create_user: true, gotrue_meta_security: {} }) });
+        msg.textContent = r.ok ? "أُرسل الرابط. افتحه من نفس هذا الجهاز." : "تعذّر الإرسال (HTTP " + r.status + "). حاول لاحقًا.";
+      } catch { msg.textContent = "تعذّر الاتصال."; }
+    });
+  }
+
+  /* Manual progress (always available when signed in) */
+  const MANUAL_STATUSES = ["completed", "remaining", "previously_hit", "unknown"];
+  function manualEditor(o) {
+    if (!ME) return "";
+    const st = statusOf(o), p = DB.objProgress.get(o.id);
+    return `<div class="blk manual" data-id="${esc(o.id)}"><h3>تحديث يدوي</h3>
+      <input type="checkbox" class="st-check" id="chk-${esc(o.id)}" ${st === "completed" ? "checked" : ""}> <label for="chk-${esc(o.id)}" class="small">تم</label>
+      <select class="st-select" aria-label="حالة العنصر">${MANUAL_STATUSES.map((k) => `<option value="${k}"${k === st ? " selected" : ""}>${esc(STATUS[k])}</option>`).join("")}</select>
+      <input type="text" class="st-note" maxlength="500" placeholder="ملاحظة" aria-label="ملاحظة" value="${esc(p && p.evidence === "user_manual" && p.evidence_note ? p.evidence_note : "")}">
+      <span class="small muted st-msg" role="status"></span></div>`;
+  }
+  function psnBadge(o) {
+    if (!ME || o.kind !== "trophy") return "";
+    const p = ME.psn.get(o.id);
+    return `<div class="blk"><h3>PlayStation</h3><p class="small">${p ? (p.earned ? "✓ مكتسب على PSN" + (p.earned_at ? " · " + esc(new Date(p.earned_at).toLocaleDateString("ar")) : "") : "غير مكتسب على PSN") : '<span class="muted">لم تتم مزامنة PSN بعد.</span>'}</p></div>`;
+  }
+  async function saveManual(box, status, note) {
+    const id = box.dataset.id, msg = box.querySelector(".st-msg");
+    msg.textContent = "يحفظ…";
+    const r = await sb("/rest/v1/objective_progress?on_conflict=user_id,objective_id", { method: "POST", headers: { "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ user_id: ME.id, objective_id: id, status, evidence: "user_manual", evidence_note: note || null }) });
+    if (!r.ok) { msg.textContent = "تعذّر الحفظ (HTTP " + r.status + ")."; return; }
+    DB.objProgress.set(id, { objective_id: id, status, evidence: "user_manual", evidence_note: note || null });
+    msg.textContent = "تم الحفظ.";
+    box.querySelector(".st-select").value = status;
+    box.querySelector(".st-check").checked = status === "completed";
+    const d = document.querySelector('details.obj[data-id="' + CSS.escape(id) + '"]');
+    if (d) { d.dataset.status = status; const b = d.querySelector("summary .st"); if (b) { b.className = "st st-" + status; b.textContent = STATUS[status]; } }
+    renderOverview();
+  }
+  document.addEventListener("change", (e) => {
+    const box = e.target.closest && e.target.closest(".manual");
+    if (!box || !ME) return;
+    const note = box.querySelector(".st-note").value.trim();
+    if (e.target.classList.contains("st-check")) saveManual(box, e.target.checked ? "completed" : "remaining", note);
+    else if (e.target.classList.contains("st-select")) saveManual(box, e.target.value, note);
+    else if (e.target.classList.contains("st-note")) saveManual(box, box.querySelector(".st-select").value, note);
+  });
+
+  /* PSN trophy sync (optional, opt-in). The NPSSO token lives only in the server env (api/psn-trophies.js); the browser keeps only a sync key. */
+  async function runPsnSync(key, out) {
+    const norm = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+    out.textContent = "جاري المزامنة…";
+    try {
+      const r = await fetch("/api/psn-trophies", { headers: { "x-sync-key": key } });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 401) { out.textContent = "مفتاح المزامنة غير صحيح."; return false; }
+      if (r.status === 503) { out.textContent = "المزامنة غير مفعّلة على الخادم (NPSSO أو SYNC_KEY غير مضبوطين)."; return false; }
+      if (!r.ok) { out.textContent = j.hint === "npsso_expired" ? "انتهت صلاحية NPSSO. أنشئ رمزًا جديدًا وحدّثه في Vercel." : "فشلت المزامنة (خطأ من PSN)."; return false; }
+      if (!j.found) { out.textContent = "لم يُعثر على لعبة GTA VI في سجل تروفيات الحساب."; return false; }
+      const byName = new Map(DB.objectives.filter((o) => o.kind === "trophy").map((o) => [norm(o.name_en), o.id]));
+      const list = j.trophies.filter((t) => byName.has(norm(t.name))).map((t) => ({ objective_id: byName.get(norm(t.name)), earned: t.earned, earned_at: t.earnedAt || "" }));
+      const earned = list.filter((t) => t.earned).length;
+      let saved = "";
+      if (ME) {
+        const rr = await sb("/rest/v1/rpc/sync_psn_trophies", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ p_earned: list }) });
+        if (rr.ok) { for (const t of list) ME.psn.set(t.objective_id, { objective_id: t.objective_id, earned: t.earned, earned_at: t.earned_at || null }); saved = " · حُفظت في قاعدة البيانات"; }
+        else saved = " · تعذّر الحفظ في القاعدة (HTTP " + rr.status + ")";
+      } else saved = " · سجّل الدخول لحفظها في القاعدة";
+      localStorage.setItem("gta6.psn.last", String(Date.now()));
+      out.textContent = "تمت المزامنة: " + earned + "/" + list.length + " تروفي" + saved + ".";
+      return true;
+    } catch { out.textContent = "تعذّر الاتصال بخادم المزامنة."; return false; }
+  }
+  function renderPsn() {
+    const root = $("#view-sources");
+    const box = document.createElement("section");
+    box.className = "card"; box.id = "psn-card";
+    box.innerHTML = `<h2 id="h-psn">مزامنة تروفيات PlayStation (اختياري)</h2>
+      <p class="small muted"><b>تحذير:</b> المزامنة تستخدم رمز NPSSO وهو يعطي وصولًا لحساب PSN. يُحفظ على الخادم فقط (متغير بيئة في Vercel)، ولا يظهر في المتصفح أو المستودع. إذا تسرّب أو شاركته مع أحد، غيّر كلمة مرور PSN فورًا لإلغائه. استخدام واجهات PSN غير الرسمية قد يخالف شروط سوني ويحمل خطر تقييد الحساب. التقدم اليدوي يعمل دائمًا بدون المزامنة.</p>
+      <input type="checkbox" id="psn-ack" aria-label="أفهم المخاطر"> <label class="small" for="psn-ack">فهمت المخاطر وأريد تفعيل المزامنة</label>
+      <div id="psn-form" hidden>
+        <input id="psn-key" type="password" autocomplete="off" placeholder="مفتاح المزامنة" dir="ltr" aria-label="مفتاح المزامنة">
+        <button type="button" class="link-btn" id="psn-sync">مزامنة الآن</button>
+      </div>
+      <p class="small" id="psn-out" role="status"></p>`;
+    root.append(box);
+    const ackEl = box.querySelector("#psn-ack"), form = box.querySelector("#psn-form"), out = box.querySelector("#psn-out"), keyEl = box.querySelector("#psn-key");
+    const enabledDb = !!(ME && ME.settings && ME.settings.psn_sync_enabled && ME.settings.psn_risk_acknowledged_at);
+    ackEl.checked = enabledDb || localStorage.getItem("gta6.psn.ack") === "1"; form.hidden = !ackEl.checked;
+    keyEl.value = localStorage.getItem("gta6.psn.key") || "";
+    ackEl.addEventListener("change", async () => {
+      localStorage.setItem("gta6.psn.ack", ackEl.checked ? "1" : "0"); form.hidden = !ackEl.checked;
+      if (ME) {
+        const body = ackEl.checked ? { user_id: ME.id, psn_sync_enabled: true, psn_risk_acknowledged_at: new Date().toISOString() } : { user_id: ME.id, psn_sync_enabled: false };
+        const r = await sb("/rest/v1/user_settings?on_conflict=user_id", { method: "POST", headers: { "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(body) });
+        if (r.ok) ME.settings = Object.assign(ME.settings || {}, body); else out.textContent = "تعذّر حفظ الإعداد (HTTP " + r.status + ").";
+      }
+    });
+    box.querySelector("#psn-sync").addEventListener("click", async () => {
+      const key = keyEl.value.trim();
+      if (!key) { out.textContent = "أدخل مفتاح المزامنة."; return; }
+      localStorage.setItem("gta6.psn.key", key);
+      if (ME && !enabledDb && !(ME.settings && ME.settings.psn_risk_acknowledged_at)) ackEl.dispatchEvent(new Event("change"));
+      await runPsnSync(key, out);
+    });
+    // Automatic sync: signed in + opted in + key stored + last run older than 30 min.
+    const key = localStorage.getItem("gta6.psn.key");
+    if (ME && enabledDb && key && Date.now() - Number(localStorage.getItem("gta6.psn.last") || 0) > 30 * 60 * 1000) runPsnSync(key, out);
+  }
+
+  /* =====================================================================
+     Navigation
+     ===================================================================== */
+  const VIEWS = ["overview", "catalog", "sources", "map"];
+  function show(view, { focus = false } = {}) {
+    if (!VIEWS.includes(view)) view = "overview";
+    ui.view = view;
+    for (const v of VIEWS) $("#view-" + v).hidden = v !== view;
+    document.querySelectorAll(".tab").forEach((t) => {
+      if (t.dataset.view === view) t.setAttribute("aria-current", "page");
+      else t.removeAttribute("aria-current");
+    });
+    window.scrollTo(0, 0);
+    if (focus) $("#main").focus({ preventScroll: true });
+  }
+  function go(view) {
+    show(view, { focus: true });
+    if (location.hash !== "#" + view) location.hash = view; // keeps back button + deep links working
+
+  }
+
+  document.querySelector(".bnav").addEventListener("click", (e) => {
+    const t = e.target.closest(".tab");
+    if (t) go(t.dataset.view);
+  });
+  window.addEventListener("hashchange", () => {
+    const v = location.hash.slice(1);
+    if (DB && v !== ui.view) show(v, { focus: true });
+  });
+
+  /* =====================================================================
+     Boot
+     ===================================================================== */
+  const NAV = document.querySelector(".bnav");
+  let wired = false;
+  function setNavEnabled(on) {
+    NAV.hidden = !on;
+    document.querySelectorAll(".tab").forEach((t) => { t.disabled = !on; });
+  }
+  function showLoadError(state, err) {
+    for (const v of VIEWS) { const el = $("#view-" + v); el.hidden = true; el.innerHTML = ""; }
+    setNavEnabled(false);
+    state.hidden = false;
+    state.className = "state card error-box";
+    state.setAttribute("role", "alert");
+    state.innerHTML = `<b>تعذّر تحميل البيانات.</b><br><span class="small muted">افتح الصفحة عبر خادم محلي (وليس file://) وتأكد من وجود <code dir="ltr">${esc(SEED_URL)}</code>.</span><br><code dir="ltr">${esc(err && err.message)}</code><br><button type="button" class="link-btn" id="retry-btn">إعادة المحاولة</button>`;
+    $("#retry-btn").addEventListener("click", boot);
+  }
+  async function boot() {
+    const state = $("#app-state");
+    state.hidden = false;
+    state.className = "state";
+    state.setAttribute("role", "status");
+    state.innerHTML = `<div class="spinner" aria-hidden="true"></div> جاري تحميل قاعدة البيانات…`;
+    setNavEnabled(false);
+    try {
+      DB = await loadData();
+      ui.category = null; ui.kind = "all"; ui.status = "all"; ui.q = ""; ui.limit = PAGE;
+      renderOverview();
+      renderCatalogShell();
+      renderCatalogList();
+      renderSources();
+      renderMap();
+      renderPsn();
+      renderAccount();
+      { const box = document.createElement("div"); box.className = "small muted"; box.innerHTML = `<button type="button" class="link-btn" id="db-probe">فحص اتصال قاعدة البيانات</button> <span id="db-status" role="status"></span>`; $("#view-sources").prepend(box);
+        $("#db-probe").addEventListener("click", async () => { const p = await probeDb(); const el = $("#db-status"); el.dataset.state = p.state; el.textContent = p.text + " · مصدر الكتالوج: " + (dataSource === "db" ? "قاعدة البيانات" : "ملف ثابت"); }); }
+    } catch (err) {
+      DB = null;
+      showLoadError(state, err);
+      console.warn("loadData failed:", err);
+      return;
+    }
+    state.hidden = true;
+    state.innerHTML = "";
+    setNavEnabled(true);
+    if (!wired) {
+      wired = true;
+      $("#view-overview").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-open-cat]");
+        if (!b) return;
+        ui.category = b.dataset.openCat; ui.kind = "all"; ui.status = "all"; ui.q = ""; ui.limit = PAGE;
+        $("#q").value = ""; syncChips(); renderCatalogList();
+        go("catalog");
+      });
+    }
+    show(location.hash.slice(1) || "overview");
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

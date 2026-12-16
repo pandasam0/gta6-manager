@@ -1,0 +1,243 @@
+diff --git a/scripts/build_seed.mjs b/scripts/build_seed.mjs
+index 5a4e0ae..edec883 100644
+--- a/scripts/build_seed.mjs
++++ b/scripts/build_seed.mjs
+@@ -12,16 +12,27 @@ const read = f => fs.readFileSync(path.join(PKG, f), 'utf8');
+ 
+ const slug = s => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
+   .replace(/&/g, 'and').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+-const codeOf = s => { const m = /(?:الكود|كود(?: الخزنة| الفتحة)?)\s*(\d{4,6})/.exec(s || ''); return m ? m[1] : null; };
++// All door/safe/hatch/keyboard codes (4-6 digits) in a text, in order of appearance, without repeats.
++// Keywords: الكود / كود [الخزنة|الفتحة|الباب] (code [safe|hatch|door]), الخزنة / الفتحة (safe / hatch),
++// كيبورد ... : (keyboard ...:). A number with no keyword in front (e.g. "مصدر نادر يقول 4242") is not taken.
++const CODE_RE = /(?:الكود|كود(?:\s+(?:الخزنة|الفتحة|الباب))?|الخزنة|الفتحة|كيبورد[^:\d\n|]{0,30}:)\s*(\d{4,6})(?!\d)/g;
++const codesOf = s => [...new Set([...(s || '').matchAll(CODE_RE)].map(m => m[1]))];
++const codeOf = s => codesOf(s)[0] ?? null;
++// Sets `code` (first) and `extra.codes` (all) on an objective row.
++const setCodes = (o, text) => {
++  const all = codesOf(text);
++  o.code = all[0] ?? null;
++  if (all.length) o.extra.codes = all; else delete o.extra.codes;
++};
+ 
+ // ------------------------------------------------------------------ sources
+ const sources = [
+   ['pkg.prompt', 'PROMPT.txt (user package)', null, 'user_package', 'Robbery lists from in-game screenshots, gang ops, stick ups, secrets list'],
+   ['pkg.reference', 'reference/index.html (previous tracker)', null, 'user_package', 'User state saved in the previous tracker page'],
+-  ['pkg.watches', 'data/01_watches_34.md', 'https://www.keengamer.com', 'user_package', 'Origin: keengamer.com, unverified'],
+-  ['pkg.cars', 'data/02_hidden_cars_16.md', 'https://allthings.how', 'user_package', 'Origin: allthings.how, unverified'],
+-  ['pkg.cards', 'data/03_cards_instructions.md', null, 'user_package', '18 card sets; ~484 locations per sources'],
+-  ['pkg.stickups', 'data/04_stickups_87.md', null, 'user_package', '87 names from web guides; game counts 91'],
++  ['pkg.watches', 'data/package/01_watches_34.md', 'https://www.keengamer.com', 'user_package', 'Origin: keengamer.com, unverified'],
++  ['pkg.cars', 'data/package/02_hidden_cars_16.md', 'https://allthings.how', 'user_package', 'Origin: allthings.how, unverified'],
++  ['pkg.cards', 'data/package/03_cards_instructions.md', null, 'user_package', '18 card sets; ~484 locations per the package (480 cards per web sources, docs/reports/research.md §3)'],
++  ['pkg.stickups', 'data/package/04_stickups_87.md', null, 'user_package', '87 names from web guides; game counts 91 (4 more added from web guides, see web.allthingshow / web.meowdb)'],
+   ['video.1905', 'videos/IMG_1905.mp4', null, 'user_package', 'Character stats + map'],
+   ['video.1906', 'videos/IMG_1906.mp4', null, 'user_package', 'Progress > Stats > 100% Completion screen'],
+   ['video.1915', 'videos/IMG_1915.mp4', null, 'user_package', 'Collections > Collectible Cards'],
+@@ -39,6 +50,15 @@ const sources = [
+   ['web.trackergg', 'tracker.gg collectible cards', 'https://tracker.gg/gta6/collectible-cards', 'web_guide', null],
+   ['web.mobalytics', 'Mobalytics', 'https://mobalytics.gg', 'web_guide', null],
+   ['web.gta6info', 'gta6info.com', 'https://gta6info.com', 'web_guide', null],
++  // Added from docs/reports/research.md (2026-12-15).
++  ['web.allthingshow', 'allthings.how GTA 6 stick-up map', 'https://allthings.how/gta-6/map/stick-up/', 'web_guide', 'Partial list (33 stick ups); research.md §2'],
++  ['web.meowdb', 'meowdb GTA 6 stick-ups', 'https://meowdb.com/gta6/stick-ups', 'web_guide', 'Partial crowd-sourced list (45 stick ups); research.md §2'],
++  ['web.metaforge', 'MetaForge GTA 6 stick ups', 'https://metaforge.app/gta-6/gta-6-stick-ups-how-to-rob-stores', 'web_guide', 'research.md §2'],
++  ['web.libertycity', "libertycity.net: Frank's Waffles", 'https://libertycity.net/map/gta6/836-franks-waffles.html', 'web_map', "Lists Frank's Waffles as fast food in Tequesta; does not say it can be robbed. research.md §2"],
++  ['web.gtawiki', 'GTA Wiki', 'https://gta.wiki', 'community', 'research.md §3'],
++  ['web.gameleap', 'Gameleap trophy list', 'https://www.gameleap.com/articles/gta-6-trophies-achievements-list', 'web_guide', 'research.md §1'],
++  ['web.ofzen', 'OfZenAndComputing trophy list', 'https://www.ofzenandcomputing.com/gta-6-trophy-list-trophies-achievements/', 'web_guide', 'research.md §1'],
++  ['web.thedroidguy', 'thedroidguy: GTA 6 collectible cards', 'https://thedroidguy.com/gta-6-collectible-cards-1295205', 'web_guide', '480 cards, 18 sets; research.md §3'],
+ ].map(([id, name, url, kind, notes]) => ({ id, name, url, kind, notes }));
+ 
+ // ------------------------------------------------------------------ completion categories
+@@ -83,16 +103,19 @@ const VIDEO = [
+   ['cat.animals', 'Animals', 'discovery', 19, 100, 'count'],
+ ];
+ // Trackers that are not lines of the 100% screen.
++// [id, name, section, value, required (null = not established), unit, source, counts_for_100 (null = unknown)]
++// counts_for_100 is false only where established: trophies (platinum and 100% are separate) and the
++// 3 stats rows (shown under Stats, not on the 100% screen).
+ const EXTRA_CATS = [
+-  ['cat.trophies', 'Trophies', 'trophies', 26, 55, 'count', 'pkg.prompt'],
+-  ['cat.randy_cars', "Randy's Cars", 'side', 0, 22, 'count', 'pkg.prompt'],
+-  ['cat.watches', 'Luxury Watches', 'side', null, 34, 'count', 'pkg.watches'],
+-  ['cat.hidden_vehicles', 'Hidden / Rare Vehicles', 'side', null, null, 'count', 'pkg.cars'],
+-  ['cat.secrets', 'Secrets & Easter Eggs', 'side', null, null, 'count', 'pkg.reference'],
+-  ['cat.collectible_cards', 'Collectible Cards (individual)', 'side', null, null, 'count', 'pkg.cards'],
+-  ['cat.standout_vehicles', 'Standout Vehicles Found', 'stats', 27, 280, 'count', 'video.1906'],
+-  ['cat.weapon_variants', 'Unique Weapon Variants Found', 'stats', 20, 130, 'count', 'video.1906'],
+-  ['cat.gym_memberships', 'Gym Memberships Purchased', 'stats', 3, 8, 'count', 'video.1906'],
++  ['cat.trophies', 'Trophies', 'trophies', 26, 55, 'count', 'pkg.prompt', false],
++  ['cat.randy_cars', "Randy's Cars", 'side', 0, 22, 'count', 'pkg.prompt', null],
++  ['cat.watches', 'Luxury Watches', 'side', null, 34, 'count', 'pkg.watches', null],
++  ['cat.hidden_vehicles', 'Hidden / Rare Vehicles', 'side', null, null, 'count', 'pkg.cars', null],
++  ['cat.secrets', 'Secrets & Easter Eggs', 'side', null, null, 'count', 'pkg.reference', null],
++  ['cat.collectible_cards', 'Collectible Cards (individual)', 'side', null, null, 'count', 'pkg.cards', null],
++  ['cat.standout_vehicles', 'Standout Vehicles Found', 'stats', 27, 280, 'count', 'video.1906', false],
++  ['cat.weapon_variants', 'Unique Weapon Variants Found', 'stats', 20, 130, 'count', 'video.1906', false],
++  ['cat.gym_memberships', 'Gym Memberships Purchased', 'stats', 3, 8, 'count', 'video.1906', false],
+ ];
+ const KIND_OF_CAT = {
+   'cat.gang_operations': 'gang_operation', 'cat.bank_jobs': 'robbery', 'cat.payday_loans': 'robbery',
+@@ -106,7 +129,7 @@ const AR = {
+   'cat.trophies': 'الكؤوس', 'cat.randy_cars': 'سيارات Randy', 'cat.watches': 'الساعات الفاخرة', 'cat.secrets': 'الأسرار',
+   'cat.hidden_vehicles': 'السيارات المخفية', 'cat.card_sets': 'مجموعات البطاقات', 'cat.collectible_cards': 'البطاقات',
+ };
+-const TOTAL_KNOWN = { 'cat.smash_n_grabs': 35, 'cat.stick_ups': 91, 'cat.card_sets': 18, 'cat.bank_jobs': 22 };
++const TOTAL_KNOWN = { 'cat.smash_n_grabs': 35, 'cat.stick_ups': 91, 'cat.card_sets': 18, 'cat.bank_jobs': 22, 'cat.collectible_cards': 480 };
+ 
+ const categories = [];
+ VIDEO.forEach(([id, name_en, section, , required, unit], i) => categories.push({
+@@ -114,17 +137,22 @@ VIDEO.forEach(([id, name_en, section, , required, unit], i) => categories.push({
+   counts_for_100: section !== 'total', objective_kind: KIND_OF_CAT[id] || null, sort_order: i,
+   confidence: 'official', source_id: 'video.1906', notes: null,
+ }));
+-EXTRA_CATS.forEach(([id, name_en, section, , required, unit, src], i) => categories.push({
+-  id, name_en, name_ar: AR[id] || null, section, required: required ?? 0, total_known: TOTAL_KNOWN[id] ?? null, unit,
+-  counts_for_100: false, objective_kind: KIND_OF_CAT[id] || null, sort_order: 100 + i,
++EXTRA_CATS.forEach(([id, name_en, section, , required, unit, src, c100], i) => categories.push({
++  id, name_en, name_ar: AR[id] || null, section, required: required ?? null, total_known: TOTAL_KNOWN[id] ?? null, unit,
++  counts_for_100: c100, objective_kind: KIND_OF_CAT[id] || null, sort_order: 100 + i,
+   confidence: src.startsWith('video') ? 'official' : 'single_source', source_id: src,
+   notes: required == null ? 'required count not established' : null,
+ }));
+ categories.find(c => c.id === 'cat.card_sets').notes = '18 sets exist; 15 required for 100% (video).';
+ categories.find(c => c.id === 'cat.smash_n_grabs').notes = '35 names in the in-game list; 34 required.';
+-categories.find(c => c.id === 'cat.stick_ups').notes = '87 names known, game counts 91; 50 required.';
+-categories.find(c => c.id === 'cat.bank_jobs').notes = '14 small banks + 8 big banks.';
++categories.find(c => c.id === 'cat.stick_ups').notes =
++  '91 names known (87 from the package + 4 from web guides, docs/reports/research.md §2); game counts 91; 50 required.';
++categories.find(c => c.id === 'cat.bank_jobs').notes =
++  '14 small banks + 8 big banks. Big banks also count in cat.vaults (see objective_categories).';
+ categories.find(c => c.id === 'cat.vaults').notes = 'One vault per big bank (8).';
++categories.find(c => c.id === 'cat.collectible_cards').notes =
++  'required count not established. 480 cards in 18 sets (cross_checked, docs/reports/research.md §3); ' +
++  'only the 50 most valuable cards (from the previous tracker) are listed as objectives.';
+ 
+ // baseline counters: user numbers (SPEC §9) win; video value kept as conflict when different.
+ const USER_BASELINE = {
+@@ -132,13 +160,26 @@ const USER_BASELINE = {
+   'cat.smash_n_grabs': 25, 'cat.stick_ups': 11, 'cat.randy_cars': 0, 'cat.trophies': 26,
+ };
+ const baselineCats = [], conflicts = [];
++// Neutral note per conflict: the two numbers measure different things. No example is given because
++// no item is known to be "Previously Hit" but not "Fully Completed".
++const CONFLICT_NOTE = {
++  'cat.bank_jobs': 'The difference is "Previously Hit" (in-game robbery list screenshot: 15 of 22 banks, small + big) ' +
++    'vs "Fully Completed" (100% Completion screen in IMG_1906: 12 of 22). Which 3 banks are hit but not fully ' +
++    'completed is not known. Both values kept.',
++  'cat.smash_n_grabs': 'The difference is "Previously Hit" (in-game robbery list screenshot: 25 stores) ' +
++    'vs "Fully Completed" (100% Completion screen in IMG_1906: 23 of 34). Which 2 stores are hit but not fully ' +
++    'completed is not known. Both values kept.',
++};
+ for (const [id, , , v] of VIDEO) {
+   if (id in USER_BASELINE) {
+     baselineCats.push({ category_id: id, value: USER_BASELINE[id], evidence: 'user_baseline', evidence_note: 'SPEC §9 / PROMPT.txt' });
+-    if (USER_BASELINE[id] !== v) conflicts.push({ category_id: id, objective_id: null,
+-      value_a: String(USER_BASELINE[id]), evidence_a: 'user_baseline (SPEC §9; robbery list screenshot 14 Dec 3:45)',
+-      value_b: String(v), evidence_b: 'user_video IMG_1906 ("Fully Completed")',
+-      note: 'Screenshot counts Previously Hit; video counts Fully Completed (e.g. Fleeca - Ocean Beach: vault not taken). Both kept.' });
++    if (USER_BASELINE[id] !== v) {
++      if (!CONFLICT_NOTE[id]) throw new Error(`conflict without note: ${id}`);
++      conflicts.push({ category_id: id, objective_id: null,
++        value_a: String(USER_BASELINE[id]), evidence_a: 'user_baseline (SPEC §9; robbery list screenshot 14 Dec 3:45, "Previously Hit")',
++        value_b: String(v), evidence_b: 'user_video IMG_1906 (100% Completion screen, "Fully Completed")',
++        note: CONFLICT_NOTE[id] });
++    }
+   } else {
+     baselineCats.push({ category_id: id, value: v, evidence: 'user_video', evidence_note: 'IMG_1906 100% screen' });
+   }
+@@ -147,6 +188,14 @@ for (const [id, , , v] of EXTRA_CATS) {
+   if (id in USER_BASELINE) baselineCats.push({ category_id: id, value: USER_BASELINE[id], evidence: 'user_baseline', evidence_note: 'SPEC §9 / PROMPT.txt' });
+   else if (v != null) baselineCats.push({ category_id: id, value: v, evidence: 'user_video', evidence_note: 'IMG_1906 Jason & Lucia stats' });
+ }
++// M4: the watch counter from the package header. Kept, but it may be a misread of Discovered Styles 10/70.
++baselineCats.push({ category_id: 'cat.watches', value: 10, evidence: 'user_baseline',
++  evidence_note: 'data/01_watches_34.md says game shows 10/34; unverified, may be Discovered Styles 10/70 from video' });
++conflicts.push({ category_id: 'cat.watches', objective_id: null,
++  value_a: '10/34', evidence_a: 'user_baseline (data/package/01_watches_34.md header: "the game says I have 10 of 34")',
++  value_b: '10/70', evidence_b: 'user_video IMG_1906 (cat.styles "Discovered Styles" 10/70)',
++  note: 'Unverified: the watch counter 10/34 may be the Discovered Styles counter 10/70 read from the video. ' +
++    'Same value, different denominators; neither is confirmed as the watch count. Both kept.' });
+ 
+ // ------------------------------------------------------------------ objectives
+ const objectives = [], baselineObj = [], mapLocations = [];
+@@ -187,13 +236,36 @@ for (const [sec, [type, cat, prefix]] of Object.entries(ROB)) {
+       sources: ['pkg.prompt', 'pkg.reference'], detail: { table: 'robberies', robbery_type: type, brand },
+       extra: note ? { note } : {},
+     });
+-    if (firstByName[name]) { o.is_duplicate_of = firstByName[name]; o.extra.duplicate_note = 'Listed twice in the in-game list; kept until verified (SPEC §10).'; }
+-    else firstByName[name] = o.id;
+-    if (type === 'payday') status(o.id, 'completed', 'user_screenshot', 'Payday Loans 7/7');
+-    else status(o.id, st === 1 ? 'previously_hit' : 'remaining', 'user_screenshot',
+-      (st === 1 ? 'White in Robberies list (Previously Hit)' : 'Green in Robberies list (Remaining)') + (inferred ? '; inferred: ' + note : ''));
++    if (firstByName[name]) {
++      if (o.id !== 'rob.bigbank.lombank-ocean-beach-2') throw new Error(`unexpected duplicate name ${name}`);
++      // research.md §3: FinalBoss lists two Lombank vaults in Ocean Beach, so both entries are real.
++      // Kept as two items with their old ids; no longer marked as a duplicate.
++      o.confidence = 'cross_checked';
++      o.extra.note = 'Second "Lombank - Ocean Beach" in the in-game Big Bank Jobs list. Research found two separate ' +
++        'Lombank vaults in Ocean Beach (FinalBoss: https://finalboss.io/gta-6-bank-jobs-vaults), so this is a ' +
++        'separate branch, not a duplicate. Which entry is which branch is not known.';
++      o.sources.push({ source_id: 'web.finalboss', note: 'https://finalboss.io/gta-6-bank-jobs-vaults: two Lombank vaults in Ocean Beach' });
++    } else firstByName[name] = o.id;
++    if (type === 'payday') status(o.id, 'previously_hit', 'user_screenshot',
++      'White in Robberies list (Previously Hit); 100% screen IMG_1906: Payday Loan Jobs Fully Completed 7/7');
++    else if (inferred) {
++      // M2: not seen in the screenshot; implied by the counts. Evidence is 'derived', not 'user_screenshot'.
++      status(o.id, 'previously_hit', 'derived',
++        'Inferred, not observed: the Remaining section of Bank Jobs in the game showed only 4, so with 15 hit this ' +
++        'one is counted as Previously Hit. Not in the user screenshot (name from a web guide). Source note: ' + note);
++    } else status(o.id, st === 1 ? 'previously_hit' : 'remaining', 'user_screenshot',
++      st === 1 ? 'White in Robberies list (Previously Hit)' : 'Green in Robberies list (Remaining)');
+   }
+ }
++// research.md §3: guides spell this store "Akoya Jewelers"; the user's list says "Ayoka". Kept as in the user list.
++{
++  const o = objectives.find(x => x.id === 'rob.smash.ayoka-jewelers');
++  o.extra.alt_spelling = 'Akoya';
++  o.extra.spelling_conflict = 'Name kept as "Ayoka Jewelers" (user screenshot / PROMPT.txt). gta.wiki and FinalBoss ' +
++    'spell it "Akoya Jewelers"; OpenClip uses "Ayoka". In-game spelling not verified (research.md §3).';
++  o.sources.push({ source_id: 'web.gtawiki', note: "https://gta.wiki/w/Smash_'N'_Grabs spells it Akoya Jewelers" },
++    { source_id: 'web.finalboss', note: 'https://finalboss.io/gta-6-smash-n-grab-locations spells it Akoya Jewelers' });
++}
+ 
+ // --- gang operations
+ for (const [legacy, name, st, note] of ref.NL['Gang Operations']) {
+@@ -204,6 +276,7 @@ for (const [legacy, name, st, note] of ref.NL['Gang Operations']) {
+     how_to_start: D[legacy] ? D[legacy][1] : [], confidence: 'single_source',
+     sources: ['pkg.prompt', 'pkg.reference'], detail: { table: 'gang_operations', gang },
+   });
++  setCodes(o, note);
+   if (st === 1) status(o.id, 'previously_hit', 'user_video', 'Tick shown on its card in the user video');
+   else status(o.id, 'unknown', 'user_baseline', 'Counter 19/39 does not say which');
+ }
+@@ -219,6 +292,27 @@ suLines.forEach((l, i) => {
+   });
+   status(o.id, 'unknown', 'user_baseline', 'Counter 11/50 does not say which');
+ });
++// The 4 stick ups missing from the package list (87 + 4 = 91), from docs/reports/research.md §2.
++// Names and areas exactly as in research.md. Confidence by number of independent sources.
++const EXTRA_STICKUPS = [
++  ["Hank's Waffles", 'Port Gellhorn', ['web.allthingshow', 'web.meowdb', 'web.metaforge']],
++  ['Righto Cash & Carry', 'Boone Speedway', ['web.allthingshow', 'web.meowdb']],
++  ['Marbles - Key Lento', 'Key Lento', ['web.allthingshow', 'web.meowdb']],
++  ["Frank's Waffles", 'Tequesta', ['web.allthingshow']],
++];
++for (const [name, area, srcs] of EXTRA_STICKUPS) {
++  const o = add({
++    id: `stick.${slug(name)}`, kind: 'stick_up', category_id: 'cat.stick_ups', name_en: name, region: area,
++    counts_for_100: true, confidence: srcs.length >= 2 ? 'cross_checked' : 'single_source',
++    sources: [...srcs, { source_id: 'web.finalboss', note: 'Total of 91 stick ups (50 required); does not name this store' }],
++    extra: { added_from: 'docs/reports/research.md §2', note: 'Not in the user package (87 names). Added from web guides; ' +
++      'no source shows the full in-game list of 91.' },
++    detail: { table: 'robberies', robbery_type: 'stick_up', brand: null },
++  });
++  if (name === "Frank's Waffles") o.sources.push({ source_id: 'web.libertycity',
++    note: 'Lists it as fast food in Tequesta; does not say it can be robbed (not counted as a confirming source)' });
++  status(o.id, 'unknown', 'user_baseline', 'Counter 11/50 does not say which');
++}
+ 
+ // --- Randy's cars
+ for (const [legacy, name, loc, marker, tip] of ref.RC) {

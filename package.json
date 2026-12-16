@@ -1,0 +1,12 @@
+{
+  "name": "gta6-manager",
+  "private": true,
+  "description": "GTA VI ULTIMATE TRACKER (dev tooling only; the app itself is a static index.html)",
+  "scripts": {
+    "serve": "python3 -m http.server 8080",
+    "test:e2e": "node tests/e2e/phase1.mjs"
+  },
+  "dependencies": {
+    "psn-api": "2.18.1"
+  }
+}

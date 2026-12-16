@@ -1,0 +1,65 @@
+# Supervisor review of research.md
+
+Date: 2026-12-15. Reviewer: Supervisor (research). Method: WebSearch/WebFetch only (fetch returns model-written summaries, so quotes are as returned). Seed and package compared locally.
+
+## Verdict: APPROVED WITH CORRECTIONS
+
+All core numeric and naming claims were re-verified independently. No claim was found false. There are 7 corrections, mostly overstatements of confidence or of what a cited URL supports. None changes a proposed seed edit except that Frank's Waffles must stay flagged as unconfirmed.
+
+## Per-claim table
+
+| # | Claim | Researcher confidence | My check | Result | URL |
+|---|---|---|---|---|---|
+| 1 | 55 trophies = 1 Plat, 2 Gold, 6 Silver, 46 Bronze | cross_checked | meowdb and ggrecon (citing GTABase) both give 55 and 1/2/6/46. Bronze table in report sums to 46 (11+9+6+12+8). | CONFIRMED | https://meowdb.com/gta6/trophies ; https://www.ggrecon.com/articles/gta-6-trophies-achievements-list-platinum/ |
+| 2 | Gold = You Gotta Know When to Get Off, A Long Road | cross_checked | meowdb lists exactly these two. ggrecon only names A Long Road. | CONFIRMED (second Gold: one new source) | same |
+| 3 | Silver = Cunning Stunts, The Shootist, Strangers & Freaks, Don't Touch My Deck, You WAiNKer!, Maximum Withdrawal | cross_checked | meowdb lists exactly these six. | CONFIRMED | https://meowdb.com/gta6/trophies |
+| 4 | Platinum = Vice Got a Price! | cross_checked | meowdb. | CONFIRMED | same |
+| 5 | The 55 seed trophy names match published names | confirmed | meowdb names (all 46 bronze) match the report's list. Seed has 55 `kind=trophy`. I did not diff the seed names against meowdb character by character, because "T**s" is censored in sources. | CONFIRMED except the censored name is unverifiable in raw form | same |
+| 6 | Stick-up total 91, 50 required | cross_checked | FinalBoss page shows "50 of 91". Only one web source plus the seed video. | CONFIRMED (effectively 1 web source + video) | https://finalboss.io/gta-6-smash-n-grab-locations |
+| 7 | Hank's Waffles is a stick-up, Port Gellhorn | cross_checked | allthings.how: yes, Port Gellhorn. meowdb: listed (restaurant, region not shown). gta.wiki page confirms the diner is in Port Gellhorn and is robbed by Jason and Lucia in a trailer clip, but does not say "Stick Up". | CONFIRMED (2 list sources). The gta.wiki URL does NOT support the stick-up claim, only existence and location | https://allthings.how/gta-6/map/stick-up/ ; https://meowdb.com/gta6/stick-ups ; https://gta.wiki/w/Hanks_Waffles |
+| 8 | Righto Cash & Carry, Boone Speedway | cross_checked | allthings.how: Boone Speedway. meowdb: listed, no region. | CONFIRMED (the region is from allthings only) | same |
+| 9 | Marbles - Key Lento, Key Lento | cross_checked | allthings.how and meowdb (restaurant, Key Lento). Note: name spelled with a hyphen in meowdb and an en dash in allthings.how; use a hyphen to match the seed style. | CONFIRMED | same |
+| 10 | Frank's Waffles, Tequesta | single_source | allthings.how only: Tequesta. NOT on the meowdb page. gtaboss marker page says Vice-Dale County, category "Cafes & Takeout" (not Robberies), and does not say it is robbable. Region conflict (Tequesta vs Vice-Dale County). | UNCONFIRMED, correctly single_source. See correction 2 | https://allthings.how/gta-6/map/stick-up/ ; https://www.gtaboss.gg/gta-6/map/food-frank-s-waffles |
+| 11 | None of the 4 are duplicates of our 87 under other spellings | implied | Compared all 45 meowdb names and the 87-name package list. No candidate shares a brand or spelling with Hank's, Righto, Marbles or Frank's. The package has no waffle, diner or "Marbles" entry. All 45 meowdb names map onto our 87 except those 3 (meowdb collapses numbered branches, e.g. "Buckskin Swamp" for our 1 and 2, "Balsero" for our 1 and 2). | SOUND. 87 + 4 = 91 is arithmetic inference only. The 4 are not proven to be the missing 4 | same |
+| 12 | allthings lists 33, meowdb lists 45 | stated | allthings: 33. meowdb: 45. | CONFIRMED | same |
+| 13 | Seed "Ayoka Jewelers" vs "Akoya Jewelers" | conflict, unverified | FinalBoss spells "Akoya Jewelers". Seed has `rob.smash.ayoka-jewelers`. In-game spelling is not confirmed. Treating it as a flagged conflict is correct. | CONFIRMED as conflict | https://finalboss.io/gta-6-smash-n-grab-locations |
+| 14 | Smash 'n' Grabs 35 total, 34 required | cross_checked | FinalBoss: "35", "34 of 35". Seed has 35 `smash`. | CONFIRMED | same |
+| 15 | Two Lombank vaults in Ocean Beach (big banks) | cross_checked | FinalBoss: "Two Lombank vaults, one Fleeca and one Shorefront" and "The two Ocean Beach Lombanks are separate jobs". PowerPyx: big vaults #19 and #21 are both Lombank, Ocean Beach, with different payouts ($135k-$205k and $75k-$135k). A third Lombank (small bank #10) is also in Ocean Beach. | CONFIRMED by 2 sources (stronger than the report says). PowerPyx is a new source. See correction 3 | https://finalboss.io/gta-6-bank-jobs-vaults ; https://powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults |
+| 16 | 480 cards, 18 sets, 15 needed | cross_checked | thedroidguy: 480 / 18 / 15 of 18. gta.wiki: 18 sets, 480, "at least 15 of 18 sets (372 of 480)". Per-set counts sum to 480 (I added them). Minimum for 15 sets = 480 - 3x36 = 372, which matches. | CONFIRMED | https://thedroidguy.com/gta-6-collectible-cards-1295205 ; https://gta.wiki/w/Collectible_Card_Sets |
+| 17 | Set name "Right Wing: America's Hero" | cross_checked | thedroidguy and gta.wiki both use this exact name. gta.wiki lists the other sets as "Delights", "Jack of Hearts", "Nine1Nine" while thedroidguy has "... Dancers". | CONFIRMED | same |
+| 18 | gta.wiki says "18 to 36" per set, conflicting with Backyard Wrestling = 12 | stated | gta.wiki says "18 to 36" and gives no per-set counts. thedroidguy gives 12. | CONFIRMED. Per-set counts are single_source (thedroidguy), as the report says | same |
+| 19 | No official public Sony API for third-party trophy reading | cross_checked as absence | PSNAWP: "unofficial and reverse-engineered API wrapper". Search found no Sony developer program. PlayStation-Stars page says only "not affiliated with Sony". The PlayStation-Stars page does not call the API unofficial. | CONFIRMED as absence (cannot be proven). The report's wording that "both docs describe it as unofficial/reverse-engineered" is wrong for PlayStation-Stars. See correction 4 | https://pypi.org/pypi/PSNAWP ; https://andshrew.github.io/PlayStation-Stars/query-api |
+| 20 | psn-api npsso flow (ssocookie URL, `exchangeNpssoForAccessCode`, `exchangeAccessCodeForAuthTokens`, `exchangeRefreshTokenForAuthTokens`) | stated | README v2.18.0 matches exactly. It says the npsso is 64 characters and "equivalent to your password". It states no token lifetimes. | CONFIRMED | https://unpkg.com/psn-api@2.18.0/README.md |
+| 21 | psn-api "maintained" | stated | Unsupported: the README gives no date. The researcher said they had no release date. | UNVERIFIED. Drop "maintained" or mark it unverified. See correction 5 | same |
+| 22 | Access token about 60 min | single_source | PlayStation-Stars: "valid for ~60 minutes". | CONFIRMED (single_source) | https://andshrew.github.io/PlayStation-Stars/query-api |
+| 23 | Refresh token about 2 months | single_source | PSNAWP: "lasts about 2 months". | CONFIRMED (single_source) | https://pypi.org/pypi/PSNAWP |
+| 24 | NPSSO lifetime unverified | unverified | Right. Neither source gives one. Extra facts from my fetches: generating a new npsso from the same account expires the previous one (PSNAWP), and signing out of all devices can invalidate it (PlayStation-Stars). | CONFIRMED unverified | same |
+| 25 | PSNAWP ban warning and 300 req/15 min | single_source | Quoted exactly in PSNAWP: "Excessive use of API may lead to your PSN account being temporarily or permanently banned" and a self rate limit of 300 requests per 15 minutes (>= v2.1.0). | CONFIRMED | https://pypi.org/pypi/PSNAWP |
+| 26 | PlayStation-Stars says npsso covers purchases and account settings | stated | The page says trophies, PlayStation Stars membership, purchase and entitlement history, possibly real name and date of birth. It does NOT say "account settings". | PARTLY SUPPORTED. See correction 6 | https://andshrew.github.io/PlayStation-Stars/query-api |
+| 27 | Sony ToS "Last revised: April 2026" | official | Both URLs fetched show "Last revised: April 2026". | CONFIRMED (as of fetch date 2026-12-15) | https://www.playstation.com/terms |
+| 28 | ToS §10.7 bots or scripts; §10.3 reverse engineering; §10.6 circumventing authentication; §3.3 safeguarding sign-in | official | Quoted text and section numbers match in both fetches. §10.7 reads "automated methods, such as bots or scripts to interact with Content". The scope is "Content", so applying it to API calls is interpretation. Also §10.5 (source code from object code) exists. | CONFIRMED (text). Applicability is interpretation, as the report says | https://www.playstation.com/terms ; https://www.playstation.com/en-us/legal/psn-terms-of-service/ |
+| 29 | vice-map.com has official embed docs: iframe `https://vice-map.com/embed/map`, `?marker=`, `?at=x,y`, free to embed, keep credit line, no cookies | single_source | All details match the page. Credit line text is "Interactive GTA 6 map by Vice Map". Preview offers heights 450/600/800 px and filter panel Closed/Open/Hidden. Calls itself an unofficial fan site. No license text, so "free to embed" rests on the site's own sentence. Frame-ability is untested, as the report says. | CONFIRMED | https://vice-map.com/embed |
+| 30 | gtamap.io: GTADB.ORG tiles/landmarks CC BY 4.0; Open GTA 6 Map data CC BY 4.0 | single_source | The credits page marks: GTADB.ORG tiles and landmarks (map.gtadb.org), and Open GTA 6 Map (fbritoferreira, github.com/fbritoferreira/gta6), as CC BY 4.0. LeonidaPedia imagery: "World and artwork (c) Rockstar Games". GTAVIMap coordinates/vehicles (jeanropke): no license given. No embed terms stated. Disclaimer page /disclaimer/ was not read. | CONFIRMED. The CC BY 4.0 covers only those three assets, not the site, and the app would still be republishing Rockstar-derived art. See correction 7 | https://gtamap.io |
+
+## Corrections required
+
+1. Stick-up arithmetic: change "That is exactly the 4 missing" to "4 candidates that would make 91". No source lists the full 91. The Frank's Waffles and Righto regions come from allthings.how alone.
+2. Frank's Waffles: keep it out of the seed as a confirmed stick-up (add as `single_source` / unconfirmed, or hold back). The only list source is allthings.how. meowdb lacks it. gtaboss files it under "Cafes & Takeout" in Vice-Dale County, not Tequesta, and does not call it robbable. Region is disputed. The seed already uses "Frank's Waffles (Tequesta)" in `secret.the-final-flush`, which is another unconfirmed Tequesta claim.
+3. Lombank Ocean Beach: strengthen the report to "cross_checked (FinalBoss and PowerPyx)". The seed row `rob.bigbank.lombank-ocean-beach-2` has `is_duplicate_of` set to the first row, with a note "kept until verified". It should be un-flagged as a duplicate. PowerPyx supplies distinct payout ranges as a differentiator. There is also a third Lombank in Ocean Beach (small bank), which shares the seed's `name_en` "Lombank - Ocean Beach" but has subtype `bank`. Seed rows must be distinguished by subtype and id, not name.
+4. Fix "PSNAWP and PlayStation-Stars docs both describe their access as unofficial/reverse-engineered". Only PSNAWP says that. PlayStation-Stars says only that it is not affiliated with Sony.
+5. Remove or soften "psn-api maintained". The README provides no support, and no release date was found.
+6. Remove "account settings" from the PlayStation-Stars attribution. The page says trophies, PlayStation Stars, purchase and entitlement history, and personal data (real name, date of birth).
+7. gtamap.io: state that CC BY 4.0 applies only to the three named assets (GTADB.ORG tiles, GTADB.ORG landmarks, Open GTA 6 Map data) and that GTAVIMap data has no stated license. Attribution would be required if any is reused. Rockstar-derived art is credited as (c) Rockstar. Embedding gtamap.io is not documented.
+
+## Items not re-verified by me
+
+- Gameleap and OfZenAndComputing trophy details (descriptions, thresholds, "Let's Go Bowling" and "Bad Luck, I Guess" triggers). The report already treats the trigger text as paraphrased and partly single_source.
+- metaforge listing of Hank's Waffles with Rob/Hostage options.
+- Gang operation breakdown (39) and the small-bank-name match against the seed (FinalBoss and PowerPyx small-bank lists look consistent with the 14).
+- gta6.city, gtabase, thegta6map, gtaboss map claims, apart from the Frank's Waffles page.
+- libertycity.net claim about Frank's Waffles.
+
+## Notes
+
+- Where the report gives only one cited URL for a multi-part claim, the URL list is generally adequate. The one URL that does not support its attached claim is gta.wiki/w/Hanks_Waffles for "stick-up" (see row 7).
+- The report is clear that WebFetch returns summaries and descriptions are paraphrased. This is appropriate.
