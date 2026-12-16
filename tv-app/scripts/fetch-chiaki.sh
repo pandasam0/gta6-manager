@@ -9,3 +9,5 @@ git clone --depth 1 --branch "$REF" https://github.com/streetpea/chiaki-ng.git "
 cd "$DEST"
 git submodule update --init --depth 1 third-party/nanopb third-party/jerasure third-party/gf-complete third-party/curl
 echo "chiaki-ng $REF ready"
+# We build our own JNI bridge: neutralize chiaki-ng's Android app target (needs oboe etc.), keep CHIAKI_ENABLE_ANDROID=ON for libchiaki's Android code paths.
+echo "# intentionally empty (Leonida Companion supplies its own JNI bridge)" > "$DEST/android/app/CMakeLists.txt"
