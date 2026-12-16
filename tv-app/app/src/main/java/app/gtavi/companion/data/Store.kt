@@ -1,0 +1,68 @@
+package app.gtavi.companion.data
+
+import android.content.Context
+import android.content.SharedPreferences
+import android.util.Base64
+import androidx.security.crypto.EncryptedSharedPreferences
+import androidx.security.crypto.MasterKey
+
+/** One PSN account usable for Remote Play. Only the numeric account id is kept (no passwords, no PSN tokens). */
+data class PsnProfile(val label: String, val accountIdB64: String) {
+    fun accountId(): ByteArray = Base64.decode(accountIdB64, Base64.NO_WRAP)
+}
+
+data class Registration(val host: String, val ps5: Boolean, val registKey: ByteArray, val morning: ByteArray, val profileLabel: String, val nickname: String)
+
+/** Secrets live in EncryptedSharedPreferences (Android Keystore master key). Plain settings are in a normal prefs file. */
+class Store(ctx: Context) {
+    private val secure: SharedPreferences = EncryptedSharedPreferences.create(
+        ctx, "secure_store",
+        MasterKey.Builder(ctx).setKeyScheme(MasterKey.KeyScheme.AES256_GCM).build(),
+        EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+        EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+    )
+    val plain: SharedPreferences = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE)
+
+    fun profiles(): List<PsnProfile> =
+        (secure.getString("profiles", "") ?: "").split('\n').filter { it.contains('|') }.map {
+            val (l, a) = it.split('|', limit = 2); PsnProfile(l, a)
+        }
+
+    fun addProfile(p: PsnProfile) {
+        val all = profiles().filter { it.accountIdB64 != p.accountIdB64 } + p
+        secure.edit().putString("profiles", all.joinToString("\n") { "${it.label.replace('|', ' ')}|${it.accountIdB64}" }).apply()
+    }
+
+    fun removeProfile(p: PsnProfile) {
+        secure.edit().putString("profiles", profiles().filter { it != p }.joinToString("\n") { "${it.label}|${it.accountIdB64}" }).apply()
+    }
+
+    fun registration(): Registration? {
+        val host = secure.getString("reg_host", null) ?: return null
+        val key = secure.getString("reg_key", null) ?: return null
+        val morning = secure.getString("reg_morning", null) ?: return null
+        return Registration(
+            host, secure.getBoolean("reg_ps5", true),
+            Base64.decode(key, Base64.NO_WRAP), Base64.decode(morning, Base64.NO_WRAP),
+            secure.getString("reg_profile", "") ?: "", secure.getString("reg_nick", "") ?: ""
+        )
+    }
+
+    fun saveRegistration(r: Registration) {
+        secure.edit().putString("reg_host", r.host).putBoolean("reg_ps5", r.ps5)
+            .putString("reg_key", Base64.encodeToString(r.registKey, Base64.NO_WRAP))
+            .putString("reg_morning", Base64.encodeToString(r.morning, Base64.NO_WRAP))
+            .putString("reg_profile", r.profileLabel).putString("reg_nick", r.nickname).apply()
+    }
+
+    fun clearRegistration() { secure.edit().remove("reg_host").remove("reg_key").remove("reg_morning").apply() }
+
+    var autoStart: Boolean
+        get() = plain.getBoolean("auto_start", true)
+        set(v) { plain.edit().putBoolean("auto_start", v).apply() }
+
+    /** 2 = 540p, 3 = 720p */
+    var resolutionPreset: Int
+        get() = plain.getInt("res_preset", 2)
+        set(v) { plain.edit().putInt("res_preset", v).apply() }
+}

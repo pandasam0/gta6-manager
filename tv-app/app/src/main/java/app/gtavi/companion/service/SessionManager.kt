@@ -1,0 +1,97 @@
+package app.gtavi.companion.service
+
+import android.content.Context
+import android.util.Log
+import app.gtavi.companion.AppState
+import app.gtavi.companion.data.Store
+import app.gtavi.companion.ocr.FrameSource
+import app.gtavi.companion.ocr.OcrPipeline
+import app.gtavi.companion.remoteplay.Discovery
+import app.gtavi.companion.remoteplay.Native
+import app.gtavi.companion.remoteplay.SessionCallback
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+
+/**
+ * Keeps one Remote Play session alive in the background:
+ * wait until the console is ready (not standby), connect at low resolution, run OCR on frames, reconnect on drop.
+ */
+class SessionManager(private val ctx: Context, private val scope: CoroutineScope) {
+    private val store = Store(ctx)
+    private var job: Job? = null
+
+    fun start() {
+        if (job?.isActive == true) return
+        job = scope.launch(Dispatchers.IO) { loop() }
+    }
+
+    fun stop() { job?.cancel(); job = null }
+
+    private suspend fun loop() {
+        var backoff = 3_000L
+        while (scope.isActive) {
+            val reg = store.registration()
+            val profile = store.profiles().firstOrNull { it.label == reg?.profileLabel } ?: store.profiles().firstOrNull()
+            if (reg == null || profile == null) {
+                AppState.status.value = "غير مسجّل: سجّل الدخول وسجّل الـ PS5"
+                delay(5_000); continue
+            }
+            AppState.status.value = "البحث عن الـ PS5 (${reg.host})"
+            val c = Discovery.scan(1200, reg.host).firstOrNull()
+            if (c == null || !c.ready) {
+                AppState.status.value = if (c?.standby == true) "الـ PS5 في وضع السكون" else "الـ PS5 غير ظاهر على الشبكة"
+                delay(6_000); continue
+            }
+            val ok = runSession(reg, profile.accountId())
+            backoff = if (ok) 3_000L else (backoff * 2).coerceAtMost(60_000L)
+            AppState.status.value = "انقطع الاتصال، إعادة المحاولة بعد ${backoff / 1000} ث"
+            delay(backoff)
+        }
+    }
+
+    /** @return true if the session was connected at some point. */
+    private suspend fun runSession(reg: app.gtavi.companion.data.Registration, accountId: ByteArray): Boolean {
+        val preset = store.resolutionPreset
+        val (w, h) = if (preset >= 3) 1280 to 720 else 960 to 540
+        val source = FrameSource(w, h)
+        val pipeline = OcrPipeline(source, store.plain, scope)
+        val events = Channel<String>(Channel.UNLIMITED)
+        var connected = false
+        val cb = object : SessionCallback {
+            override fun onConnected() { events.trySend("connected") }
+            override fun onQuit(reason: Int, reasonStr: String?) { events.trySend("quit:$reason:${reasonStr ?: ""}") }
+        }
+        AppState.status.value = "جاري الاتصال بجلسة Remote Play ($w×$h)"
+        val ptr = Native.sessionStart(reg.host, reg.ps5, reg.registKey, reg.morning, accountId, w, h, 30, 3000, false, source.surface, cb)
+        if (ptr == 0L) {
+            source.close()
+            AppState.detail.value = "فشل بدء الجلسة"
+            return false
+        }
+        try {
+            pipeline.start()
+            while (scope.isActive) {
+                val ev = withTimeoutOrNull(1000) { events.receive() }
+                if (ev == null) continue
+                if (ev == "connected") { connected = true; AppState.status.value = "متصل بالـ PS5 ($w×$h)" }
+                if (ev.startsWith("quit:")) {
+                    AppState.detail.value = "انتهت الجلسة: ${ev.removePrefix("quit:")}"
+                    Log.i("Session", ev)
+                    break
+                }
+            }
+        } finally {
+            pipeline.stop()
+            Native.sessionStop(ptr)   // must not run on the native callback thread (it joins it)
+            source.close()
+            AppState.lastFrameAgeMs.value = -1
+        }
+        return connected
+    }
+}

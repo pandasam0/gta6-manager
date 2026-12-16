@@ -1,0 +1,64 @@
+package app.gtavi.companion.ui
+
+import android.content.Intent
+import android.graphics.Bitmap
+import android.os.Bundle
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import app.gtavi.companion.AppState
+import app.gtavi.companion.data.Regions
+import app.gtavi.companion.data.Store
+import app.gtavi.companion.service.CompanionService
+import kotlinx.coroutines.launch
+
+/** Phase 1 test screen: connection status, per-region crop preview, OCR text, and read latency. */
+class MainActivity : AppCompatActivity() {
+    private class RegionView(val img: ImageView, val txt: TextView)
+    private val views = HashMap<String, RegionView>()
+    private lateinit var status: TextView
+    private lateinit var stats: TextView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val store = Store(this)
+        val root = Ui.column(this)
+        root.addView(Ui.text(this, "رفيق ليونيدا: شاشة التجربة", 26f, true))
+        status = Ui.text(this, "", 20f, true); root.addView(status)
+        stats = Ui.text(this, "", 15f); root.addView(stats)
+
+        val bar = Ui.row(this)
+        bar.addView(Ui.button(this, "ربط حساب PSN") { startActivity(Intent(this, PsnLoginActivity::class.java).putExtra("label", "الحساب ${store.profiles().size + 1}")) })
+        bar.addView(Ui.button(this, "تسجيل الـ PS5") { startActivity(Intent(this, RegistActivity::class.java)) })
+        bar.addView(Ui.button(this, "تشغيل") { CompanionService.start(this) })
+        bar.addView(Ui.button(this, "إيقاف") { CompanionService.stop(this); AppState.status.value = "متوقف" })
+        bar.addView(Ui.button(this, "الإعدادات") { startActivity(Intent(this, SettingsActivity::class.java)) })
+        root.addView(android.widget.HorizontalScrollView(this).apply { addView(bar) })
+
+        for (rg in Regions.defaults()) {
+            root.addView(Ui.text(this, rg.label, 17f, true))
+            val row = Ui.row(this)
+            val img = ImageView(this).apply { adjustViewBounds = true; maxHeight = Ui.dp(this@MainActivity, 80); minimumWidth = Ui.dp(this@MainActivity, 240) }
+            val txt = Ui.text(this, "—", 16f)
+            row.addView(img, LinearLayout.LayoutParams(Ui.dp(this, 320), Ui.dp(this, 80)))
+            row.addView(txt)
+            root.addView(row)
+            views[rg.id] = RegionView(img, txt)
+        }
+        setContentView(android.widget.ScrollView(this).apply { addView(root) })
+
+        lifecycleScope.launch { AppState.status.collect { status.text = it } }
+        lifecycleScope.launch {
+            AppState.frames.collect { stats.text = "إطارات: $it | عمر آخر إطار: ${AppState.lastFrameAgeMs.value} ms | ${AppState.detail.value}" }
+        }
+        lifecycleScope.launch {
+            AppState.readings.collect { r ->
+                val v = views[r.regionId] ?: return@collect
+                r.crop?.let { v.img.setImageBitmap(it) }
+                v.txt.text = "قراءة ${r.cropMs + r.ocrMs} ms (قص ${r.cropMs} + OCR ${r.ocrMs})\n" + (r.text.ifBlank { "(لا نص)" })
+            }
+        }
+    }
+}
