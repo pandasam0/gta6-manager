@@ -15,10 +15,11 @@ class Translator(ctx: Context) {
         object : TrCache {
             override suspend fun get(key: String) = db.dao().get(key)
             override suspend fun put(key: String, ar: String) = db.dao().put(key, ar, System.currentTimeMillis())
+        },
+        engine = { text: String ->
+            if (!mlkit.ready && !mlkit.ensureModel()) "(نموذج الترجمة غير محمّل، يحتاج نت أول مرة)" else mlkit.translate(text)
         }
-    ) { text ->
-        if (!mlkit.ready && !mlkit.ensureModel()) "(نموذج الترجمة غير محمّل، يحتاج نت أول مرة)" else mlkit.translate(text)
-    }
+    )
 
     suspend fun warmUp(): Boolean = mlkit.ensureModel()
     suspend fun translate(raw: String): Translated? = core.translate(raw)
