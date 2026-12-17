@@ -33,7 +33,13 @@ jobs:
         run: |
           pass=0; fail=0
           for i in $(seq 1 33); do
-            if ./gradlew --console=plain -q cleanTestDebugUnitTest testDebugUnitTest -x externalNativeBuildCleanDebug > "run_$i.log" 2>&1; then pass=$((pass+1)); else fail=$((fail+1)); tail -40 "run_$i.log"; fi
+            if ./gradlew --console=plain -q cleanTestDebugUnitTest testDebugUnitTest -x externalNativeBuildCleanDebug > "run_$i.log" 2>&1; then pass=$((pass+1)); else fail=$((fail+1)); tail -40 "run_$i.log"; python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          for x in glob.glob("app/build/test-results/testDebugUnitTest/*.xml"):
+              for c in ET.parse(x).getroot().iter("testcase"):
+                  for f in list(c.iter("failure"))+list(c.iter("error")): print("FAILED TEST:", c.get("classname"), c.get("name"), (f.get("message") or "")[:300])
+          PY
+          fi
             echo "round $i: pass=$pass fail=$fail"
           done
           python3 - <<'PY'
