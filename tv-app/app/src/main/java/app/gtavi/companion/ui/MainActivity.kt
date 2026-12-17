@@ -12,6 +12,7 @@ import app.gtavi.companion.AppState
 import app.gtavi.companion.data.Regions
 import app.gtavi.companion.data.Store
 import app.gtavi.companion.service.CompanionService
+import app.gtavi.companion.setup.SetupServer
 import kotlinx.coroutines.launch
 
 /** Phase 1 test screen: connection status, per-region crop preview, OCR text, and read latency. */
@@ -31,16 +32,21 @@ class MainActivity : AppCompatActivity() {
         stats = Ui.text(this, "", 15f); root.addView(stats)
         tracker = Ui.text(this, "", 15f); root.addView(tracker)
 
+        val play = Ui.button(this, "افتح اللعبة") { startActivity(Intent(this, PlayActivity::class.java)) }.apply { textSize = 24f }
+        val top = Ui.row(this)
+        top.addView(play)
+        top.addView(Ui.button(this, "الإعداد من الجوال") { startActivity(Intent(this, SetupActivity::class.java)) })
+        root.addView(top)
+        play.requestFocus()
+
         val bar = Ui.row(this)
         bar.addView(Ui.button(this, "ربط حساب PSN") { startActivity(Intent(this, PsnLoginActivity::class.java).putExtra("label", "الحساب ${store.profiles().size + 1}")) })
         bar.addView(Ui.button(this, "تسجيل الـ PS5") { startActivity(Intent(this, RegistActivity::class.java)) })
         bar.addView(Ui.button(this, "تشغيل") { CompanionService.start(this) })
         bar.addView(Ui.button(this, "إيقاف") { CompanionService.stop(this); AppState.status.value = "متوقف" })
         bar.addView(Ui.button(this, "صلاحية العرض فوق التطبيقات") {
-            if (!android.provider.Settings.canDrawOverlays(this)) runCatching {
-                startActivity(Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, android.net.Uri.parse("package:$packageName")))
-            }.onFailure { status.text = "افتح الإعدادات يدويًا، أو نفّذ: adb shell appops set $packageName SYSTEM_ALERT_WINDOW allow" }
-            else status.text = "صلاحية العرض ممنوحة"
+            if (android.provider.Settings.canDrawOverlays(this)) status.text = "صلاحية العرض ممنوحة"
+            else if (!Perms.openOverlaySettings(this)) status.text = "على التلفزيون: الإعدادات > التطبيقات > وصول خاص > العرض فوق التطبيقات"
         })
         bar.addView(Ui.button(this, "ربط المتتبع") { startActivity(Intent(this, LinkActivity::class.java)) })
         bar.addView(Ui.button(this, "تعيين زر اللوحة") {
@@ -62,6 +68,11 @@ class MainActivity : AppCompatActivity() {
             views[rg.id] = RegionView(img, txt)
         }
         setContentView(android.widget.ScrollView(this).apply { addView(root) })
+        SetupServer.ensureStarted(this)
+        // First run: go straight to the phone setup (one QR) instead of the test screen.
+        if (savedInstanceState == null && (store.registration() == null || store.profiles().isEmpty())) {
+            startActivity(Intent(this, SetupActivity::class.java))
+        }
 
         lifecycleScope.launch { AppState.status.collect { status.text = it } }
         lifecycleScope.launch { AppState.trackerInfo.collect { tracker.text = it } }

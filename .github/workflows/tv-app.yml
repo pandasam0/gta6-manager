@@ -2,7 +2,7 @@ name: tv-app
 
 on:
   push:
-    branches: ["claude/project-thread-3vwtas"]
+    branches: ["main", "claude/**"]
     paths: ["tv-app/**", ".github/workflows/tv-app.yml"]
   workflow_dispatch:
 
@@ -35,6 +35,11 @@ jobs:
           python3 -c "import google.protobuf; print('protobuf', google.protobuf.__version__)"
       - name: Fetch chiaki-ng
         run: ./scripts/fetch-chiaki.sh
+      - name: Reuse the signing key between builds (so an update installs over the old app)
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: leonida-debug-keystore-v1
       - uses: gradle/actions/setup-gradle@v4
       - name: Build release APK
         env:
@@ -47,6 +52,27 @@ jobs:
           ls -la out
       - uses: actions/upload-artifact@v4
         with: { name: leonida-apk, path: tv-app/out/leonida.apk }
+      - name: Publish to apk-dist branch (leonida-apk Vercel project serves it at /leonida.apk)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          d="$(mktemp -d)"
+          cp out/leonida.apk "$d/leonida.apk"
+          cat > "$d/vercel.json" <<'JSON'
+          {
+            "redirects": [{ "source": "/", "destination": "/leonida.apk", "permanent": false }],
+            "headers": [{ "source": "/leonida.apk", "headers": [
+              { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
+              { "key": "Content-Disposition", "value": "attachment; filename=leonida.apk" },
+              { "key": "Cache-Control", "value": "no-store" }
+            ]}]
+          }
+          JSON
+          cd "$d"
+          git init -q -b apk-dist
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "leonida.apk 0.1.${GITHUB_RUN_NUMBER} from ${GITHUB_REF_NAME}@${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" apk-dist
       - name: Publish pre-release (tv-latest)
         env:
           GH_TOKEN: ${{ github.token }}

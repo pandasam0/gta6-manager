@@ -89,6 +89,16 @@ class Store(ctx: Context) {
         get() = secure.getString("pending_token", null)
         set(v) { secure.edit().apply { if (v == null) remove("pending_token") else putString("pending_token", v) }.apply() }
 
+    /** Key in the phone-setup page address (LAN only). Stays the same so a saved bookmark keeps working. */
+    val setupKey: String
+        get() = secure.getString("setup_key", null) ?: ByteArray(12).also { java.security.SecureRandom().nextBytes(it) }
+            .joinToString("") { "%02x".format(it) }.also { secure.edit().putString("setup_key", it).apply() }
+
+    /** TV input (HDMI) the PS5 is plugged into; null = pick automatically. */
+    var hdmiInputId: String?
+        get() = plain.getString("hdmi_input", null)
+        set(v) { plain.edit().apply { if (v == null) remove("hdmi_input") else putString("hdmi_input", v) }.apply() }
+
     var panelKey: Int
         get() = plain.getInt("panel_key", android.view.KeyEvent.KEYCODE_PROG_YELLOW)
         set(v) { plain.edit().putInt("panel_key", v).apply() }

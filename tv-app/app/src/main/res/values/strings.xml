@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">رفيق ليونيدا</string>
+    <string name="play_label">افتح اللعبة</string>
     <string name="key_service_desc">يقرأ ضغطات أزرار الريموت فقط لإظهار لوحة "الباقي لك"</string>
 </resources>

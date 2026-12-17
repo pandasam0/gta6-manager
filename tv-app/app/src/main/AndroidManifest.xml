@@ -25,6 +25,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".ui.PlayActivity" android:exported="true" android:screenOrientation="landscape"
+            android:label="@string/play_label" android:banner="@drawable/play_banner" android:icon="@drawable/play_banner"
+            android:taskAffinity="app.gtavi.companion.play" android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ui.SetupActivity" android:exported="false" android:screenOrientation="landscape" />
         <activity android:name=".ui.PsnLoginActivity" android:exported="false" />
         <activity android:name=".ui.RegistActivity" android:exported="false" />
         <activity android:name=".ui.SettingsActivity" android:exported="false" />

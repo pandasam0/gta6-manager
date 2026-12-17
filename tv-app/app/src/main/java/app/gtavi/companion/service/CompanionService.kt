@@ -29,6 +29,7 @@ class CompanionService : Service() {
             .setContentTitle("رفيق ليونيدا يعمل").setOngoing(true).build()
         startForeground(1, n)
         lock = (applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager).createMulticastLock("rp").apply { setReferenceCounted(false); acquire() }
+        app.gtavi.companion.setup.SetupServer.ensureStarted(applicationContext)
         if (controller == null) controller = Controller(applicationContext, scope).also { it.start() }
         if (manager == null) manager = SessionManager(applicationContext, scope).also { it.start() }
         return START_STICKY
