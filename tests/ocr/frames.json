@@ -1,0 +1,2015 @@
+[
+ {
+  "id": 0,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nPrologue",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION\nPASSED\nPrologue",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 1,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nGone Fishing",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nGone Fishing",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 2,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nGear Up",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nGearUp",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 3,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nJust a Scratch",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nJustaScratch",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 4,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nLab Fees",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nLabFees",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 5,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nUnwanted Attention",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSIONI\nPASSED\nUnwantedAttention",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 6,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nPipework",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nPipework",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 7,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nHey Arnold!",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nHey Arnold!",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 8,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nIsland Dreams",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSIONF\nPASSED\nIslandDreams",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 9,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nFeng Shui",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nFeng\nShui",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 10,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nComing Home",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nComing Home",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 11,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nBuck Me",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nBuckMe",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 12,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nClean Up After Donnie",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nClean Up After Donnie",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 13,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nDown to Earth",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nDownto Earth",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 14,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nClear Skies",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION\nPASSED\nClearSkies",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 15,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nDay Release",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nDayRelease",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 16,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nSwamped",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nSwamped",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 17,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nDon Gone",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nDonGone",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 18,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nRecalibration",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nRecalibration",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 19,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nTourist Trap",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSIONF\nPASSED\nTourist Trap",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 20,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nHome Sweet Home",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSIONF\nPASSED\nHome Sweet Home",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 21,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nDischarge Time",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nDischarge Time",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 22,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nWhat's in the Bag?",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nWhat's in the Bag?",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 23,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nAmbulance Chaser",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nAmbulance\nChaser",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 24,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nJust Moved In",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nJustMoved In",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 25,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nGirls' Trip",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSIONI\nPASSED\nGirls'Trip",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 26,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nMoses",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nMoses",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 27,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nDaily Driver",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nDailyDriver",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 28,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nSlam Dunk",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nSlamDunk",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 29,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nBreakfast Run",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSIONPASSED\nBreakfastRun",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 30,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nCoffee Break",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nCoffee Break",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 31,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nAfternoon Delight",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nAfternoon Delight",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 32,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nChecking Out",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nChecking Out",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 33,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nWelcome to Vice City",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nWelcome to Vice City",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 34,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nDealer's Choice",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSIONI\nPASSED\nDealer'sChoice",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 35,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nMeet the Heders",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nMeettheHeders",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 36,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nDubious Provenance",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nDubious Provenance",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 37,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nMami Knows Best",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nMamiKnows\nsBest",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 38,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nSouth Leonida Real Estate",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nSouthLeonida Real Estate",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 39,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nTyrone",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nTyrone",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 40,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nHere, Kitty Kitty",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION F\nPASSED\nHere, Kitty Kitty",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 41,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nCar Service",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION F\nPASSED\nCarService",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 42,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nTop Billing",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nTop Billing",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 43,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nBoobie Time",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nBoobie Time",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 44,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nFirst Impressions",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nFirstImpressions",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 45,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nCaught Slipping",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION F\nPASSED\nCaught Slipping",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 46,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nCrosstown Traffic",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nCrosstown Traffic",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 47,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nCredit Check",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nCreditCheck",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 48,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nSteal the Zorrusso for Randy",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSIONPASSED\nSteal the Zorrusso for Randy",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 49,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nSinfrontera National Bank",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSIONPASSED\nSinfrontera National Bank",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 50,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nSecurity Expert",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nSecurityExpert",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 51,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nRide or Die",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nRideorDie",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 52,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nCompany Property",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nCompanyProperty",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 53,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nThe Missing Link",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSIONF\nPASSED\nThe Missing Link",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 54,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nSafe Word",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nSafe Word",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 55,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nCooties",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nCooties",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 56,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nBricked Up",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nBricked Up",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 57,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nHidden Charges",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nHiddenCharges",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 58,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nThe Cartel Heist",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nTheCartel Heist",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 59,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nOcean Beach",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nOceanBeach",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 60,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nAnother Life",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nAnotherLife",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 61,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nCompany Cars",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nCompanyCars",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 62,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nLawyer Up",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nLawyer Up",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 63,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nParty Hard",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nParty Hard",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 64,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nHeavy Lifting",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nHeavy Lifting",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 65,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nPhoto/Shoot",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nPhoto/Shoot",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 66,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nMaking Gainz",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nMaking Gainz",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 67,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nWatch It",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nWatchIt",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 68,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nCash Injections",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nCash Injections",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 69,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nAmateur Hour",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSIONE\nPASSED\nAmateur Hour",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 70,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nDirty Work",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION \nPASSED\nDirty Work",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 71,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nToo Much Baggage",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nToo Much Baggage",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 72,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nAdventures in Babysitting",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nAdventures in Babysitting",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 73,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nFresh Evidence",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nFreshEvidence",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 74,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nPower Play",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nPowerPlay",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 75,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nChild's Play",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nChild'sPlay",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 76,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nHeadliners",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nHeadliners",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 77,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nClose Surveillance",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nClose Surveillance",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 78,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nDelivery Method",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION F\nPASSED\nDelivery\nMethod",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 79,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nTeam Building",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nTeam Building",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 80,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nFully Catered",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nFully Catered",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 81,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nVCIA Takedown",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nVCiA Takedown",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 82,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nSunset",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nSunset",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 83,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nStarting From Zero",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION\nPASSED\nStarting From Zero",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 84,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nBird in the Hand",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nBird in the Hand",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 85,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nTaking Liberties",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSIONF\nPASSED\nTaking Liberties",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 86,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nVC Baby",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nVC Baby",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 87,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nDoggie Bag",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nDoggieBag",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 88,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nOperation Savage Glory",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nOperation Savage Glory",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 89,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nProtective Custody",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nProtective Custody",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 90,
+  "kind": "mission",
+  "clean": "MISSION PASSED\nThe End of the Road",
+  "regions": {
+   "subtitle": "",
+   "mission": "MISSION PASSED\nThe End of the Road",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 91,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nJust Like Paradise",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nJust LikeParadise",
+   "money": ""
+  }
+ },
+ {
+  "id": 92,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nParadise Lost",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nParadise Lost",
+   "money": ""
+  }
+ },
+ {
+  "id": 93,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nT**s Ass Drug Money",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy\nT**s Ass Drug Money",
+   "money": ""
+  }
+ },
+ {
+  "id": 94,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nVice City, Baby!",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy\nVice City, Baby!",
+   "money": ""
+  }
+ },
+ {
+  "id": 95,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nTrust",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nTrust",
+   "money": ""
+  }
+ },
+ {
+  "id": 96,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nBreak the Bank",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nBreakthe Bank",
+   "money": ""
+  }
+ },
+ {
+  "id": 97,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nFamily Matters",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy\nFamily Matters",
+   "money": ""
+  }
+ },
+ {
+  "id": 98,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nDWNFALL",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nDWNFALL",
+   "money": ""
+  }
+ },
+ {
+  "id": 99,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nHi-Jacked",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nHi-Jacked",
+   "money": ""
+  }
+ },
+ {
+  "id": 100,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nSnow Storm",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nSnow\nStorm",
+   "money": ""
+  }
+ },
+ {
+  "id": 101,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nTop Of The World, Ma",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nTop Of The World, Ma",
+   "money": ""
+  }
+ },
+ {
+  "id": 102,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nYou Gotta Know When to Get Off",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earneda trophy\nYou Gotta Know When to Get",
+   "money": ""
+  }
+ },
+ {
+  "id": 103,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nVice Got a Price!",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nVice Got a Price!",
+   "money": ""
+  }
+ },
+ {
+  "id": 104,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nThe Truth Is Out There",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy\nThe Truth Is Out There",
+   "money": ""
+  }
+ },
+ {
+  "id": 105,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nBad Luck, I Guess",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nBad Luck,IGuess",
+   "money": ""
+  }
+ },
+ {
+  "id": 106,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nIn The Beginning…",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nIn The Beginning...",
+   "money": ""
+  }
+ },
+ {
+  "id": 107,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nCapital Offense",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nCapital Offense",
+   "money": ""
+  }
+ },
+ {
+  "id": 108,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nLet's Go Bowling",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nLet's Go Bowling",
+   "money": ""
+  }
+ },
+ {
+  "id": 109,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nCatch Me If You Can",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nCatchMe If You Can",
+   "money": ""
+  }
+ },
+ {
+  "id": 110,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nChallenging Tank",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nChallenging Tank",
+   "money": ""
+  }
+ },
+ {
+  "id": 111,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nGunslinger",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nGunslinger",
+   "money": ""
+  }
+ },
+ {
+  "id": 112,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nSneakthief",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nSneakthief",
+   "money": ""
+  }
+ },
+ {
+  "id": 113,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nA Classic Blitz Play",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy\nA Classic Blitz Play",
+   "money": ""
+  }
+ },
+ {
+  "id": 114,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nHot Together",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nHot Together",
+   "money": ""
+  }
+ },
+ {
+  "id": 115,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nRetail Therapy",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nRetail Therapy",
+   "money": ""
+  }
+ },
+ {
+  "id": 116,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nBaited My Tackle",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nBaited My Tackle",
+   "money": ""
+  }
+ },
+ {
+  "id": 117,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nStick Fiddler",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nStick Fiddler",
+   "money": ""
+  }
+ },
+ {
+  "id": 118,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nTen Pin",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nTen Pin",
+   "money": ""
+  }
+ },
+ {
+  "id": 119,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nStrangers & Freaks",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nStrangers & Freaks",
+   "money": ""
+  }
+ },
+ {
+  "id": 120,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nRoad to Rehabilitation",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You'veearned a trophy.\nRoad to Rehabilitation",
+   "money": ""
+  }
+ },
+ {
+  "id": 121,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nThis Was No Boat Accident",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned atrophy\nThis Was No Boat Accident",
+   "money": ""
+  }
+ },
+ {
+  "id": 122,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nThe Lone Rider",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy\nThe Lone Rider",
+   "money": ""
+  }
+ },
+ {
+  "id": 123,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nSupply & Demand",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy\nSupply&Demand",
+   "money": ""
+  }
+ },
+ {
+  "id": 124,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nSpin On This!",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy\nSpin On This!",
+   "money": ""
+  }
+ },
+ {
+  "id": 125,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nFair Game",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nFairGame",
+   "money": ""
+  }
+ },
+ {
+  "id": 126,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nA Long Road",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nA Long Road",
+   "money": ""
+  }
+ },
+ {
+  "id": 127,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nCunning Stunts",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nCunning Stunts",
+   "money": ""
+  }
+ },
+ {
+  "id": 128,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nThe Shootist",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy\nThe Shootist",
+   "money": ""
+  }
+ },
+ {
+  "id": 129,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nMaximum Withdrawal",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nMaximumWithdrawal",
+   "money": ""
+  }
+ },
+ {
+  "id": 130,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nDon't Touch My Deck",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nDon't Touch My Deck",
+   "money": ""
+  }
+ },
+ {
+  "id": 131,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nYou WAiNKer!",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nYou WAiNKer!",
+   "money": ""
+  }
+ },
+ {
+  "id": 132,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nMaster of None",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nMasterof None",
+   "money": ""
+  }
+ },
+ {
+  "id": 133,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nEarn Cash, Not Kudos",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nEarn Cash,Not Kudos",
+   "money": ""
+  }
+ },
+ {
+  "id": 134,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nWhip It Good",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nWhip It Good",
+   "money": ""
+  }
+ },
+ {
+  "id": 135,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nThe Goodtime State",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nTheGoodtime State",
+   "money": ""
+  }
+ },
+ {
+  "id": 136,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nPest Control",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nPest Control",
+   "money": ""
+  }
+ },
+ {
+  "id": 137,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nDime on the Dollar",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nDime on the Dollar",
+   "money": ""
+  }
+ },
+ {
+  "id": 138,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nTop Fun",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nTopFun",
+   "money": ""
+  }
+ },
+ {
+  "id": 139,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nTreat Yo Self",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy\nTreat Yo Self",
+   "money": ""
+  }
+ },
+ {
+  "id": 140,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nLittle Boxes",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nLittleBoxes",
+   "money": ""
+  }
+ },
+ {
+  "id": 141,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nOn the Spot",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nOntheSpot",
+   "money": ""
+  }
+ },
+ {
+  "id": 142,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nOne Last Thing",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nOne Last Thing",
+   "money": ""
+  }
+ },
+ {
+  "id": 143,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nPersonal Best",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy.\nPersonal Best",
+   "money": ""
+  }
+ },
+ {
+  "id": 144,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nActions Speak Louder",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You've earned a trophy\nActions Speak Louder",
+   "money": ""
+  }
+ },
+ {
+  "id": 145,
+  "kind": "trophy",
+  "clean": "You've earned a trophy.\nPositive Mental Attitude",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You'veearneda trophy\nPositive Mental Attitude",
+   "money": ""
+  }
+ },
+ {
+  "id": 146,
+  "kind": "counter",
+  "clean": "Flamingo Flamingos\n74/100",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Flamingo Flamingos\n74/100",
+   "money": ""
+  }
+ },
+ {
+  "id": 147,
+  "kind": "counter",
+  "clean": "Waink\n11/100",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Waink\n11/100",
+   "money": ""
+  }
+ },
+ {
+  "id": 148,
+  "kind": "counter",
+  "clean": "Underwater Discovery\n32/33",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Underwater Discovery\n32/33",
+   "money": ""
+  }
+ },
+ {
+  "id": 149,
+  "kind": "counter",
+  "clean": "Magazine Magazines\n25/30",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Magazine Magazines\n25/30",
+   "money": ""
+  }
+ },
+ {
+  "id": 150,
+  "kind": "counter",
+  "clean": "Meditation\n5/15",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Meditation\n5/15",
+   "money": ""
+  }
+ },
+ {
+  "id": 151,
+  "kind": "counter",
+  "clean": "Stunt Stunts\n19/300",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Stunt Stunts\n19/300",
+   "money": ""
+  }
+ },
+ {
+  "id": 152,
+  "kind": "counter",
+  "clean": "Challenge Challenges\n1/70",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Challenge Challenges\n1/70",
+   "money": ""
+  }
+ },
+ {
+  "id": 153,
+  "kind": "counter",
+  "clean": "Hoop Hoops\n19/90",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Hoop Hoops\n19/90",
+   "money": ""
+  }
+ },
+ {
+  "id": 154,
+  "kind": "counter",
+  "clean": "Style Styles\n61/70",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Style Styles\n61/70",
+   "money": ""
+  }
+ },
+ {
+  "id": 155,
+  "kind": "counter",
+  "clean": "Animal Animals\n98/100",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Animal Animals\n98/100",
+   "money": ""
+  }
+ },
+ {
+  "id": 156,
+  "kind": "counter",
+  "clean": "Vehicle Vehicles\n189/200",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Vehicle Vehicles\n189/200",
+   "money": ""
+  }
+ },
+ {
+  "id": 157,
+  "kind": "counter",
+  "clean": "Weapon Weapons\n24/50",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Weapon Weapons\n24/50",
+   "money": ""
+  }
+ },
+ {
+  "id": 158,
+  "kind": "counter",
+  "clean": "Card Set\n6/15",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Card Set\n6/15",
+   "money": ""
+  }
+ },
+ {
+  "id": 159,
+  "kind": "counter",
+  "clean": "Drone\n2/42",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Drone\n2/42",
+   "money": ""
+  }
+ },
+ {
+  "id": 160,
+  "kind": "counter",
+  "clean": "Shooting Range\n18/42",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Shooting Range\n18/42",
+   "money": ""
+  }
+ },
+ {
+  "id": 161,
+  "kind": "counter",
+  "clean": "Target Deck\n8/15",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Target Deck\n8/15",
+   "money": ""
+  }
+ },
+ {
+  "id": 162,
+  "kind": "counter",
+  "clean": "Gang Operation\n13/39",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Gang Operation\n13/39",
+   "money": ""
+  }
+ },
+ {
+  "id": 163,
+  "kind": "counter",
+  "clean": "Vault Vaults\n7/8",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Vault Vaults\n7/8",
+   "money": ""
+  }
+ },
+ {
+  "id": 164,
+  "kind": "counter",
+  "clean": "Race Races\n30/30",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Race Races\n30/30",
+   "money": ""
+  }
+ },
+ {
+  "id": 165,
+  "kind": "help",
+  "clean": "Press R2 to accelerate.\nHold L2 to aim.",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "PressR2toaccelerate\nHoldL2toaim.",
+   "money": ""
+  }
+ },
+ {
+  "id": 166,
+  "kind": "help",
+  "clean": "You can't save during a mission.",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "You can't save during a mission.",
+   "money": ""
+  }
+ },
+ {
+  "id": 167,
+  "kind": "help",
+  "clean": "Go to the marked location.\nLose the cops.",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Goto the marked location.\nLosethecops.",
+   "money": ""
+  }
+ },
+ {
+  "id": 168,
+  "kind": "help",
+  "clean": "Wanted level cleared.",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Wanted level cleared.",
+   "money": ""
+  }
+ },
+ {
+  "id": 169,
+  "kind": "help",
+  "clean": "Your phone is ringing.",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Your phone is ringing",
+   "money": ""
+  }
+ },
+ {
+  "id": 170,
+  "kind": "help",
+  "clean": "Open the map to set a waypoint.",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Open the map to seta waypoint.",
+   "money": ""
+  }
+ },
+ {
+  "id": 171,
+  "kind": "help",
+  "clean": "Lucia's health is low.",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Lucia's health is low.",
+   "money": ""
+  }
+ },
+ {
+  "id": 172,
+  "kind": "help",
+  "clean": "Purchase complete.",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Purchase complete.",
+   "money": ""
+  }
+ },
+ {
+  "id": 173,
+  "kind": "help",
+  "clean": "Stealth kill: approach from behind.",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Stealthkill:approach from behind.",
+   "money": ""
+  }
+ },
+ {
+  "id": 174,
+  "kind": "help",
+  "clean": "Hold triangle to enter the car.",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "Hold triangle to enter the car.",
+   "money": ""
+  }
+ },
+ {
+  "id": 175,
+  "kind": "subtitle",
+  "clean": "Jason: Mission passed, babe. Let's go home.",
+  "regions": {
+   "subtitle": "JaonMisinsed, babeLetsghm",
+   "mission": "",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 176,
+  "kind": "subtitle",
+  "clean": "Lucia: Don't mess this up, Jason.",
+  "regions": {
+   "subtitle": "Lueia ont mesthis up Jason",
+   "mission": "",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 177,
+  "kind": "subtitle",
+  "clean": "Cop: Hands where I can see them!",
+  "regions": {
+   "subtitle": "cop: Hands where an eethem",
+   "mission": "",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 178,
+  "kind": "subtitle",
+  "clean": "Jason: Trophy? You call that a trophy?",
+  "regions": {
+   "subtitle": "Jason Trpyyucallhata tropy?",
+   "mission": "",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 179,
+  "kind": "subtitle",
+  "clean": "Lucia: Twelve out of a hundred, not bad.",
+  "regions": {
+   "subtitle": "Lucia eve outofaunared not bad",
+   "mission": "",
+   "alerts": "",
+   "money": ""
+  }
+ },
+ {
+  "id": 180,
+  "kind": "money",
+  "clean": "$12,450",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "",
+   "money": "50"
+  }
+ },
+ {
+  "id": 181,
+  "kind": "money",
+  "clean": "$1,000,000",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "",
+   "money": "000\n000"
+  }
+ },
+ {
+  "id": 182,
+  "kind": "money",
+  "clean": "$75",
+  "regions": {
+   "subtitle": "",
+   "mission": "",
+   "alerts": "",
+   "money": "$75"
+  }
+ }
+]
