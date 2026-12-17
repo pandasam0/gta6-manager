@@ -13,6 +13,8 @@ class TranslationCore(
     private val phrases: Phrasebook,
     private val cache: TrCache,
     private val engine: suspend (String) -> String?,
+    private val slang: SlangExplainer? = null,
+    private val slangOn: () -> Boolean = { false },
     private val clock: () -> Long = { SystemClock.elapsedRealtime() }
 ) {
     suspend fun translate(raw: String): Translated? {
@@ -21,11 +23,14 @@ class TranslationCore(
         if (en.isBlank() || !TextFix.hasLetters(en)) return null
         fun done(ar: String, src: String) = Translated(en, ar, src, clock() - t0)
         phrases.lookup(en)?.let { return done(it, "phrasebook") }
-        val key = TextFix.key(en)
+        val explain = slangOn() && slang != null
+        val key = (if (explain) "s:" else "") + TextFix.key(en)
         cache.get(key)?.let { return done(it, "cache") }
-        val p = glossary.protect(en)
+        val sl = if (explain) slang!!.normalize(en) else null
+        val p = glossary.protect(sl?.plain ?: en)
         val out = engine(p.text) ?: return null
-        val ar = glossary.restore(out, p.map)
+        var ar = glossary.restore(out, p.map)
+        if (sl != null && sl.notes.isNotEmpty()) ar += "\n(عامية: " + sl.notes.joinToString("، ") { "${it.first} = ${it.second}" } + ")"
         cache.put(key, ar)
         return done(ar, "mlkit")
     }

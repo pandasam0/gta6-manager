@@ -34,6 +34,8 @@ class SettingsActivity : AppCompatActivity() {
             fun label() = "ترجمة " + rg.label + ": " + if (store.translateRegion(rg.id)) "نعم" else "لا"
             root.addView(Ui.button(this, label()) {}.also { b -> b.setOnClickListener { store.setTranslateRegion(rg.id, !store.translateRegion(rg.id)); b.text = label() } })
         }
+        fun slangLabel() = "شرح العامية (يبسّط التعابير الشوارعية ويضيف ملاحظة): " + if (store.explainSlang) "نعم" else "لا"
+        root.addView(Ui.button(this, slangLabel()) {}.also { b -> b.setOnClickListener { store.explainSlang = !store.explainSlang; b.text = slangLabel() } })
         root.addView(Ui.text(this, "العرض فوق اللعبة: حجم الخط، الشفافية (0-1)، العرض (0-1)، الارتفاع من الأسفل (px)", 16f))
         val orow = Ui.row(this)
         val eSp = Ui.edit(this, "", store.overlayTextSp.toString(), decimal = true)
