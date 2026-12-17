@@ -10,7 +10,12 @@ let fails = 0;
 const ok = (n) => log.push("PASS  phone: " + n);
 const bad = (n, e) => { fails++; log.push("FAIL  phone: " + n + (e ? " — " + e : "")); };
 const sh = (c) => execSync(c, { encoding: "utf8", timeout: 60000 });
-const hook = (cmd, v = "") => sh(`adb shell am broadcast -a ${PKG}.TEST -n ${PKG}/.debug.TestHookReceiver --es cmd ${cmd} --es value '${v}'`);
+// Foreground queue: on a cold emulator the background broadcast queue can sit behind boot-time receivers for over a minute.
+// One retry, because a hook that never ran is a test-rig hiccup, not an app failure (the app's own log shows whether it ran).
+const hook = (cmd, v = "") => {
+  const c = `adb shell am broadcast --receiver-foreground -a ${PKG}.TEST -n ${PKG}/.debug.TestHookReceiver --es cmd ${cmd} --es value '${v}'`;
+  try { return execSync(c, { encoding: "utf8", timeout: 90000 }); } catch (e) { log.push("NOTE  phone: hook " + cmd + " retried: " + String(e.message || e).split("\n")[0]); return execSync(c, { encoding: "utf8", timeout: 90000 }); }
+};
 const tvShot = (name) => { try { fs.writeFileSync(`${out}/${name}.png`, execSync("adb exec-out screencap -p", { maxBuffer: 64 << 20 })); } catch {} };
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2,

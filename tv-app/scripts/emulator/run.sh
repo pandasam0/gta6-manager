@@ -18,14 +18,14 @@ bad()  { echo "FAIL  $*" | tee -a "$OUT/results.txt"; FAILS=$((FAILS+1)); }
 check(){ local name="$1"; shift; if "$@"; then ok "$name"; else bad "$name"; fi; }
 shot() { adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null || true; }
 top()  { adb shell dumpsys activity activities | grep -m1 -E "mResumedActivity|topResumedActivity"; }
-hook() { adb shell am broadcast -a $PKG.TEST -n $PKG/.debug.TestHookReceiver --es cmd "$1" --es value "${2:-}" | tr -d '\r' | grep -o 'data="[a-z]*"'; }
+hook() { adb shell am broadcast --receiver-foreground -a $PKG.TEST -n $PKG/.debug.TestHookReceiver --es cmd "$1" --es value "${2:-}" | tr -d '\r' | grep -o 'data="[a-z]*"'; }
 export -f hook; export PKG
 
 adb logcat -b all -c
 if [ "$FIRST" = 1 ]; then
   check "APK installed" bash -c "adb shell pm path $PKG | grep -q apk"
 else
-  adb shell am broadcast -a $PKG.TEST -n $PKG/.debug.TestHookReceiver --es cmd wipe >/dev/null 2>&1; sleep 2
+  adb shell am broadcast --receiver-foreground -a $PKG.TEST -n $PKG/.debug.TestHookReceiver --es cmd wipe >/dev/null 2>&1; sleep 2
 fi
 adb shell am force-stop $PKG
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW default
@@ -36,7 +36,7 @@ adb shell am start -W -n $PKG/.ui.MainActivity > "$OUT/start-main.txt"
 check "test hooks reachable (adb only)" bash -c "hook mock_base http://10.0.2.2:18080 | grep -q ok"
 if ! grep -q "PASS  test hooks reachable" "$OUT/results.txt"; then echo "stopping: app not pointed at the mocks" | tee -a "$OUT/results.txt"; exit 99; fi
 check "test hooks refuse other servers" bash -c "hook mock_base https://example.com | grep -q refused"
-adb shell am broadcast -a $PKG.TEST -n $PKG/.debug.TestHookReceiver --es cmd state | tr -d '\r' | grep -o 'data="[^"]*"' > "$OUT/state-0.txt"
+adb shell am broadcast --receiver-foreground -a $PKG.TEST -n $PKG/.debug.TestHookReceiver --es cmd state | tr -d '\r' | grep -o 'data="[^"]*"' > "$OUT/state-0.txt"
 check "fresh state: nothing linked yet" grep -q 'psn=0,ps5=0,tracker=0' "$OUT/state-0.txt"
 sleep 6
 shot 01-tv-first-launch
