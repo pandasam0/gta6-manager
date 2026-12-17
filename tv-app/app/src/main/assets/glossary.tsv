@@ -1,20 +1,35 @@
-Lucia	لوسيا
-Lucia Caminos	لوسيا كامينوس
-Jason	جيسون
-Jason Duval	جيسون ديفال
-Cal Hampton	كال هامبتون
-Boobie Ike	بوبي آيك
-Brian Heder	براين هيدر
-Raul Bautista	راؤول باوتيستا
-Vice City	فايس سيتي
-Leonida Keys	جزر ليونيدا
-Leonida	ليونيدا
-Grassrivers	غراس ريفرز
-Ambrosia	أمبروسيا
-Port Gellhorn	بورت غيلهورن
-Vice Beach	فايس بيتش
-Leonida Police Department	شرطة ليونيدا
-LCPD	شرطة ليونيدا
-FIB	FIB
-GTA	GTA
-PlayStation	بلايستيشن
+# Names, places and terms kept as one fixed Arabic form. Columns: English, Arabic, type (p person, l place, o other).
+# Longest match wins, so "Lucia Caminos" beats "Lucia".
+Lucia	لوسيا	p
+Lucia Caminos	لوسيا كامينوس	p
+Jason	جيسون	p
+Jason Duval	جيسون ديفال	p
+Cal Hampton	كال هامبتون	p
+Cal	كال	p
+Boobie Ike	بوبي آيك	p
+Boobie	بوبي	p
+Brian Heder	براين هيدر	p
+Raul Bautista	راؤول باوتيستا	p
+Raul	راؤول	p
+Dre'Quan Priest	دريكوان بريست	p
+Dre'Quan	دريكوان	p
+Real Dimez	ريل دايمز	p
+Vice City	فايس سيتي	l
+Leonida Keys	جزر ليونيدا	l
+Leonida	ليونيدا	l
+Grassrivers	غراس ريفرز	l
+Ambrosia	أمبروسيا	l
+Port Gellhorn	بورت غيلهورن	l
+Vice Beach	فايس بيتش	l
+Mount Kalaga National Park	منتزه جبل كالاغا الوطني	l
+Mount Kalaga	جبل كالاغا	l
+Vice Dale	فايس ديل	l
+Little Havana	ليتل هافانا	l
+Leonida Police Department	شرطة ليونيدا	o
+LCPD	شرطة ليونيدا	o
+VCPD	شرطة فايس سيتي	o
+FIB	FIB	o
+GTA	GTA	o
+PlayStation	بلايستيشن	o
+Bleeter	بليتر	o
+Lifeinvader	لايف إنفيدر	o

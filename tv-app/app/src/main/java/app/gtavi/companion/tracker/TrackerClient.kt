@@ -39,6 +39,10 @@ object TrackerClient {
     fun linkStatus(token: String): String = rpc("tv_link_status", JSONObject().put("p_token", token)).trim('"')
     fun push(token: String, events: JSONArray): Int = rpc("tv_push", JSONObject().put("p_token", token).put("p_events", events)).trim().toIntOrNull() ?: 0
 
+    /** Sends one wrong-translation report (the player's fix) to the shared list. Needs migration 0007 on the database. */
+    fun reportTranslation(token: String, en: String, machineAr: String, fixedAr: String): Boolean =
+        rpc("tv_report_translation", JSONObject().put("p_token", token).put("p_en", en).put("p_machine_ar", machineAr).put("p_fixed_ar", fixedAr)).trim() == "true"
+
     fun overview(token: String): List<Category> {
         val arr = JSONArray(rpc("tv_overview", JSONObject().put("p_token", token)))
         return (0 until arr.length()).map {

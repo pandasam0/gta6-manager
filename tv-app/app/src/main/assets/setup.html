@@ -26,6 +26,8 @@
 #liveAr{font-size:30px;line-height:1.5;font-weight:700;text-align:center}
 #liveEn{font-size:15px;color:#9aa;text-align:center;direction:ltr;margin-bottom:10px}
 #liveX{position:absolute;top:14px;left:14px;width:auto;padding:8px 14px}
+#liveFix{position:absolute;top:14px;right:14px;width:auto;padding:8px 14px}
+#liveMsg{text-align:center;font-size:14px;color:#9aa;min-height:18px}
 .big{font-size:44px;font-weight:800;text-align:center;margin:8px 0}
 #pCats{list-style:none;padding:0;margin:8px 0}
 #pCats li{display:flex;justify-content:space-between;padding:6px 2px;border-bottom:1px solid #ffffff14}
@@ -95,12 +97,13 @@
   <div class="big" id="pPct">—</div>
   <div id="pGuide"></div>
   <div class="m" id="pNext"></div>
+  <div id="pStory"></div>
   <a class="btn wide" id="pMap" target="_blank" rel="noreferrer noopener" hidden>الخريطة</a>
   <ul id="pCats"></ul>
 </div>
 <button class="wide" id="liveGo">الترجمة على الجوال</button>
 <div class="m">إذا الترجمة ما ظهرت فوق صورة الـ PS5 على التلفزيون، حط الجوال جنبك واضغط هذا الزر.</div>
-<div id="live" hidden><button id="liveX">✕</button><div id="liveEn"></div><div id="liveAr">بانتظار الحوار...</div></div>
+<div id="live" hidden><button id="liveX">✕</button><button id="liveFix" hidden>ترجمة خاطئة؟</button><div id="liveEn"></div><div id="liveAr">بانتظار الحوار...</div><div id="liveMsg"></div></div>
 <div class="m" id="st"></div>
 
 <script>
@@ -192,6 +195,8 @@
       const p = await (await fetch("api/progress", { cache: "no-store" })).json();
       const g = p.guide && p.guide.ok ? p.guide : null;
       guide(g);
+      const st = p.story || {}, lines = (st.now && st.now.length ? st.now : st.last) || [];
+      $("pStory").replaceChildren(...(lines.length ? [el("div", "ملخص القصة:", "m"), ...lines.map((x) => el("div", x, "m"))] : []));
       const guidePct = () => { if (g && g.pct100 != null) $("pPct").textContent = Math.round(g.pct100 * 10) / 10 + "%" + (g.pct100_source === "estimate" ? " (تقدير)" : ""); else $("pPct").textContent = "—"; };
       if (!p.linked) { guidePct(); $("pNext").textContent = p.msg || "اربط المتتبع (الخطوة 3) عشان تشوف تقدّمك المحفوظ هناك."; return; }
       if (!p.ok) { guidePct(); $("pNext").textContent = p.msg; return; }
@@ -209,9 +214,21 @@
     try {
       const r = await (await fetch("api/subs?after=" + liveN, { cache: "no-store" })).json();
       if (r.boot && r.boot !== liveBoot) { const first = !liveBoot; liveBoot = r.boot; if (!first) { liveN = 0; return; } }
-      for (const l of r.lines || []) { liveN = l.n; $("liveAr").textContent = l.ar; $("liveEn").textContent = l.en; }
+      for (const l of r.lines || []) {
+        liveN = l.n; $("liveAr").textContent = l.ar; $("liveEn").textContent = l.en;
+        if (l.region === "subtitle") { liveSub = l; $("liveFix").hidden = false; $("liveMsg").textContent = ""; }
+      }
     } catch {}
   }
+  let liveSub = null;
+  $("liveFix").onclick = async () => {
+    const l = liveSub; if (!l) return;
+    const ar = prompt("الإنجليزي: " + l.en + "\n\nاكتب الترجمة الصحيحة:", l.ar);
+    if (ar == null || !ar.trim() || ar.trim() === l.ar) return;
+    const r = await post("fix", { n: l.n, ar: ar.trim() });
+    $("liveMsg").textContent = r.msg || "";
+    if (r.ok && liveSub === l) $("liveAr").textContent = ar.trim();
+  };
   $("liveGo").onclick = () => { $("live").hidden = false; live(); liveT = setInterval(live, 700); try { navigator.wakeLock && navigator.wakeLock.request("screen"); } catch {} };
   $("liveX").onclick = () => { $("live").hidden = true; clearInterval(liveT); };
 

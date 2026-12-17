@@ -1,6 +1,7 @@
 package app.gtavi.companion.service
 
 import android.content.Context
+import android.os.SystemClock
 import android.util.Log
 import app.gtavi.companion.AppState
 import app.gtavi.companion.data.Store
@@ -63,6 +64,7 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
         val pipeline = OcrPipeline(source, store.plain, scope)
         val events = Channel<String>(Channel.UNLIMITED)
         var connected = false
+        var stalled = false
         val cb = object : SessionCallback {
             override fun onConnected() { events.trySend("connected") }
             override fun onQuit(reason: Int, reasonStr: String?) { events.trySend("quit:$reason:${reasonStr ?: ""}") }
@@ -84,9 +86,27 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
         }
         try {
             pipeline.start()
+            val startedAt = SystemClock.elapsedRealtime()
+            val watchdog = StallWatchdog()
             while (scope.isActive) {
                 val ev = withTimeoutOrNull(1000) { events.receive() }
-                if (ev == null) continue
+                if (ev == null) {
+                    if (!store.restartFrozenStream) continue
+                    val now = SystemClock.elapsedRealtime()
+                    val loopAt = pipeline.lastLoopAt
+                    val v = watchdog.check(now - startedAt, source.framesSeen, source.msSinceLastFrame(), if (loopAt == 0L) null else now - loopAt)
+                    if (v == StallWatchdog.Verdict.OK) continue
+                    // The picture froze (or OCR stopped) without the PS5 ending the session: reconnect so translation carries on.
+                    Log.i("Session", "watchdog: $v")
+                    AppState.detail.value = when (v) {
+                        StallWatchdog.Verdict.NO_FIRST_FRAME -> "ما وصلت صورة من الـ PS5، إعادة الاتصال"
+                        StallWatchdog.Verdict.OCR_STALLED -> "القراءة توقفت، إعادة التشغيل"
+                        else -> "الصورة تجمّدت، إعادة الاتصال تلقائيًا"
+                    }
+                    AppState.streamRestarts.value = AppState.streamRestarts.value + 1
+                    stalled = true
+                    break
+                }
                 if (ev == "connected") { connected = true; AppState.status.value = "متصل بالـ PS5 ($w×$h)" }
                 if (ev.startsWith("quit:")) {
                     AppState.detail.value = "انتهت الجلسة: ${ev.removePrefix("quit:")}"
@@ -100,6 +120,7 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
             source.close()
             AppState.lastFrameAgeMs.value = -1
         }
-        return connected
+        // A frozen stream that was connected counts as connected: reconnect quickly instead of backing off.
+        return connected || stalled
     }
 }

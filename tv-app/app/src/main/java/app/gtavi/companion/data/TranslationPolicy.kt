@@ -1,6 +1,6 @@
 package app.gtavi.companion.data
 
-/** Which screen regions get translated. Default: only the bottom subtitles. Menus/phone messages are never translated. */
+/** Which screen regions get translated. Default: only the bottom subtitles; menus, phone, missions, hints and map are opt-in toggles. */
 class TranslationPolicy(private val enabled: (String) -> Boolean, private val paused: () -> Boolean) {
     fun shouldTranslate(regionId: String): Boolean = !paused() && enabled(regionId)
 

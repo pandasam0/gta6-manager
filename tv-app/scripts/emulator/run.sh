@@ -78,6 +78,14 @@ J "$BASE/$KEY/api/subs" > "$OUT/subs.json"
 J "$BASE/$KEY/api/status" > "$OUT/status-end.json"
 check "subtitles translated to Arabic by the model" bash -c "jq -e '[.lines[]|select(.region==\"subtitle\" and .src!=\"none\" and (.ar|test(\"[\\u0600-\\u06FF]\")))]|length>=2' '$OUT/subs.json' >/dev/null"
 check "no line shown twice in a row (no flicker repeats)" bash -c "jq -e '[.lines[]|select(.region==\"subtitle\")|.en] as \$a | [range(1;\$a|length)|select(\$a[.]==\$a[.-1])]|length==0' '$OUT/subs.json' >/dev/null"
+FIXN=$(jq -r '[.lines[]|select(.region=="subtitle")][0].n // empty' "$OUT/subs.json")
+J -X POST -d "{\"n\":${FIXN:-0},\"ar\":\"تصحيح تجريبي\"}" "$BASE/$KEY/api/fix" > "$OUT/fix.json"
+check "wrong-translation fix saved from the phone" bash -c "jq -e '.ok' '$OUT/fix.json' >/dev/null"
+check "fix rejects an unknown line" bash -c "J() { curl -s -m 30 -H 'Content-Type: application/json' \"\$@\"; }; J -X POST -d '{\"n\":999999,\"ar\":\"x\"}' '$BASE/$KEY/api/fix' | jq -e '.ok==false' >/dev/null"
+J "$BASE/$KEY/api/subs" > "$OUT/subs-fixed.json"
+check "fixed line marked on the phone list" bash -c "jq -e '[.lines[]|select(.fixed==\"تصحيح تجريبي\")]|length==1' '$OUT/subs-fixed.json' >/dev/null"
+J "$BASE/$KEY/api/progress" > "$OUT/progress-story.json"
+check "story recap built from this session's lines" bash -c "jq -e '(.story.now|length)>=2 and (.story.now[0]|startswith(\"هذي الجلسة\"))' '$OUT/progress-story.json' >/dev/null"
 check "everything linked at the end"     bash -c "jq -e '(.psn|length)==1 and .ps5!=null and .tracker==true and .overlay==true' '$OUT/status-end.json' >/dev/null"
 
 # 5. What the mock services saw.

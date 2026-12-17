@@ -59,4 +59,37 @@ class DeviceTests {
         val s = Store(ctx); val r = Regions.defaults().first(); r.l = 0.11f; r.save(s.plain)
         assertEquals(0.11f, Regions.load(s.plain).first { it.id == r.id }.l, 0.0001f)
     }
+    @Test fun roomMigratesV1CacheAndKeepsIt() = runBlocking {
+        val name = "mig-test.db"; ctx.deleteDatabase(name)
+        val f = ctx.getDatabasePath(name).also { it.parentFile?.mkdirs() }
+        android.database.sqlite.SQLiteDatabase.openOrCreateDatabase(f, null).use { d ->
+            d.execSQL("CREATE TABLE IF NOT EXISTS `tr` (`en` TEXT NOT NULL, `ar` TEXT NOT NULL, `ts` INTEGER NOT NULL, PRIMARY KEY(`en`))")
+            d.execSQL("INSERT INTO tr VALUES ('hello', 'مرحبا', 1)")
+            d.version = 1
+        }
+        val db = Room.databaseBuilder(ctx, TrDb::class.java, name).addMigrations(TrDb.MIGRATION_1_2).build()
+        assertEquals("مرحبا", db.dao().get("hello"))
+        db.dao().putFix("get in", "اركب", "ادخل", 5)
+        assertEquals(1, db.dao().pendingFixes(10).size)
+        db.dao().markUploaded("get in", 5)
+        assertEquals(0, db.dao().pendingFixes(10).size); assertEquals("اركب", db.dao().fixes().single().ar)
+        db.close(); ctx.deleteDatabase(name)
+    }
+    @Test fun recentSkipsSlangEntries() = runBlocking {
+        val db = Room.inMemoryDatabaseBuilder(ctx, TrDb::class.java).build()
+        db.dao().put("a b", "أ", 1); db.dao().put("s:a b", "أ*", 2)
+        assertEquals(listOf("a b"), db.dao().recent(10).map { it.en }); db.close()
+    }
+    @Test fun newRegionsStartOff() {
+        val s = Store(ctx); ctx.getSharedPreferences("settings", 0).edit().clear().commit()
+        for (id in listOf(Regions.PHONE, Regions.MENU, Regions.MAP)) assertFalse(s.translateRegion(id))
+        assertTrue(Regions.defaults().filter { !it.alwaysRead }.map { it.id }.containsAll(listOf(Regions.PHONE, Regions.MENU, Regions.MAP)))
+        assertFalse(s.explainSlang); assertTrue(s.restartFrozenStream); assertFalse(s.subtitleOverLine)
+    }
+    @Test fun subtitleStyleRoundTrip() {
+        val s = Store(ctx); ctx.getSharedPreferences("settings", 0).edit().clear().commit()
+        assertEquals(app.gtavi.companion.overlay.SubtitleStyle(), s.subtitleStyle)
+        val st = app.gtavi.companion.overlay.SubtitleStyle(size = 3, color = 1, background = 0, font = 2, width = 2, height = 0)
+        s.subtitleStyle = st; assertEquals(st, s.subtitleStyle)
+    }
 }

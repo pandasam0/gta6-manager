@@ -29,6 +29,16 @@ class KeyService : AccessibilityService() {
             AppState.status.value = "تم تعيين زر الإيقاف المؤقت: " + KeyEvent.keyCodeToString(event.keyCode)
             return true
         }
+        if (AppState.learnReportKey.value) {
+            store.reportKey = event.keyCode; AppState.learnReportKey.value = false
+            AppState.status.value = "تم تعيين زر «ترجمة خاطئة»: " + KeyEvent.keyCodeToString(event.keyCode)
+            return true
+        }
+        if (event.keyCode == store.reportKey && AppState.recentLines.value.isNotEmpty()) {
+            // Opens the fix screen for the line on the TV; after saving it goes back to the game's input.
+            startActivity(android.content.Intent(this, app.gtavi.companion.ui.CorrectionActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+            return true
+        }
         if (event.keyCode == store.pauseKey) {
             AppState.translationPaused.value = !AppState.translationPaused.value
             AppState.status.value = if (AppState.translationPaused.value) "الترجمة متوقفة مؤقتًا" else "الترجمة تعمل"
