@@ -86,6 +86,8 @@ jobs:
     env:
       TARGET: ${{ matrix.device == 'tv' && 'android-tv' || 'google_apis' }}
       ARCH: ${{ matrix.device == 'tv' && 'x86' || 'x86_64' }}
+      ITERATIONS: ${{ github.event.inputs.iterations || '1' }}
+      SHARD_NAME: ${{ matrix.device }}${{ matrix.shard }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -103,7 +105,7 @@ jobs:
           profile: ${{ matrix.device == 'tv' && 'tv_1080p' || '' }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: bash tv-app/scripts/emulator/loop.sh "$GITHUB_WORKSPACE/apk/${{ matrix.device == 'tv' && 'leonida-test.apk' || 'leonida.apk' }}" "$GITHUB_WORKSPACE/test-out" "${{ github.event.inputs.iterations || '1' }}" "${{ matrix.device }}${{ matrix.shard }}"
+          script: bash tv-app/scripts/emulator/loop.sh "$GITHUB_WORKSPACE/apk/${{ matrix.device == 'tv' && 'leonida-test.apk' || 'leonida.apk' }}" "$GITHUB_WORKSPACE/test-out" "$ITERATIONS" "$SHARD_NAME"
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "emulator-test-${{ matrix.device }}-${{ matrix.shard }}", path: test-out }

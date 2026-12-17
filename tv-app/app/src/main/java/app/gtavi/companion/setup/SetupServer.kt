@@ -39,7 +39,13 @@ import java.util.concurrent.Executors
 object SetupServer {
     private const val TAG = "SetupServer"
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val pool = Executors.newFixedThreadPool(4)
+    // Bounded: a slow or flooding client on the LAN can't queue work without limit (extra connections are dropped).
+    private val pool = java.util.concurrent.ThreadPoolExecutor(6, 6, 30, java.util.concurrent.TimeUnit.SECONDS,
+        java.util.concurrent.ArrayBlockingQueue(24), java.util.concurrent.ThreadPoolExecutor.AbortPolicy())
+    /** Changes (PSN, PS5, HDMI input, permission) are accepted only while the TV's setup screen is open, and 15 minutes after. */
+    @Volatile private var writableUntil = 0L
+    fun openWriteWindow() { writableUntil = System.currentTimeMillis() + 15 * 60_000L }
+    private val boot = java.util.UUID.randomUUID().toString().take(8)
     @Volatile private var server: ServerSocket? = null
     @Volatile var port: Int = 0
         private set
@@ -91,7 +97,9 @@ object SetupServer {
     private fun acceptLoop(s: ServerSocket) {
         while (!s.isClosed) {
             val c = try { s.accept() } catch (_: Exception) { break }
-            pool.execute { runCatching { handle(c) }.onFailure { Log.w(TAG, "request failed: ${it.javaClass.simpleName}") }; runCatching { c.close() } }
+            try {
+                pool.execute { runCatching { handle(c) }.onFailure { Log.w(TAG, "request failed: ${it.javaClass.simpleName}") }; runCatching { c.close() } }
+            } catch (_: java.util.concurrent.RejectedExecutionException) { runCatching { c.close() } }
         }
     }
 
@@ -107,7 +115,7 @@ object SetupServer {
     }
 
     private fun handle(sock: Socket) {
-        sock.soTimeout = 15_000
+        sock.soTimeout = 10_000
         val inp = sock.getInputStream().buffered()
         val out = sock.getOutputStream()
         val reqLine = readLine(inp) ?: return
@@ -117,7 +125,9 @@ object SetupServer {
         val path = parts[1].substringBefore('?')
         val query = parts[1].substringAfter('?', "")
         var len = 0
+        var headers = 0
         while (true) {
+            if (++headers > 60) return
             val h = readLine(inp) ?: break
             if (h.isEmpty()) break
             if (h.startsWith("content-length:", ignoreCase = true)) len = h.substringAfter(':').trim().toIntOrNull() ?: 0
@@ -131,9 +141,12 @@ object SetupServer {
         val key = store.setupKey
         if (path == "/" || path == "/favicon.ico") return send(out, 200, "text/html; charset=utf-8", "<meta charset=utf-8><p dir=rtl style='font:20px sans-serif'>امسح الـ QR اللي على شاشة التلفزيون.</p>")
         if (path == "/$key") return send(out, 302, "text/plain", "", "Location: /$key/")
-        if (!path.startsWith("/$key/")) { Thread.sleep(500); return send(out, 404, "text/plain", "not found") }
+        if (!path.startsWith("/$key/")) return send(out, 404, "text/plain", "not found")
         val route = path.removePrefix("/$key/")
         if (route == "" && method == "GET") return send(out, 200, "text/html; charset=utf-8", app.assets.open("setup.html").use { it.readBytes() }.toString(Charsets.UTF_8))
+        val changes = method == "POST" && route in setOf("api/psn", "api/ps5", "api/overlay", "api/input", "api/unlink-psn")
+        if (changes && System.currentTimeMillis() > writableUntil)
+            return send(out, 200, "application/json; charset=utf-8", JSONObject().put("ok", false).put("msg", "افتح «الإعداد من الجوال» على التلفزيون، وبعدين جرّب مرة ثانية.").toString())
         val json = runCatching { JSONObject(String(body, 0, got, Charsets.UTF_8).ifBlank { "{}" }) }.getOrDefault(JSONObject())
         val res: JSONObject = when ("$method $route") {
             "GET api/status" -> status(store)
@@ -148,7 +161,7 @@ object SetupServer {
             "GET api/subs" -> {
                 val after = Regex("(?:^|&)after=(\\d+)").find(query)?.groupValues?.get(1)?.toIntOrNull() ?: 0
                 val arr = synchronized(subs) { JSONArray(subs.filter { it.getInt("n") > after }) }
-                JSONObject().put("ok", true).put("lines", arr)
+                JSONObject().put("ok", true).put("boot", boot).put("lines", arr)
             }
             "GET api/progress" -> progress(store)
             "POST api/unlink-psn" -> { store.profiles().forEach { store.removeProfile(it) }; JSONObject().put("ok", true) }

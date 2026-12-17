@@ -23,7 +23,15 @@ object TestHooks {
 }
 
 class TestHookReceiver : BroadcastReceiver() {
+    @android.annotation.SuppressLint("PrivateApi")
+    private fun isEmulator() = runCatching {
+        val get = Class.forName("android.os.SystemProperties").getMethod("get", String::class.java)
+        get.invoke(null, "ro.kernel.qemu") == "1" || get.invoke(null, "ro.boot.qemu") == "1"
+    }.getOrDefault(false)
+
     override fun onReceive(ctx: Context, i: Intent) {
+        // Emulator only: on a real TV these hooks do nothing.
+        if (!isEmulator()) { resultData = "refused"; Log.w("TestHooks", "not an emulator"); return }
         val v = i.getStringExtra("value") ?: ""
         val r = when (i.getStringExtra("cmd")) {
             "mock_base" -> if (TestHooks.allowed(v)) { TestHooks.psnTokenUrl = "$v/2.0/oauth/token"; TestHooks.trackerBase = v; "ok" } else "refused"

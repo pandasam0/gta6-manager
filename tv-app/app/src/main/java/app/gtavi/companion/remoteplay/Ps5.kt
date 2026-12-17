@@ -32,6 +32,7 @@ object Ps5 {
             suspendCancellableCoroutine<Result<String>> { cont ->
                 ptr = Native.registStart(host, true, profile.accountId(), pin, object : RegistCallback {
                     override fun onResult(ok: Boolean, message: String?, registKey: ByteArray?, morning: ByteArray?, nickname: String?) {
+                        if (!cont.isActive) return   // timed out already: the user was told it failed, so don't save
                         val r = if (ok && registKey != null && morning != null) {
                             store.saveRegistration(Registration(host, true, registKey, morning, profile.label, nickname ?: ""))
                             Result.success(nickname?.ifBlank { null } ?: host)

@@ -46,6 +46,7 @@ class SetupActivity : AppCompatActivity() {
         lifecycleScope.launch {
             var shownUrl: String? = null
             while (true) {
+                if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) SetupServer.openWriteWindow()
                 val url = SetupServer.url(this@SetupActivity)
                 if (url != shownUrl) {
                     shownUrl = url

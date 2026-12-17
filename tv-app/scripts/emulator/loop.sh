@@ -2,6 +2,8 @@
 # Runs run.sh N times on one booted emulator and writes a pass/fail summary.
 set -uo pipefail
 APK="$1"; OUT="$2"; N="${3:-1}"; SHARD="${4:-0}"
+[[ "$N" =~ ^[0-9]{1,3}$ ]] || { echo "bad iteration count"; exit 2; }
+[[ "$SHARD" =~ ^[a-z0-9]{1,12}$ ]] || { echo "bad shard name"; exit 2; }
 HERE="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$OUT/frames"
 python3 -m pip install -q pillow >/dev/null 2>&1 || true
