@@ -78,7 +78,11 @@ class MainActivity : AppCompatActivity() {
             root.addView(row)
             views[rg.id] = RegionView(img, txt)
         }
-        setContentView(android.widget.ScrollView(this).apply { addView(root) })
+        val scroll = android.widget.ScrollView(this).apply { addView(root) }
+        setContentView(scroll)
+        // Always open at the top with focus on "افتح اللعبة": the focus request above runs before the view is attached,
+        // and a test run caught the screen opening scrolled down to the region previews with the play button off-screen.
+        scroll.post { scroll.scrollTo(0, 0); play.requestFocus() }
         SetupServer.ensureStarted(this)
         // First run: go straight to the phone setup (one QR) instead of the test screen.
         if (savedInstanceState == null && (store.registration() == null || store.profiles().isEmpty())) {
