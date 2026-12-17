@@ -1,0 +1,861 @@
+{
+ "_doc": "55 PS5 trophies. name_en exact (screen reading). how_ar written in our own words from PowerPyx/Gameleap/meowdb summaries. PowerPyx: 0 missable.",
+ "trophies": [
+  {
+   "id": "trophy.just-like-paradise",
+   "name_en": "Just Like Paradise",
+   "name_ar": "مثل الجنة",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي لما تخلص مهمة Gone Fishing.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c1.02"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.paradise-lost",
+   "name_en": "Paradise Lost",
+   "name_ar": "الجنة الضايعة",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي لما تخلص الفصل 1.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c1.22"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.t-s-ass-drug-money",
+   "name_en": "T**s Ass Drug Money",
+   "name_ar": "فلوس ومخدرات",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي لما تخلص الفصل 2.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c2.11"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.vice-city-baby",
+   "name_en": "Vice City, Baby!",
+   "name_ar": "فايس سيتي يا حبيبي!",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي لما تخلص الفصل 3.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c3.26"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.trust",
+   "name_en": "Trust",
+   "name_ar": "ثقة",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي بعد مهمة Breakfast Run.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c2.08"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.break-the-bank",
+   "name_en": "Break the Bank",
+   "name_ar": "كسّر البنك",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي بعد مهمة The Cartel Heist.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c3.26"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.family-matters",
+   "name_en": "Family Matters",
+   "name_ar": "أمور عائلية",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي بعد مهمة Child's Play.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c4.17"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.dwnfall",
+   "name_en": "DWNFALL",
+   "name_ar": "السقوط",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي بعد مهمة Headliners.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c4.18"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.hi-jacked",
+   "name_en": "Hi-Jacked",
+   "name_ar": "مخطوفة",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي بعد مهمة VCIA Takedown.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c4.23"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.snow-storm",
+   "name_en": "Snow Storm",
+   "name_ar": "عاصفة ثلج",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي بعد مهمة Operation Savage Glory.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c5.05"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.top-of-the-world-ma",
+   "name_en": "Top Of The World, Ma",
+   "name_ar": "فوق العالم يمّه",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي لما تخلص الفصل 4.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c4.25"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.you-gotta-know-when-to-get-off",
+   "name_en": "You Gotta Know When to Get Off",
+   "name_ar": "لازم تعرف متى تنزل",
+   "grade": "gold",
+   "group": "story",
+   "how_ar": "تجيك تلقائي لما تخلص آخر مهمة في القصة.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c5.07"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.vice-got-a-price",
+   "name_en": "Vice Got a Price!",
+   "name_ar": "الثمن غالي في فايس!",
+   "grade": "platinum",
+   "group": "platinum",
+   "how_ar": "تجيك لما تجمع كل الكؤوس الثانية (54).",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "all_trophies"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.the-truth-is-out-there",
+   "name_en": "The Truth Is Out There",
+   "name_ar": "الحقيقة هناك",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "خلّص سلسلة الأطباق الطائرة بالليل وانت لحالك.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "secret",
+    "id": "secret.ufo-1-abduction"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.bad-luck-i-guess",
+   "name_en": "Bad Luck, I Guess",
+   "name_ar": "حظ سيء يمكن",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "بشخصية Lucia اسرق Payday Loans في Little Cuba مرة ثانية واهرب على رجولك.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "single_source",
+   "how_confidence": "single_source"
+  },
+  {
+   "id": "trophy.in-the-beginning",
+   "name_en": "In The Beginning…",
+   "name_ar": "في البداية…",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اشرب Apple Martini في بار Ocean View على السطح.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.capital-offense",
+   "name_en": "Capital Offense",
+   "name_ar": "جريمة كبرى",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اقتحم بالـ Banshee الزرقاء زجاج معرض السيارات.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.lets-go-bowling",
+   "name_en": "Let's Go Bowling",
+   "name_ar": "يلا بولينغ",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اسرق الأغراض الثمينة الثلاثة في Kingpin Bowling واهرب.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "single_source",
+   "how_confidence": "single_source"
+  },
+  {
+   "id": "trophy.catch-me-if-you-can",
+   "name_en": "Catch Me If You Can",
+   "name_ar": "امسكني لو تقدر",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اطلع بطيارة ركاب من مطار VCIA بدون إذن.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.challenging-tank",
+   "name_en": "Challenging Tank",
+   "name_ar": "دبابة متحدية",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اسرق دبابة عسكرية وارمِ على الأعداء. احفظ قبل.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.gunslinger",
+   "name_en": "Gunslinger",
+   "name_ar": "سريع الطلقة",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "طيّح 5 أعداء في استخدام واحد لـ Combat Focus.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.sneakthief",
+   "name_en": "Sneakthief",
+   "name_ar": "حرامي خفي",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اسرق محل مجوهرات بدون ما أحد ينتبه لك.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.a-classic-blitz-play",
+   "name_en": "A Classic Blitz Play",
+   "name_ar": "هجمة كلاسيكية",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اسرق سيارة نقل أموال واهرب.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.hot-together",
+   "name_en": "Hot Together",
+   "name_ar": "حاميين سوا",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اهرب من 4 نجوم مع شريكك.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.retail-therapy",
+   "name_en": "Retail Therapy",
+   "name_ar": "علاج بالتسوق",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اسرق 3 محلات ورا بعض مع شريكك وانت مطلوب.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.baited-my-tackle",
+   "name_en": "Baited My Tackle",
+   "name_ar": "طُعمي اشتغل",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اغلب Cal في تحدي صيد السمك (انتظر رسالته).",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.stick-fiddler",
+   "name_en": "Stick Fiddler",
+   "name_ar": "لعيب الجويستك",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "خلّص أي لعبة أركيد وحدة للآخر.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.ten-pin",
+   "name_en": "Ten Pin",
+   "name_ar": "عشر قناني",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "طيّح 10 مشاة من الدراجة خلال 60 ثانية.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "single_source",
+   "how_confidence": "single_source"
+  },
+  {
+   "id": "trophy.strangers-and-freaks",
+   "name_en": "Strangers & Freaks",
+   "name_ar": "غرباء وغريبين",
+   "grade": "silver",
+   "group": "side",
+   "how_ar": "خلّص 8 سلاسل مهمات الغرباء.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.road-to-rehabilitation",
+   "name_en": "Road to Rehabilitation",
+   "name_ar": "طريق التعافي",
+   "grade": "bronze",
+   "group": "side",
+   "how_ar": "خلّص آخر مهمة لـ Andy (بشخصية Lucia).",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.this-was-no-boat-accident",
+   "name_en": "This Was No Boat Accident",
+   "name_ar": "ما كان حادث قارب",
+   "grade": "bronze",
+   "group": "side",
+   "how_ar": "خلّص آخر مهمة لـ Kenton (Maritime Dispute).",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.the-lone-rider",
+   "name_en": "The Lone Rider",
+   "name_ar": "الفارس الوحيد",
+   "grade": "bronze",
+   "group": "side",
+   "how_ar": "خلّص آخر مهمة لـ Billy.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.supply-and-demand",
+   "name_en": "Supply & Demand",
+   "name_ar": "العرض والطلب",
+   "grade": "bronze",
+   "group": "side",
+   "how_ar": "خلّص آخر مهمة لـ Randy (سلّمه السيارات المطلوبة).",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.spin-on-this",
+   "name_en": "Spin On This!",
+   "name_ar": "لف على هذي!",
+   "grade": "bronze",
+   "group": "side",
+   "how_ar": "خلّص آخر مهمة لـ Tyrone (أول معمل بشخصية Jason).",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.fair-game",
+   "name_en": "Fair Game",
+   "name_ar": "صيد حلال",
+   "grade": "bronze",
+   "group": "side",
+   "how_ar": "اصطد الحيوان النادر لـ Bret (بشخصية Jason).",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.a-long-road",
+   "name_en": "A Long Road",
+   "name_ar": "طريق طويل",
+   "grade": "gold",
+   "group": "grind",
+   "how_ar": "وصّل 100% في شاشة Progress بعد ما تخلص القصة.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "percent100"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.cunning-stunts",
+   "name_en": "Cunning Stunts",
+   "name_ar": "حركات ذكية",
+   "grade": "silver",
+   "group": "grind",
+   "how_ar": "سوّ 250 قفزة من أصل 397 في الخريطة (100% يحتاج 300).",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "category",
+    "id": "cat.stunts",
+    "target": 250
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.the-shootist",
+   "name_en": "The Shootist",
+   "name_ar": "القنّاص",
+   "grade": "silver",
+   "group": "grind",
+   "how_ar": "خذ ذهبية في كل تحديات ميدان الرماية (42). اشترِ تصريح الـ$5 من الموظف أول.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "category",
+    "id": "cat.range_gold",
+    "target": 42
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.maximum-withdrawal",
+   "name_en": "Maximum Withdrawal",
+   "name_ar": "أكبر سحب",
+   "grade": "silver",
+   "group": "grind",
+   "how_ar": "اسرق 5 خزنات بنوك واهرب.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "category",
+    "id": "cat.vaults",
+    "target": 5
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.dont-touch-my-deck",
+   "name_en": "Don't Touch My Deck",
+   "name_ar": "لا تلمس مجموعتي",
+   "grade": "silver",
+   "group": "grind",
+   "how_ar": "كمّل 3 مجموعات بطاقات من 18.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "category",
+    "id": "cat.card_sets",
+    "target": 3
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.you-wainker",
+   "name_en": "You WAiNKer!",
+   "name_ar": "يا ماسح!",
+   "grade": "silver",
+   "group": "grind",
+   "how_ar": "امسح 100 موقع بتطبيق WAiNK.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "category",
+    "id": "cat.waink",
+    "target": 100
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.master-of-none",
+   "name_en": "Master of None",
+   "name_ar": "ما أتقن شيء",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "جرّب كل نوع من الأنشطة التسعة مرة وحدة (صيد، قنص، قولف، رماية، بلياردو، سلة وغيرها).",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.earn-cash-not-kudos",
+   "name_en": "Earn Cash, Not Kudos",
+   "name_ar": "الفلوس قبل المدح",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "فُز في 20 سباق مختلف.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "category",
+    "id": "cat.unique_races",
+    "target": 20
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.whip-it-good",
+   "name_en": "Whip It Good",
+   "name_ar": "سواق محترف",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "اكتشف وامسح 100 مركبة.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "category",
+    "id": "cat.base_vehicles",
+    "target": 100
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.the-goodtime-state",
+   "name_en": "The Goodtime State",
+   "name_ar": "ولاية الوناسة",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "اكشف الخريطة كلها (شيل الضباب).",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.pest-control",
+   "name_en": "Pest Control",
+   "name_ar": "مكافحة الحشرات",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "اسرق عملية غير قانونية وحدة لكل عصابة من التسع.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.dime-on-the-dollar",
+   "name_en": "Dime on the Dollar",
+   "name_ar": "عشرة بالمية",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "اغسل $250,000 أوراق معلّمة عند المصرّف.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "category",
+    "id": "cat.marked_bills_fenced",
+    "target": 250000
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.top-fun",
+   "name_en": "Top Fun",
+   "name_ar": "قمة المتعة",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "افز بسباق درون في كل المواقع الـ14.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.treat-yo-self",
+   "name_en": "Treat Yo Self",
+   "name_ar": "دلّل نفسك",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "اصرف $100,000 في المحلات.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.little-boxes",
+   "name_en": "Little Boxes",
+   "name_ar": "صناديق صغيرة",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "اشترِ الكراجات الثمانية كلها.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.on-the-spot",
+   "name_en": "On the Spot",
+   "name_ar": "على طول",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "سجّل 10 سيارات في تطبيق Scooter Bros.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.one-last-thing",
+   "name_en": "One Last Thing",
+   "name_ar": "آخر شيء",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "خلّص 50 تحدي.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "category",
+    "id": "cat.challenges",
+    "target": 50
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.personal-best",
+   "name_en": "Personal Best",
+   "name_ar": "أفضل رقم",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "ارفع القوة (Strength) للآخر للشخصيتين.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.actions-speak-louder",
+   "name_en": "Actions Speak Louder",
+   "name_ar": "الأفعال أعلى صوت",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "سوّ 500 فعل يغيّر ملفك الإجرامي.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.positive-mental-attitude",
+   "name_en": "Positive Mental Attitude",
+   "name_ar": "عقلية إيجابية",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "تأمّل في كل نقاط التأمل. تأمل البلكونة في الفصل 1 ما يُحسب، ولو فاتك يطلع لك مكان بديل بعد الفصل 2. العدد الدقيق للكأس غير مؤكد (غالبًا 17 من 18).",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "single_source"
+  }
+ ]
+}

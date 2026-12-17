@@ -156,6 +156,20 @@
   .bar > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--pink), var(--orange)); }
   html[dir="rtl"] .bar > span { background: linear-gradient(270deg, var(--pink), var(--orange)); margin-inline-start: 0; }
   .bar.full > span { background: var(--gold); }
+  /* Road to 100% / platinum panel */
+  #road100 .r-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 12px; }
+  #road100 .r-box { background: rgba(255,255,255,0.04); border-radius: 12px; padding: 12px; }
+  #road100 .r-box h3 { margin: 0 0 6px; font-size: 14px; }
+  #road100 ol.steps { margin: 8px 0 0; padding-inline-start: 20px; }
+  #road100 ol.steps li { margin: 6px 0; }
+  #road100 .r-summary { margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: rgba(126,231,135,0.08); }
+  #road100 .r-summary p { margin: 2px 0; font-weight: 700; }
+  #road100 .r-summary p.warn { color: var(--orange); }
+  #road100 li.warn { color: var(--orange); }
+  #road100 details { margin-top: 10px; }
+  #road100 .ms { display: flex; gap: 8px; align-items: center; padding: 3px 0; }
+  #road100 .tr-row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+
   .cat-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11.5px; color: var(--muted); }
   .tag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 11px; color: var(--muted); max-width: 100%; overflow-wrap: anywhere; }
   .tag.warn { border-color: rgba(255, 179, 71, 0.6); color: var(--warn); }
@@ -347,6 +361,7 @@
 </nav>
 
 <script src="js/dbshape.js"></script>
+<script src="js/completion.js"></script>
 <script>
 (() => {
   "use strict";
@@ -635,7 +650,7 @@
     for (const c of DB.conflicts) if (c.category_id) conflictsByCat.set(c.category_id, c);
 
     let html = `<h1 class="view-title" id="h-overview">نظرة عامة</h1>
-      <p class="view-lead">العدادات كما ظهرت في شاشة ${pct100} وأرقام البداية المؤكدة. لا توجد نسب محسوبة من عندنا.</p>`;
+      <p class="view-lead">العدادات كما ظهرت في شاشة ${pct100} وأرقام البداية المؤكدة. أي نسبة نحسبها نحن مكتوب جنبها «تقدير».</p>`;
 
     if (total) {
       html += `<div class="card hero">
@@ -699,6 +714,91 @@
       if (rows) html += `<section class="card" id="manual-counters" aria-labelledby="h-manual"><h2 id="h-manual">تتبع يدوي (بدون تروفي رسمي)</h2><p class="small muted">الأسرار والتجميعات والأحداث المخفية: علّم كل عنصر من الكتالوج (بعد تسجيل الدخول) وأضف ملاحظة.</p><ul class="plain-list">${rows}</ul></section>`;
     }
     root.innerHTML = html;
+    try { renderRoad100(); } catch (e) { console.warn("road100 panel failed:", e); }
+  }
+
+  /* =====================================================================
+     Road to 100% and platinum (data/completion + js/completion.js)
+     ===================================================================== */
+  const COMP_URL = "data/completion/gta6-completion.json";
+  const MISSIONS_KEY = "gta6.missions.v1";
+  let COMP = null;          // completion data
+  let TV_MISSIONS = [];     // mission names the TV read on screen (signed in only)
+  async function loadCompletion() {
+    try { const r = await fetch(COMP_URL, { cache: "no-cache" }); COMP = r.ok ? await r.json() : null; } catch { COMP = null; }
+    TV_MISSIONS = [];
+    if (COMP && ME) {
+      try {
+        const r = await sb("/rest/v1/tv_events?select=payload&type=eq.mission_passed&status=neq.dismissed&limit=1000");
+        if (r.ok) {
+          const C = window.GTA6Completion;
+          TV_MISSIONS = [...new Set((await r.json()).map((e) => e && e.payload && e.payload.name).filter(Boolean).map((n) => C.missionByName(COMP, n)).filter(Boolean))];
+        }
+      } catch {}
+    }
+  }
+  const UNTICK_KEY = "gta6.missions.untick.v1"; // missions the TV read but the user unticked here
+  function untickedMissions() { try { const a = JSON.parse(localStorage.getItem(UNTICK_KEY) || "[]"); return new Set(Array.isArray(a) ? a.filter((x) => typeof x === "string") : []); } catch { return new Set(); } }
+  function localMissions() { try { const a = JSON.parse(localStorage.getItem(MISSIONS_KEY) || "[]"); return Array.isArray(a) ? a.filter((x) => typeof x === "string") : []; } catch { return []; } }
+  function compState() {
+    const C = window.GTA6Completion;
+    const done = new Set(localMissions());
+    const off = untickedMissions();
+    for (const id of TV_MISSIONS) if (!off.has(id)) done.add(id);
+    const vals = {};
+    for (const [id, p] of DB.catProgress) if (p && p.value != null && Number.isFinite(Number(p.value))) vals[id] = Number(p.value);
+    const earned = [];
+    for (const t of COMP.trophies) {
+      const p = DB.objProgress.get(t.id);
+      if ((p && p.status === "completed") || (ME && ME.psn.get(t.id)?.earned)) earned.push(t.id);
+    }
+    return { missionsDone: [...done], trophiesEarned: earned, categoryValues: vals, gamePct100: vals["cat.total"] ?? null, storyPct: vals["cat.story"] ?? null };
+  }
+  function renderRoad100() {
+    const root = $("#view-overview");
+    if (!root || !COMP || !window.GTA6Completion) return;
+    const C = window.GTA6Completion, P = C.progress(COMP, compState());
+    const tPct = P.trophies.pct, storyComplete = P.story.done === P.story.total && P.story.pct >= 100;
+    const mDone = storyComplete ? new Set(COMP.missions.map((m) => m.id)) : new Set(compState().missionsDone);
+    const stepHtml = P.next_steps.map((x) => `<li class="${x.type === "warning" ? "warn" : ""}" data-step="${esc(x.type)}">${esc(x.text_ar)}</li>`).join("");
+    const chapters = [1, 2, 3, 4, 5].map((ch) => {
+      const l = COMP.missions.filter((m) => m.chapter === ch);
+      const n = l.filter((m) => mDone.has(m.id)).length;
+      return `<details><summary>الفصل ${ch} · <span class="num">${n}/${l.length}</span></summary>${l.map((m) => `<label class="ms"><input type="checkbox" class="ms-chk" data-mission="${esc(m.id)}" ${mDone.has(m.id) ? "checked" : ""}${storyComplete ? " disabled" : ""}> <span dir="ltr">${esc(m.name_en)}</span> <span class="muted small">${esc(m.name_ar)}${m.confidence === "single_source" ? " · مصدر واحد" : ""}</span></label>`).join("")}</details>`;
+    }).join("");
+    const st = P.trophies.status;
+    const trRows = COMP.trophies.map((t) => `<div class="tr-row" data-trophy="${esc(t.id)}"><span><span dir="ltr">${esc(t.name_en)}</span> <span class="muted small">${esc(t.name_ar)} · ${esc(t.grade)}</span><br><span class="small">${esc(t.how_ar)}</span></span><b class="small">${st.has(t.id) ? (st.get(t.id) === "seen" ? "✓" : "✓ محسوبة") : "—"}</b></div>`).join("");
+    const box = document.createElement("section");
+    box.className = "card"; box.id = "road100"; box.setAttribute("aria-labelledby", "h-road100");
+    const sum = C.summary(COMP, P);
+    box.innerHTML = `<h2 id="h-road100">الطريق إلى 100% والبلاتينيوم</h2>
+      <div class="r-summary" id="r-summary"><p>${esc(sum[0])}</p><p class="${sum[1].startsWith("انتبه") ? "warn" : ""}">${esc(sum[1])}</p></div>
+      <div class="r-grid">
+        <div class="r-box"><h3>الإنجاز الكلي</h3><div class="num" id="r-pct" style="font-size:28px;font-weight:800">${esc(P.pct100)}%</div>
+          <p class="small muted" id="r-pct-src">${P.pct100_source === "game" ? "الرقم من شاشة اللعبة" : "تقدير من العدادات والمهمات (الرقم الرسمي في شاشة Progress)"}</p>
+          <div class="bar${P.pct100 >= 100 ? " full" : ""}"><span style="width:${Math.min(100, P.pct100)}%"></span></div></div>
+        <div class="r-box"><h3>البلاتينيوم</h3><div class="num" id="r-trophies" style="font-size:28px;font-weight:800">${P.trophies.earned}/${P.trophies.total}</div>
+          <p class="small muted" id="r-plat">${P.trophies.platinum ? "البلاتينيوم عندك 🏆" : "باقي " + (P.trophies.total - P.trophies.earned) + " كأس للبلاتينيوم"}</p>
+          <div class="bar${tPct >= 100 ? " full" : ""}"><span style="width:${tPct}%"></span></div></div>
+        <div class="r-box"><h3>القصة</h3><div class="num" id="r-story" style="font-size:28px;font-weight:800">${P.story.done}/${P.story.total}</div>
+          <p class="small muted">${P.story.next ? "الجاية: " + esc(P.story.next.name_en) : "القصة خلصت"}</p>
+          <div class="bar${P.story.done >= P.story.total ? " full" : ""}"><span style="width:${P.story.pct}%"></span></div></div>
+      </div>
+      <h3 style="margin:14px 0 0">خطوتك الجاية</h3><ol class="steps" id="r-steps">${stepHtml}</ol>
+      <details><summary>مهمات القصة (91)</summary><p class="small muted">${storyComplete ? "شاشة اللعبة تقول القصة 100%، فكل المهمات محسوبة." : "علّم المهمة لما تخلصها. التلفزيون يعلّمها بنفسه لما يقرأ MISSION PASSED (بعد ربط المتتبع)."}</p>${chapters}</details>
+      <details><summary>الكؤوس (55)</summary>${trRows}</details>
+      <details><summary>تنبيهات مهمة</summary><ul class="plain-list">${COMP.warnings.map((w) => `<li class="small">${esc(w.text_ar)}</li>`).join("")}</ul></details>`;
+    const title = root.querySelector(".view-lead") || root.querySelector("#h-overview");
+    if (title) title.after(box); else root.prepend(box);
+    box.addEventListener("change", (e) => {
+      const c = e.target.closest(".ms-chk"); if (!c) return;
+      const set = new Set(localMissions()), off = untickedMissions(), id = c.dataset.mission;
+      if (c.checked) { set.add(id); off.delete(id); } else { set.delete(id); if (TV_MISSIONS.includes(id)) off.add(id); }
+      try { localStorage.setItem(MISSIONS_KEY, JSON.stringify([...set])); localStorage.setItem(UNTICK_KEY, JSON.stringify([...off])); } catch {}
+      const open = [...box.querySelectorAll("details")].map((d) => d.open);
+      box.remove(); renderRoad100();
+      const nb = $("#road100"); if (nb) [...nb.querySelectorAll("details")].forEach((d, i) => { d.open = !!open[i]; });
+    });
   }
 
   function catCard(c, conflict) {
@@ -1166,6 +1266,7 @@
     setNavEnabled(false);
     try {
       DB = await loadData();
+      await loadCompletion();
       { const pill = $("#phase-pill"); if (pill) pill.textContent = ME ? "مسجّل · الحفظ مفعّل" : "زائر · سجّل دخولك للحفظ"; }
       ui.category = null; ui.kind = "all"; ui.status = "all"; ui.q = ""; ui.limit = PAGE;
       renderOverview();
