@@ -204,6 +204,9 @@ jobs:
           b="test-results/${GITHUB_RUN_ID}-${{ matrix.device }}${{ matrix.shard }}"
           d="$(mktemp -d)"; cp -r test-out/. "$d/" 2>/dev/null || true
           find "$d" -name 'logcat.txt' -delete
+          # Results branches are for reading, not hosting: keep Vercel from deploying them
+          # (each push used 2 of the Hobby plan's 100 daily deployments).
+          echo '{"git":{"deploymentEnabled":false}}' > "$d/vercel.json"
           cd "$d" && git init -q -b "$b" && git add -A && git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "emulator results ${GITHUB_RUN_ID} ${{ matrix.device }}${{ matrix.shard }}" && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$b"
 
   publish:
