@@ -1,0 +1,53 @@
+PASS  test hooks reachable (adb only)
+PASS  test hooks refuse other servers
+PASS  app alive after first launch
+FAIL  first launch opens the phone-setup screen
+FAIL  TV shows the setup address
+PASS  no key: hint page only
+PASS  wrong key refused
+FAIL  setup page served
+FAIL  status ok and nothing linked
+FAIL  status gives Sony's sign-in link
+FAIL  PS5: short PIN rejected
+FAIL  PS5: asks for PSN first
+PASS  oversized request refused
+FAIL  PS5 scan answers
+FAIL  phone: page connects to the TV — page.waitForFunction: TypeError: Cannot read properties of null (reading 'textContent')
+FAIL  phone: Sony button opens Sony's real sign-in page in a new tab — page.getAttribute: Timeout 30000ms exceeded.
+FAIL  phone: empty paste asks to paste — page.click: Timeout 30000ms exceeded.
+FAIL  phone: paste without a code is explained — page.fill: Timeout 30000ms exceeded.
+FAIL  phone: expired code is explained — page.fill: Timeout 30000ms exceeded.
+FAIL  phone: PS5 step waits for PSN — page.isDisabled: Timeout 30000ms exceeded.
+FAIL  phone: PSN linked with the pasted redirect link (mock Sony) — page.fill: Timeout 30000ms exceeded.
+FAIL  phone: PS5 step unlocked after PSN — page.waitForFunction: TypeError: Cannot read properties of null (reading 'disabled')
+FAIL  phone: short PIN rejected on the phone — page.fill: Timeout 30000ms exceeded.
+FAIL  phone: PS5 registered (simulated) shows on the phone — page.waitForSelector: Timeout 10000ms exceeded.
+FAIL  phone: tracker link shown with a code — page.waitForFunction: TypeError: Cannot read properties of null (reading 'hidden')
+FAIL  phone: tracker linked after approval — page.waitForSelector: Timeout 25000ms exceeded.
+FAIL  phone: second screen: progress and next goal (mock tracker data) — page.click: Timeout 30000ms exceeded.
+FAIL  phone: overlay button opens the TV setting — page.evaluate: SyntaxError: Unexpected token 'o', "not found" is not valid JSON
+FAIL  phone: overlay permission seen on the phone — page.waitForSelector: Timeout 10000ms exceeded.
+FAIL  phone: HDMI input picker present — none
+PASS  phone: test: recorded frames loaded into the app (stand-in for the PS5 video) (83 ms)
+FAIL  phone: play: phone button answers — page.click: Timeout 30000ms exceeded.
+FAIL  phone: play: PS5 woken with the right credential — mock PS5 never woke
+FAIL  phone: play: stream connected — page.waitForFunction: TypeError: Cannot read properties of null (reading 'textContent')
+FAIL  phone: unexpected — TimeoutError: page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#liveGo')
+
+FAIL  phone flow end to end
+FAIL  subtitles translated to Arabic by the model
+FAIL  no line shown twice in a row (no flicker repeats)
+FAIL  everything linked at the end
+FAIL  Sony token exchange used the pasted code
+FAIL  wake packet carried the right credential
+FAIL  tracker pairing approved
+PASS  play tile goes straight to the game (no setup)
+PASS  launcher lists the play tile
+PASS  main screen has the big play button
+PASS  PSN button opens phone setup
+PASS  app still running
+PASS  no crash in log
+PASS  no native crash
+failures: 15
