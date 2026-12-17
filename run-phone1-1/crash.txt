@@ -1,0 +1,23 @@
+12-17 01:44:10.070  5061  5942 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 5942 (Thread-7), pid 5061 (gtavi.companion)
+12-17 01:44:10.145  5952  5952 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-17 01:44:10.145  5952  5952 F DEBUG   : Build fingerprint: 'google/sdk_gphone_x86_64/generic_x86_64_arm64:11/RSR1.240422.006/12134477:userdebug/dev-keys'
+12-17 01:44:10.145  5952  5952 F DEBUG   : Revision: '0'
+12-17 01:44:10.145  5952  5952 F DEBUG   : ABI: 'x86_64'
+12-17 01:44:10.147  5952  5952 F DEBUG   : Timestamp: 2026-12-17 01:44:10+0000
+12-17 01:44:10.147  5952  5952 F DEBUG   : pid: 5061, tid: 5942, name: Thread-7  >>> app.gtavi.companion <<<
+12-17 01:44:10.147  5952  5952 F DEBUG   : uid: 10167
+12-17 01:44:10.147  5952  5952 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-17 01:44:10.147  5952  5952 F DEBUG   : Abort message: 'vendor/unbundled_google/libs/ndk_translation/intrinsics/intrinsics_impl_x86_64.cc:86: CHECK failed: 524288 == 0'
+12-17 01:44:10.147  5952  5952 F DEBUG   :     rax 0000000000000000  rbx 00000000000013c5  rcx 00007ff6bb8e4298  rdx 0000000000000006
+12-17 01:44:10.147  5952  5952 F DEBUG   :     r8  0000000000000001  r9  0000000000000001  r10 00007fefc3d89210  r11 0000000000000246
+12-17 01:44:10.147  5952  5952 F DEBUG   :     r12 00007ff41f360468  r13 00000000007fefc7  r14 00007fefc3d89208  r15 0000000000001736
+12-17 01:44:10.147  5952  5952 F DEBUG   :     rdi 00000000000013c5  rsi 0000000000001736
+12-17 01:44:10.147  5952  5952 F DEBUG   :     rbp 00007ff53735cd00  rsp 00007fefc3d891f8  rip 00007ff6bb8e4298
+12-17 01:44:10.294  5952  5952 F DEBUG   : backtrace:
+12-17 01:44:10.294  5952  5952 F DEBUG   :       #00 pc 000000000005a298  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+24) (BuildId: edf0af8d613e7bdf6a416ec8f4edeb0d)
+12-17 01:44:10.294  5952  5952 F DEBUG   :       #01 pc 000000000005d202  /apex/com.android.runtime/lib64/bionic/libc.so (abort+194) (BuildId: edf0af8d613e7bdf6a416ec8f4edeb0d)
+12-17 01:44:10.294  5952  5952 F DEBUG   :       #02 pc 0000000000634927  /apex/com.android.art/lib64/libart.so (art::Runtime::Abort(char const*)+2375) (BuildId: 7fbaf2a1a3317bd634b00eb90e32291e)
+12-17 01:44:10.294  5952  5952 F DEBUG   :       #03 pc 0000000000019cfc  /system/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_3::__invoke(char const*)+60) (BuildId: 7101d4565a51dea09dc23901546cbb64)
+12-17 01:44:10.295  5952  5952 F DEBUG   :       #04 pc 0000000000007e88  /system/lib64/liblog.so (__android_log_assert+376) (BuildId: fe04dbc8d214fc65da81cacaf867b284)
+12-17 01:44:10.295  5952  5952 F DEBUG   :       #05 pc 000000000016e385  /system/lib64/libndk_translation.so (ndk_translation::intrinsics::Arm64WriteToFpcr(unsigned long)+213) (BuildId: 8d5bb5ddeee9364830ea3d7d46ef98b9)
+12-17 01:44:10.295  5952  5952 F DEBUG   :       #06 pc 0000000000061a52  <anonymous:7fefb88e6000>

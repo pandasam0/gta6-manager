@@ -1,0 +1,37 @@
+{"t": 1797471777.738, "kind": "reset"}
+{"t": 1797471794.715, "kind": "tracker_link_start", "ok": true, "code": "MOCK0001"}
+{"t": 1797471795.318, "kind": "ps5_search", "awake": false}
+{"t": 1797471798.225, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797471801.73, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797471805.233, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797471808.736, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797471812.034, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797471813.856, "kind": "psn_token", "ok": false, "code": "OLD123"}
+{"t": 1797471814.424, "kind": "psn_token", "ok": true, "code": "MOCK-OK-1797"}
+{"t": 1797471814.926, "kind": "psn_userinfo", "ok": true}
+{"t": 1797471815.54, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797471818.95, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797471819.727, "kind": "tracker_approve"}
+{"t": 1797471822.454, "kind": "tracker_link_status", "status": "approved"}
+{"t": 1797471825.599, "kind": "tracker_overview"}
+{"t": 1797471831.993, "kind": "frame", "name": "01_sub.png"}
+{"t": 1797471832.067, "kind": "frame", "name": "02_sub.png"}
+{"t": 1797471832.084, "kind": "frame", "name": "03_none.png"}
+{"t": 1797471832.116, "kind": "frame", "name": "04_mission.png"}
+{"t": 1797471832.155, "kind": "frame", "name": "05_sub.png"}
+{"t": 1797471832.506, "kind": "ps5_search", "awake": false}
+{"t": 1797471834.935, "kind": "ps5_wake", "ok": true}
+{"t": 1797471835.089, "kind": "ps5_wake", "ok": true}
+{"t": 1797471835.239, "kind": "ps5_wake", "ok": true}
+{"t": 1797471837.391, "kind": "ps5_search", "awake": false}
+{"t": 1797471839.796, "kind": "ps5_wake", "ok": true}
+{"t": 1797471839.948, "kind": "ps5_wake", "ok": true}
+{"t": 1797471840.098, "kind": "ps5_wake", "ok": true}
+{"t": 1797471842.249, "kind": "ps5_search", "awake": true}
+{"t": 1797471844.756, "kind": "tracker_overview"}
+{"t": 1797471844.766, "kind": "ps5_search", "awake": true}
+{"t": 1797471851.812, "kind": "ps5_search", "awake": true}
+{"t": 1797471860.431, "kind": "ps5_search", "awake": true}
+{"t": 1797471874.851, "kind": "ps5_search", "awake": true}
+{"t": 1797471901.286, "kind": "ps5_search", "awake": true}
+{"t": 1797471951.708, "kind": "ps5_search", "awake": true}
