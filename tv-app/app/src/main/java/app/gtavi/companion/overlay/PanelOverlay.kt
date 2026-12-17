@@ -11,7 +11,6 @@ import android.view.View
 import android.view.WindowManager
 import android.widget.TextView
 import app.gtavi.companion.tracker.Category
-import app.gtavi.companion.tracker.Plan
 
 /** Small "remaining for you" panel (top-right), toggled from the remote. */
 class PanelOverlay(private val ctx: Context) {
@@ -21,18 +20,10 @@ class PanelOverlay(private val ctx: Context) {
     private var shown = false
     private val autoHide = Runnable { hide() }
 
-    var plan: Plan? = null
-
     fun render(cats: List<Category>): String {
         val rows = cats.filter { it.remaining > 0 }.sortedBy { it.remaining }.take(8)
         return if (cats.isEmpty()) "الباقي لك: لا توجد بيانات (اربط المتتبع)" else
-            "الباقي لك\n" + rows.joinToString("\n") { "${it.nameAr ?: it.nameEn}: ${it.current}/${it.required}  (باقي ${it.remaining})" } + planText()
-    }
-
-    private fun planText(): String {
-        val p = plan ?: return ""
-        val nx = p.next.take(4).joinToString("\n") { (if (it.missable) "⚠ " else "• ") + (if (it.kind == "trophy") "كأس: " else "سر: ") + it.name }
-        return "\n\nالبلاتينيوم: ${p.trophiesDone}/${p.trophiesTotal} | الأسرار: ${p.secretsDone}/${p.secretsTotal}" + (if (nx.isNotEmpty()) "\nالتالي:\n$nx" else "")
+            "الباقي لك\n" + rows.joinToString("\n") { "${it.nameAr ?: it.nameEn}: ${it.current}/${it.required}  (باقي ${it.remaining})" }
     }
 
     fun toggle(cats: List<Category>) = ui.post { if (shown) hide() else show(cats, 12000) }

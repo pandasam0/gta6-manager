@@ -26,7 +26,7 @@ class Controller(ctx: Context, private val scope: CoroutineScope) {
     private val policy = TranslationPolicy({ store.translateRegion(it) }, { AppState.translationPaused.value })
     private val panel = PanelOverlay(ctx)
     private val sync = TrackerSync(ctx, scope)
-    private val detector = EventDetector({ sync.categories }) { sync.enqueue(it); if (it.getString("type") == "mission_passed") panel.plan = sync.plan; panel.show(sync.categories, 8000) }
+    private val detector = EventDetector({ sync.categories }) { sync.enqueue(it); if (it.getString("type") == "mission_passed") panel.show(sync.categories, 8000) }
     private val stab = SubtitleStabilizer()
     private var tickJob: Job? = null
     private var job: Job? = null
@@ -36,7 +36,7 @@ class Controller(ctx: Context, private val scope: CoroutineScope) {
     fun start() {
         sync.start()
         tickJob = scope.launch { while (true) { kotlinx.coroutines.delay(300); if (stab.tick(SystemClock.elapsedRealtime()) == SubtitleStabilizer.Action.CLEAR) overlay.clearSubtitle() } }
-        keyJob = scope.launch { AppState.panelToggle.collect { panel.plan = sync.plan; panel.toggle(sync.categories) } }
+        keyJob = scope.launch { AppState.panelToggle.collect { panel.toggle(sync.categories) } }
         warm = scope.launch {
             AppState.detail.value = "تحميل نموذج الترجمة..."
             AppState.detail.value = if (translator.warmUp()) "نموذج الترجمة جاهز" else "تعذّر تحميل نموذج الترجمة (يحتاج نت أول مرة)"
