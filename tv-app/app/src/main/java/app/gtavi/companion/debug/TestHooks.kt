@@ -27,7 +27,29 @@ class TestHookReceiver : BroadcastReceiver() {
         val v = i.getStringExtra("value") ?: ""
         val r = when (i.getStringExtra("cmd")) {
             "mock_base" -> if (TestHooks.allowed(v)) { TestHooks.psnTokenUrl = "$v/2.0/oauth/token"; TestHooks.trackerBase = v; "ok" } else "refused"
-            "replay" -> { TestHooks.replayDir = v.ifBlank { null }; "ok" }
+            "replay" -> when {
+                v.isBlank() -> { TestHooks.replayDir = null; "ok" }
+                TestHooks.allowed(v) -> {
+                    // Download the recorded frames from the test machine into the app's own cache, then use them as the stream.
+                    val pending = goAsync()
+                    Thread {
+                        val r = runCatching {
+                            val dir = java.io.File(ctx.cacheDir, "replay").apply { deleteRecursively(); mkdirs() }
+                            val names = java.net.URL("$v/frames/index.txt").readText().lines().map { it.trim() }
+                                .filter { Regex("^[A-Za-z0-9_.-]+\\.(png|jpg)$").matches(it) }
+                            names.forEach { n -> java.net.URL("$v/frames/$n").openStream().use { inp -> java.io.File(dir, n).outputStream().use { inp.copyTo(it) } } }
+                            if (names.isEmpty()) error("no frames")
+                            TestHooks.replayDir = dir.path
+                            "ok"
+                        }.getOrElse { Log.w("TestHooks", "replay download failed", it); "failed" }
+                        Log.i("TestHooks", "replay -> $r")
+                        pending.resultData = r
+                        pending.finish()
+                    }.start()
+                    return
+                }
+                else -> "refused"
+            }
             "fake_registration" -> if (TestHooks.allowed("http://$v:80")) {
                 // Registration key text is hex, like a real PS5's; the mock console checks the wake credential against it.
                 val key = "a1b2c3d4".toByteArray() + ByteArray(8)

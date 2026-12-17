@@ -24,6 +24,8 @@ const waitText = (sel, re, ms = 20000) => page.waitForFunction(([s, r]) => new R
 const visible = (sel, ms = 20000) => page.waitForSelector(sel, { state: "visible", timeout: ms });
 const step = async (name, fn) => { const t = Date.now(); try { await fn(); ok(`${name} (${Date.now() - t} ms)`); } catch (e) { bad(name, String(e.message || e).split("\n")[0]); } };
 try {
+  // Point the app at the mock services again (in-memory setting), so nothing here can reach the real Sony or tracker.
+  if (!/data="ok"/.test(hook("mock_base", "http://10.0.2.2:18080"))) throw new Error("app not pointed at the mocks: stopping");
   await page.goto(base, { waitUntil: "load" });
   await step("page connects to the TV", () => waitText("#conn", /متصل/, 15000));
   await page.screenshot({ path: out + "/02-phone-start.png", fullPage: true });
@@ -79,7 +81,7 @@ try {
   await step("HDMI input picker present", async () => { if ((await page.locator("#input option").count()) < 1) throw new Error("none"); });
 
   // 5. افتح اللعبة: wakes the mock PS5, starts the stream (recorded frames stand in for Remote Play video)
-  hook("replay", framesDir);
+  await step("test: recorded frames loaded into the app (stand-in for the PS5 video)", async () => { const r = hook("replay", framesDir); if (!/data="ok"/.test(r)) throw new Error(r.trim()); });
   await step("play: phone button answers", async () => { await page.click("#play"); await waitText("#m-play", /.+/, 10000); });
   await step("play: PS5 woken with the right credential", async () => {
     const end = Date.now() + 40000;

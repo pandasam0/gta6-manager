@@ -7,6 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs
 
 LOG = open(sys.argv[1] if len(sys.argv) > 1 else "mock-log.jsonl", "a", buffering=1)
+FRAMES = sys.argv[2] if len(sys.argv) > 2 else None   # recorded frames the app downloads for the replay test
 CLIENT = "ba495a24-818c-472b-b12d-ff231c1b5745:mvaiZkRsAsI1IBkY"
 WAKE_CREDENTIAL = str(int("a1b2c3d4", 16))  # what the app must send for the fake registration key
 state = {"awake": False, "status_calls": {}, "codes": 0}
@@ -26,6 +27,15 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/__state":
             with lock: return self.send(200, json.dumps({"awake": state["awake"]}))
+        if self.path.startswith("/frames/") and FRAMES:
+            import os
+            names = sorted(n for n in os.listdir(FRAMES) if n.endswith((".png", ".jpg")))
+            name = self.path[len("/frames/"):]
+            if name == "index.txt": return self.send(200, "\n".join(names), "text/plain")
+            if name in names:
+                with open(os.path.join(FRAMES, name), "rb") as f: data = f.read()
+                self.send_response(200); self.send_header("Content-Type", "image/png"); self.send_header("Content-Length", str(len(data))); self.end_headers()
+                self.wfile.write(data); log("frame", name=name); return
         if self.path.startswith("/2.0/oauth/token/"):
             ok = self.path.endswith("/mock-access") and self.headers.get("Authorization") == "Basic " + base64.b64encode(CLIENT.encode()).decode()
             log("psn_userinfo", ok=ok)

@@ -2,13 +2,15 @@
 # One full simulated run, as a new user would do it: TV app opens, phone scans the address, PSN sign-in (mock Sony),
 # PS5 registration (simulated), tracker pairing (mock), overlay permission, then "افتح اللعبة": wake the mock PS5,
 # start the stream (recorded frames), OCR, translation, overlay on the TV and live subtitles on the phone.
-# Usage: run.sh <apk> <out-dir> <first:1|0>. Needs mock_services.py running on the host and frames pushed (loop.sh does both).
+# Usage: run.sh <apk> <out-dir> <first:1|0>. Needs mock_services.py running on the host, serving the frames (loop.sh does it).
+# Safety: if the app can't be pointed at the mock services, the run stops before any sign-in or pairing step,
+# so a test never reaches the real Sony or tracker servers.
 set -uo pipefail
 APK="$1"; OUT="$2"; FIRST="${3:-1}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 PKG=app.gtavi.companion
 MOCK=http://127.0.0.1:18080
-FRAMES=/sdcard/Android/data/$PKG/files/frames
+FRAMES=http://10.0.2.2:18080
 mkdir -p "$OUT"; : > "$OUT/results.txt"
 FAILS=0
 ok()   { echo "PASS  $*" | tee -a "$OUT/results.txt"; }
@@ -17,7 +19,7 @@ check(){ local name="$1"; shift; if "$@"; then ok "$name"; else bad "$name"; fi;
 shot() { adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null || true; }
 top()  { adb shell dumpsys activity activities | grep -m1 -E "mResumedActivity|topResumedActivity"; }
 hook() { adb shell am broadcast -a $PKG.TEST -n $PKG/.debug.TestHookReceiver --es cmd "$1" --es value "${2:-}" | tr -d '\r' | grep -o 'data="[a-z]*"'; }
-export -f hook
+export -f hook; export PKG
 
 adb logcat -c
 if [ "$FIRST" = 1 ]; then
@@ -32,6 +34,7 @@ curl -s -X POST $MOCK/__reset >/dev/null
 # 1. First launch: main screen, then straight to the phone-setup screen.
 adb shell am start -W -n $PKG/.ui.MainActivity > "$OUT/start-main.txt"
 check "test hooks reachable (adb only)" bash -c "hook mock_base http://10.0.2.2:18080 | grep -q ok"
+if ! grep -q "PASS  test hooks reachable" "$OUT/results.txt"; then echo "stopping: app not pointed at the mocks" | tee -a "$OUT/results.txt"; exit 99; fi
 check "test hooks refuse other servers" bash -c "hook mock_base https://example.com | grep -q refused"
 sleep 6
 shot 01-tv-first-launch
@@ -89,7 +92,7 @@ check "play tile goes straight to the game (no setup)" bash -c "! grep -q SetupA
 check "launcher lists the play tile" bash -c "adb shell cmd package query-activities -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER | grep -q PlayActivity || adb shell cmd package query-activities -a android.intent.action.MAIN -c android.intent.category.LAUNCHER | grep -q PlayActivity"
 
 # 7. TV main screen: PSN button goes to the phone setup.
-adb shell am start -W -n $PKG/.ui.MainActivity >/dev/null; sleep 3
+adb shell am start -W -S -n $PKG/.ui.MainActivity >/dev/null; sleep 4
 adb shell uiautomator dump /sdcard/ui2.xml >/dev/null 2>&1; adb pull /sdcard/ui2.xml "$OUT/ui-main.xml" >/dev/null 2>&1
 shot 09-tv-main
 check "main screen has the big play button" grep -q 'text="افتح اللعبة"' "$OUT/ui-main.xml"
