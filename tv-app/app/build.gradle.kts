@@ -18,7 +18,9 @@ android {
         targetSdk = 30
         versionCode = verCode
         versionName = verName
-        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+        // TVs are ARM. The emulator test build adds x86 (-PextraAbis=x86) because Android TV emulator images can't run ARM code.
+        val extraAbis = (project.findProperty("extraAbis") as String?)?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") + extraAbis }
         externalNativeBuild {
             cmake {
                 arguments += listOf(

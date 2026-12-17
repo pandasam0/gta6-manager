@@ -1,0 +1,52 @@
+package app.gtavi.companion.debug
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.util.Base64
+import android.util.Log
+import app.gtavi.companion.data.PsnProfile
+import app.gtavi.companion.data.Registration
+import app.gtavi.companion.data.Store
+
+/**
+ * Hooks for the automated end-to-end test on the emulator (scripts/emulator).
+ * Reachable only from adb: the receiver requires android.permission.DUMP, which apps can't hold.
+ * Overrides live in memory only (gone when the app restarts) and may point only at the emulator's host (10.0.2.2) or localhost.
+ */
+object TestHooks {
+    @Volatile var psnTokenUrl: String? = null
+    @Volatile var trackerBase: String? = null
+    @Volatile var replayDir: String? = null
+
+    fun allowed(url: String) = Regex("^http://(10\\.0\\.2\\.2|127\\.0\\.0\\.1):\\d{2,5}$").matches(url)
+}
+
+class TestHookReceiver : BroadcastReceiver() {
+    override fun onReceive(ctx: Context, i: Intent) {
+        val v = i.getStringExtra("value") ?: ""
+        val r = when (i.getStringExtra("cmd")) {
+            "mock_base" -> if (TestHooks.allowed(v)) { TestHooks.psnTokenUrl = "$v/2.0/oauth/token"; TestHooks.trackerBase = v; "ok" } else "refused"
+            "replay" -> { TestHooks.replayDir = v.ifBlank { null }; "ok" }
+            "fake_registration" -> if (TestHooks.allowed("http://$v:80")) {
+                // Registration key text is hex, like a real PS5's; the mock console checks the wake credential against it.
+                val key = "a1b2c3d4".toByteArray() + ByteArray(8)
+                val store = Store(ctx)
+                if (store.profiles().isEmpty()) store.addProfile(PsnProfile("PSN", Base64.encodeToString(ByteArray(8) { 7 }, Base64.NO_WRAP)))
+                store.saveRegistration(Registration(v, true, key, ByteArray(16) { 1 }, store.profiles().last().label, "MockPS5"))
+                "ok"
+            } else "refused"
+            "wipe" -> {
+                // Fresh-user state for the next test run, but keep the downloaded translation model (saves a 30 MB download per run).
+                ctx.getSharedPreferences("settings", Context.MODE_PRIVATE).edit().clear().commit()
+                ctx.getSharedPreferences("secure_store", Context.MODE_PRIVATE).edit().clear().commit()
+                android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ android.os.Process.killProcess(android.os.Process.myPid()) }, 300)
+                "ok"
+            }
+            "reset" -> { TestHooks.psnTokenUrl = null; TestHooks.trackerBase = null; TestHooks.replayDir = null; "ok" }
+            else -> "unknown"
+        }
+        Log.i("TestHooks", "${i.getStringExtra("cmd")} -> $r")
+        resultData = r
+    }
+}

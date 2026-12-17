@@ -16,6 +16,7 @@ object TrackerLinker {
     @Volatile var error: String? = null
         private set
     private var startedAt = 0L
+    private var failedAt = 0L
     private var job: Job? = null
 
     /** Returns a fresh-enough code, starting a new pairing if needed. Blocking network call: run off the main thread. */
@@ -24,6 +25,7 @@ object TrackerLinker {
         if (store.trackerToken != null) return null
         val c = code
         if (c != null && System.currentTimeMillis() - startedAt < 12 * 60_000 && job?.isActive == true) return c
+        if (error != null && System.currentTimeMillis() - failedAt < 20_000) return null // don't hit the server on every 3 s page poll
         val token = ByteArray(32).also { SecureRandom().nextBytes(it) }.joinToString("") { "%02x".format(it) }
         store.pendingToken = token
         return try {
@@ -40,7 +42,7 @@ object TrackerLinker {
             }
             newCode
         } catch (e: Exception) {
-            error = "تعذّر الاتصال بالمتتبع"; null
+            error = "تعذّر الاتصال بالمتتبع"; failedAt = System.currentTimeMillis(); null
         }
     }
 }

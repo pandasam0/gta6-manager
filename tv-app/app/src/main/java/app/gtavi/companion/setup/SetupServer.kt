@@ -44,10 +44,24 @@ object SetupServer {
     @Volatile var port: Int = 0
         private set
     private lateinit var app: Context
+    private val subs = ArrayDeque<JSONObject>()
+    @Volatile private var progressCache: Pair<Long, JSONObject>? = null
+    private var subSeq = 0
+    @Volatile private var subsJob: kotlinx.coroutines.Job? = null
 
     @Synchronized
     fun ensureStarted(ctx: Context) {
         app = ctx.applicationContext
+        if (subsJob == null) subsJob = scope.launch {
+            // Latest translated lines, for the phone's live-subtitle view (works even where the TV hides overlays on the HDMI input).
+            AppState.translations.collect { t ->
+                synchronized(subs) {
+                    subSeq++
+                    subs.addLast(JSONObject().put("n", subSeq).put("region", t.regionId).put("ar", t.ar).put("en", t.en).put("src", t.source))
+                    while (subs.size > 30) subs.removeFirst()
+                }
+            }
+        }
         if (server?.isClosed == false) return
         for (p in 8765..8775) {
             try {
@@ -101,6 +115,7 @@ object SetupServer {
         if (parts.size < 2) return
         val method = parts[0]
         val path = parts[1].substringBefore('?')
+        val query = parts[1].substringAfter('?', "")
         var len = 0
         while (true) {
             val h = readLine(inp) ?: break
@@ -130,6 +145,12 @@ object SetupServer {
             "POST api/overlay" -> JSONObject().put("ok", Perms.openOverlaySettings(app))
             "POST api/input" -> { store.hdmiInputId = json.optString("id").ifBlank { null }; JSONObject().put("ok", true) }
             "POST api/play" -> { scope.launch { GameLauncher.open(app) }; JSONObject().put("ok", true).put("msg", "جاري فتح اللعبة على الشاشة") }
+            "GET api/subs" -> {
+                val after = Regex("(?:^|&)after=(\\d+)").find(query)?.groupValues?.get(1)?.toIntOrNull() ?: 0
+                val arr = synchronized(subs) { JSONArray(subs.filter { it.getInt("n") > after }) }
+                JSONObject().put("ok", true).put("lines", arr)
+            }
+            "GET api/progress" -> progress(store)
             "POST api/unlink-psn" -> { store.profiles().forEach { store.removeProfile(it) }; JSONObject().put("ok", true) }
             else -> return send(out, 404, "text/plain", "not found")
         }
@@ -157,6 +178,29 @@ object SetupServer {
             .put("inputs", JSONArray(inputs.map { JSONObject().put("id", it.id).put("label", it.label).put("connected", it.connected).put("selected", it.id == picked?.id) }))
             .put("play", GameLauncher.lastResult)
             .put("status", AppState.status.value)
+    }
+
+    /** Second screen on the phone: overall %, what's left per category, and the closest thing to finish next. */
+    private fun progress(store: Store): JSONObject {
+        val token = store.trackerToken ?: return JSONObject().put("ok", true).put("linked", false)
+        progressCache?.let { (at, v) -> if (System.currentTimeMillis() - at < 30_000) return v }
+        val cats = try { TrackerClient.overview(token) } catch (e: TrackerClient.Unauthorized) {
+            return JSONObject().put("ok", false).put("linked", false).put("msg", "انفك ربط المتتبع، اربطه من جديد")
+        } catch (e: Exception) {
+            return progressCache?.second ?: JSONObject().put("ok", false).put("linked", true).put("msg", "ما قدرت أوصل للمتتبع الحين")
+        }
+        val req = cats.sumOf { it.required }.coerceAtLeast(1)
+        val cur = cats.sumOf { it.current.coerceAtMost(it.required) }
+        val next = cats.filter { it.remaining > 0 }.minByOrNull { it.remaining }
+        val res = JSONObject().put("ok", true).put("linked", true)
+            .put("percent", (cur * 1000L / req) / 10.0)
+            .put("map", TrackerClient.LINK_PAGE.substringBeforeLast('/') + "/#map")
+            .put("next", next?.let { JSONObject().put("name", it.nameAr ?: it.nameEn).put("remaining", it.remaining) })
+            .put("categories", JSONArray(cats.sortedBy { it.remaining }.map {
+                JSONObject().put("name", it.nameAr ?: it.nameEn).put("current", it.current).put("required", it.required)
+            }))
+        progressCache = System.currentTimeMillis() to res
+        return res
     }
 
     private fun psn(store: Store, pasted: String): JSONObject {

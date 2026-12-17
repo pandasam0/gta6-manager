@@ -18,7 +18,7 @@ object Regions {
 
     /** Defaults for a 16:9 HUD. Calibrate in Settings using the crop previews on the test screen. */
     fun defaults(): List<Region> = listOf(
-        Region(SUBTITLE, "الترجمة السفلية", 0.20f, 0.84f, 0.80f, 0.95f, fast = true),
+        Region(SUBTITLE, "الترجمة السفلية", 0.08f, 0.84f, 0.92f, 0.95f, fast = true),
         Region(MISSION, "نتيجة المهمة (وسط)", 0.25f, 0.30f, 0.75f, 0.60f, fast = false),
         Region(ALERTS, "التنبيهات (أعلى اليسار)", 0.02f, 0.03f, 0.40f, 0.25f, fast = false),
         Region(MONEY, "الفلوس (أعلى اليمين)", 0.78f, 0.03f, 0.98f, 0.12f, fast = false)

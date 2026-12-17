@@ -5,6 +5,19 @@ on:
     branches: ["main", "claude/**"]
     paths: ["tv-app/**", ".github/workflows/tv-app.yml"]
   workflow_dispatch:
+    inputs:
+      iterations:
+        description: "Full simulated runs per emulator job"
+        default: "1"
+      shards:
+        description: "JSON list of shard numbers (one emulator job each)"
+        default: "[1]"
+      devices:
+        description: "JSON list of emulator images: tv, phone"
+        default: '["tv","phone"]'
+      publish:
+        description: "Publish the APK to the download link if tests pass"
+        default: "true"
 
 permissions:
   contents: write
@@ -50,21 +63,29 @@ jobs:
           mkdir -p out
           cp app/build/outputs/apk/release/*.apk out/leonida.apk
           ls -la out
+      - name: Build emulator test APK (same code, plus x86 for the Android TV emulator)
+        env:
+          TV_KEYSTORE: ${{ runner.temp }}/none
+        run: |
+          ./gradlew --no-daemon assembleRelease -PextraAbis=x86 -PappVersionCode=${{ github.run_number }} -PappVersionName=0.1.${{ github.run_number }}
+          cp app/build/outputs/apk/release/*.apk out/leonida-test.apk
+          ls -la out
       - uses: actions/upload-artifact@v4
-        with: { name: leonida-apk, path: tv-app/out/leonida.apk }
+        with: { name: leonida-apk, path: "tv-app/out/*.apk" }
 
   emulator-test:
-    # Runs the real APK on Android emulators and drives the TV app + the phone setup page in Chrome.
+    # Full simulated runs on Android emulators: TV app + phone page in Chrome + mock Sony / PS5 / tracker + recorded game frames.
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { name: android-tv-11, target: android-tv, arch: x86, required: false }
-          - { name: android-11, target: google_apis, arch: x86_64, required: true }
-    continue-on-error: ${{ !matrix.required }}
+        device: ${{ fromJSON(github.event.inputs.devices || '["tv","phone"]') }}
+        shard: ${{ fromJSON(github.event.inputs.shards || '[1]') }}
+    env:
+      TARGET: ${{ matrix.device == 'tv' && 'android-tv' || 'google_apis' }}
+      ARCH: ${{ matrix.device == 'tv' && 'x86' || 'x86_64' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -77,18 +98,28 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 30
-          target: ${{ matrix.target }}
-          arch: ${{ matrix.arch }}
+          target: ${{ env.TARGET }}
+          arch: ${{ env.ARCH }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: bash tv-app/scripts/emulator/run.sh "$GITHUB_WORKSPACE/apk/leonida.apk" "$GITHUB_WORKSPACE/test-out"
+          script: bash tv-app/scripts/emulator/loop.sh "$GITHUB_WORKSPACE/apk/${{ matrix.device == 'tv' && 'leonida-test.apk' || 'leonida.apk' }}" "$GITHUB_WORKSPACE/test-out" "${{ github.event.inputs.iterations || '1' }}" "${{ matrix.device }}${{ matrix.shard }}"
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: "emulator-test-${{ matrix.name }}", path: test-out }
+        with: { name: "emulator-test-${{ matrix.device }}-${{ matrix.shard }}", path: test-out }
+      - name: Keep results readable from git (screenshots, logs, pass counts)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          b="test-results/${GITHUB_RUN_ID}-${{ matrix.device }}${{ matrix.shard }}"
+          d="$(mktemp -d)"; cp -r test-out/. "$d/" 2>/dev/null || true
+          find "$d" -name 'logcat.txt' -delete
+          cd "$d" && git init -q -b "$b" && git add -A && git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "emulator results ${GITHUB_RUN_ID} ${{ matrix.device }}${{ matrix.shard }}" && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$b"
 
   publish:
-    # Only a build that passed the emulator test reaches the download link.
+    # Only a build that passed every emulator run reaches the download link.
     needs: [build, emulator-test]
+    if: github.event.inputs.publish != 'false'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v4

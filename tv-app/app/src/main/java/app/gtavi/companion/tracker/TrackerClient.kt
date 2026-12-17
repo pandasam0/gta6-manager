@@ -22,7 +22,7 @@ object TrackerClient {
     class Unauthorized : Exception("unauthorized")
 
     private fun rpc(fn: String, body: JSONObject): String {
-        val c = URL("$SB_URL/rest/v1/rpc/$fn").openConnection() as HttpURLConnection
+        val c = URL("${app.gtavi.companion.debug.TestHooks.trackerBase ?: SB_URL}/rest/v1/rpc/$fn").openConnection() as HttpURLConnection
         c.requestMethod = "POST"; c.connectTimeout = 10000; c.readTimeout = 15000; c.doOutput = true
         c.setRequestProperty("apikey", SB_PUBLISHABLE)
         c.setRequestProperty("Authorization", "Bearer $SB_PUBLISHABLE")

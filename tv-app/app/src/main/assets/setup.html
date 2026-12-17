@@ -21,6 +21,14 @@
   ol{margin:6px 0;padding-inline-start:20px} li{margin:4px 0}
   .done .body{display:none}
   [hidden]{display:none!important}
+#live{position:fixed;inset:0;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 18px 48px;z-index:9}
+#live[hidden]{display:none!important}
+#liveAr{font-size:30px;line-height:1.5;font-weight:700;text-align:center}
+#liveEn{font-size:15px;color:#9aa;text-align:center;direction:ltr;margin-bottom:10px}
+#liveX{position:absolute;top:14px;left:14px;width:auto;padding:8px 14px}
+.big{font-size:44px;font-weight:800;text-align:center;margin:8px 0}
+#pCats{list-style:none;padding:0;margin:8px 0}
+#pCats li{display:flex;justify-content:space-between;padding:6px 2px;border-bottom:1px solid #ffffff14}
 </style>
 </head>
 <body>
@@ -82,6 +90,16 @@
 
 <button class="wide p play" id="play">افتح اللعبة</button>
 <div class="msg m" id="m-play"></div>
+<button class="wide" id="progGo">الجوال شاشة ثانية: النسبة والهدف الجاي</button>
+<div id="prog" hidden>
+  <div class="big" id="pPct">—</div>
+  <div class="m" id="pNext"></div>
+  <a class="btn wide" id="pMap" target="_blank" rel="noreferrer noopener" hidden>الخريطة</a>
+  <ul id="pCats"></ul>
+</div>
+<button class="wide" id="liveGo">الترجمة على الجوال</button>
+<div class="m">إذا الترجمة ما ظهرت فوق صورة الـ PS5 على التلفزيون، حط الجوال جنبك واضغط هذا الزر.</div>
+<div id="live" hidden><button id="liveX">✕</button><div id="liveEn"></div><div id="liveAr">بانتظار الحوار...</div></div>
 <div class="m" id="st"></div>
 
 <script>
@@ -145,6 +163,31 @@
   $("ovGo").onclick = async () => { const r = await post("overlay"); if (!r.ok) alert("ما قدرت أفتحها. على التلفزيون: الإعدادات ← التطبيقات ← وصول خاص ← العرض فوق التطبيقات."); };
   $("input").onchange = async () => { await post("input", { id: $("input").value }); };
   $("play").onclick = async () => { const r = await post("play"); say("m-play", r.msg, !r.ok); setTimeout(poll, 4000); };
+
+  let progT = null;
+  async function prog() {
+    try {
+      const p = await (await fetch("api/progress", { cache: "no-store" })).json();
+      if (!p.linked) { $("pPct").textContent = "—"; $("pNext").textContent = p.msg || "اربط المتتبع أول (الخطوة 3)."; return; }
+      if (!p.ok) { $("pNext").textContent = p.msg; return; }
+      if (!(p.categories || []).length) { $("pNext").textContent = "ما فيه بيانات تقدّم في المتتبع بعد."; return; }
+      $("pPct").textContent = p.percent + "%";
+      $("pNext").textContent = p.next ? "الأقرب للإكمال: " + p.next.name + " (باقي " + p.next.remaining + ")" : "كل شي مكتمل.";
+      if (p.map) { $("pMap").href = p.map; $("pMap").hidden = false; }
+      $("pCats").replaceChildren(...(p.categories || []).map((c) => { const li = document.createElement("li"); const a = document.createElement("span"); a.textContent = c.name; const b = document.createElement("span"); b.textContent = c.current + " / " + c.required; li.append(a, b); return li; }));
+    } catch { $("pNext").textContent = "ما وصلت للتلفزيون."; }
+  }
+  $("progGo").onclick = () => { const h = !$("prog").hidden; $("prog").hidden = h; clearInterval(progT); if (h) return; prog(); progT = setInterval(prog, 30000); };
+
+  let liveN = 0, liveT = null;
+  async function live() {
+    try {
+      const r = await (await fetch("api/subs?after=" + liveN, { cache: "no-store" })).json();
+      for (const l of r.lines || []) { liveN = l.n; $("liveAr").textContent = l.ar; $("liveEn").textContent = l.en; }
+    } catch {}
+  }
+  $("liveGo").onclick = () => { $("live").hidden = false; live(); liveT = setInterval(live, 700); try { navigator.wakeLock && navigator.wakeLock.request("screen"); } catch {} };
+  $("liveX").onclick = () => { $("live").hidden = true; clearInterval(liveT); };
 
   poll(); setInterval(poll, 3000);
 })();

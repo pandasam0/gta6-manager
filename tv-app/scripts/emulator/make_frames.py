@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Draws 1280x720 game-style test frames: city background, a film-style subtitle line at the bottom, a mission-passed card,
+a frame with no dialogue. Original artwork made here (gradients, shapes, text); nothing taken from any game."""
+import random, sys
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+out = sys.argv[1]
+W, H = 1280, 720
+font = lambda s: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", s)
+def city(seed):
+    r = random.Random(seed); im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im)
+    for y in range(H):  # dusk sky
+        t = y / H; d.line([(0, y), (W, y)], fill=(int(250 - 140 * t), int(120 - 60 * t), int(150 + 40 * t)))
+    for _ in range(40):  # buildings with lit windows
+        x = r.randint(-40, W); w = r.randint(50, 140); h = r.randint(150, 520); c = r.randint(20, 60)
+        d.rectangle([x, H - h, x + w, H], fill=(c, c, c + 20))
+        for wy in range(H - h + 10, H - 10, 22):
+            for wx in range(x + 8, x + w - 8, 18):
+                if r.random() < .35: d.rectangle([wx, wy, wx + 8, wy + 10], fill=(255, 220, 140))
+    return im.filter(ImageFilter.GaussianBlur(1.2))
+def subtitle(im, speaker, line):
+    d = ImageDraw.Draw(im); f = font(30)
+    text = f"{speaker}: {line}" if speaker else line
+    w = d.textlength(text, font=f); x = (W - w) / 2; y = int(H * 0.875)
+    d.text((x, y), text, font=f, fill=(255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0))
+    return im
+def card(im, big, small):
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, int(H * .38), W, int(H * .56)], fill=(0, 0, 0))
+    for t, s, y in ((big, 60, .40), (small, 26, .50)):
+        f = font(s); w = d.textlength(t, font=f); d.text(((W - w) / 2, int(H * y)), t, font=f, fill=(250, 200, 60) if s == 60 else (255, 255, 255))
+    return im
+frames = [
+    ("01_sub.png", subtitle(city(1), "LUCIA", "We need to leave before the police show up.")),
+    ("02_sub.png", subtitle(city(2), "JASON", "Keep the car running and stay close to me.")),
+    ("03_none.png", city(3)),
+    ("04_mission.png", card(city(4), "MISSION PASSED", "Respect +")),
+    ("05_sub.png", subtitle(city(5), "", "Where did you hide the money?")),
+]
+for n, im in frames: im.save(f"{out}/{n}")
+print("frames:", [n for n, _ in frames])

@@ -1,104 +1,109 @@
 #!/usr/bin/env bash
-# Installs the APK on a running emulator and exercises the TV app + phone setup page end to end.
-# Writes screenshots, logcat and results.txt to $OUT. Exits non-zero if any check fails.
+# One full simulated run, as a new user would do it: TV app opens, phone scans the address, PSN sign-in (mock Sony),
+# PS5 registration (simulated), tracker pairing (mock), overlay permission, then "افتح اللعبة": wake the mock PS5,
+# start the stream (recorded frames), OCR, translation, overlay on the TV and live subtitles on the phone.
+# Usage: run.sh <apk> <out-dir> <first:1|0>. Needs mock_services.py running on the host and frames pushed (loop.sh does both).
 set -uo pipefail
-APK="$1"; OUT="${2:-$PWD/test-out}"
+APK="$1"; OUT="$2"; FIRST="${3:-1}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 PKG=app.gtavi.companion
-mkdir -p "$OUT"
+MOCK=http://127.0.0.1:18080
+FRAMES=/sdcard/Android/data/$PKG/files/frames
+mkdir -p "$OUT"; : > "$OUT/results.txt"
 FAILS=0
 ok()   { echo "PASS  $*" | tee -a "$OUT/results.txt"; }
 bad()  { echo "FAIL  $*" | tee -a "$OUT/results.txt"; FAILS=$((FAILS+1)); }
 check(){ local name="$1"; shift; if "$@"; then ok "$name"; else bad "$name"; fi; }
 shot() { adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null || true; }
-top()  { adb shell dumpsys activity activities | grep -m1 -E "mResumedActivity|topResumedActivity" ; }
+top()  { adb shell dumpsys activity activities | grep -m1 -E "mResumedActivity|topResumedActivity"; }
+hook() { adb shell am broadcast -a $PKG.TEST -n $PKG/.debug.TestHookReceiver --es cmd "$1" --es value "${2:-}" | tr -d '\r' | grep -o 'data="[a-z]*"'; }
+export -f hook
 
-adb shell settings put global window_animation_scale 0; adb shell settings put global transition_animation_scale 0; adb shell settings put global animator_duration_scale 0
 adb logcat -c
-adb shell getprop ro.product.cpu.abilist > "$OUT/abilist.txt"
-check "install APK" bash -c "adb install -r '$APK' | tee '$OUT/install.txt' | grep -q Success"
+if [ "$FIRST" = 1 ]; then
+  check "APK installed" bash -c "adb shell pm path $PKG | grep -q apk"
+else
+  hook wipe >/dev/null; sleep 2
+fi
+adb shell am force-stop $PKG
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW default
+curl -s -X POST $MOCK/__reset >/dev/null
 
-# 1. First launch: main screen should open, then jump to the phone-setup screen (nothing set up yet).
+# 1. First launch: main screen, then straight to the phone-setup screen.
 adb shell am start -W -n $PKG/.ui.MainActivity > "$OUT/start-main.txt"
-sleep 8
-shot 01-first-launch
+check "test hooks reachable (adb only)" bash -c "hook mock_base http://10.0.2.2:18080 | grep -q ok"
+check "test hooks refuse other servers" bash -c "hook mock_base https://example.com | grep -q refused"
+sleep 6
+shot 01-tv-first-launch
 top > "$OUT/top-01.txt"
-check "app process alive after launch" bash -c "adb shell pidof $PKG >/dev/null"
-check "first launch opens SetupActivity" grep -q SetupActivity "$OUT/top-01.txt"
+check "app alive after first launch" bash -c "adb shell pidof $PKG >/dev/null"
+check "first launch opens the phone-setup screen" grep -q SetupActivity "$OUT/top-01.txt"
 
-# 2. Read the setup address the TV shows (same text a phone would type / the QR encodes).
+# 2. The address the TV shows (also what the QR encodes).
 URL=""
-for i in 1 2 3 4 5; do
+for i in 1 2 3 4 5 6; do
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui-setup.xml" >/dev/null 2>&1
-  URL=$(grep -o 'http://[0-9.]*:[0-9]*/[0-9a-f]*/' "$OUT/ui-setup.xml" | head -1)
-  [ -n "$URL" ] && break; sleep 2
+  URL=$(grep -o 'http://[0-9.]*:[0-9]*/[0-9a-f]*/' "$OUT/ui-setup.xml" | head -1); [ -n "$URL" ] && break; sleep 2
 done
-echo "$URL" | sed -E 's#/[0-9a-f]{8,}/#/<key>/#' > "$OUT/setup-url.txt"
-check "TV shows a setup address with a key" test -n "$URL"
+check "TV shows the setup address" test -n "$URL"
+sed -i -E 's#/[0-9a-f]{16,}/#/KEY/#g' "$OUT/ui-setup.xml"
 PORT=$(echo "$URL" | sed -E 's#http://[^:]+:([0-9]+)/.*#\1#'); KEY=$(echo "$URL" | sed -E 's#http://[^/]+/([0-9a-f]+)/#\1#')
-adb forward tcp:18765 tcp:"${PORT:-8765}" >/dev/null
+adb forward --remove-all; adb forward tcp:18765 tcp:"${PORT:-8765}" >/dev/null
 BASE="http://127.0.0.1:18765"
 J() { curl -s -m 60 -H 'Content-Type: application/json' "$@"; }
 
-# 3. HTTP API checks (what the phone page calls).
-check "root without key gives hint page"   bash -c "curl -s -o /dev/null -w '%{http_code}' $BASE/ | grep -q 200"
-check "wrong key is refused (404)"         bash -c "curl -s -o /dev/null -w '%{http_code}' $BASE/0000deadbeef0000/ | grep -q 404"
-check "setup page served with key"         bash -c "curl -s $BASE/$KEY/ | grep -q 'حساب PSN'"
-J "$BASE/$KEY/api/status" > "$OUT/status-1.json"
-check "status is JSON ok"                  bash -c "jq -e '.ok == true' '$OUT/status-1.json' >/dev/null"
-check "status has Sony login link"         bash -c "jq -e '.psnLogin | startswith(\"https://auth.api.sonyentertainmentnetwork.com/2.0/oauth/authorize\")' '$OUT/status-1.json' >/dev/null"
-check "status shows nothing linked yet"    bash -c "jq -e '(.psn|length)==0 and .ps5==null' '$OUT/status-1.json' >/dev/null"
-J -X POST -d '{"url":"https://example.com/no-code-here"}' "$BASE/$KEY/api/psn" > "$OUT/psn-bad.json"
-check "PSN: link without code is rejected" bash -c "jq -e '.ok == false' '$OUT/psn-bad.json' >/dev/null"
+# 3. The TV's setup API (what the phone page calls).
+check "no key: hint page only"           bash -c "curl -s -o /dev/null -w '%{http_code}' $BASE/ | grep -q 200"
+check "wrong key refused"                bash -c "curl -s -o /dev/null -w '%{http_code}' $BASE/0000deadbeef00000000aaaa/ | grep -q 404"
+check "setup page served"                bash -c "curl -s $BASE/$KEY/ | grep -q 'حساب PSN'"
+J "$BASE/$KEY/api/status" > "$OUT/status-0.json"
+check "status ok and nothing linked"     bash -c "jq -e '.ok and (.psn|length)==0 and .ps5==null and .tracker==false' '$OUT/status-0.json' >/dev/null"
+check "status gives Sony's sign-in link" bash -c "jq -e '.psnLogin|startswith(\"https://auth.api.sonyentertainmentnetwork.com/2.0/oauth/authorize\")' '$OUT/status-0.json' >/dev/null"
 J -X POST -d '{"pin":"123"}' "$BASE/$KEY/api/ps5" > "$OUT/ps5-short.json"
-check "PS5: short PIN is rejected"         bash -c "jq -e '.ok == false' '$OUT/ps5-short.json' >/dev/null"
-J -X POST -d '{"pin":"12345678"}' "$BASE/$KEY/api/ps5" > "$OUT/ps5-noaccount.json"
-check "PS5: no PSN account gives a clear error" bash -c "jq -e '.ok == false and (.msg|length)>0' '$OUT/ps5-noaccount.json' >/dev/null"
+check "PS5: short PIN rejected"          bash -c "jq -e '.ok==false' '$OUT/ps5-short.json' >/dev/null"
+J -X POST -d '{"pin":"12345678"}' "$BASE/$KEY/api/ps5" > "$OUT/ps5-noacct.json"
+check "PS5: asks for PSN first"          bash -c "jq -e '.ok==false and (.msg|test(\"PSN\"))' '$OUT/ps5-noacct.json' >/dev/null"
+check "oversized request refused"        bash -c "head -c 20000 /dev/zero | tr '\\0' a | curl -s -o /dev/null -w '%{http_code}' -X POST --data-binary @- $BASE/$KEY/api/psn | grep -q 413"
 J "$BASE/$KEY/api/scan" > "$OUT/scan.json"
-check "PS5 scan answers"                   bash -c "jq -e '.ok == true' '$OUT/scan.json' >/dev/null"
-check "oversized body refused"             bash -c "head -c 20000 /dev/zero | tr '\\0' a | curl -s -o /dev/null -w '%{http_code}' -X POST --data-binary @- $BASE/$KEY/api/psn | grep -q 413"
+check "PS5 scan answers"                 bash -c "jq -e '.ok' '$OUT/scan.json' >/dev/null"
 
-# 4. Phone page in a real browser (Chrome, phone-sized), against the app running in the emulator.
-( cd "$HERE" && npm i --silent --no-audit --no-fund playwright-core@1.49.1 >/dev/null 2>&1 )
-check "phone page end to end (browser)" node "$HERE/phone.mjs" "$BASE/$KEY/" "$OUT"
-shot 02-tv-after-phone-actions
-top > "$OUT/top-02.txt"
+# 4. The whole phone flow in a real browser (phone-sized Chrome).
+check "phone flow end to end" node "$HERE/phone.mjs" "$BASE/$KEY/" "$OUT" "$MOCK" "$FRAMES"
+J "$BASE/$KEY/api/subs" > "$OUT/subs.json"
+J "$BASE/$KEY/api/status" > "$OUT/status-end.json"
+check "subtitles translated to Arabic by the model" bash -c "jq -e '[.lines[]|select(.region==\"subtitle\" and .src!=\"none\" and (.ar|test(\"[\\u0600-\\u06FF]\")))]|length>=2' '$OUT/subs.json' >/dev/null"
+check "no line shown twice in a row (no flicker repeats)" bash -c "jq -e '[.lines[]|select(.region==\"subtitle\")|.en] as \$a | [range(1;\$a|length)|select(\$a[.]==\$a[.-1])]|length==0' '$OUT/subs.json' >/dev/null"
+check "everything linked at the end"     bash -c "jq -e '(.psn|length)==1 and .ps5!=null and .tracker==true and .overlay==true' '$OUT/status-end.json' >/dev/null"
 
-# 5. Overlay permission: app must notice when it is granted.
-adb shell input keyevent KEYCODE_BACK; sleep 1
-adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
-sleep 2
-J "$BASE/$KEY/api/status" > "$OUT/status-2.json"
-check "overlay permission detected"        bash -c "jq -e '.overlay == true' '$OUT/status-2.json' >/dev/null"
+# 5. What the mock services saw.
+cp "$HERE/../../mock-log.jsonl" "$OUT/mock-log.jsonl" 2>/dev/null || true
+check "Sony token exchange used the pasted code" bash -c "grep -q '\"kind\": \"psn_token\", \"ok\": true' '$OUT/mock-log.jsonl'"
+check "wake packet carried the right credential" bash -c "grep -q '\"kind\": \"ps5_wake\", \"ok\": true' '$OUT/mock-log.jsonl'"
+check "tracker pairing approved"                 bash -c "grep -q 'approved' '$OUT/mock-log.jsonl'"
 
-# 6. Launcher tile "افتح اللعبة" with nothing registered -> goes to setup, does not crash.
-adb shell am start -W -n $PKG/.ui.PlayActivity > "$OUT/start-play.txt"
-sleep 5
-shot 03-play-tile-without-setup
-top > "$OUT/top-03.txt"
-check "play tile without setup opens SetupActivity" grep -q SetupActivity "$OUT/top-03.txt"
+# 6. "افتح اللعبة" from the TV launcher tile once set up: must not bounce back to setup.
+adb shell am start -W -n $PKG/.ui.PlayActivity > "$OUT/start-play.txt"; sleep 4
+shot 08-tv-play-tile
+top > "$OUT/top-play.txt"
+check "play tile goes straight to the game (no setup)" bash -c "! grep -q SetupActivity '$OUT/top-play.txt'"
 check "launcher lists the play tile" bash -c "adb shell cmd package query-activities -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER | grep -q PlayActivity || adb shell cmd package query-activities -a android.intent.action.MAIN -c android.intent.category.LAUNCHER | grep -q PlayActivity"
 
-# 7. Main screen buttons render; PSN button now opens the phone setup (not the TV web page).
-adb shell am start -W -n $PKG/.ui.MainActivity > /dev/null; sleep 3
+# 7. TV main screen: PSN button goes to the phone setup.
+adb shell am start -W -n $PKG/.ui.MainActivity >/dev/null; sleep 3
 adb shell uiautomator dump /sdcard/ui2.xml >/dev/null 2>&1; adb pull /sdcard/ui2.xml "$OUT/ui-main.xml" >/dev/null 2>&1
-shot 04-main-screen
-check "main screen has big play button" grep -q 'text="افتح اللعبة"' "$OUT/ui-main.xml"
-B=$(grep -o 'text="ربط حساب PSN"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' "$OUT/ui-main.xml" | grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]' | head -1)
+shot 09-tv-main
+check "main screen has the big play button" grep -q 'text="افتح اللعبة"' "$OUT/ui-main.xml"
+B=$(grep -o 'text="ربط حساب PSN"[^>]*' "$OUT/ui-main.xml" | grep -o 'bounds="[^"]*"' | grep -o '[0-9]\+' | tr '\n' ' ')
 if [ -n "$B" ]; then
-  coords=$(echo "$B" | grep -o '[0-9]*' | tr '\n' ' '); set -- $coords
-  adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); sleep 3
-  top > "$OUT/top-04.txt"; shot 05-after-psn-button
-  check "PSN button opens phone setup" grep -q SetupActivity "$OUT/top-04.txt"
-else
-  bad "PSN button not found on main screen"
-fi
+  set -- $B; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); sleep 3
+  top > "$OUT/top-psn.txt"; check "PSN button opens phone setup" grep -q SetupActivity "$OUT/top-psn.txt"
+else bad "PSN button not found on main screen"; fi
 
-# 8. Process still alive, no crash in the log.
+# 8. No crash.
 adb logcat -d > "$OUT/logcat.txt"
-check "app still running at the end" bash -c "adb shell pidof $PKG >/dev/null"
-check "no crash in logcat" bash -c "! grep -A30 'FATAL EXCEPTION' '$OUT/logcat.txt' | grep -q $PKG"
-grep -E "SetupServer|AndroidRuntime|$PKG" "$OUT/logcat.txt" | tail -200 > "$OUT/logcat-app.txt" || true
-
+check "app still running" bash -c "adb shell pidof $PKG >/dev/null"
+check "no crash in log" bash -c "! grep -A30 'FATAL EXCEPTION' '$OUT/logcat.txt' | grep -q $PKG"
+sed -i -E 's#/[0-9a-f]{24}/#/KEY/#g' "$OUT/logcat.txt"
+grep -E "SetupServer|TestHooks|Replay|AndroidRuntime|$PKG" "$OUT/logcat.txt" | tail -300 > "$OUT/logcat-app.txt" || true
 echo "failures: $FAILS" | tee -a "$OUT/results.txt"
 exit $FAILS

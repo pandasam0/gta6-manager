@@ -34,8 +34,9 @@ object PsnAccount {
     /** Blocking. Returns base64 of the 8-byte little-endian account id. */
     fun accountIdFromCode(code: String): String {
         val body = "grant_type=authorization_code&code=${URLEncoder.encode(code, "UTF-8")}&scope=${URLEncoder.encode(SCOPE, "UTF-8")}&redirect_uri=${URLEncoder.encode(REDIRECT, "UTF-8")}&"
-        val token = JSONObject(http(TOKEN_URL, "POST", body)).getString("access_token")
-        val userId = JSONObject(http("$TOKEN_URL/$token", "GET", null)).getString("user_id").toLong()
+        val tokenUrl = app.gtavi.companion.debug.TestHooks.psnTokenUrl ?: TOKEN_URL
+        val token = JSONObject(http(tokenUrl, "POST", body)).getString("access_token")
+        val userId = JSONObject(http("$tokenUrl/$token", "GET", null)).getString("user_id").toLong()
         return Base64.encodeToString(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(userId).array(), Base64.NO_WRAP)
     }
 
