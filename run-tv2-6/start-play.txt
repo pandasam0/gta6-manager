@@ -1,0 +1,7 @@
+Starting: Intent { cmp=app.gtavi.companion/.ui.PlayActivity }
+Status: ok
+LaunchState: WARM
+Activity: app.gtavi.companion/.ui.PlayActivity
+TotalTime: 303
+WaitTime: 304
+Complete
