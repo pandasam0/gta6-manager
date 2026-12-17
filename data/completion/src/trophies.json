@@ -560,7 +560,7 @@
    "name_ar": "حركات ذكية",
    "grade": "silver",
    "group": "grind",
-   "how_ar": "سوّ 250 حركة (قفزات) من 397.",
+   "how_ar": "سوّ 250 قفزة من أصل 397 في الخريطة (100% يحتاج 300).",
    "effort": "grind",
    "missable": false,
    "link": {
@@ -660,7 +660,7 @@
    "name_ar": "الفلوس قبل المدح",
    "grade": "bronze",
    "group": "grind",
-   "how_ar": "افز في 20 سباق مختلف.",
+   "how_ar": "فُز في 20 سباق مختلف.",
    "effort": "grind",
    "missable": false,
    "link": {

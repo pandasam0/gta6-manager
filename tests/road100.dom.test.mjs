@@ -38,6 +38,8 @@ try {
     const w0 = await open(); const q = (s) => w0.document.querySelector(s);
     check(`real baseline: panel shows the game's ${P.pct100}% and ${P.trophies.earned}/54 trophies`, q("#r-pct")?.textContent === P.pct100 + "%" && q("#r-trophies")?.textContent === `${P.trophies.earned}/54` && /شاشة اللعبة/.test(q("#r-pct-src")?.textContent || ""), [q("#r-pct")?.textContent, q("#r-trophies")?.textContent].join(" "));
     check(`real baseline: story ${vals["cat.story"]}% shows as ${P.story.done}/91 and the summary matches`, q("#r-story")?.textContent === `${P.story.done}/91` && q("#r-summary p")?.textContent === C.summary(D, P)[0], q("#r-summary")?.textContent);
+    const boxes = [...w0.document.querySelectorAll(".ms-chk")];
+    if (vals["cat.story"] >= 100) check("real baseline: story 100% shows every mission ticked and locked", boxes.length === 91 && boxes.every((b) => b.checked && b.disabled));
     w0.close();
   }
   mode = "fresh";

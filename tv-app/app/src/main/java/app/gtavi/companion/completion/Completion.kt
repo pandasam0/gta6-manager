@@ -30,21 +30,23 @@ class CompletionData(json: JSONObject) {
     val trophyMinLetters: Int
 
     init {
+        // Android's org.json turns a JSON null into the string "null"; read optional strings with this instead.
+        fun JSONObject.str(k: String): String? = if (has(k) && !isNull(k)) getString(k).ifEmpty { null } else null
         fun strs(a: JSONArray?) = (0 until (a?.length() ?: 0)).map { a!!.getString(it) }
         fun objs(a: JSONArray) = (0 until a.length()).map { a.getJSONObject(it) }
         missions = objs(json.getJSONArray("missions")).map {
-            Mission(it.getString("id"), it.getInt("chapter"), it.getInt("order"), it.getString("name_en"), it.getString("name_ar"), strs(it.optJSONArray("aliases_en")), it.optString("confidence"))
+            Mission(it.getString("id"), it.getInt("chapter"), it.getInt("order"), it.getString("name_en"), it.getString("name_ar"), strs(it.optJSONArray("aliases_en")), it.str("confidence") ?: "")
         }.sortedWith(compareBy({ it.chapter }, { it.order }))
         trophies = objs(json.getJSONArray("trophies")).map {
             val l = it.optJSONObject("link") ?: JSONObject()
             Trophy(it.getString("id"), it.getString("name_en"), it.getString("name_ar"), it.getString("grade"), it.getString("how_ar"), it.getString("effort"),
-                l.optString("type", "manual"), if (l.has("id")) l.getString("id") else null, l.optDouble("target", 0.0))
+                l.str("type") ?: "manual", l.str("id"), l.optDouble("target", 0.0))
         }
         categories = objs(json.getJSONArray("categories")).map {
             Category(it.getString("id"), it.getString("name_en"), it.getString("name_ar"), it.getString("how_ar"), it.getString("unit"), it.getDouble("required"), it.getDouble("weight_pct"))
         }
         warnings = objs(json.getJSONArray("warnings")).map {
-            Warning(it.getString("id"), it.optString("before_mission").ifEmpty { null }, it.optString("after_mission").ifEmpty { null }, it.optBoolean("always", false), it.getString("text_ar"))
+            Warning(it.getString("id"), it.str("before_mission"), it.str("after_mission"), it.optBoolean("always", false), it.getString("text_ar"))
         }
         val ocr = json.getJSONObject("ocr")
         counters = objs(ocr.getJSONArray("counters")).map { r ->
@@ -196,7 +198,7 @@ object Completion {
 
     private fun r1(x: Double) = Math.round(x * 10) / 10.0
 
-    private val nf = DecimalFormat("#,##0.#", DecimalFormatSymbols(Locale.US))
+    private val nf = DecimalFormat("#,##0.#", DecimalFormatSymbols(Locale.US)).apply { roundingMode = java.math.RoundingMode.HALF_UP }
     fun fmtNum(v: Double, unit: String): String { val n = nf.format(v); return when (unit) { "usd" -> "$$n"; "percent" -> "$n%"; else -> n } }
 
     fun progress(d: CompletionData, s: State): Progress {
@@ -238,8 +240,7 @@ object Completion {
         for (w in d.warnings) {
             if (w.always) continue
             val beforeDone = w.before != null && w.before in done
-            var show = if (w.after != null) w.after in done && !beforeDone else next != null && next.id == w.before
-            if (w.id == "warn.balcony-meditation" && (s.categoryValues["cat.meditation"] ?: 0.0) >= 18) show = false
+            val show = if (w.after != null) w.after in done && !beforeDone else next != null && next.id == w.before
             if (show) steps += Step("warning", w.id, w.textAr)
         }
         if (next != null) steps += Step("mission", next.id, "المهمة الجاية: ${next.nameEn} (${next.nameAr})، الفصل ${next.chapter}.")

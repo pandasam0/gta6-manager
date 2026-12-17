@@ -187,7 +187,6 @@
       let show = false;
       if (w.after_mission) show = done(w.after_mission) && !beforeDone;
       else show = next && next.id === w.before_mission;
-      if (w.id === "warn.balcony-meditation" && (Number(s.categoryValues["cat.meditation"]) || 0) >= 18) show = false;
       if (show) steps.push({ type: "warning", id: w.id, text_ar: w.text_ar });
     }
     if (next) steps.push({ type: "mission", id: next.id, text_ar: `المهمة الجاية: ${next.name_en} (${next.name_ar})، الفصل ${next.chapter}.` });

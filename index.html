@@ -644,7 +644,7 @@
     for (const c of DB.conflicts) if (c.category_id) conflictsByCat.set(c.category_id, c);
 
     let html = `<h1 class="view-title" id="h-overview">نظرة عامة</h1>
-      <p class="view-lead">العدادات كما ظهرت في شاشة ${pct100} وأرقام البداية المؤكدة. لا توجد نسب محسوبة من عندنا.</p>`;
+      <p class="view-lead">العدادات كما ظهرت في شاشة ${pct100} وأرقام البداية المؤكدة. أي نسبة نحسبها نحن مكتوب جنبها «تقدير».</p>`;
 
     if (total) {
       html += `<div class="card hero">
@@ -708,7 +708,7 @@
       if (rows) html += `<section class="card" id="manual-counters" aria-labelledby="h-manual"><h2 id="h-manual">تتبع يدوي (بدون تروفي رسمي)</h2><p class="small muted">الأسرار والتجميعات والأحداث المخفية: علّم كل عنصر من الكتالوج (بعد تسجيل الدخول) وأضف ملاحظة.</p><ul class="plain-list">${rows}</ul></section>`;
     }
     root.innerHTML = html;
-    renderRoad100();
+    try { renderRoad100(); } catch (e) { console.warn("road100 panel failed:", e); }
   }
 
   /* =====================================================================
@@ -724,15 +724,21 @@
     if (COMP && ME) {
       try {
         const r = await sb("/rest/v1/tv_events?select=payload&type=eq.mission_passed&status=neq.dismissed&limit=1000");
-        if (r.ok) TV_MISSIONS = (await r.json()).map((e) => e && e.payload && e.payload.name).filter(Boolean);
+        if (r.ok) {
+          const C = window.GTA6Completion;
+          TV_MISSIONS = [...new Set((await r.json()).map((e) => e && e.payload && e.payload.name).filter(Boolean).map((n) => C.missionByName(COMP, n)).filter(Boolean))];
+        }
       } catch {}
     }
   }
+  const UNTICK_KEY = "gta6.missions.untick.v1"; // missions the TV read but the user unticked here
+  function untickedMissions() { try { const a = JSON.parse(localStorage.getItem(UNTICK_KEY) || "[]"); return new Set(Array.isArray(a) ? a.filter((x) => typeof x === "string") : []); } catch { return new Set(); } }
   function localMissions() { try { const a = JSON.parse(localStorage.getItem(MISSIONS_KEY) || "[]"); return Array.isArray(a) ? a.filter((x) => typeof x === "string") : []; } catch { return []; } }
   function compState() {
     const C = window.GTA6Completion;
     const done = new Set(localMissions());
-    for (const n of TV_MISSIONS) { const id = C.missionByName(COMP, n); if (id) done.add(id); }
+    const off = untickedMissions();
+    for (const id of TV_MISSIONS) if (!off.has(id)) done.add(id);
     const vals = {};
     for (const [id, p] of DB.catProgress) if (p && p.value != null && Number.isFinite(Number(p.value))) vals[id] = Number(p.value);
     const earned = [];
@@ -746,12 +752,13 @@
     const root = $("#view-overview");
     if (!root || !COMP || !window.GTA6Completion) return;
     const C = window.GTA6Completion, P = C.progress(COMP, compState());
-    const tPct = P.trophies.pct, mDone = new Set(compState().missionsDone);
+    const tPct = P.trophies.pct, storyComplete = P.story.done === P.story.total && P.story.pct >= 100;
+    const mDone = storyComplete ? new Set(COMP.missions.map((m) => m.id)) : new Set(compState().missionsDone);
     const stepHtml = P.next_steps.map((x) => `<li class="${x.type === "warning" ? "warn" : ""}" data-step="${esc(x.type)}">${esc(x.text_ar)}</li>`).join("");
     const chapters = [1, 2, 3, 4, 5].map((ch) => {
       const l = COMP.missions.filter((m) => m.chapter === ch);
       const n = l.filter((m) => mDone.has(m.id)).length;
-      return `<details><summary>الفصل ${ch} · <span class="num">${n}/${l.length}</span></summary>${l.map((m) => `<label class="ms"><input type="checkbox" class="ms-chk" data-mission="${esc(m.id)}" ${mDone.has(m.id) ? "checked" : ""}> <span dir="ltr">${esc(m.name_en)}</span> <span class="muted small">${esc(m.name_ar)}${m.confidence === "single_source" ? " · مصدر واحد" : ""}</span></label>`).join("")}</details>`;
+      return `<details><summary>الفصل ${ch} · <span class="num">${n}/${l.length}</span></summary>${l.map((m) => `<label class="ms"><input type="checkbox" class="ms-chk" data-mission="${esc(m.id)}" ${mDone.has(m.id) ? "checked" : ""}${storyComplete ? " disabled" : ""}> <span dir="ltr">${esc(m.name_en)}</span> <span class="muted small">${esc(m.name_ar)}${m.confidence === "single_source" ? " · مصدر واحد" : ""}</span></label>`).join("")}</details>`;
     }).join("");
     const st = P.trophies.status;
     const trRows = COMP.trophies.map((t) => `<div class="tr-row" data-trophy="${esc(t.id)}"><span><span dir="ltr">${esc(t.name_en)}</span> <span class="muted small">${esc(t.name_ar)} · ${esc(t.grade)}</span><br><span class="small">${esc(t.how_ar)}</span></span><b class="small">${st.has(t.id) ? (st.get(t.id) === "seen" ? "✓" : "✓ محسوبة") : "—"}</b></div>`).join("");
@@ -772,16 +779,16 @@
           <div class="bar${P.story.done >= P.story.total ? " full" : ""}"><span style="width:${P.story.pct}%"></span></div></div>
       </div>
       <h3 style="margin:14px 0 0">خطوتك الجاية</h3><ol class="steps" id="r-steps">${stepHtml}</ol>
-      <details><summary>مهمات القصة (91)</summary><p class="small muted">علّم المهمة لما تخلصها. التلفزيون يعلّمها بنفسه لما يقرأ MISSION PASSED (بعد ربط المتتبع).</p>${chapters}</details>
+      <details><summary>مهمات القصة (91)</summary><p class="small muted">${storyComplete ? "شاشة اللعبة تقول القصة 100%، فكل المهمات محسوبة." : "علّم المهمة لما تخلصها. التلفزيون يعلّمها بنفسه لما يقرأ MISSION PASSED (بعد ربط المتتبع)."}</p>${chapters}</details>
       <details><summary>الكؤوس (55)</summary>${trRows}</details>
       <details><summary>تنبيهات مهمة</summary><ul class="plain-list">${COMP.warnings.map((w) => `<li class="small">${esc(w.text_ar)}</li>`).join("")}</ul></details>`;
     const title = root.querySelector(".view-lead") || root.querySelector("#h-overview");
     if (title) title.after(box); else root.prepend(box);
     box.addEventListener("change", (e) => {
       const c = e.target.closest(".ms-chk"); if (!c) return;
-      const set = new Set(localMissions());
-      if (c.checked) set.add(c.dataset.mission); else set.delete(c.dataset.mission);
-      try { localStorage.setItem(MISSIONS_KEY, JSON.stringify([...set])); } catch {}
+      const set = new Set(localMissions()), off = untickedMissions(), id = c.dataset.mission;
+      if (c.checked) { set.add(id); off.delete(id); } else { set.delete(id); if (TV_MISSIONS.includes(id)) off.add(id); }
+      try { localStorage.setItem(MISSIONS_KEY, JSON.stringify([...set])); localStorage.setItem(UNTICK_KEY, JSON.stringify([...off])); } catch {}
       const open = [...box.querySelectorAll("details")].map((d) => d.open);
       box.remove(); renderRoad100();
       const nb = $("#road100"); if (nb) [...nb.querySelectorAll("details")].forEach((d, i) => { d.open = !!open[i]; });
