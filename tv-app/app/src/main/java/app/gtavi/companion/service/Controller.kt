@@ -4,6 +4,8 @@ import android.content.Context
 import app.gtavi.companion.AppState
 import app.gtavi.companion.TranslationEvent
 import app.gtavi.companion.data.Regions
+import app.gtavi.companion.data.Store
+import app.gtavi.companion.data.TranslationPolicy
 import app.gtavi.companion.overlay.OverlayManager
 import app.gtavi.companion.overlay.PanelOverlay
 import app.gtavi.companion.tracker.EventDetector
@@ -17,16 +19,18 @@ import kotlinx.coroutines.launch
 class Controller(ctx: Context, private val scope: CoroutineScope) {
     private val translator = Translator(ctx)
     private val overlay = OverlayManager(ctx)
+    private val store = Store(ctx)
+    private val policy = TranslationPolicy({ store.translateRegion(it) }, { AppState.translationPaused.value })
     private val panel = PanelOverlay(ctx)
     private val sync = TrackerSync(ctx, scope)
-    private val detector = EventDetector({ sync.categories }) { sync.enqueue(it); if (it.getString("type") == "mission_passed") panel.show(sync.categories, 8000) }
+    private val detector = EventDetector({ sync.categories }) { sync.enqueue(it); if (it.getString("type") == "mission_passed") panel.plan = sync.plan; panel.show(sync.categories, 8000) }
     private var job: Job? = null
     private var keyJob: Job? = null
     private var warm: Job? = null
 
     fun start() {
         sync.start()
-        keyJob = scope.launch { AppState.panelToggle.collect { panel.toggle(sync.categories) } }
+        keyJob = scope.launch { AppState.panelToggle.collect { panel.plan = sync.plan; panel.toggle(sync.categories) } }
         warm = scope.launch {
             AppState.detail.value = "تحميل نموذج الترجمة..."
             AppState.detail.value = if (translator.warmUp()) "نموذج الترجمة جاهز" else "تعذّر تحميل نموذج الترجمة (يحتاج نت أول مرة)"
@@ -35,6 +39,7 @@ class Controller(ctx: Context, private val scope: CoroutineScope) {
             AppState.readings.collect { r ->
                 detector.onReading(r)
                 if (r.regionId == Regions.MONEY) return@collect
+                if (!policy.shouldTranslate(r.regionId)) { if (r.regionId == Regions.SUBTITLE) overlay.clearSubtitle(); return@collect }
                 if (r.text.isBlank()) { if (r.regionId == Regions.SUBTITLE) overlay.clearSubtitle(); return@collect }
                 val t = translator.translate(r.text) ?: run { if (r.regionId == Regions.SUBTITLE) overlay.clearSubtitle(); null } ?: return@collect
                 if (r.regionId == Regions.SUBTITLE) overlay.showSubtitle(t.ar) else overlay.showBanner(t.ar)

@@ -48,6 +48,14 @@ class MainActivity : AppCompatActivity() {
             status.text = "اضغط الآن الزر المطلوب في الريموت (يلزم تفعيل خدمة إمكانية الوصول لرفيق ليونيدا)"
             runCatching { startActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
         })
+        bar.addView(Ui.button(this, "إيقاف/تشغيل الترجمة مؤقتًا") {
+            AppState.translationPaused.value = !AppState.translationPaused.value
+            status.text = if (AppState.translationPaused.value) "الترجمة متوقفة مؤقتًا" else "الترجمة تعمل"
+        })
+        bar.addView(Ui.button(this, "تعيين زر الإيقاف المؤقت") {
+            AppState.learnPauseKey.value = true
+            status.text = "اضغط الزر المطلوب في الريموت (الافتراضي الأزرق)"
+        })
         bar.addView(Ui.button(this, "الإعدادات") { startActivity(Intent(this, SettingsActivity::class.java)) })
         root.addView(android.widget.HorizontalScrollView(this).apply { addView(bar) })
 

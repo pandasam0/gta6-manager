@@ -92,4 +92,13 @@ class Store(ctx: Context) {
     var panelKey: Int
         get() = plain.getInt("panel_key", android.view.KeyEvent.KEYCODE_PROG_YELLOW)
         set(v) { plain.edit().putInt("panel_key", v).apply() }
+
+    fun translateRegion(id: String): Boolean =
+        TranslationPolicy.translatable(id) && plain.getBoolean("tr_$id", TranslationPolicy.defaultOn(id))
+
+    fun setTranslateRegion(id: String, on: Boolean) { plain.edit().putBoolean("tr_$id", on).apply() }
+
+    var pauseKey: Int
+        get() = plain.getInt("pause_key", android.view.KeyEvent.KEYCODE_PROG_BLUE)
+        set(v) { plain.edit().putInt("pause_key", v).apply() }
 }

@@ -29,6 +29,11 @@ class SettingsActivity : AppCompatActivity() {
         root.addView(Ui.button(this, "التشغيل التلقائي مع التلفزيون: " + if (store.autoStart) "نعم" else "لا") {}.also { b ->
             b.setOnClickListener { store.autoStart = !store.autoStart; b.text = "التشغيل التلقائي مع التلفزيون: " + if (store.autoStart) "نعم" else "لا" }
         })
+        root.addView(Ui.text(this, "ما يُترجم (الافتراضي: الترجمة السفلية فقط، والباقي يُقرأ للتتبع بدون ترجمة)", 16f, true))
+        for (rg in Regions.defaults().filter { app.gtavi.companion.data.TranslationPolicy.translatable(it.id) }) {
+            fun label() = "ترجمة " + rg.label + ": " + if (store.translateRegion(rg.id)) "نعم" else "لا"
+            root.addView(Ui.button(this, label()) {}.also { b -> b.setOnClickListener { store.setTranslateRegion(rg.id, !store.translateRegion(rg.id)); b.text = label() } })
+        }
         root.addView(Ui.text(this, "العرض فوق اللعبة: حجم الخط، الشفافية (0-1)، العرض (0-1)، الارتفاع من الأسفل (px)", 16f))
         val orow = Ui.row(this)
         val eSp = Ui.edit(this, "", store.overlayTextSp.toString(), decimal = true)
