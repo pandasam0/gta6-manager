@@ -111,4 +111,9 @@ class Store(ctx: Context) {
     var pauseKey: Int
         get() = plain.getInt("pause_key", android.view.KeyEvent.KEYCODE_PROG_BLUE)
         set(v) { plain.edit().putInt("pause_key", v).apply() }
+
+    /** "Explain slang" mode. Off by default; the owner decides. */
+    var explainSlang: Boolean
+        get() = plain.getBoolean("explain_slang", false)
+        set(v) { plain.edit().putBoolean("explain_slang", v).apply() }
 }

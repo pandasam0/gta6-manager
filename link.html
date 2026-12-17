@@ -26,8 +26,6 @@
     <input id="label" maxlength="40" placeholder="اسم الجهاز (اختياري)" value="تلفزيون الصالة">
     <button class="p" id="go">ربط</button>
   </div>
-  <h2>طريقي إلى 100% والبلاتينيوم</h2>
-  <div id="plan" class="card m">...</div>
   <h2>الأجهزة المربوطة</h2><div id="devs"></div>
   <h2>أحداث من التلفزيون بانتظار اعتمادك</h2>
   <div class="m">لا يتغير تقدمك إلا بعد أن تضغط "اعتماد".</div>
@@ -65,16 +63,7 @@
     if (e.type === "money") return "الفلوس: $" + esc(p.amount);
     return esc(e.type);
   }
-  async function loadPlan() {
-    const r = await rpc("tv_plan_me", {});
-    if (!r.ok) { $("plan").textContent = "شغّل ملف paste_tv_plan.sql في Supabase لتفعيل الخطة."; return; }
-    const p = await r.json();
-    const cats = p.categories.slice(0, 10).map((c) => `<li>${esc(c.name_ar || c.name_en)}: ${esc(c.current)}/${esc(c.required)} (باقي ${esc(c.remaining)})</li>`).join("");
-    const nx = p.next.map((n) => `<li>${n.missable ? "⚠ " : ""}${n.kind === "trophy" ? "كأس" : "سر"}: ${esc(n.name_ar || n.name_en)}${n.where ? " (" + esc(n.where) + ")" : ""}</li>`).join("");
-    $("plan").innerHTML = `<div>البلاتينيوم: ${p.trophies.done}/${p.trophies.total} | الأسرار والإيستر إيج: ${p.secrets.done}/${p.secrets.total}</div><h3>الأقرب لإكمال 100%</h3><ul>${cats}</ul><h3>التالي (⚠ = قابل للضياع)</h3><ul>${nx}</ul>`;
-  }
   async function load() {
-    loadPlan();
     const d = await api("/rest/v1/tv_links?select=id,label,created_at,last_seen_at,revoked_at&approved_at=not.is.null&order=created_at.desc");
     const devs = d.ok ? await d.json() : [];
     $("devs").innerHTML = devs.length ? devs.map((x) => `<div class="card">${esc(x.label)} ${x.revoked_at ? "(ملغي)" : ""}<div class="m">آخر ظهور: ${x.last_seen_at ? new Date(x.last_seen_at).toLocaleString("ar") : "لم يظهر بعد"}</div>${x.revoked_at ? "" : `<button data-rev="${x.id}">إلغاء الربط</button>`}</div>`).join("") : '<div class="m">لا يوجد</div>';
@@ -102,7 +91,7 @@
       if (q && /^[0-9A-Za-z]{8}$/.test(q.slice(0, 8))) localStorage.setItem("gta6.pendingTvCode", JSON.stringify({ code: q.slice(0, 8), at: Date.now() }));
       $("need").hidden = false; return;
     }
-    $("app").hidden = false; load(); setInterval(load, 20000);
+    $("app").hidden = false; load();
   })();
 })();
 </script>

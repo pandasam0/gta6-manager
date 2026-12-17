@@ -17,8 +17,6 @@ class TrackerSync(ctx: Context, private val scope: CoroutineScope) {
     val queue = EventQueue(ctx)
     @Volatile var categories: List<Category> = emptyList()
         private set
-    @Volatile var plan: Plan? = null
-        private set
     private var job: Job? = null
     @Volatile private var wake = false
 
@@ -34,7 +32,7 @@ class TrackerSync(ctx: Context, private val scope: CoroutineScope) {
                 if (token == null) { AppState.trackerInfo.value = "المتتبع غير مربوط"; delay(5000); continue }
                 try {
                     val now = System.currentTimeMillis()
-                    if (now - lastOverview > 300_000 || wake) { categories = TrackerClient.overview(token); plan = TrackerClient.plan(token); lastOverview = now }
+                    if (now - lastOverview > 300_000 || wake) { categories = TrackerClient.overview(token); lastOverview = now }
                     while (queue.size() > 0) {
                         val batch = queue.peek(50)
                         TrackerClient.push(token, batch)
