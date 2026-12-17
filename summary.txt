@@ -1,0 +1,4 @@
+run phone1-1: PASS
+run phone1-2: PASS
+run phone1-3: PASS
+shard phone1: passed 3 / 3
