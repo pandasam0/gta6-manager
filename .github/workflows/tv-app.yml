@@ -182,6 +182,8 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+      # Both images run leonida-test.apk: the same code as leonida.apk plus x86 libraries. x86 emulators can't run
+      # the ARM-only APK reliably (Google's ARM translator aborts inside ML Kit: Arm64WriteToFpcr CHECK failed).
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 30
@@ -190,7 +192,7 @@ jobs:
           profile: ${{ matrix.device == 'tv' && 'tv_1080p' || '' }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: bash tv-app/scripts/emulator/loop.sh "$GITHUB_WORKSPACE/apk/${{ matrix.device == 'tv' && 'leonida-test.apk' || 'leonida.apk' }}" "$GITHUB_WORKSPACE/test-out" "$ITERATIONS" "$SHARD_NAME"
+          script: bash tv-app/scripts/emulator/loop.sh "$GITHUB_WORKSPACE/apk/leonida-test.apk" "$GITHUB_WORKSPACE/test-out" "$ITERATIONS" "$SHARD_NAME"
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "emulator-test-${{ matrix.device }}-${{ matrix.shard }}", path: test-out }
