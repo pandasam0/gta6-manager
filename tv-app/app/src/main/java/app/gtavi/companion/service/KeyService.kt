@@ -24,6 +24,16 @@ class KeyService : AccessibilityService() {
             AppState.status.value = "تم تعيين الزر: " + KeyEvent.keyCodeToString(event.keyCode)
             return true
         }
+        if (AppState.learnPauseKey.value) {
+            store.pauseKey = event.keyCode; AppState.learnPauseKey.value = false
+            AppState.status.value = "تم تعيين زر الإيقاف المؤقت: " + KeyEvent.keyCodeToString(event.keyCode)
+            return true
+        }
+        if (event.keyCode == store.pauseKey) {
+            AppState.translationPaused.value = !AppState.translationPaused.value
+            AppState.status.value = if (AppState.translationPaused.value) "الترجمة متوقفة مؤقتًا" else "الترجمة تعمل"
+            return true
+        }
         if (event.keyCode == store.panelKey) { AppState.panelToggle.tryEmit(Unit); return true }
         return false
     }

@@ -18,9 +18,10 @@ android {
         targetSdk = 30
         versionCode = verCode
         versionName = verName
-        // TVs are ARM. The emulator test build adds x86 (-PextraAbis=x86) because Android TV emulator images can't run ARM code.
+        // TVs are ARM. Emulator test builds add x86 (-PextraAbis=x86, Android TV images) or use x86_64 only (-PemuAbi, instrumented tests).
         val extraAbis = (project.findProperty("extraAbis") as String?)?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
-        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") + extraAbis }
+        ndk { abiFilters += if (project.hasProperty("emuAbi")) listOf("x86_64") else listOf("arm64-v8a", "armeabi-v7a") + extraAbis }
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         externalNativeBuild {
             cmake {
                 arguments += listOf(
@@ -66,6 +67,7 @@ android {
             isShrinkResources = false
         }
     }
+    testOptions { unitTests.isReturnDefaultValues = true }
     lint { checkReleaseBuilds = false; abortOnError = false }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -88,4 +90,9 @@ dependencies {
     implementation("androidx.room:room-ktx:2.6.1")
     ksp("androidx.room:room-compiler:2.6.1")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    androidTestImplementation("androidx.test:runner:1.2.0")
+    androidTestImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
 }

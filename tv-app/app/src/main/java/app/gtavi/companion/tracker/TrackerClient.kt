@@ -9,6 +9,9 @@ data class Category(val id: String, val nameEn: String, val nameAr: String?, val
     val remaining get() = (required - current).coerceAtLeast(0)
 }
 
+data class PlanItem(val kind: String, val name: String, val missable: Boolean)
+data class Plan(val trophiesDone: Int, val trophiesTotal: Int, val secretsDone: Int, val secretsTotal: Int, val next: List<PlanItem>)
+
 /**
  * Talks to the tracker's Supabase RPC functions (supabase/migrations/0006_tv_link.sql).
  * Only the project's publishable (anon) key is used; the TV authenticates with its own random link token.
@@ -38,6 +41,16 @@ object TrackerClient {
     fun linkStart(token: String): String = rpc("tv_link_start", JSONObject().put("p_token", token)).trim('"')
     fun linkStatus(token: String): String = rpc("tv_link_status", JSONObject().put("p_token", token)).trim('"')
     fun push(token: String, events: JSONArray): Int = rpc("tv_push", JSONObject().put("p_token", token).put("p_events", events)).trim().toIntOrNull() ?: 0
+
+    fun plan(token: String): Plan {
+        val o = JSONObject(rpc("tv_plan", JSONObject().put("p_token", token)))
+        val nx = o.getJSONArray("next")
+        return Plan(
+            o.getJSONObject("trophies").getInt("done"), o.getJSONObject("trophies").getInt("total"),
+            o.getJSONObject("secrets").getInt("done"), o.getJSONObject("secrets").getInt("total"),
+            (0 until nx.length()).map { nx.getJSONObject(it) }.map { PlanItem(it.getString("kind"), it.optString("name_ar").takeIf { s -> s.isNotBlank() && s != "null" } ?: it.getString("name_en"), it.optBoolean("missable")) }
+        )
+    }
 
     fun overview(token: String): List<Category> {
         val arr = JSONArray(rpc("tv_overview", JSONObject().put("p_token", token)))
