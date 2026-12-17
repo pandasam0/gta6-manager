@@ -1,0 +1,1294 @@
+{
+ "_doc": "Story missions in order. Names in English exactly as the game shows them (for screen reading); Arabic names are our own translation.",
+ "missions": [
+  {
+   "id": "mission.c1.01",
+   "chapter": 1,
+   "order": 1,
+   "name_en": "Prologue",
+   "name_ar": "البداية",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.02",
+   "chapter": 1,
+   "order": 2,
+   "name_en": "Gone Fishing",
+   "name_ar": "رحلة صيد",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.03",
+   "chapter": 1,
+   "order": 3,
+   "name_en": "Gear Up",
+   "name_ar": "جهّز نفسك",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.04",
+   "chapter": 1,
+   "order": 4,
+   "name_en": "Just a Scratch",
+   "name_ar": "مجرد خدش",
+   "confidence": "cross_checked",
+   "aliases_en": [
+    "Just A Scratch"
+   ],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.05",
+   "chapter": 1,
+   "order": 5,
+   "name_en": "Lab Fees",
+   "name_ar": "رسوم المختبر",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.06",
+   "chapter": 1,
+   "order": 6,
+   "name_en": "Unwanted Attention",
+   "name_ar": "انتباه مو مرغوب",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.07",
+   "chapter": 1,
+   "order": 7,
+   "name_en": "Pipework",
+   "name_ar": "شغل مواسير",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.08",
+   "chapter": 1,
+   "order": 8,
+   "name_en": "Hey Arnold!",
+   "name_ar": "هلا أرنولد!",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.09",
+   "chapter": 1,
+   "order": 9,
+   "name_en": "Island Dreams",
+   "name_ar": "أحلام الجزيرة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.10",
+   "chapter": 1,
+   "order": 10,
+   "name_en": "Feng Shui",
+   "name_ar": "فنغ شوي",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.11",
+   "chapter": 1,
+   "order": 11,
+   "name_en": "Coming Home",
+   "name_ar": "الرجعة للبيت",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.12",
+   "chapter": 1,
+   "order": 12,
+   "name_en": "Buck Me",
+   "name_ar": "باك مي",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.13",
+   "chapter": 1,
+   "order": 13,
+   "name_en": "Clean Up After Donnie",
+   "name_ar": "نظّف ورا دوني",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.14",
+   "chapter": 1,
+   "order": 14,
+   "name_en": "Down to Earth",
+   "name_ar": "على الأرض",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "warning_ar": "بعدها يعرض عليك Lucia جلسة تأمل في بلكونة بيت Jason. سوّها قبل نهاية الفصل 1، تروح للأبد. ما تلزم للكأس ولا للـ100% (يكفي 15 من 18) بس تسهّل.",
+   "warning_confidence": "cross_checked",
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.15",
+   "chapter": 1,
+   "order": 15,
+   "name_en": "Clear Skies",
+   "name_ar": "سماء صافية",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.16",
+   "chapter": 1,
+   "order": 16,
+   "name_en": "Day Release",
+   "name_ar": "إفراج نهاري",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.17",
+   "chapter": 1,
+   "order": 17,
+   "name_en": "Swamped",
+   "name_ar": "غرقان",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.18",
+   "chapter": 1,
+   "order": 18,
+   "name_en": "Don Gone",
+   "name_ar": "دون راح",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.gtaboss.missions"
+   ],
+   "confidence_note": "PC Gamer خفى الاسم، KeenGamer وGTABoss يذكرونه.",
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.19",
+   "chapter": 1,
+   "order": 19,
+   "name_en": "Recalibration",
+   "name_ar": "إعادة ضبط",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.20",
+   "chapter": 1,
+   "order": 20,
+   "name_en": "Tourist Trap",
+   "name_ar": "فخ السياح",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "warning_ar": "نقطة لا رجعة: الكاش اللي في جيبك يروح. حط فلوسك في Family Savings (تطبيق BuckMe) أو اصرفها على ملابس وأسلحة، وسوّ حفظ يدوي قبل تبدأ.",
+   "warning_confidence": "cross_checked",
+   "point_of_no_return": true
+  },
+  {
+   "id": "mission.c1.21",
+   "chapter": 1,
+   "order": 21,
+   "name_en": "Home Sweet Home",
+   "name_ar": "البيت الحلو",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.22",
+   "chapter": 1,
+   "order": 22,
+   "name_en": "Discharge Time",
+   "name_ar": "وقت الخروج",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.01",
+   "chapter": 2,
+   "order": 1,
+   "name_en": "What's in the Bag?",
+   "name_ar": "وش في الشنطة؟",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.02",
+   "chapter": 2,
+   "order": 2,
+   "name_en": "Ambulance Chaser",
+   "name_ar": "مطارد الإسعاف",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.03",
+   "chapter": 2,
+   "order": 3,
+   "name_en": "Just Moved In",
+   "name_ar": "توّنا ساكنين",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.04",
+   "chapter": 2,
+   "order": 4,
+   "name_en": "Girls' Trip",
+   "name_ar": "طلعة البنات",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.05",
+   "chapter": 2,
+   "order": 5,
+   "name_en": "Moses",
+   "name_ar": "موسى",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.06",
+   "chapter": 2,
+   "order": 6,
+   "name_en": "Daily Driver",
+   "name_ar": "سيارة كل يوم",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.07",
+   "chapter": 2,
+   "order": 7,
+   "name_en": "Slam Dunk",
+   "name_ar": "تغميسة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.08",
+   "chapter": 2,
+   "order": 8,
+   "name_en": "Breakfast Run",
+   "name_ar": "مشوار الفطور",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.09",
+   "chapter": 2,
+   "order": 9,
+   "name_en": "Coffee Break",
+   "name_ar": "استراحة قهوة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.10",
+   "chapter": 2,
+   "order": 10,
+   "name_en": "Afternoon Delight",
+   "name_ar": "متعة العصر",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.11",
+   "chapter": 2,
+   "order": 11,
+   "name_en": "Checking Out",
+   "name_ar": "تسجيل الخروج",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "warning_ar": "تختم الفصل 2 وتخسر الموتيل كبيت. سوّ حفظ يدوي قبلها.",
+   "warning_confidence": "single_source",
+   "point_of_no_return": true
+  },
+  {
+   "id": "mission.c3.01",
+   "chapter": 3,
+   "order": 1,
+   "name_en": "Welcome to Vice City",
+   "name_ar": "أهلاً في فايس سيتي",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.02",
+   "chapter": 3,
+   "order": 2,
+   "name_en": "Dealer's Choice",
+   "name_ar": "اختيار التاجر",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.03",
+   "chapter": 3,
+   "order": 3,
+   "name_en": "Meet the Heders",
+   "name_ar": "تعرّف على عائلة هيدر",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.04",
+   "chapter": 3,
+   "order": 4,
+   "name_en": "Dubious Provenance",
+   "name_ar": "مصدر مشبوه",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.05",
+   "chapter": 3,
+   "order": 5,
+   "name_en": "Mami Knows Best",
+   "name_ar": "ماما أدرى",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.06",
+   "chapter": 3,
+   "order": 6,
+   "name_en": "South Leonida Real Estate",
+   "name_ar": "عقارات جنوب ليونيدا",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.07",
+   "chapter": 3,
+   "order": 7,
+   "name_en": "Tyrone",
+   "name_ar": "تايرون",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.08",
+   "chapter": 3,
+   "order": 8,
+   "name_en": "Here, Kitty Kitty",
+   "name_ar": "تعال يا قطو",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.09",
+   "chapter": 3,
+   "order": 9,
+   "name_en": "Car Service",
+   "name_ar": "خدمة السيارات",
+   "confidence": "cross_checked",
+   "aliases_en": [
+    "Car Services"
+   ],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.10",
+   "chapter": 3,
+   "order": 10,
+   "name_en": "Top Billing",
+   "name_ar": "أول الإعلان",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.11",
+   "chapter": 3,
+   "order": 11,
+   "name_en": "Boobie Time",
+   "name_ar": "وقت بوبي",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.12",
+   "chapter": 3,
+   "order": 12,
+   "name_en": "First Impressions",
+   "name_ar": "الانطباع الأول",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.13",
+   "chapter": 3,
+   "order": 13,
+   "name_en": "Caught Slipping",
+   "name_ar": "انمسك غافل",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.14",
+   "chapter": 3,
+   "order": 14,
+   "name_en": "Crosstown Traffic",
+   "name_ar": "زحمة المدينة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.15",
+   "chapter": 3,
+   "order": 15,
+   "name_en": "Credit Check",
+   "name_ar": "فحص الائتمان",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.16",
+   "chapter": 3,
+   "order": 16,
+   "name_en": "Steal the Zorrusso for Randy",
+   "name_ar": "اسرق الزوروسو لراندي",
+   "confidence": "cross_checked",
+   "aliases_en": [
+    "Steal the Zorruso for Randy"
+   ],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.17",
+   "chapter": 3,
+   "order": 17,
+   "name_en": "Sinfrontera National Bank",
+   "name_ar": "بنك سينفرونتيرا الوطني",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.18",
+   "chapter": 3,
+   "order": 18,
+   "name_en": "Security Expert",
+   "name_ar": "خبير الأمن",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.19",
+   "chapter": 3,
+   "order": 19,
+   "name_en": "Ride or Die",
+   "name_ar": "معاك للموت",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.20",
+   "chapter": 3,
+   "order": 20,
+   "name_en": "Company Property",
+   "name_ar": "ملك الشركة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.21",
+   "chapter": 3,
+   "order": 21,
+   "name_en": "The Missing Link",
+   "name_ar": "الحلقة المفقودة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.22",
+   "chapter": 3,
+   "order": 22,
+   "name_en": "Safe Word",
+   "name_ar": "كلمة السر",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.23",
+   "chapter": 3,
+   "order": 23,
+   "name_en": "Cooties",
+   "name_ar": "قمل",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.24",
+   "chapter": 3,
+   "order": 24,
+   "name_en": "Bricked Up",
+   "name_ar": "مبنى بالطوب",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.25",
+   "chapter": 3,
+   "order": 25,
+   "name_en": "Hidden Charges",
+   "name_ar": "رسوم مخفية",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.26",
+   "chapter": 3,
+   "order": 26,
+   "name_en": "The Cartel Heist",
+   "name_ar": "سرقة الكارتل",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.01",
+   "chapter": 4,
+   "order": 1,
+   "name_en": "Ocean Beach",
+   "name_ar": "أوشن بيتش",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.02",
+   "chapter": 4,
+   "order": 2,
+   "name_en": "Another Life",
+   "name_ar": "حياة ثانية",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.03",
+   "chapter": 4,
+   "order": 3,
+   "name_en": "Company Cars",
+   "name_ar": "سيارات الشركة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.04",
+   "chapter": 4,
+   "order": 4,
+   "name_en": "Lawyer Up",
+   "name_ar": "جيب محامي",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.05",
+   "chapter": 4,
+   "order": 5,
+   "name_en": "Party Hard",
+   "name_ar": "حفلة قوية",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.06",
+   "chapter": 4,
+   "order": 6,
+   "name_en": "Heavy Lifting",
+   "name_ar": "شيل ثقيل",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.07",
+   "chapter": 4,
+   "order": 7,
+   "name_en": "Photo/Shoot",
+   "name_ar": "تصوير/إطلاق",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.08",
+   "chapter": 4,
+   "order": 8,
+   "name_en": "Making Gainz",
+   "name_ar": "نبني عضلات",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.09",
+   "chapter": 4,
+   "order": 9,
+   "name_en": "Watch It",
+   "name_ar": "انتبه",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.10",
+   "chapter": 4,
+   "order": 10,
+   "name_en": "Cash Injections",
+   "name_ar": "حقن كاش",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.11",
+   "chapter": 4,
+   "order": 11,
+   "name_en": "Amateur Hour",
+   "name_ar": "ساعة الهواة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.12",
+   "chapter": 4,
+   "order": 12,
+   "name_en": "Dirty Work",
+   "name_ar": "شغل وسخ",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.13",
+   "chapter": 4,
+   "order": 13,
+   "name_en": "Too Much Baggage",
+   "name_ar": "شنط كثير",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.14",
+   "chapter": 4,
+   "order": 14,
+   "name_en": "Adventures in Babysitting",
+   "name_ar": "مغامرات مربية الأطفال",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.15",
+   "chapter": 4,
+   "order": 15,
+   "name_en": "Fresh Evidence",
+   "name_ar": "دليل جديد",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.16",
+   "chapter": 4,
+   "order": 16,
+   "name_en": "Power Play",
+   "name_ar": "لعبة نفوذ",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.17",
+   "chapter": 4,
+   "order": 17,
+   "name_en": "Child's Play",
+   "name_ar": "لعب عيال",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.18",
+   "chapter": 4,
+   "order": 18,
+   "name_en": "Headliners",
+   "name_ar": "نجوم الحفلة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.19",
+   "chapter": 4,
+   "order": 19,
+   "name_en": "Close Surveillance",
+   "name_ar": "مراقبة لصيقة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.20",
+   "chapter": 4,
+   "order": 20,
+   "name_en": "Delivery Method",
+   "name_ar": "طريقة التوصيل",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.21",
+   "chapter": 4,
+   "order": 21,
+   "name_en": "Team Building",
+   "name_ar": "بناء الفريق",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.22",
+   "chapter": 4,
+   "order": 22,
+   "name_en": "Fully Catered",
+   "name_ar": "ضيافة كاملة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.23",
+   "chapter": 4,
+   "order": 23,
+   "name_en": "VCIA Takedown",
+   "name_ar": "ضربة مطار VCIA",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.24",
+   "chapter": 4,
+   "order": 24,
+   "name_en": "Sunset",
+   "name_ar": "الغروب",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.25",
+   "chapter": 4,
+   "order": 25,
+   "name_en": "Starting From Zero",
+   "name_ar": "من الصفر",
+   "confidence": "single_source",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions"
+   ],
+   "confidence_note": "اسمها مذكور في مصدر واحد (KeenGamer). PC Gamer خفاها عشان الحرق.",
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c5.01",
+   "chapter": 5,
+   "order": 1,
+   "name_en": "Bird in the Hand",
+   "name_ar": "عصفور في اليد",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c5.02",
+   "chapter": 5,
+   "order": 2,
+   "name_en": "Taking Liberties",
+   "name_ar": "تجاوز الحدود",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c5.03",
+   "chapter": 5,
+   "order": 3,
+   "name_en": "VC Baby",
+   "name_ar": "في سي بيبي",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c5.04",
+   "chapter": 5,
+   "order": 4,
+   "name_en": "Doggie Bag",
+   "name_ar": "علبة البواقي",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c5.05",
+   "chapter": 5,
+   "order": 5,
+   "name_en": "Operation Savage Glory",
+   "name_ar": "عملية المجد المتوحش",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c5.06",
+   "chapter": 5,
+   "order": 6,
+   "name_en": "Protective Custody",
+   "name_ar": "حماية الشهود",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c5.07",
+   "chapter": 5,
+   "order": 7,
+   "name_en": "The End of the Road",
+   "name_ar": "نهاية الطريق",
+   "confidence": "single_source",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions"
+   ],
+   "confidence_note": "اسمها مذكور في مصدر واحد (KeenGamer). PC Gamer خفاها عشان الحرق.",
+   "warning_ar": "بعد آخر مهمة ترجع للحظة قبل دخول مكتب Abe وكل شيء مفتوح، وتقدر تجرّب النهايات الثانية.",
+   "warning_confidence": "single_source",
+   "point_of_no_return": true
+  }
+ ]
+}

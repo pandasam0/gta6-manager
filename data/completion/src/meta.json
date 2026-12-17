@@ -1,0 +1,327 @@
+{
+ "_doc": "Roadmap, missable warnings, screen-reading rules and sources for data/completion.",
+ "roadmap": [
+  {
+   "step": 1,
+   "title_ar": "القصة والمهام الاختيارية",
+   "how_ar": "خلّص القصة، وسوّ المهام الاختيارية أول ما تظهر، وامسح السيارات والحيوانات وانت ماشي.",
+   "hours": "60-80"
+  },
+  {
+   "step": 2,
+   "title_ar": "قائمة الـ100%",
+   "how_ar": "كمّل فئات شاشة Progress، ومعها 70 تحدي من 80.",
+   "hours": "~100"
+  },
+  {
+   "step": 3,
+   "title_ar": "التنظيف",
+   "how_ar": "الغرباء (Strangers & Freaks) والكؤوس المتفرقة الباقية.",
+   "hours": "~10"
+  }
+ ],
+ "roadmap_source": "web.powerpyx.trophies",
+ "platinum_facts_ar": [
+  "55 كأس: بلاتينيوم وحدة، 2 ذهبي، 6 فضي، 46 برونزي.",
+  "ولا كأس تروح عليك (0 missable) حسب PowerPyx.",
+  "تقريباً 200 ساعة.",
+  "تأمل البلكونة مع Lucia في الفصل 1 يروح بعد نهاية الفصل، بس ما يأثر على الكأس ولا على 100%."
+ ],
+ "warnings": [
+  {
+   "id": "warn.tourist-trap-cash",
+   "before_mission": "mission.c1.20",
+   "text_ar": "قبل Tourist Trap: الكاش اللي معك يروح. حطه في Family Savings واحفظ يدوي.",
+   "confidence": "cross_checked"
+  },
+  {
+   "id": "warn.checking-out",
+   "before_mission": "mission.c2.11",
+   "text_ar": "قبل Checking Out: تخسر الموتيل. احفظ يدوي.",
+   "confidence": "single_source"
+  },
+  {
+   "id": "warn.no-replay",
+   "always": true,
+   "text_ar": "ما فيه إعادة مهمات. الحفظ اليدوي هو طريقك الوحيد للرجوع.",
+   "confidence": "single_source"
+  },
+  {
+   "id": "warn.optional-expire",
+   "always": true,
+   "text_ar": "المهام الاختيارية (أيقونة سوداء بحرف وردي) وبعض المهام اللي عليها ساعة رملية تختفي مع الوقت.",
+   "confidence": "single_source"
+  }
+ ],
+ "ocr": {
+  "_doc": "Text the TV app reads on screen. Every pattern here is UNCONFIRMED until tested on the real PS5 picture.",
+  "mission_passed": {
+   "headers": [
+    "MISSION PASSED"
+   ],
+   "max_edits": 2,
+   "confidence": "unverified"
+  },
+  "mission_failed": {
+   "headers": [
+    "MISSION FAILED"
+   ],
+   "confidence": "unverified"
+  },
+  "trophy": {
+   "context_words": [
+    "TROPHY",
+    "EARNED",
+    "BRONZE",
+    "SILVER",
+    "GOLD",
+    "PLATINUM"
+   ],
+   "name_max_edits": 2,
+   "min_name_letters": 5,
+   "confidence": "unverified",
+   "note": "PS5 trophy pop-ups may not appear inside the Remote Play picture."
+  },
+  "counters": [
+   {
+    "category_id": "cat.cocaine_flamingos",
+    "words": [
+     "FLAMINGO",
+     "FLAMINGOS"
+    ],
+    "totals": [
+     100,
+     125
+    ]
+   },
+   {
+    "category_id": "cat.waink",
+    "words": [
+     "WAINK"
+    ],
+    "totals": [
+     100
+    ]
+   },
+   {
+    "category_id": "cat.underwater",
+    "words": [
+     "UNDERWATER",
+     "DISCOVERY",
+     "DISCOVERIES"
+    ],
+    "totals": [
+     33
+    ]
+   },
+   {
+    "category_id": "cat.magazines",
+    "words": [
+     "MAGAZINE",
+     "MAGAZINES",
+     "BOOK",
+     "BOOKS",
+     "COMIC",
+     "COMICS"
+    ],
+    "totals": [
+     30,
+     34
+    ]
+   },
+   {
+    "category_id": "cat.meditation",
+    "words": [
+     "MEDITATION"
+    ],
+    "totals": [
+     15,
+     18
+    ]
+   },
+   {
+    "category_id": "cat.stunts",
+    "words": [
+     "STUNT",
+     "STUNTS"
+    ],
+    "totals": [
+     300,
+     397
+    ]
+   },
+   {
+    "category_id": "cat.challenges",
+    "words": [
+     "CHALLENGE",
+     "CHALLENGES"
+    ],
+    "totals": [
+     70,
+     80
+    ]
+   },
+   {
+    "category_id": "cat.basketball_hoops",
+    "words": [
+     "HOOP",
+     "HOOPS",
+     "BASKETBALL"
+    ],
+    "totals": [
+     90,
+     100
+    ]
+   },
+   {
+    "category_id": "cat.styles",
+    "words": [
+     "STYLE",
+     "STYLES"
+    ],
+    "totals": [
+     70,
+     79
+    ]
+   },
+   {
+    "category_id": "cat.animals",
+    "words": [
+     "ANIMAL",
+     "ANIMALS"
+    ],
+    "totals": [
+     100,
+     255
+    ]
+   },
+   {
+    "category_id": "cat.base_vehicles",
+    "words": [
+     "VEHICLE",
+     "VEHICLES"
+    ],
+    "totals": [
+     200
+    ]
+   },
+   {
+    "category_id": "cat.standard_weapons",
+    "words": [
+     "WEAPON",
+     "WEAPONS"
+    ],
+    "totals": [
+     50,
+     66
+    ]
+   },
+   {
+    "category_id": "cat.card_sets",
+    "words": [
+     "CARD",
+     "SET",
+     "SETS"
+    ],
+    "totals": [
+     15,
+     18
+    ]
+   },
+   {
+    "category_id": "cat.drone_trials",
+    "words": [
+     "DRONE"
+    ],
+    "totals": [
+     42
+    ]
+   },
+   {
+    "category_id": "cat.range_gold",
+    "words": [
+     "SHOOTING",
+     "RANGE"
+    ],
+    "totals": [
+     42
+    ]
+   },
+   {
+    "category_id": "cat.bret_decks",
+    "words": [
+     "TARGET",
+     "DECK",
+     "DECKS"
+    ],
+    "totals": [
+     15
+    ]
+   },
+   {
+    "category_id": "cat.gang_operations",
+    "words": [
+     "GANG",
+     "OPERATION",
+     "OPERATIONS"
+    ],
+    "totals": [
+     39
+    ]
+   },
+   {
+    "category_id": "cat.vaults",
+    "words": [
+     "VAULT",
+     "VAULTS"
+    ],
+    "totals": [
+     8
+    ]
+   },
+   {
+    "category_id": "cat.unique_races",
+    "words": [
+     "RACE",
+     "RACES"
+    ],
+    "totals": [
+     30,
+     40
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "web.pcgamer.missions",
+   "name": "PC Gamer: every GTA 6 mission",
+   "url": "https://pcgamer.com/games/grand-theft-auto/gta-6-mission-list"
+  },
+  {
+   "id": "web.keengamer.missions",
+   "name": "KeenGamer: all chapters and story missions",
+   "url": "https://www.keengamer.com/articles/guides/gta-6-walkthrough-all-chapters-and-story-missions-in-order/"
+  },
+  {
+   "id": "web.gtaboss.missions",
+   "name": "GTABoss: story missions",
+   "url": "https://www.gtaboss.gg/gta-6/story-missions"
+  },
+  {
+   "id": "web.gtaboss.100",
+   "name": "GTABoss: 100% completion checklist",
+   "url": "https://www.gtaboss.gg/gta-6/100-percent-completion-checklist"
+  },
+  {
+   "id": "web.powerpyx.trophies",
+   "name": "PowerPyx: trophy guide and roadmap",
+   "url": "https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap"
+  },
+  {
+   "id": "video.1906",
+   "name": "His in-game Progress > 100% Completion screen (video)",
+   "url": null
+  }
+ ]
+}

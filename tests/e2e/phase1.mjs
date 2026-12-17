@@ -56,7 +56,7 @@ function freePort() {
 async function waitForServer(url, ms = 10000) {
   const t0 = Date.now();
   while (Date.now() - t0 < ms) {
-    try { const r = await fetch(url); if (r.ok) return; } catch {}
+    try { const r = await fetch(url); await r.arrayBuffer(); if (r.ok) return; } catch {}
     await new Promise((r) => setTimeout(r, 150));
   }
   throw new Error("static server did not start: " + url);

@@ -1,0 +1,3 @@
+tests/kotlin-completion/build/
+tests/kotlin-completion/.gradle/
+tests/kotlin-completion/.kotlin/
