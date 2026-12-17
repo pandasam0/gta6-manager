@@ -1,0 +1,61 @@
+12-17 04:00:07.014  2195  2195 I Finsky  : [2] VerifyInstallTask.iW(7): VerifyApps: Verification complete: id=0, package_name=app.gtavi.companion
+12-17 04:00:07.191   471   525 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~0fE7Y7DXwMMplh6zyNwkXA==/app.gtavi.companion-P1SLa-cThq-OHX8DJ2KwHA==/base.apk pkg=app.gtavi.companion isa=x86 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~0fE7Y7DXwMMplh6zyNwkXA==/app.gtavi.companion-P1SLa-cThq-OHX8DJ2KwHA==/oat classLoaderContext=PCL[]{}
+12-17 04:00:07.192   356   356 V installd: DexInv: --- BEGIN '/data/app/~~0fE7Y7DXwMMplh6zyNwkXA==/app.gtavi.companion-P1SLa-cThq-OHX8DJ2KwHA==/base.apk' ---
+12-17 04:00:07.346  3368  3368 W dex2oat32: /apex/com.android.art/bin/dex2oat32 --zip-fd=7 --zip-location=base.apk --input-vdex-fd=-1 --output-vdex-fd=9 --oat-fd=8 --oat-location=/data/app/~~0fE7Y7DXwMMplh6zyNwkXA==/app.gtavi.companion-P1SLa-cThq-OHX8DJ2KwHA==/oat/x86/base.odex --instruction-set=x86 --instruction-set-variant=x86 --instruction-set-features=default --runtime-arg -Xbootclasspath:/apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-atb-backward-compatibility.jar --runtime-arg -Xms64m --runtime-arg -Xmx512m --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --swap-fd=10 --classpath-dir=/data/app/~~0fE7Y7DXwMMplh6zyNwkXA==/app.gtavi.companion-P1SLa-cThq-OHX8DJ2KwHA== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --runtime-arg -Xtarget-sdk-version:30 --runtime-arg -Xhidden-api-policy:enabled --compilation-reason=install
+12-17 04:00:07.346  3368  3368 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/~~0fE7Y7DXwMMplh6zyNwkXA==/app.gtavi.companion-P1SLa-cThq-OHX8DJ2KwHA== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-17 04:00:09.143   356   356 V installd: DexInv: --- END '/data/app/~~0fE7Y7DXwMMplh6zyNwkXA==/app.gtavi.companion-P1SLa-cThq-OHX8DJ2KwHA==/base.apk' (success) ---
+12-17 04:00:09.182  1251  1251 I MediaProvider: Invalidating LocalCallingIdentity cache for package app.gtavi.companion. Reason: package android.intent.action.PACKAGE_ADDED
+12-17 04:00:09.184   471   508 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.gtavi.companion flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-17 04:00:09.184   471   508 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.gtavi.companion flg=0x4000010 (has extras) } to com.android.vending/com.google.android.finsky.packagemanager.impl.PackageMonitorReceiverImpl$RegisteredReceiver
+12-17 04:00:09.184   471   508 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.gtavi.companion flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-17 04:00:09.184   471   508 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.gtavi.companion flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-17 04:00:09.184   471   508 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.gtavi.companion flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-17 04:00:09.184   471   508 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.gtavi.companion flg=0x4000010 (has extras) } to com.google.android.tv/com.android.tv.receiver.PackageIntentsReceiver
+12-17 04:00:09.186  2195  2195 I Finsky  : [2] kwn.n(8): Invalidating cached PackageState for app.gtavi.companion
+12-17 04:00:09.212   670   670 D AvrcpMediaPlayerList: Name of package changed: app.gtavi.companion
+12-17 04:00:09.272  2195  3091 I Finsky  : [347] euw.accept(35): Asset module storage cleared for package app.gtavi.companion.
+12-17 04:00:09.278  1078  3352 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.gtavi.companion flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-17 04:00:09.278  1078  3356 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.gtavi.companion flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-17 04:00:09.477   471   915 I ActivityManager: Force stopping app.gtavi.companion appid=10076 user=0: from pid 3417
+12-17 04:00:09.575   471   915 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.gtavi.companion/.ui.MainActivity} from uid 2000
+12-17 04:00:09.944   471   509 I ActivityManager: Start proc 3431:app.gtavi.companion/u0a76 for pre-top-activity {app.gtavi.companion/app.gtavi.companion.ui.MainActivity}
+12-17 04:00:10.319  3431  3431 I SetupServer: listening on 8765
+12-17 04:00:10.321   471  1216 I ActivityTaskManager: START u0 {cmp=app.gtavi.companion/.ui.SetupActivity} from uid 10076
+12-17 04:00:10.823   471   502 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{b2ce85 u0 app.gtavi.companion/.ui.MainActivity t5}
+12-17 04:00:10.823   471   502 W ActivityTaskManager: Activity pause timeout for ActivityRecord{b2ce85 u0 app.gtavi.companion/.ui.MainActivity t5}
+12-17 04:00:11.744   471   507 D ArtManagerInternalImpl: /data/misc/iorapd/app.gtavi.companion/27/app.gtavi.companion.ui.SetupActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-17 04:00:11.745   471   507 I ActivityTaskManager: Displayed app.gtavi.companion/.ui.SetupActivity: +2s157ms
+12-17 04:00:11.949  3431  3431 I TestHooks: mock_base -> ok
+12-17 04:00:12.010  3431  3431 I TestHooks: mock_base -> refused
+12-17 04:00:12.061  3431  3431 I TestHooks: state -> psn=0,ps5=0,tracker=0
+12-17 04:00:16.122  3431  3532 D ProfileInstaller: Installing profile for app.gtavi.companion
+12-17 04:00:18.830  3604  3604 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-17 04:00:18.832  3604  3604 I AndroidRuntime: Using default boot image
+12-17 04:00:18.832  3604  3604 I AndroidRuntime: Leaving lock profiling enabled
+12-17 04:00:18.961  3604  3604 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-17 04:00:20.747  3604  3604 D AndroidRuntime: Shutting down VM
+12-17 04:00:54.300  2195  2355 I Finsky  : [206] jms.c(20): ItemStore: Not cached: app.gtavi.companion
+12-17 04:00:54.586  1132  3870 I katniss_interactor_UiActionExecutor: Foreground app = app.gtavi.companion
+12-17 04:00:55.055  1132  3870 I katniss_interactor_UiActionExecutor: Foreground app = app.gtavi.companion
+12-17 04:01:36.531   471  1223 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.gtavi.companion/.ui.PlayActivity} from uid 2000
+12-17 04:01:36.556   471  1566 I ActivityTaskManager: START u0 {cmp=app.gtavi.companion/.ui.SetupActivity} from uid 10076
+12-17 04:01:36.793   471   507 I ActivityTaskManager: Displayed app.gtavi.companion/.ui.SetupActivity: +261ms
+12-17 04:01:41.053   471  1223 I ActivityManager: Force stopping app.gtavi.companion appid=10076 user=0: from pid 3940
+12-17 04:01:41.053   471  1223 I ActivityManager: Killing 3431:app.gtavi.companion/u0a76 (adj 0): stop app.gtavi.companion due to from pid 3940
+12-17 04:01:41.054   471  1223 W ActivityTaskManager: Force removing ActivityRecord{e75dc4f u0 app.gtavi.companion/.ui.SetupActivity t6 f}}: app died, no saved state
+12-17 04:01:41.060   471  1223 W ActivityTaskManager: Force removing ActivityRecord{a0683ea u0 app.gtavi.companion/.ui.SetupActivity t5 f}}: app died, no saved state
+12-17 04:01:41.061   471  1223 W ActivityTaskManager: Force removing ActivityRecord{b2ce85 u0 app.gtavi.companion/.ui.MainActivity t5 f}}: app died, no saved state
+12-17 04:01:41.320   471  1223 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.gtavi.companion/.ui.MainActivity} from uid 2000
+12-17 04:01:41.459   471   509 I ActivityManager: Start proc 3946:app.gtavi.companion/u0a76 for pre-top-activity {app.gtavi.companion/app.gtavi.companion.ui.MainActivity}
+12-17 04:01:42.142  3946  3946 I SetupServer: listening on 8765
+12-17 04:01:42.143   471  3962 I ActivityTaskManager: START u0 {cmp=app.gtavi.companion/.ui.SetupActivity} from uid 10076
+12-17 04:01:42.645   471   502 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{6c4f046 u0 app.gtavi.companion/.ui.MainActivity t7}
+12-17 04:01:42.646   471   502 W ActivityTaskManager: Activity pause timeout for ActivityRecord{6c4f046 u0 app.gtavi.companion/.ui.MainActivity t7}
+12-17 04:01:44.343   471   507 D ArtManagerInternalImpl: /data/misc/iorapd/app.gtavi.companion/27/app.gtavi.companion.ui.SetupActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-17 04:01:44.358   471   507 I ActivityTaskManager: Displayed app.gtavi.companion/.ui.SetupActivity: +3s3ms
+12-17 04:01:47.190  3946  4058 D ProfileInstaller: Skipping profile installation for app.gtavi.companion
+12-17 04:01:48.413  4059  4059 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-17 04:01:48.415  4059  4059 I AndroidRuntime: Using default boot image
+12-17 04:01:48.415  4059  4059 I AndroidRuntime: Leaving lock profiling enabled
+12-17 04:01:48.478  4059  4059 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-17 04:01:49.500  4059  4059 D AndroidRuntime: Shutting down VM
