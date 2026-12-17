@@ -22,6 +22,12 @@ class CompanionService : Service() {
 
     override fun onBind(i: Intent?): IBinder? = null
 
+    override fun onCreate() {
+        super.onCreate()
+        app.gtavi.companion.completion.CompletionWatcher.ensureStarted(applicationContext)
+        app.gtavi.companion.completion.CompletionWatcher.announceSession(applicationContext)
+    }
+
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(NotificationChannel("svc", "الخدمة", NotificationManager.IMPORTANCE_MIN))

@@ -1,0 +1,4346 @@
+{
+ "schema": 1,
+ "game": "Grand Theft Auto VI",
+ "generated_by": "scripts/build_completion.mjs",
+ "counts": {
+  "missions": 91,
+  "trophies": 55,
+  "categories_100": 35,
+  "secrets": 124
+ },
+ "roadmap": [
+  {
+   "step": 1,
+   "title_ar": "القصة والمهام الاختيارية",
+   "how_ar": "خلّص القصة، وسوّ المهام الاختيارية أول ما تظهر، وامسح السيارات والحيوانات وانت ماشي.",
+   "hours": "60-80"
+  },
+  {
+   "step": 2,
+   "title_ar": "قائمة الـ100%",
+   "how_ar": "كمّل فئات شاشة Progress، ومعها 70 تحدي من 80.",
+   "hours": "~100"
+  },
+  {
+   "step": 3,
+   "title_ar": "التنظيف",
+   "how_ar": "الغرباء (Strangers & Freaks) والكؤوس المتفرقة الباقية.",
+   "hours": "~10"
+  }
+ ],
+ "roadmap_source": "web.powerpyx.trophies",
+ "platinum_facts_ar": [
+  "55 كأس: بلاتينيوم وحدة، 2 ذهبي، 6 فضي، 46 برونزي.",
+  "ولا كأس تروح عليك (0 missable) حسب PowerPyx.",
+  "تقريباً 200 ساعة.",
+  "تأمل البلكونة مع Lucia في الفصل 1 يروح بعد نهاية الفصل، بس ما يأثر على الكأس ولا على 100%."
+ ],
+ "warnings": [
+  {
+   "id": "warn.tourist-trap-cash",
+   "before_mission": "mission.c1.20",
+   "text_ar": "قبل Tourist Trap: الكاش اللي معك يروح. حطه في Family Savings واحفظ يدوي.",
+   "confidence": "cross_checked"
+  },
+  {
+   "id": "warn.checking-out",
+   "before_mission": "mission.c2.11",
+   "text_ar": "قبل Checking Out: تخسر الموتيل. احفظ يدوي.",
+   "confidence": "single_source"
+  },
+  {
+   "id": "warn.no-replay",
+   "always": true,
+   "text_ar": "ما فيه إعادة مهمات. الحفظ اليدوي هو طريقك الوحيد للرجوع.",
+   "confidence": "single_source"
+  },
+  {
+   "id": "warn.optional-expire",
+   "always": true,
+   "text_ar": "المهام الاختيارية (أيقونة سوداء بحرف وردي) وبعض المهام اللي عليها ساعة رملية تختفي مع الوقت.",
+   "confidence": "single_source"
+  }
+ ],
+ "ocr": {
+  "_doc": "Text the TV app reads on screen. Every pattern here is UNCONFIRMED until tested on the real PS5 picture.",
+  "mission_passed": {
+   "headers": [
+    "MISSION PASSED"
+   ],
+   "max_edits": 2,
+   "confidence": "unverified"
+  },
+  "mission_failed": {
+   "headers": [
+    "MISSION FAILED"
+   ],
+   "confidence": "unverified"
+  },
+  "trophy": {
+   "context_words": [
+    "TROPHY",
+    "EARNED",
+    "BRONZE",
+    "SILVER",
+    "GOLD",
+    "PLATINUM"
+   ],
+   "name_max_edits": 2,
+   "min_name_letters": 5,
+   "confidence": "unverified",
+   "note": "PS5 trophy pop-ups may not appear inside the Remote Play picture."
+  },
+  "counters": [
+   {
+    "category_id": "cat.cocaine_flamingos",
+    "words": [
+     "FLAMINGO",
+     "FLAMINGOS"
+    ],
+    "totals": [
+     100,
+     125
+    ]
+   },
+   {
+    "category_id": "cat.waink",
+    "words": [
+     "WAINK"
+    ],
+    "totals": [
+     100
+    ]
+   },
+   {
+    "category_id": "cat.underwater",
+    "words": [
+     "UNDERWATER",
+     "DISCOVERY",
+     "DISCOVERIES"
+    ],
+    "totals": [
+     33
+    ]
+   },
+   {
+    "category_id": "cat.magazines",
+    "words": [
+     "MAGAZINE",
+     "MAGAZINES",
+     "BOOK",
+     "BOOKS",
+     "COMIC",
+     "COMICS"
+    ],
+    "totals": [
+     30,
+     34
+    ]
+   },
+   {
+    "category_id": "cat.meditation",
+    "words": [
+     "MEDITATION"
+    ],
+    "totals": [
+     15,
+     18
+    ]
+   },
+   {
+    "category_id": "cat.stunts",
+    "words": [
+     "STUNT",
+     "STUNTS"
+    ],
+    "totals": [
+     300,
+     397
+    ]
+   },
+   {
+    "category_id": "cat.challenges",
+    "words": [
+     "CHALLENGE",
+     "CHALLENGES"
+    ],
+    "totals": [
+     70,
+     80
+    ]
+   },
+   {
+    "category_id": "cat.basketball_hoops",
+    "words": [
+     "HOOP",
+     "HOOPS",
+     "BASKETBALL"
+    ],
+    "totals": [
+     90,
+     100
+    ]
+   },
+   {
+    "category_id": "cat.styles",
+    "words": [
+     "STYLE",
+     "STYLES"
+    ],
+    "totals": [
+     70,
+     79
+    ]
+   },
+   {
+    "category_id": "cat.animals",
+    "words": [
+     "ANIMAL",
+     "ANIMALS"
+    ],
+    "totals": [
+     100,
+     255
+    ]
+   },
+   {
+    "category_id": "cat.base_vehicles",
+    "words": [
+     "VEHICLE",
+     "VEHICLES"
+    ],
+    "totals": [
+     200
+    ]
+   },
+   {
+    "category_id": "cat.standard_weapons",
+    "words": [
+     "WEAPON",
+     "WEAPONS"
+    ],
+    "totals": [
+     50,
+     66
+    ]
+   },
+   {
+    "category_id": "cat.card_sets",
+    "words": [
+     "CARD",
+     "SET",
+     "SETS"
+    ],
+    "totals": [
+     15,
+     18
+    ]
+   },
+   {
+    "category_id": "cat.drone_trials",
+    "words": [
+     "DRONE"
+    ],
+    "totals": [
+     42
+    ]
+   },
+   {
+    "category_id": "cat.range_gold",
+    "words": [
+     "SHOOTING",
+     "RANGE"
+    ],
+    "totals": [
+     42
+    ]
+   },
+   {
+    "category_id": "cat.bret_decks",
+    "words": [
+     "TARGET",
+     "DECK",
+     "DECKS"
+    ],
+    "totals": [
+     15
+    ]
+   },
+   {
+    "category_id": "cat.gang_operations",
+    "words": [
+     "GANG",
+     "OPERATION",
+     "OPERATIONS"
+    ],
+    "totals": [
+     39
+    ]
+   },
+   {
+    "category_id": "cat.vaults",
+    "words": [
+     "VAULT",
+     "VAULTS"
+    ],
+    "totals": [
+     8
+    ]
+   },
+   {
+    "category_id": "cat.unique_races",
+    "words": [
+     "RACE",
+     "RACES"
+    ],
+    "totals": [
+     30,
+     40
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "web.pcgamer.missions",
+   "name": "PC Gamer: every GTA 6 mission",
+   "url": "https://pcgamer.com/games/grand-theft-auto/gta-6-mission-list"
+  },
+  {
+   "id": "web.keengamer.missions",
+   "name": "KeenGamer: all chapters and story missions",
+   "url": "https://www.keengamer.com/articles/guides/gta-6-walkthrough-all-chapters-and-story-missions-in-order/"
+  },
+  {
+   "id": "web.gtaboss.missions",
+   "name": "GTABoss: story missions",
+   "url": "https://www.gtaboss.gg/gta-6/story-missions"
+  },
+  {
+   "id": "web.gtaboss.100",
+   "name": "GTABoss: 100% completion checklist",
+   "url": "https://www.gtaboss.gg/gta-6/100-percent-completion-checklist"
+  },
+  {
+   "id": "web.powerpyx.trophies",
+   "name": "PowerPyx: trophy guide and roadmap",
+   "url": "https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap"
+  },
+  {
+   "id": "video.1906",
+   "name": "His in-game Progress > 100% Completion screen (video)",
+   "url": null
+  }
+ ],
+ "weights_source": "web.gtaboss.100",
+ "categories": [
+  {
+   "id": "cat.story",
+   "name_en": "Story Completion",
+   "name_ar": "القصة",
+   "section": "story_tasks",
+   "required": 100,
+   "unit": "percent",
+   "weight_pct": 50,
+   "how_ar": "خلّص مهمات القصة الـ91 بالترتيب.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.optional_tasks",
+   "name_en": "Optional Tasks Completed",
+   "name_ar": "المهام الاختيارية",
+   "section": "story_tasks",
+   "required": 100,
+   "unit": "count",
+   "weight_pct": 6,
+   "how_ar": "المهام بالأيقونة السوداء والحرف الوردي. بعضها يختفي مع الوقت، سوّها أول ما تظهر.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.gang_operations",
+   "name_en": "Gang Operations Cleared",
+   "name_ar": "عمليات العصابات",
+   "section": "story_tasks",
+   "required": 39,
+   "unit": "count",
+   "weight_pct": 3,
+   "how_ar": "نظّف 39 عملية عند 9 عصابات وغيرها.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.bank_jobs",
+   "name_en": "Bank Jobs Fully Completed",
+   "name_ar": "البنوك",
+   "section": "story_tasks",
+   "required": 22,
+   "unit": "count",
+   "weight_pct": 2,
+   "how_ar": "البنوك الصغيرة: درج الكاش والخزنة. الكبيرة: زِد عليها الخزنة الكبيرة.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.payday_loans",
+   "name_en": "Payday Loan Jobs Fully Completed",
+   "name_ar": "محلات القروض",
+   "section": "story_tasks",
+   "required": 7,
+   "unit": "count",
+   "weight_pct": 2,
+   "how_ar": "اسرق محلات Payday Loans السبعة بالكامل.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.smash_n_grabs",
+   "name_en": "Smash 'n' Grabs Fully Completed",
+   "name_ar": "تكسير المجوهرات",
+   "section": "story_tasks",
+   "required": 34,
+   "unit": "count",
+   "weight_pct": 2,
+   "how_ar": "34 من 35 محل. خذ الفترينات وخزنة الغرفة الخلفية.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.stick_ups",
+   "name_en": "Stick Ups Fully Completed",
+   "name_ar": "سرقة المحلات",
+   "section": "story_tasks",
+   "required": 50,
+   "unit": "count",
+   "weight_pct": 2,
+   "how_ar": "50 من 91 محل.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.narcotics_fenced",
+   "name_en": "Narcotics Fenced",
+   "name_ar": "بيع الممنوعات للمصرّف",
+   "section": "story_tasks",
+   "required": 100000,
+   "unit": "usd",
+   "weight_pct": 2,
+   "how_ar": "بِع بقيمة $100,000 عند المصرّف.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.jewelry_fenced",
+   "name_en": "Jewelry Fenced",
+   "name_ar": "بيع المجوهرات للمصرّف",
+   "section": "story_tasks",
+   "required": 100000,
+   "unit": "usd",
+   "weight_pct": 2,
+   "how_ar": "بِع بقيمة $100,000 عند المصرّف.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.marked_bills_fenced",
+   "name_en": "Marked Bills Fenced",
+   "name_ar": "غسيل الأوراق المعلّمة",
+   "section": "story_tasks",
+   "required": 250000,
+   "unit": "usd",
+   "weight_pct": 2,
+   "how_ar": "اغسل $250,000 عند المصرّف.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.vaults",
+   "name_en": "Vaults Hit",
+   "name_ar": "الخزنات الكبيرة",
+   "section": "story_tasks",
+   "required": 8,
+   "unit": "count",
+   "weight_pct": 2,
+   "how_ar": "اسرق خزنات البنوك الكبيرة الثمانية.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.vehicles_fenced",
+   "name_en": "Vehicles Fenced",
+   "name_ar": "بيع السيارات للمصرّف",
+   "section": "story_tasks",
+   "required": 200000,
+   "unit": "usd",
+   "weight_pct": 2,
+   "how_ar": "بِع سيارات بقيمة $200,000.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.kenton_sets",
+   "name_en": "Kenton Sets Completed",
+   "name_ar": "كنوز Kenton",
+   "section": "exploration",
+   "required": 5,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "كمّل مجموعات الكنوز الخمس.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.card_sets",
+   "name_en": "Collectible Card Sets Found",
+   "name_ar": "مجموعات البطاقات",
+   "section": "exploration",
+   "required": 15,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "كمّل 15 مجموعة من 18 (أقل شيء 372 بطاقة لو أخذت الأصغر).",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.waink",
+   "name_en": "WAiNK Locations Scanned",
+   "name_ar": "مسح WAiNK",
+   "section": "exploration",
+   "required": 100,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "امسح 100 موقع (معالم، لوحات، منحوتات).",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.underwater",
+   "name_en": "Underwater Discoveries Found",
+   "name_ar": "اكتشافات تحت الماء",
+   "section": "exploration",
+   "required": 33,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "لقِ 33 اكتشاف تحت البحر.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.magazines",
+   "name_en": "Magazines, Books & Comics Found",
+   "name_ar": "المجلات والكتب",
+   "section": "exploration",
+   "required": 30,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "30 من 34. بعض النسخ داخل مباني القصة تنقفل، فيه نسخ ثانية.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.meditation",
+   "name_en": "Meditation Spots Completed",
+   "name_ar": "نقاط التأمل",
+   "section": "exploration",
+   "required": 15,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "15 من 18. بعضها Jason بس أو Lucia بس. نقطة Ascent تفتح بعد الباقي.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.cocaine_flamingos",
+   "name_en": "Cocaine Flamingos Destroyed",
+   "name_ar": "طيور الفلامنغو",
+   "section": "exploration",
+   "required": 100,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "دمّر 100 من 125.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.playlists",
+   "name_en": "Unique Playlists Completed",
+   "name_ar": "قوائم الأغاني",
+   "section": "exploration",
+   "required": 2,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "كمّل القائمتين.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.styles",
+   "name_en": "Discovered Styles",
+   "name_ar": "الستايلات",
+   "section": "exploration",
+   "required": 70,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "اكتشف 70 من 79 ستايل.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.unique_races",
+   "name_en": "Unique Races Won",
+   "name_ar": "السباقات",
+   "section": "exploration",
+   "required": 30,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "افز في 30 سباق مختلف من 40.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.race_gold",
+   "name_en": "Race Challenge Gold Medals",
+   "name_ar": "ذهبيات السباق",
+   "section": "exploration",
+   "required": 10,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "10 ذهبيات من 13 تحدي سباق.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.range_gold",
+   "name_en": "Shooting Range Gold Medals",
+   "name_ar": "ذهبيات الرماية",
+   "section": "exploration",
+   "required": 42,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "كل الـ42. ادفع تصريح $5 عند كل ميدان.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.video_games",
+   "name_en": "Video Games Played",
+   "name_ar": "ألعاب الفيديو",
+   "section": "exploration",
+   "required": 4,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "العب الألعاب الأربع.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.pool",
+   "name_en": "Pool Opponents Defeated",
+   "name_ar": "البلياردو",
+   "section": "exploration",
+   "required": 5,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "اغلب 5 من 7 خصوم.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.mini_golf",
+   "name_en": "Mini Golf Locations Played",
+   "name_ar": "الميني قولف",
+   "section": "exploration",
+   "required": 2,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "العب في موقعين من 3.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.basketball_hoops",
+   "name_en": "Basketball Hoops",
+   "name_ar": "سلات كرة السلة",
+   "section": "exploration",
+   "required": 90,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "90 من 100.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.drone_trials",
+   "name_en": "Drone Time Trials Completed",
+   "name_ar": "سباقات الدرون",
+   "section": "exploration",
+   "required": 42,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "كل الـ42.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.stunts",
+   "name_en": "Stunts Completed",
+   "name_ar": "الحركات",
+   "section": "exploration",
+   "required": 300,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "300 من 397.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.challenges",
+   "name_en": "Challenges Completed",
+   "name_ar": "التحديات",
+   "section": "exploration",
+   "required": 70,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "70 من 80.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.bret_decks",
+   "name_en": "Bret's Target Decks",
+   "name_ar": "أهداف Bret",
+   "section": "exploration",
+   "required": 15,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "كل الـ15، بشخصية Jason بس.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.base_vehicles",
+   "name_en": "Base Model Vehicles",
+   "name_ar": "مسح المركبات",
+   "section": "discovery",
+   "required": 200,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "امسح 200 مركبة أساسية.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.standard_weapons",
+   "name_en": "Standard Issue Weapons",
+   "name_ar": "الأسلحة",
+   "section": "discovery",
+   "required": 50,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "لقِ 50 من 66 سلاح.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  },
+  {
+   "id": "cat.animals",
+   "name_en": "Animals",
+   "name_ar": "دراسة الحيوانات",
+   "section": "discovery",
+   "required": 100,
+   "unit": "count",
+   "weight_pct": 1,
+   "how_ar": "ادرس 100 من 255 حيوان.",
+   "required_confidence": "official",
+   "weight_confidence": "single_source"
+  }
+ ],
+ "missions": [
+  {
+   "id": "mission.c1.01",
+   "chapter": 1,
+   "order": 1,
+   "name_en": "Prologue",
+   "name_ar": "البداية",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.02",
+   "chapter": 1,
+   "order": 2,
+   "name_en": "Gone Fishing",
+   "name_ar": "رحلة صيد",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.03",
+   "chapter": 1,
+   "order": 3,
+   "name_en": "Gear Up",
+   "name_ar": "جهّز نفسك",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.04",
+   "chapter": 1,
+   "order": 4,
+   "name_en": "Just a Scratch",
+   "name_ar": "مجرد خدش",
+   "confidence": "cross_checked",
+   "aliases_en": [
+    "Just A Scratch"
+   ],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.05",
+   "chapter": 1,
+   "order": 5,
+   "name_en": "Lab Fees",
+   "name_ar": "رسوم المختبر",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.06",
+   "chapter": 1,
+   "order": 6,
+   "name_en": "Unwanted Attention",
+   "name_ar": "انتباه مو مرغوب",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.07",
+   "chapter": 1,
+   "order": 7,
+   "name_en": "Pipework",
+   "name_ar": "شغل مواسير",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.08",
+   "chapter": 1,
+   "order": 8,
+   "name_en": "Hey Arnold!",
+   "name_ar": "هلا أرنولد!",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.09",
+   "chapter": 1,
+   "order": 9,
+   "name_en": "Island Dreams",
+   "name_ar": "أحلام الجزيرة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.10",
+   "chapter": 1,
+   "order": 10,
+   "name_en": "Feng Shui",
+   "name_ar": "فنغ شوي",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.11",
+   "chapter": 1,
+   "order": 11,
+   "name_en": "Coming Home",
+   "name_ar": "الرجعة للبيت",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.12",
+   "chapter": 1,
+   "order": 12,
+   "name_en": "Buck Me",
+   "name_ar": "باك مي",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.13",
+   "chapter": 1,
+   "order": 13,
+   "name_en": "Clean Up After Donnie",
+   "name_ar": "نظّف ورا دوني",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.14",
+   "chapter": 1,
+   "order": 14,
+   "name_en": "Down to Earth",
+   "name_ar": "على الأرض",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "warning_ar": "بعدها يعرض عليك Lucia جلسة تأمل في بلكونة بيت Jason. سوّها قبل نهاية الفصل 1، تروح للأبد. ما تلزم للكأس ولا للـ100% (يكفي 15 من 18) بس تسهّل.",
+   "warning_confidence": "cross_checked",
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.15",
+   "chapter": 1,
+   "order": 15,
+   "name_en": "Clear Skies",
+   "name_ar": "سماء صافية",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.16",
+   "chapter": 1,
+   "order": 16,
+   "name_en": "Day Release",
+   "name_ar": "إفراج نهاري",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.17",
+   "chapter": 1,
+   "order": 17,
+   "name_en": "Swamped",
+   "name_ar": "غرقان",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.18",
+   "chapter": 1,
+   "order": 18,
+   "name_en": "Don Gone",
+   "name_ar": "دون راح",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.gtaboss.missions"
+   ],
+   "confidence_note": "PC Gamer خفى الاسم، KeenGamer وGTABoss يذكرونه.",
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.19",
+   "chapter": 1,
+   "order": 19,
+   "name_en": "Recalibration",
+   "name_ar": "إعادة ضبط",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.20",
+   "chapter": 1,
+   "order": 20,
+   "name_en": "Tourist Trap",
+   "name_ar": "فخ السياح",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "warning_ar": "نقطة لا رجعة: الكاش اللي في جيبك يروح. حط فلوسك في Family Savings (تطبيق BuckMe) أو اصرفها على ملابس وأسلحة، وسوّ حفظ يدوي قبل تبدأ.",
+   "warning_confidence": "cross_checked",
+   "point_of_no_return": true
+  },
+  {
+   "id": "mission.c1.21",
+   "chapter": 1,
+   "order": 21,
+   "name_en": "Home Sweet Home",
+   "name_ar": "البيت الحلو",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c1.22",
+   "chapter": 1,
+   "order": 22,
+   "name_en": "Discharge Time",
+   "name_ar": "وقت الخروج",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.01",
+   "chapter": 2,
+   "order": 1,
+   "name_en": "What's in the Bag?",
+   "name_ar": "وش في الشنطة؟",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.02",
+   "chapter": 2,
+   "order": 2,
+   "name_en": "Ambulance Chaser",
+   "name_ar": "مطارد الإسعاف",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.03",
+   "chapter": 2,
+   "order": 3,
+   "name_en": "Just Moved In",
+   "name_ar": "توّنا ساكنين",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.04",
+   "chapter": 2,
+   "order": 4,
+   "name_en": "Girls' Trip",
+   "name_ar": "طلعة البنات",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.05",
+   "chapter": 2,
+   "order": 5,
+   "name_en": "Moses",
+   "name_ar": "موسى",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.06",
+   "chapter": 2,
+   "order": 6,
+   "name_en": "Daily Driver",
+   "name_ar": "سيارة كل يوم",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.07",
+   "chapter": 2,
+   "order": 7,
+   "name_en": "Slam Dunk",
+   "name_ar": "تغميسة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.08",
+   "chapter": 2,
+   "order": 8,
+   "name_en": "Breakfast Run",
+   "name_ar": "مشوار الفطور",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.09",
+   "chapter": 2,
+   "order": 9,
+   "name_en": "Coffee Break",
+   "name_ar": "استراحة قهوة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.10",
+   "chapter": 2,
+   "order": 10,
+   "name_en": "Afternoon Delight",
+   "name_ar": "متعة العصر",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c2.11",
+   "chapter": 2,
+   "order": 11,
+   "name_en": "Checking Out",
+   "name_ar": "تسجيل الخروج",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "warning_ar": "تختم الفصل 2 وتخسر الموتيل كبيت. سوّ حفظ يدوي قبلها.",
+   "warning_confidence": "single_source",
+   "point_of_no_return": true
+  },
+  {
+   "id": "mission.c3.01",
+   "chapter": 3,
+   "order": 1,
+   "name_en": "Welcome to Vice City",
+   "name_ar": "أهلاً في فايس سيتي",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.02",
+   "chapter": 3,
+   "order": 2,
+   "name_en": "Dealer's Choice",
+   "name_ar": "اختيار التاجر",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.03",
+   "chapter": 3,
+   "order": 3,
+   "name_en": "Meet the Heders",
+   "name_ar": "تعرّف على عائلة هيدر",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.04",
+   "chapter": 3,
+   "order": 4,
+   "name_en": "Dubious Provenance",
+   "name_ar": "مصدر مشبوه",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.05",
+   "chapter": 3,
+   "order": 5,
+   "name_en": "Mami Knows Best",
+   "name_ar": "ماما أدرى",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.06",
+   "chapter": 3,
+   "order": 6,
+   "name_en": "South Leonida Real Estate",
+   "name_ar": "عقارات جنوب ليونيدا",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.07",
+   "chapter": 3,
+   "order": 7,
+   "name_en": "Tyrone",
+   "name_ar": "تايرون",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.08",
+   "chapter": 3,
+   "order": 8,
+   "name_en": "Here, Kitty Kitty",
+   "name_ar": "تعال يا قطو",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.09",
+   "chapter": 3,
+   "order": 9,
+   "name_en": "Car Service",
+   "name_ar": "خدمة السيارات",
+   "confidence": "cross_checked",
+   "aliases_en": [
+    "Car Services"
+   ],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.10",
+   "chapter": 3,
+   "order": 10,
+   "name_en": "Top Billing",
+   "name_ar": "أول الإعلان",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.11",
+   "chapter": 3,
+   "order": 11,
+   "name_en": "Boobie Time",
+   "name_ar": "وقت بوبي",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.12",
+   "chapter": 3,
+   "order": 12,
+   "name_en": "First Impressions",
+   "name_ar": "الانطباع الأول",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.13",
+   "chapter": 3,
+   "order": 13,
+   "name_en": "Caught Slipping",
+   "name_ar": "انمسك غافل",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.14",
+   "chapter": 3,
+   "order": 14,
+   "name_en": "Crosstown Traffic",
+   "name_ar": "زحمة المدينة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.15",
+   "chapter": 3,
+   "order": 15,
+   "name_en": "Credit Check",
+   "name_ar": "فحص الائتمان",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.16",
+   "chapter": 3,
+   "order": 16,
+   "name_en": "Steal the Zorrusso for Randy",
+   "name_ar": "اسرق الزوروسو لراندي",
+   "confidence": "cross_checked",
+   "aliases_en": [
+    "Steal the Zorruso for Randy"
+   ],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.17",
+   "chapter": 3,
+   "order": 17,
+   "name_en": "Sinfrontera National Bank",
+   "name_ar": "بنك سينفرونتيرا الوطني",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.18",
+   "chapter": 3,
+   "order": 18,
+   "name_en": "Security Expert",
+   "name_ar": "خبير الأمن",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.19",
+   "chapter": 3,
+   "order": 19,
+   "name_en": "Ride or Die",
+   "name_ar": "معاك للموت",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.20",
+   "chapter": 3,
+   "order": 20,
+   "name_en": "Company Property",
+   "name_ar": "ملك الشركة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.21",
+   "chapter": 3,
+   "order": 21,
+   "name_en": "The Missing Link",
+   "name_ar": "الحلقة المفقودة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.22",
+   "chapter": 3,
+   "order": 22,
+   "name_en": "Safe Word",
+   "name_ar": "كلمة السر",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.23",
+   "chapter": 3,
+   "order": 23,
+   "name_en": "Cooties",
+   "name_ar": "قمل",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.24",
+   "chapter": 3,
+   "order": 24,
+   "name_en": "Bricked Up",
+   "name_ar": "مبنى بالطوب",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.25",
+   "chapter": 3,
+   "order": 25,
+   "name_en": "Hidden Charges",
+   "name_ar": "رسوم مخفية",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c3.26",
+   "chapter": 3,
+   "order": 26,
+   "name_en": "The Cartel Heist",
+   "name_ar": "سرقة الكارتل",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.01",
+   "chapter": 4,
+   "order": 1,
+   "name_en": "Ocean Beach",
+   "name_ar": "أوشن بيتش",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.02",
+   "chapter": 4,
+   "order": 2,
+   "name_en": "Another Life",
+   "name_ar": "حياة ثانية",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.03",
+   "chapter": 4,
+   "order": 3,
+   "name_en": "Company Cars",
+   "name_ar": "سيارات الشركة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.04",
+   "chapter": 4,
+   "order": 4,
+   "name_en": "Lawyer Up",
+   "name_ar": "جيب محامي",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.05",
+   "chapter": 4,
+   "order": 5,
+   "name_en": "Party Hard",
+   "name_ar": "حفلة قوية",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.06",
+   "chapter": 4,
+   "order": 6,
+   "name_en": "Heavy Lifting",
+   "name_ar": "شيل ثقيل",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.07",
+   "chapter": 4,
+   "order": 7,
+   "name_en": "Photo/Shoot",
+   "name_ar": "تصوير/إطلاق",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.08",
+   "chapter": 4,
+   "order": 8,
+   "name_en": "Making Gainz",
+   "name_ar": "نبني عضلات",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.09",
+   "chapter": 4,
+   "order": 9,
+   "name_en": "Watch It",
+   "name_ar": "انتبه",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.10",
+   "chapter": 4,
+   "order": 10,
+   "name_en": "Cash Injections",
+   "name_ar": "حقن كاش",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.11",
+   "chapter": 4,
+   "order": 11,
+   "name_en": "Amateur Hour",
+   "name_ar": "ساعة الهواة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.12",
+   "chapter": 4,
+   "order": 12,
+   "name_en": "Dirty Work",
+   "name_ar": "شغل وسخ",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.13",
+   "chapter": 4,
+   "order": 13,
+   "name_en": "Too Much Baggage",
+   "name_ar": "شنط كثير",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.14",
+   "chapter": 4,
+   "order": 14,
+   "name_en": "Adventures in Babysitting",
+   "name_ar": "مغامرات مربية الأطفال",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.15",
+   "chapter": 4,
+   "order": 15,
+   "name_en": "Fresh Evidence",
+   "name_ar": "دليل جديد",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.16",
+   "chapter": 4,
+   "order": 16,
+   "name_en": "Power Play",
+   "name_ar": "لعبة نفوذ",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.17",
+   "chapter": 4,
+   "order": 17,
+   "name_en": "Child's Play",
+   "name_ar": "لعب عيال",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.18",
+   "chapter": 4,
+   "order": 18,
+   "name_en": "Headliners",
+   "name_ar": "نجوم الحفلة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.19",
+   "chapter": 4,
+   "order": 19,
+   "name_en": "Close Surveillance",
+   "name_ar": "مراقبة لصيقة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.20",
+   "chapter": 4,
+   "order": 20,
+   "name_en": "Delivery Method",
+   "name_ar": "طريقة التوصيل",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.21",
+   "chapter": 4,
+   "order": 21,
+   "name_en": "Team Building",
+   "name_ar": "بناء الفريق",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.22",
+   "chapter": 4,
+   "order": 22,
+   "name_en": "Fully Catered",
+   "name_ar": "ضيافة كاملة",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.23",
+   "chapter": 4,
+   "order": 23,
+   "name_en": "VCIA Takedown",
+   "name_ar": "ضربة مطار VCIA",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.24",
+   "chapter": 4,
+   "order": 24,
+   "name_en": "Sunset",
+   "name_ar": "الغروب",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c4.25",
+   "chapter": 4,
+   "order": 25,
+   "name_en": "Starting From Zero",
+   "name_ar": "من الصفر",
+   "confidence": "single_source",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions"
+   ],
+   "confidence_note": "اسمها مذكور في مصدر واحد (KeenGamer). PC Gamer خفاها عشان الحرق.",
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c5.01",
+   "chapter": 5,
+   "order": 1,
+   "name_en": "Bird in the Hand",
+   "name_ar": "عصفور في اليد",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c5.02",
+   "chapter": 5,
+   "order": 2,
+   "name_en": "Taking Liberties",
+   "name_ar": "تجاوز الحدود",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c5.03",
+   "chapter": 5,
+   "order": 3,
+   "name_en": "VC Baby",
+   "name_ar": "في سي بيبي",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c5.04",
+   "chapter": 5,
+   "order": 4,
+   "name_en": "Doggie Bag",
+   "name_ar": "علبة البواقي",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c5.05",
+   "chapter": 5,
+   "order": 5,
+   "name_en": "Operation Savage Glory",
+   "name_ar": "عملية المجد المتوحش",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c5.06",
+   "chapter": 5,
+   "order": 6,
+   "name_en": "Protective Custody",
+   "name_ar": "حماية الشهود",
+   "confidence": "cross_checked",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions",
+    "web.pcgamer.missions"
+   ],
+   "point_of_no_return": false
+  },
+  {
+   "id": "mission.c5.07",
+   "chapter": 5,
+   "order": 7,
+   "name_en": "The End of the Road",
+   "name_ar": "نهاية الطريق",
+   "confidence": "single_source",
+   "aliases_en": [],
+   "sources": [
+    "web.keengamer.missions"
+   ],
+   "confidence_note": "اسمها مذكور في مصدر واحد (KeenGamer). PC Gamer خفاها عشان الحرق.",
+   "warning_ar": "بعد آخر مهمة ترجع للحظة قبل دخول مكتب Abe وكل شيء مفتوح، وتقدر تجرّب النهايات الثانية.",
+   "warning_confidence": "single_source",
+   "point_of_no_return": true
+  }
+ ],
+ "trophies": [
+  {
+   "id": "trophy.just-like-paradise",
+   "name_en": "Just Like Paradise",
+   "name_ar": "مثل الجنة",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي لما تخلص مهمة Gone Fishing.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c1.02"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.paradise-lost",
+   "name_en": "Paradise Lost",
+   "name_ar": "الجنة الضايعة",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي لما تخلص الفصل 1.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c1.22"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.t-s-ass-drug-money",
+   "name_en": "T**s Ass Drug Money",
+   "name_ar": "فلوس ومخدرات",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي لما تخلص الفصل 2.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c2.11"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.vice-city-baby",
+   "name_en": "Vice City, Baby!",
+   "name_ar": "فايس سيتي يا حبيبي!",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي لما تخلص الفصل 3.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c3.26"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.trust",
+   "name_en": "Trust",
+   "name_ar": "ثقة",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي بعد مهمة Breakfast Run.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c2.08"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.break-the-bank",
+   "name_en": "Break the Bank",
+   "name_ar": "كسّر البنك",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي بعد مهمة The Cartel Heist.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c3.26"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.family-matters",
+   "name_en": "Family Matters",
+   "name_ar": "أمور عائلية",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي بعد مهمة Child's Play.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c4.17"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.dwnfall",
+   "name_en": "DWNFALL",
+   "name_ar": "السقوط",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي بعد مهمة Headliners.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c4.18"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.hi-jacked",
+   "name_en": "Hi-Jacked",
+   "name_ar": "مخطوفة",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي بعد مهمة VCIA Takedown.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c4.23"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.snow-storm",
+   "name_en": "Snow Storm",
+   "name_ar": "عاصفة ثلج",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي بعد مهمة Operation Savage Glory.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c5.05"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.top-of-the-world-ma",
+   "name_en": "Top Of The World, Ma",
+   "name_ar": "فوق العالم يمّه",
+   "grade": "bronze",
+   "group": "story",
+   "how_ar": "تجيك تلقائي لما تخلص الفصل 4.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c4.25"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.you-gotta-know-when-to-get-off",
+   "name_en": "You Gotta Know When to Get Off",
+   "name_ar": "لازم تعرف متى تنزل",
+   "grade": "gold",
+   "group": "story",
+   "how_ar": "تجيك تلقائي لما تخلص آخر مهمة في القصة.",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "mission",
+    "id": "mission.c5.07"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.vice-got-a-price",
+   "name_en": "Vice Got a Price!",
+   "name_ar": "الثمن غالي في فايس!",
+   "grade": "platinum",
+   "group": "platinum",
+   "how_ar": "تجيك لما تجمع كل الكؤوس الثانية (54).",
+   "effort": "auto",
+   "missable": false,
+   "link": {
+    "type": "all_trophies"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.the-truth-is-out-there",
+   "name_en": "The Truth Is Out There",
+   "name_ar": "الحقيقة هناك",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "خلّص سلسلة الأطباق الطائرة بالليل وانت لحالك.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "secret",
+    "id": "secret.ufo-1-abduction"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.bad-luck-i-guess",
+   "name_en": "Bad Luck, I Guess",
+   "name_ar": "حظ سيء يمكن",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "بشخصية Lucia اسرق Payday Loans في Little Cuba مرة ثانية واهرب على رجولك.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "single_source",
+   "how_confidence": "single_source"
+  },
+  {
+   "id": "trophy.in-the-beginning",
+   "name_en": "In The Beginning…",
+   "name_ar": "في البداية…",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اشرب Apple Martini في بار Ocean View على السطح.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.capital-offense",
+   "name_en": "Capital Offense",
+   "name_ar": "جريمة كبرى",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اقتحم بالـ Banshee الزرقاء زجاج معرض السيارات.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.lets-go-bowling",
+   "name_en": "Let's Go Bowling",
+   "name_ar": "يلا بولينغ",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اسرق الأغراض الثمينة الثلاثة في Kingpin Bowling واهرب.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "single_source",
+   "how_confidence": "single_source"
+  },
+  {
+   "id": "trophy.catch-me-if-you-can",
+   "name_en": "Catch Me If You Can",
+   "name_ar": "امسكني لو تقدر",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اطلع بطيارة ركاب من مطار VCIA بدون إذن.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.challenging-tank",
+   "name_en": "Challenging Tank",
+   "name_ar": "دبابة متحدية",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اسرق دبابة عسكرية وارمِ على الأعداء. احفظ قبل.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.gunslinger",
+   "name_en": "Gunslinger",
+   "name_ar": "سريع الطلقة",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "طيّح 5 أعداء في استخدام واحد لـ Combat Focus.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.sneakthief",
+   "name_en": "Sneakthief",
+   "name_ar": "حرامي خفي",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اسرق محل مجوهرات بدون ما أحد ينتبه لك.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.a-classic-blitz-play",
+   "name_en": "A Classic Blitz Play",
+   "name_ar": "هجمة كلاسيكية",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اسرق سيارة نقل أموال واهرب.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.hot-together",
+   "name_en": "Hot Together",
+   "name_ar": "حاميين سوا",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اهرب من 4 نجوم مع شريكك.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.retail-therapy",
+   "name_en": "Retail Therapy",
+   "name_ar": "علاج بالتسوق",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اسرق 3 محلات ورا بعض مع شريكك وانت مطلوب.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.baited-my-tackle",
+   "name_en": "Baited My Tackle",
+   "name_ar": "طُعمي اشتغل",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "اغلب Cal في تحدي صيد السمك (انتظر رسالته).",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.stick-fiddler",
+   "name_en": "Stick Fiddler",
+   "name_ar": "لعيب الجويستك",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "خلّص أي لعبة أركيد وحدة للآخر.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.ten-pin",
+   "name_en": "Ten Pin",
+   "name_ar": "عشر قناني",
+   "grade": "bronze",
+   "group": "one_time",
+   "how_ar": "طيّح 10 مشاة من الدراجة خلال 60 ثانية.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "single_source",
+   "how_confidence": "single_source"
+  },
+  {
+   "id": "trophy.strangers-and-freaks",
+   "name_en": "Strangers & Freaks",
+   "name_ar": "غرباء وغريبين",
+   "grade": "silver",
+   "group": "side",
+   "how_ar": "خلّص 8 سلاسل مهمات الغرباء.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.road-to-rehabilitation",
+   "name_en": "Road to Rehabilitation",
+   "name_ar": "طريق التعافي",
+   "grade": "bronze",
+   "group": "side",
+   "how_ar": "خلّص آخر مهمة لـ Andy (بشخصية Lucia).",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.this-was-no-boat-accident",
+   "name_en": "This Was No Boat Accident",
+   "name_ar": "ما كان حادث قارب",
+   "grade": "bronze",
+   "group": "side",
+   "how_ar": "خلّص آخر مهمة لـ Kenton (Maritime Dispute).",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.the-lone-rider",
+   "name_en": "The Lone Rider",
+   "name_ar": "الفارس الوحيد",
+   "grade": "bronze",
+   "group": "side",
+   "how_ar": "خلّص آخر مهمة لـ Billy.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.supply-and-demand",
+   "name_en": "Supply & Demand",
+   "name_ar": "العرض والطلب",
+   "grade": "bronze",
+   "group": "side",
+   "how_ar": "خلّص آخر مهمة لـ Randy (سلّمه السيارات المطلوبة).",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.spin-on-this",
+   "name_en": "Spin On This!",
+   "name_ar": "لف على هذي!",
+   "grade": "bronze",
+   "group": "side",
+   "how_ar": "خلّص آخر مهمة لـ Tyrone (أول معمل بشخصية Jason).",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.fair-game",
+   "name_en": "Fair Game",
+   "name_ar": "صيد حلال",
+   "grade": "bronze",
+   "group": "side",
+   "how_ar": "اصطد الحيوان النادر لـ Bret (بشخصية Jason).",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.a-long-road",
+   "name_en": "A Long Road",
+   "name_ar": "طريق طويل",
+   "grade": "gold",
+   "group": "grind",
+   "how_ar": "وصّل 100% في شاشة Progress بعد ما تخلص القصة.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "percent100"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.cunning-stunts",
+   "name_en": "Cunning Stunts",
+   "name_ar": "حركات ذكية",
+   "grade": "silver",
+   "group": "grind",
+   "how_ar": "سوّ 250 حركة (قفزات) من 397.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "category",
+    "id": "cat.stunts",
+    "target": 250
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.the-shootist",
+   "name_en": "The Shootist",
+   "name_ar": "القنّاص",
+   "grade": "silver",
+   "group": "grind",
+   "how_ar": "خذ ذهبية في كل تحديات ميدان الرماية (42). اشترِ تصريح الـ$5 من الموظف أول.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "category",
+    "id": "cat.range_gold",
+    "target": 42
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.maximum-withdrawal",
+   "name_en": "Maximum Withdrawal",
+   "name_ar": "أكبر سحب",
+   "grade": "silver",
+   "group": "grind",
+   "how_ar": "اسرق 5 خزنات بنوك واهرب.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "category",
+    "id": "cat.vaults",
+    "target": 5
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.dont-touch-my-deck",
+   "name_en": "Don't Touch My Deck",
+   "name_ar": "لا تلمس مجموعتي",
+   "grade": "silver",
+   "group": "grind",
+   "how_ar": "كمّل 3 مجموعات بطاقات من 18.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "category",
+    "id": "cat.card_sets",
+    "target": 3
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.you-wainker",
+   "name_en": "You WAiNKer!",
+   "name_ar": "يا ماسح!",
+   "grade": "silver",
+   "group": "grind",
+   "how_ar": "امسح 100 موقع بتطبيق WAiNK.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "category",
+    "id": "cat.waink",
+    "target": 100
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.master-of-none",
+   "name_en": "Master of None",
+   "name_ar": "ما أتقن شيء",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "جرّب كل نوع من الأنشطة التسعة مرة وحدة (صيد، قنص، قولف، رماية، بلياردو، سلة وغيرها).",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.earn-cash-not-kudos",
+   "name_en": "Earn Cash, Not Kudos",
+   "name_ar": "الفلوس قبل المدح",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "افز في 20 سباق مختلف.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "category",
+    "id": "cat.unique_races",
+    "target": 20
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.whip-it-good",
+   "name_en": "Whip It Good",
+   "name_ar": "سواق محترف",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "اكتشف وامسح 100 مركبة.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "category",
+    "id": "cat.base_vehicles",
+    "target": 100
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.the-goodtime-state",
+   "name_en": "The Goodtime State",
+   "name_ar": "ولاية الوناسة",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "اكشف الخريطة كلها (شيل الضباب).",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.pest-control",
+   "name_en": "Pest Control",
+   "name_ar": "مكافحة الحشرات",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "اسرق عملية غير قانونية وحدة لكل عصابة من التسع.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.dime-on-the-dollar",
+   "name_en": "Dime on the Dollar",
+   "name_ar": "عشرة بالمية",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "اغسل $250,000 أوراق معلّمة عند المصرّف.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "category",
+    "id": "cat.marked_bills_fenced",
+    "target": 250000
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.top-fun",
+   "name_en": "Top Fun",
+   "name_ar": "قمة المتعة",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "افز بسباق درون في كل المواقع الـ14.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.treat-yo-self",
+   "name_en": "Treat Yo Self",
+   "name_ar": "دلّل نفسك",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "اصرف $100,000 في المحلات.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.little-boxes",
+   "name_en": "Little Boxes",
+   "name_ar": "صناديق صغيرة",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "اشترِ الكراجات الثمانية كلها.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.on-the-spot",
+   "name_en": "On the Spot",
+   "name_ar": "على طول",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "سجّل 10 سيارات في تطبيق Scooter Bros.",
+   "effort": "quick",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.one-last-thing",
+   "name_en": "One Last Thing",
+   "name_ar": "آخر شيء",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "خلّص 50 تحدي.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "category",
+    "id": "cat.challenges",
+    "target": 50
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.personal-best",
+   "name_en": "Personal Best",
+   "name_ar": "أفضل رقم",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "ارفع القوة (Strength) للآخر للشخصيتين.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.actions-speak-louder",
+   "name_en": "Actions Speak Louder",
+   "name_ar": "الأفعال أعلى صوت",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "سوّ 500 فعل يغيّر ملفك الإجرامي.",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "cross_checked"
+  },
+  {
+   "id": "trophy.positive-mental-attitude",
+   "name_en": "Positive Mental Attitude",
+   "name_ar": "عقلية إيجابية",
+   "grade": "bronze",
+   "group": "grind",
+   "how_ar": "تأمّل في كل نقاط التأمل. تأمل البلكونة في الفصل 1 ما يُحسب، ولو فاتك يطلع لك مكان بديل بعد الفصل 2. العدد الدقيق للكأس غير مؤكد (غالبًا 17 من 18).",
+   "effort": "grind",
+   "missable": false,
+   "link": {
+    "type": "manual"
+   },
+   "confidence": "cross_checked",
+   "how_confidence": "single_source"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "secret.tyrones-gift-jason-only",
+   "name_en": "Tyrone's Gift (Jason Only)",
+   "location_ar": "بيت Tyrone، Vice City (علامة TR البنفسجية على خريطتك)",
+   "steps_ar": [
+    "بدّل على Jason",
+    "اضغط علامة TR ثم Set Destination",
+    "استلم الهدية (مكافأة تنظيف عملية Kitty Litter)"
+   ],
+   "character": "jason",
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.impounded-loot-bag",
+   "name_en": "Impounded Loot Bag",
+   "location_ar": "Vice City (علامة الشنطة وعليها درع شرطة)",
+   "steps_ar": [
+    "اضغط العلامة على خريطة اللعبة ثم Set Destination",
+    "استرجع الشنطة. مكتوب عليها Impounded (محجوزة)"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.ufo-1-abduction",
+   "name_en": "UFO 1: Abduction",
+   "location_ar": "طريق شمال غرب Starlet Motel، Kelly County",
+   "steps_ar": [
+    "روح وحدك بعد 2AM",
+    "اتبع السيارة اللي تومض ثم أثر الغابة",
+    "رجّع المرأة لسيارتها"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.ufo-2-the-dream",
+   "name_en": "UFO 2: The Dream",
+   "location_ar": "نوم الشخصية المختطفة",
+   "steps_ar": [
+    "ازحف عند البيض وحل الألغاز",
+    "سجل الكود (الخطوط = أرقام)"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.ufo-3-the-facility",
+   "name_en": "UFO 3: The Facility",
+   "location_ar": "مجمع في المستنقع جنوب Hamlet",
+   "steps_ar": [
+    "ادخل بسيارة كبيرة، أدخل الكود، انزل بالمصعد",
+    "خل الأضواء كلها حمراء ثم الزرين 2 و4",
+    "حط milk في الجهاز وحرر الكائن"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.bring-out-the-chimp",
+   "name_en": "Bring Out the Chimp",
+   "location_ar": "سلسلة Dodos Rising",
+   "steps_ar": [
+    "بعد Sisters of the Sea (Rosebud عند Oceanarium)",
+    "نفذ Bring Out the Chimp",
+    "بعدها تنتظر رسالة Tyler لمهمة Twin Flames"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.tornado-mission-freddie",
+   "name_en": "Tornado Mission (Freddie)",
+   "location_ar": "مهمة Freddie",
+   "steps_ar": [
+    "انتهت، ما لها تكملة"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.sisters-of-the-sea",
+   "name_en": "Sisters of the Sea",
+   "location_ar": "Vice City Oceanarium",
+   "steps_ar": [
+    "كلم Rosebud",
+    "اقتحم ليلاً، خذ الكريستال وشاحنة الأوركا"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.twin-flames",
+   "name_en": "Twin Flames",
+   "location_ar": "Watson Bay",
+   "steps_ar": [
+    "انتظر رسالة Tyler",
+    "خرّب موقع Fracking"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.dodo-rise",
+   "name_en": "Dodo, Rise!",
+   "location_ar": "Emerald Springs Zoo",
+   "steps_ar": [
+    "انتظر رسالة من رقم مجهول",
+    "اتبع ملصقات Sprunk الخضراء",
+    "خذ البيضة واحمِ الطائر"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.presidents-bunker",
+   "name_en": "President's Bunker",
+   "location_ar": "Friends of Freedom memorial، Catalan Boulevard، Downtown",
+   "steps_ar": [
+    "كلم Jose Bermudez: What really happened? ثم Russo?",
+    "افحص شقته: المبنى السلموني بأعلام كوبية، NW 4th Ave",
+    "بالقارب إلى Sharktooth Island، المدخل الشمالي، كود 010317",
+    "الخزنة 2975",
+    "غابة قرب Big Pine: فتحة أرضية، كود 085355، خذ كشافاً"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.brainwashing",
+   "name_en": "Brainwashing",
+   "location_ar": "البنكر الثاني",
+   "steps_ar": [
+    "اجلس على الكرسي المقابل للتلفزيون",
+    "التفاصيل الكاملة غير متوفرة في الحزمة. كود الباب 090607"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.satan-fight",
+   "name_en": "Satan Fight",
+   "location_ar": "بيت Circles of Hell، شمال Port Gellhorn، جنوب خزان الماء",
+   "steps_ar": [
+    "رح بين 10PM و1AM",
+    "صاحب Dave و Beelzebub إلى المخيم",
+    "أطلق على Satan لما يحمر شريطه",
+    "خذ الشوزن من جنب العرش"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.the-final-flush",
+   "name_en": "The Final Flush",
+   "location_ar": "بوستر Stop, Don't Flush!: حمام Corsair Key، مخيم Watson Bay، نادي Nine1Nine",
+   "steps_ar": [
+    "صوّره بـ WAiNK ورد TRUTH",
+    "قابله ليلاً في Frank's Waffles (Tequesta)",
+    "اتبع الفان، الأزرار الثلاثة خضراء، اسحب الذراع"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.mushroom-trip",
+   "name_en": "Mushroom Trip",
+   "location_ar": "مخيم بناء جنوب شرق Lake Tallaloko",
+   "steps_ar": [
+    "الحاوية البرتقالية الوسطى",
+    "تفاعل مع الطرد واعبر المتاهة"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.manhunt",
+   "name_en": "Manhunt",
+   "location_ar": "مرسى Moreau River ← Hyde Island",
+   "steps_ar": [
+    "خذ القارب",
+    "اجمع العتاد، اقتل الكلب ثم Hunter",
+    "خذ القناص قبل ما تطلع"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.missing-persons",
+   "name_en": "Missing Persons",
+   "location_ar": "استقبال Starlet Motel",
+   "steps_ar": [
+    "شوف البوستر",
+    "المستودع مقابل كراج Moses من الخلف",
+    "صوّر 3 أدلة واتبع الجثث"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.ghost-ship-cursed-knife",
+   "name_en": "Ghost Ship",
+   "location_ar": "منارة Little Hardin Island",
+   "steps_ar": [
+    "رح بعد 10PM بقارب وعدة غوص",
+    "المذكرة: الجزيرة الصغيرة شمال غرب",
+    "أبحر شرقاً حتى يطفي المحرك، وغص"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.cursed-knife",
+   "name_en": "Cursed Knife",
+   "location_ar": "منارة Little Hardin Island",
+   "steps_ar": [],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.evergreen-cabin",
+   "name_en": "Evergreen Cabin",
+   "location_ar": "Evergreen Cabin، Lake Tallaloko",
+   "steps_ar": [
+    "بعد Chapter 2",
+    "اسبح حول السور",
+    "كيبورد الطابق العلوي: 7304"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.tommy-vercetti-portal",
+   "name_en": "Tommy Vercetti Portal",
+   "location_ar": "Badger R&D Tower، Key Lento",
+   "steps_ar": [
+    "اسحب ذراع غرفة التلفزيون واضغط زر السيرفر",
+    "12 محطة كهرباء بالترتيب (التفاصيل الكاملة غير متوفرة في الحزمة)",
+    "ليلاً 7PM–6AM: Reactor 2"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.scarface",
+   "name_en": "Scarface",
+   "location_ar": "Sunlite Motel، شقة 3C، جنوب Ocean Beach",
+   "steps_ar": [
+    "رح بعد 12 الظهر",
+    "ادخل الغرفة لمشهد المنشار",
+    "خذ السلاح والكاش"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.bigfoot-kirk",
+   "name_en": "Bigfoot (Kirk)",
+   "location_ar": "Skeeter's Bar، Hamlet",
+   "steps_ar": [
+    "شوف إعلان Kirk",
+    "اتصل بالرقم. المهمة ليلية"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.red-hulk-kyle",
+   "name_en": "Red Hulk (Kyle)",
+   "location_ar": "Starlet Motel",
+   "steps_ar": [
+    "بوستر Pilot Wanted",
+    "ساعد Kyle. بين الخطوات أسابيع داخل اللعبة"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.giant-crab",
+   "name_en": "Giant Crab",
+   "location_ar": "محطة الأبحاث المهجورة، Pelican Valley",
+   "steps_ar": [
+    "شغّل القاطع",
+    "اقرأ الباسوورد بأرض غرفة النوم",
+    "اقرأ ملاحظات الكمبيوتر"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.killer-karen",
+   "name_en": "Killer Karen",
+   "location_ar": "حول Lake Bonner",
+   "steps_ar": [
+    "بعد منتصف الليل ومعك Cut-Off Tool",
+    "اقرأ أوراق الضحايا الأربع",
+    "ادخل بيت Karen من الباب الجانبي"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.by-invitation-only-capri-police",
+   "name_en": "By Invitation Only (Capri Police)",
+   "location_ar": "Beacon Circle pavilion، وسط Capri",
+   "steps_ar": [
+    "Chapter 3",
+    "خلّ شرطة Capri تقبض عليك، أو استسلم بنجمة أو نجمتين",
+    "اهرب من القفص. المكافأة: شوزن CPD Moreland 850"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.burg-underwater-labs",
+   "name_en": "Burg Underwater Labs",
+   "location_ar": "تحت الماء، شرق Little Hardin Island (5 مختبرات)",
+   "steps_ar": [
+    "خذ عدة الغوص",
+    "اجمع الأرقام: كود غرفة Evergreen Cabin"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.ghost-woman",
+   "name_en": "Ghost Woman",
+   "location_ar": "شمال Killtelligence Provisions",
+   "steps_ar": [
+    "1–4AM وحدك",
+    "انزل لما تتعطل السيارة، Call Out، اركب"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.pentagram",
+   "name_en": "Pentagram",
+   "location_ar": "مستودع شمال Capri",
+   "steps_ar": [
+    "احفظ أولاً",
+    "ضع شخصاً مغمى عليه على الرسم"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.marbelle-hotel",
+   "name_en": "Marbelle Hotel",
+   "location_ar": "فندق مهجور، جنوب Crosstown",
+   "steps_ar": [
+    "اطلع الدرج الخلفي",
+    "ادخل من الباب اللي ينفتح لحاله"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.spaceship-house",
+   "name_en": "Spaceship House",
+   "location_ar": "غرب Ambrosia قرب محل الخمور",
+   "steps_ar": [
+    "بعد 2AM اطلع السلم الخلفي",
+    "اقعد على كرسي السطح",
+    "يمر UFO، بدون مكافأة"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.literal-easter-egg",
+   "name_en": "Literal Easter Egg",
+   "location_ar": "هوائي Bluegrass، جنوب المطار",
+   "steps_ar": [
+    "اطلع لأعلى الهوائي (6-7 دقائق)",
+    "ارمِ البيضة من العش"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.mario-and-luigi-caps",
+   "name_en": "Mario & Luigi Caps",
+   "location_ar": "Lawton Co. Paper Mill، جنوب Moreau",
+   "steps_ar": [
+    "استخدم البونج على الغطاء البنفسجي عند جدار النهر",
+    "اضرب المكعب ? اللي يطلع"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.talking-parrot",
+   "name_en": "Talking Parrot",
+   "location_ar": "Three Sheets Liquor، Key Lento",
+   "steps_ar": [
+    "اسأل الموظف عن أصوات الحيوان",
+    "تسلق السور الجانبي للحوش"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.tmnt",
+   "name_en": "TMNT",
+   "location_ar": "مصرف شمال Millport، طريق Lake Tallaloko",
+   "steps_ar": [
+    "دوّر على سائل أخضر من شق الجدار",
+    "زيارة فقط"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.fast-and-furious-penumbra",
+   "name_en": "Fast & Furious Penumbra",
+   "location_ar": "كراج فيلا في Vespucci Island",
+   "steps_ar": [
+    "اقتحم من الكراج",
+    "خذ Penumbra الخضراء"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.collateral",
+   "name_en": "Collateral",
+   "location_ar": "Vice Beach، بعد Chapter 3",
+   "steps_ar": [
+    "انتظر المسلح",
+    "نفذ أوامره، وخذ الكاش والبضاعة"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.kraken",
+   "name_en": "Kraken",
+   "location_ar": "جنوب شرق أرصفة Gloriana Key",
+   "steps_ar": [
+    "خذ قارب والبس عدة الغوص",
+    "غص للسفينة الغارقة لين تطلع الأذرع"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.arthur-morgans-hat",
+   "name_en": "Arthur Morgan's Hat",
+   "location_ar": "yard sale جنوب Port Gellhorn",
+   "steps_ar": [
+    "دوّر على جيتار جنب كنبة بيضاء",
+    "اشتر القبعة بـ $35"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.grayson-pet-cemetery",
+   "name_en": "Grayson Pet Cemetery",
+   "location_ar": "الغابة جنوب Grayson",
+   "steps_ar": [
+    "اتبع القط الأسود الشبح من محل الطعوم للقبور",
+    "امسح المذبح بـ WAiNK",
+    "امسح المجلة في المبنى القريب لوشم Zombie Deer"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.capsized-yacht",
+   "name_en": "Capsized Yacht",
+   "location_ar": "الطرف الجنوبي لجزيرة Belpoint، غرب Capri",
+   "steps_ar": [
+    "رح بقارب أو jet ski",
+    "ادخل اليخت من الخلف",
+    "كود الخزنة 731997 (مصدر نادر يقول 4242)",
+    "المكافأة: ساعة وكاش"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.killer-clown",
+   "name_en": "Killer Clown",
+   "location_ar": "مبنى Haymarket، غرب Ocean Beach",
+   "steps_ar": [
+    "رح بعد منتصف الليل",
+    "من الاستقبال يساراً إلى المصاعد",
+    "المصعد الأيسر معطل وعليه بالون أحمر",
+    "اطلب المصعد الأيمن واركب. مشهد فقط"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.nancys-crawler",
+   "name_en": "Nancy's Crawler",
+   "location_ar": "برج الاتصالات في Manifest Canyon",
+   "steps_ar": [
+    "زر البرج ثم ارجع بعد نومتين أو أكثر",
+    "كود 6156: مخزن Nancy قرب Grayson"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.the-undaunted",
+   "name_en": "The Undaunted",
+   "location_ar": "طائرة Pelican Valley ثم يخت Bobcat Key",
+   "steps_ar": [
+    "الطائرة من مهمة Swamped",
+    "قرابة $1,800 كاش وبضاعة"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.3-washington-beach-sniper-rifles",
+   "name_en": "3 Washington Beach Sniper Rifles",
+   "location_ar": "سطح كراج جنب Aichi Condominiums، Northside Ave، Washington Beach",
+   "steps_ar": [
+    "اطلع للسطح بعد 12 الليل",
+    "شاهد الرجل في السيارة الزرقاء ينقنص ويمر UFO",
+    "FF-SR (كاتم): سطح المبنى ذي الأضواء الحمراء",
+    "SMS-01: سطح Aichi",
+    "SM-69: سطح The Wash Haus"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.selkie-hole",
+   "name_en": "Selkie Hole",
+   "location_ar": "مسبح ماء غرب Emerald Springs",
+   "steps_ar": [
+    "خذ عدة الغوص",
+    "اتبع الحبل الأصفر: سكين ونيزك"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.cool-dog",
+   "name_en": "Cool Dog",
+   "location_ar": "Gambit Bay، غرب Key Lento",
+   "steps_ar": [
+    "اسبح وحدك بعيداً في البحر",
+    "كلب على جت سكي ينقذك"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.tootsie-the-cow",
+   "name_en": "Tootsie the Cow",
+   "location_ar": "طرق Howe Dairy، غرب Ambrosia (Kelly County)",
+   "steps_ar": [
+    "دوّر مزارع جنب بيك أب بمقطورة (لقاء عشوائي)",
+    "كلمه، ثم ادخل البستان المقابل واتبع صوت البقرة",
+    "اقرب بهدوء، هدّئها وربّت عليها",
+    "حررها (تطلع لك مرة ثانية) أو حمّلها ($1,000)"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.scarlet-sun",
+   "name_en": "Scarlet Sun",
+   "location_ar": "عرافة تحت مظلة ملونة، الشارع الرئيسي في Grayson",
+   "steps_ar": [
+    "خذ قراءة",
+    "انتظر أيام لين توصلك رسالتها",
+    "ارجع وحدك: Return to Scarlet"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.sahara-crash",
+   "name_en": "Sahara Crash",
+   "location_ar": "على الطريق (غير مؤكد)",
+   "steps_ar": [
+    "إذا صادفت الحادث اسحب السائق"
+   ],
+   "character": null,
+   "confidence": "unverified"
+  },
+  {
+   "id": "secret.park-wrestler",
+   "name_en": "Park Wrestler",
+   "location_ar": "غرب Hamlet",
+   "steps_ar": [
+    "بشخصية Jason: اغلب Gentrifier",
+    "قناع Luchador وبطاقة"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.immortal-man",
+   "name_en": "Immortal Man",
+   "location_ar": "برج قرب مقطورة Donnie، Key Lento",
+   "steps_ar": [
+    "اغلبه بالأيدي",
+    "قرابة $2,000"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.sea-monsters-leviathan-sos",
+   "name_en": "Sea Monsters (Leviathan / SOS)",
+   "location_ar": "قاع البحر غرب Bobcat Key (إشاعة)",
+   "steps_ar": [
+    "غص ودوّر على هيكل Leviathan",
+    "غير مؤكد"
+   ],
+   "character": null,
+   "confidence": "unverified"
+  },
+  {
+   "id": "secret.exploding-whale",
+   "name_en": "Exploding Whale",
+   "location_ar": "شاطئ قرب Gellhorn Raceway (غير مؤكد)",
+   "steps_ar": [
+    "اقترب من الحوت",
+    "طريقة ظهوره غير معروفة"
+   ],
+   "character": null,
+   "confidence": "unverified"
+  },
+  {
+   "id": "secret.jasons-floor-stash",
+   "name_en": "Jason's Floor Stash",
+   "location_ar": "غرفة Jason، Key Lento",
+   "steps_ar": [
+    "انتظر الشرطة تخلي المنطقة (منتصف Chapter 3)",
+    "فتش الأرضية: $5,000"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.kalaga-reservoir",
+   "name_en": "Kalaga Reservoir",
+   "location_ar": "Dawson Dam، مبنى مقفل",
+   "steps_ar": [
+    "انزل من فتحة السطح",
+    "حط اللوحة على Low واسحب الذراع",
+    "ارجع بعد يوم أو يومين"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.free-private-jet",
+   "name_en": "Free Private Jet",
+   "location_ar": "مهمات Andy الخمس، تبدأ Chapter 3",
+   "steps_ar": [
+    "خلصها بـ Lucia لين Puff Puff Pass",
+    "الطيارة تصير لك"
+   ],
+   "character": "lucia",
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.thrax-andrew-node",
+   "name_en": "Thrax (Andrew Node)",
+   "location_ar": "10 علامات No Flusher زرقاء، Vice Beach",
+   "steps_ar": [
+    "امسحها بـ WAiNK",
+    "رد Yes على رسائل القروب",
+    "رح للمخبأ في Starfish Island"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.domestobot",
+   "name_en": "Domestobot",
+   "location_ar": "NW 17th Street، Salton",
+   "steps_ar": [
+    "Lock on وأشّر له بالأصبع الأوسط",
+    "قرابة $1,400 وساعة"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.dexters-apartment",
+   "name_en": "Dexter's Apartment",
+   "location_ar": "مبنى في Washington Island قرب Top Fun Drones",
+   "steps_ar": [
+    "ما تقدر تدخله",
+    "عدة القتل على السطح والقارب عند الرصيف"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.belville-house",
+   "name_en": "Belville House",
+   "location_ar": "كراج في حي Belville",
+   "steps_ar": [
+    "اقرأ ملاحظات عن شخصية تظن إنها داخل محاكاة"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.the-last-of-us-joke-game-horde",
+   "name_en": "The Last of Us Joke (Game Horde)",
+   "location_ar": "Port Gellhorn",
+   "steps_ar": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.breaking-bad-references",
+   "name_en": "Breaking Bad References",
+   "location_ar": "أماكن متفرقة",
+   "steps_ar": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.mount-chiliad-bar-talk",
+   "name_en": "Mount Chiliad Bar Talk",
+   "location_ar": "بار (غير مؤكد)",
+   "steps_ar": [
+    "اسمع حديث Mount Chiliad",
+    "ما تأكدت منه المصادر"
+   ],
+   "character": null,
+   "confidence": "unverified"
+  },
+  {
+   "id": "secret.michaels-yacht",
+   "name_en": "Michael's Yacht",
+   "location_ar": "حديقة بيت Jason",
+   "steps_ar": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.michaels-ringtone",
+   "name_en": "Michael's Ringtone",
+   "location_ar": "تسمعها أثناء اللعب",
+   "steps_ar": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.fabien-larouche-magazine",
+   "name_en": "Fabien LaRouche Magazine",
+   "location_ar": "Chapter 1",
+   "steps_ar": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.lethal-by-design-book",
+   "name_en": "Lethal by Design Book",
+   "location_ar": "Chapter 1",
+   "steps_ar": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.love-fist-poster",
+   "name_en": "Love Fist Poster",
+   "location_ar": "Starlet Motel",
+   "steps_ar": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.carcer-city-sign",
+   "name_en": "Carcer City Sign",
+   "location_ar": "غرب Key Lento",
+   "steps_ar": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.undead-nightmare-sign",
+   "name_en": "Undead Nightmare Sign",
+   "location_ar": "Rialto Islands",
+   "steps_ar": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.edge-of-the-map",
+   "name_en": "Edge of the Map",
+   "location_ar": "أطراف الخريطة",
+   "steps_ar": [
+    "إشارة للمشاهدة فقط، بدون مكافأة",
+    "المكان الدقيق غير متوفر في المصادر"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.dolores-the-snake",
+   "name_en": "Dolores the Snake",
+   "location_ar": "تحت الدرج، Key Lento",
+   "steps_ar": [
+    "بعد Chapter 1 انزل تحت درج البيت المحروق",
+    "تلقى الحية وبيضها. ما تنأخذ"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.police-surrounded-house",
+   "name_en": "Police-Surrounded House",
+   "location_ar": "بيت شاطئي، Key Lento",
+   "steps_ar": [
+    "بيت شاطئي قريب من بيت Jason، مفتوح من البداية",
+    "فيه شريط شرطة وتجميعة"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.mandys-clues",
+   "name_en": "Mandy's Clues",
+   "location_ar": "Peach Palm Drive، Key Lento",
+   "steps_ar": [
+    "في مهمة Pipework (Chapter 1) زر Mandy",
+    "افحص صندوق السيارة الخضراء في ممرها"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.secret-radio-stations",
+   "name_en": "Secret Radio Stations",
+   "location_ar": "The Vault، Downtown",
+   "steps_ar": [
+    "ادخل نادي The Vault",
+    "صور ملصق قناع الغاز الأحمر بـ WAiNK",
+    "تنفتح محطة Vault Radio"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.secret-rv-stash",
+   "name_en": "Secret RV Stash",
+   "location_ar": "ساحة خردة Balsero",
+   "steps_ar": [
+    "ساحة خردة جنوب غرب Griffin Shooting Range",
+    "ادخل الـ RV ذا الهوائيات وافتح فتحة الأرضية",
+    "خذ Conspiracist Type 9 وقاذف صواريخ"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.freddie-gibbs-compound",
+   "name_en": "Freddie Gibbs Compound",
+   "location_ar": "شمال Lake Leonida",
+   "steps_ar": [
+    "شمال Lake Leonida، الطريق بعد One-Eyed Willie's",
+    "سور كهربائي. طريقة الدخول غير متوفرة"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.backrooms",
+   "name_en": "Backrooms",
+   "location_ar": "الضفة الشرقية لـ Lake Tallaloko",
+   "steps_ar": [
+    "موقع حفر شرق Lake Tallaloko، شمال Millport",
+    "حاوية برتقالية مفتوحة فيها عنصر غير معروف"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.mount-kalaga-meteor",
+   "name_en": "Mount Kalaga Meteor",
+   "location_ar": "شرق الجبل",
+   "steps_ar": [
+    "شرق Mount Kalaga جنوب Dawson Dam",
+    "ابحث عن خيمة مسطحة وحفرة تدخن. الهليكوبتر أسهل"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.fire-tower-cabin",
+   "name_en": "Fire Tower Cabin",
+   "location_ar": "Mount Kalaga",
+   "steps_ar": [
+    "اطلع برج مراقبة الحرائق",
+    "خذ الكود 69185 من الورقة فوق",
+    "افتح الكوخ تحت"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.gliding-man",
+   "name_en": "Gliding Man",
+   "location_ar": "أبراج الحرائق، Moreau (غير محلول)",
+   "steps_ar": [
+    "اقرأ السجلات في 4 أبراج حرائق حول Mount Kalaga",
+    "ما أحد لقاه للآن"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.decor-district-warehouse",
+   "name_en": "Decor District Warehouse",
+   "location_ar": "NE 17th St",
+   "steps_ar": [
+    "كراج NE 17th Street قرب ATM وموقف باص",
+    "طريقة الدخول غير متوفرة"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.manifest-canyon-monument",
+   "name_en": "Manifest Canyon Monument",
+   "location_ar": "شمال Port Gellhorn",
+   "steps_ar": [
+    "النصب (4 خيول وكرة) شمال Port Gellhorn",
+    "يعطيك الرقم الأخير من كود Tallaloko 7304"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.teddy-bear-factory",
+   "name_en": "Teddy Bear Factory",
+   "location_ar": "جنوب شرق Hamlet",
+   "steps_ar": [
+    "مستودع Apollo Aggregates الأحمر",
+    "اكسر الباب الرمادي الجانبي",
+    "افتح خزنة المكتب: بطاقة قرابة $6,000"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.experimental-drug-permanent-health",
+   "name_en": "Experimental Drug (Permanent Health)",
+   "location_ar": "Mill Station Radar Base، Grassrivers",
+   "steps_ar": [
+    "من Watson Bay شمالاً إلى Grassrivers",
+    "ادخل Mill Station Radar Base (محروسة)"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.fountain-of-youth",
+   "name_en": "Fountain of Youth",
+   "location_ar": "جنوب Capri قرب محل السلاح",
+   "steps_ar": [
+    "نافورة شرب قرب محل السلاح",
+    "تعيد الصحة والطاقة مؤقتاً. ترجع بعد أيام"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.max-manhours",
+   "name_en": "Max Manhours",
+   "location_ar": "جزيرة Belpoint",
+   "steps_ar": [
+    "رح للجزيرة بقارب",
+    "مسرح حفلة ومنارة. طريقة التفعيل غير معروفة"
+   ],
+   "character": null,
+   "confidence": "unverified"
+  },
+  {
+   "id": "secret.j-l-carving-on-old-goliath",
+   "name_en": "J+L Carving on Old Goliath",
+   "location_ar": "شمال غرب Ambrosia",
+   "steps_ar": [
+    "حديقة محاطة بحبل قرب Magnolia Rd",
+    "روح بـ Jason و Lucia مع بعض",
+    "انقشوا J+L"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.macalister-mine",
+   "name_en": "MacAlister Mine",
+   "location_ar": "جنوب Bonanza",
+   "steps_ar": [
+    "ادخل نفق المنجم بفلاش",
+    "عند المنعطف البعيد ناظر فوق: أثر دم"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.messages-in-bottles",
+   "name_en": "Messages in Bottles",
+   "location_ar": "Shoeless Keys",
+   "steps_ar": [
+    "6 زجاجات على شواطئ Shoeless Keys",
+    "كل وحدة جنب مخلفات"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.prison-escape-tunnel",
+   "name_en": "Prison Escape Tunnel",
+   "location_ar": "شمال Leonida State Prison",
+   "steps_ar": [
+    "ادخل النفق القديم",
+    "آخره بطاقة، خلفها كود كراج 120113"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.party-house-garage",
+   "name_en": "Party House Garage",
+   "location_ar": "Dolphin Drive، Key Lento",
+   "steps_ar": [
+    "البيت قرب تمثال أخضر على رأسه قمع",
+    "الكراج تحت، الكود 092319"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.deserted-home-safe",
+   "name_en": "Deserted Home Safe",
+   "location_ar": "جنوب غرب Emerald Springs",
+   "steps_ar": [
+    "كوخ مغطى بالنباتات شمال لافتة Camp Moonflower",
+    "الخزنة داخل، الدخول من السطح"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.c0-b8-rocket-wreck",
+   "name_en": "C0-B8 Rocket Wreck",
+   "location_ar": "Featherstone Islands",
+   "steps_ar": [
+    "3 مسحات WAiNK",
+    "Debris: جزيرة صغيرة شمال غرب Grayson",
+    "Fairing: غرب الجزيرة الشرقية الكبيرة",
+    "Engine: جبال Moreau"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.abandoned-submarine",
+   "name_en": "Abandoned Submarine",
+   "location_ar": "قبالة Watson Bay",
+   "steps_ar": [
+    "بالقارب إلى المياه الضحلة",
+    "افتح الفتحة العلوية"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.driscoll-tower-rooftop",
+   "name_en": "Driscoll Tower Rooftop",
+   "location_ar": "Downtown",
+   "steps_ar": [
+    "ادخل من الأبواب الجنوبية",
+    "المصعد لآخر دور ثم الدرج للمهبط",
+    "خذ المظلة والبطاقة"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.lick-toad",
+   "name_en": "Lick Toad",
+   "location_ar": "Buckskin Swamp",
+   "steps_ar": [
+    "جزيرة صغيرة شمال شرق المستنقع",
+    "المخدرات على المدخل"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.black-eagle-warehouse",
+   "name_en": "Black Eagle Warehouse",
+   "location_ar": "Balsero",
+   "steps_ar": [
+    "ادخل المستودع جنب Black Eagle Ammu-Nation",
+    "خذ كود 789987 من دفتر الغرفة الخلفية",
+    "سلاحين مجاناً"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.1010-murals",
+   "name_en": "1010 Murals",
+   "location_ar": "5 مواقع، Vice City",
+   "steps_ar": [
+    "قف على علامة كل جدارية",
+    "صور بكاميرا الجوال (مو WAiNK)",
+    "2 Downtown، و1 في Rockridge وOcean Beach وCrosstown"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.mermaid-humanatee",
+   "name_en": "Mermaid / Humanatee",
+   "location_ar": "Vice City Oceanarium",
+   "steps_ar": [
+    "خلف الأوشنريوم، مستودع التحميل الشرقي",
+    "امسح الحورية والخروف البحري بـ WAiNK"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.birds-arent-real-cabin",
+   "name_en": "Birds Aren't Real Cabin",
+   "location_ar": "Riquezas Keys",
+   "steps_ar": [
+    "غرب Mile Zero Air Station",
+    "جنب الرادوم، أكواخ مسورة"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.dwarf-village",
+   "name_en": "Dwarf Village",
+   "location_ar": "جنوب غرب Grayson Assembly",
+   "steps_ar": [
+    "شرق Grayson Pay n Spray",
+    "امش الممر وامسح بيوت الأقزام"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.ufo-watchers-house",
+   "name_en": "UFO Watcher's House",
+   "location_ar": "سطح غرب Ambrosia",
+   "steps_ar": [
+    "بعد 2AM اطلع السلم الخلفي",
+    "اقعد على كرسي السطح",
+    "يمر UFO. بدون مكافأة"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.abducted-youga",
+   "name_en": "Abducted Youga",
+   "location_ar": "Mount Kalaga",
+   "steps_ar": [
+    "مخيم مهجور في تلال Mount Kalaga",
+    "سيارة فقط، بدون تفعيل معروف"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.bonnie-and-clyde-pistol-case",
+   "name_en": "Bonnie and Clyde Pistol Case",
+   "location_ar": "كوخ في Lummox",
+   "steps_ar": [
+    "فتش كوخ Lummox",
+    "خذ المسدسات. المخبأ الثاني غرب Bonanza"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.john-wick-car",
+   "name_en": "John Wick Car",
+   "location_ar": "حظيرة حمراء في Frogswater، مقابل لافتة Pilot Wanted",
+   "steps_ar": [
+    "ادخل من الباب الجانبي جنب الحاوية الزرقاء",
+    "خذ السيارة"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.red-apple-orchard-garage",
+   "name_en": "Red Apple Orchard Garage",
+   "location_ar": "Father Scrumpy's، غرب Manifest Canyon",
+   "steps_ar": [
+    "الكود 360782 (من مجلة في علية الحظيرة)",
+    "افتح الكراج"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.lucias-pistol-from-the-intro",
+   "name_en": "Lucia's Pistol from the Intro",
+   "location_ar": "سطح Payday Loans، Little Cuba",
+   "steps_ar": [
+    "اطلع للسطح",
+    "خذ المسدس"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.t2-pistol",
+   "name_en": "T2 Pistol",
+   "location_ar": "نهاية Chapter 1، مهمة Discharge Time",
+   "steps_ar": [
+    "مشهد ضمن القصة: مهاجم يطلع شوزن من علبة ورد",
+    "ما يحتاج تسوي شي"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.christmas-house",
+   "name_en": "Christmas House",
+   "location_ar": "Sunset Dr، Key Lento، غرب بنك Fleeca",
+   "steps_ar": [
+    "بيت وردي وأبيض على أعمدة",
+    "مشاهدة فقط"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.wilson-cemetery",
+   "name_en": "Wilson Cemetery",
+   "location_ar": "مقبرة South Vice-Dale (غير مؤكد)",
+   "steps_ar": [
+    "دوّر شاهد باسم Wilson وجنبه كرة طائرة"
+   ],
+   "character": null,
+   "confidence": "unverified"
+  },
+  {
+   "id": "secret.max-payne-grave-unconfirmed",
+   "name_en": "Max Payne Grave (Unconfirmed)",
+   "location_ar": "قرب Deep Roots، Hamlet (غير مؤكد)",
+   "steps_ar": [
+    "دوّر شاهد باسم PAYNE"
+   ],
+   "character": null,
+   "confidence": "unverified"
+  },
+  {
+   "id": "secret.developer-memorial",
+   "name_en": "Developer Memorial",
+   "location_ar": "Deep Roots Memorial، شمال شرق Hamlet",
+   "steps_ar": [
+    "دوّر جدران اللوحات الرخامية بالأسماء"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.looney-tunes-tunnel",
+   "name_en": "Looney Tunes Tunnel",
+   "location_ar": "Decor District قرب Stockyard",
+   "steps_ar": [
+    "جدار مرسوم كأنه نفق",
+    "الهاربين يصدمون فيه"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.cup-prank",
+   "name_en": "Cup Prank",
+   "location_ar": "Big House Storage، Vice City",
+   "steps_ar": [
+    "دوّر الباب الأزرق عليه ملصق أحمر صغير جنب لوحة الأرقام"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.platypus-iv",
+   "name_en": "Platypus IV",
+   "location_ar": "أرصفة Millport",
+   "steps_ar": [
+    "دوّر سفينة الشحن Platypus IV",
+    "مشاهدة فقط"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.lollipop-girl",
+   "name_en": "Lollipop Girl",
+   "location_ar": "مقطورة Donnie، Key Lento",
+   "steps_ar": [
+    "شوف رسمة الحورية على المقطورة"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.tiny-arthur-morgan",
+   "name_en": "Tiny Arthur Morgan",
+   "location_ar": "مدخل Frontier Adventure Golf، جنوب Waning Sands",
+   "steps_ar": [
+    "دوّر كلب شيواوا عليه راعي بقر صغير"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.rick-rosss-mansion",
+   "name_en": "Rick Ross's Mansion",
+   "location_ar": "طريق Starfish Island الداخلي، الجنوب",
+   "steps_ar": [
+    "دوّر الواجهة الزجاجية والمسبح والسيارة المنقطة"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.gta-songs-piano",
+   "name_en": "GTA Songs Piano",
+   "location_ar": "استوديو منزلي مخفي، Vespucci Island",
+   "steps_ar": [
+    "اضغط زر Demo على البيانو",
+    "تسمع نغمات GTA IV و Vice City"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  },
+  {
+   "id": "secret.in-the-tall-grass",
+   "name_en": "In the Tall Grass",
+   "location_ar": "حقول القصب شمال Belville (غير مؤكد)",
+   "steps_ar": [
+    "روح مشي 3-4 الفجر",
+    "اتبع صوت الطفل"
+   ],
+   "character": null,
+   "confidence": "unverified"
+  },
+  {
+   "id": "secret.fatal-incursion",
+   "name_en": "Fatal Incursion",
+   "location_ar": "طرف جنوب غرب Key Lento، غرب Barnacle Beauties",
+   "steps_ar": [
+    "دوّر تماثيل بيض بوجه مهرج ومزار بشموع"
+   ],
+   "character": null,
+   "confidence": "community_report"
+  }
+ ],
+ "side_collections": [
+  {
+   "id": "cat.randy_cars",
+   "name_en": "Randy's Cars",
+   "name_ar": "سيارات Randy",
+   "kind": "randy_car",
+   "listed": 22,
+   "total_known": 22
+  },
+  {
+   "id": "cat.watches",
+   "name_en": "Luxury Watches",
+   "name_ar": "الساعات الفاخرة",
+   "kind": "watch",
+   "listed": 34,
+   "total_known": 34
+  },
+  {
+   "id": "cat.hidden_vehicles",
+   "name_en": "Hidden / Rare Vehicles",
+   "name_ar": "السيارات المخفية",
+   "kind": "vehicle",
+   "listed": 47,
+   "total_known": null
+  },
+  {
+   "id": "cat.secrets",
+   "name_en": "Secrets & Easter Eggs",
+   "name_ar": "الأسرار",
+   "kind": "secret",
+   "listed": 124,
+   "total_known": null
+  },
+  {
+   "id": "cat.collectible_cards",
+   "name_en": "Collectible Cards (individual)",
+   "name_ar": "البطاقات",
+   "kind": "card",
+   "listed": 50,
+   "total_known": 480
+  }
+ ]
+}
