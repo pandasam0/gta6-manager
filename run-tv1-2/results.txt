@@ -1,0 +1,53 @@
+PASS  test hooks reachable (adb only)
+PASS  test hooks refuse other servers
+PASS  fresh state: nothing linked yet
+PASS  app alive after first launch
+PASS  first launch opens the phone-setup screen
+PASS  TV shows the setup address
+PASS  no key: hint page only
+PASS  wrong key refused
+PASS  setup page served
+PASS  status ok and nothing linked
+PASS  status gives Sony's sign-in link
+PASS  PS5: short PIN rejected
+PASS  PS5: asks for PSN first
+PASS  oversized request refused
+PASS  PS5 scan answers
+PASS  phone: page connects to the TV (106 ms)
+PASS  phone: Sony button opens Sony's real sign-in page in a new tab (19 ms)
+PASS  phone: empty paste asks to paste (59 ms)
+PASS  phone: paste without a code is explained (98 ms)
+PASS  phone: expired code is explained (83 ms)
+PASS  phone: PS5 step waits for PSN (6 ms)
+PASS  phone: PSN linked with the pasted redirect link (mock Sony) (2900 ms)
+PASS  phone: PS5 step unlocked after PSN (4 ms)
+PASS  phone: short PIN rejected on the phone (65 ms)
+PASS  phone: PS5 registered (simulated) shows on the phone (2830 ms)
+PASS  phone: tracker link shown with a code (3 ms)
+PASS  phone: tracker linked after approval (2831 ms)
+PASS  phone: second screen: progress and next goal (mock tracker data) (216 ms)
+PASS  phone: overlay button opens the TV setting (2919 ms)
+PASS  phone: overlay permission seen on the phone (2318 ms)
+PASS  phone: HDMI input picker present (6 ms)
+PASS  phone: test: recorded frames loaded into the app (stand-in for the PS5 video) (66 ms)
+PASS  phone: play: phone button answers (65 ms)
+PASS  phone: play: PS5 woken with the right credential (7023 ms)
+PASS  phone: play: stream connected (7776 ms)
+PASS  phone: live Arabic subtitle on the phone (3524 ms)
+PASS  phone: no script errors on the page (0 ms)
+PASS  phone flow end to end
+PASS  subtitles translated to Arabic by the model
+PASS  no line shown twice in a row (no flicker repeats)
+PASS  everything linked at the end
+PASS  Sony token exchange used the pasted code
+PASS  wake packet carried the right credential
+PASS  tracker pairing approved
+PASS  play tile goes straight to the game (no setup)
+PASS  launcher lists the play tile
+PASS  main screen has the big play button
+PASS  PSN button opens phone setup
+PASS  app still running
+PASS  no crash in log
+PASS  no quiet restart (DownloadManager busy)
+PASS  no native crash
+failures: 0
