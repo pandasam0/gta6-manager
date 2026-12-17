@@ -1,0 +1,87 @@
+12-17 05:13:48.426   472   508 I ActivityTaskManager: Displayed app.gtavi.companion/.ui.SetupActivity: +349ms
+12-17 05:13:51.615  6387  6387 I TestHooks: wipe -> ok
+12-17 05:13:51.624   472   556 W InputDispatcher: channel 'ce22e3b app.gtavi.companion/app.gtavi.companion.ui.SetupActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-17 05:13:51.624   472   556 E InputDispatcher: channel 'ce22e3b app.gtavi.companion/app.gtavi.companion.ui.SetupActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-17 05:13:51.625   472   498 I ActivityManager: Process app.gtavi.companion (pid 6387) has died: fg  TOP 
+12-17 05:13:51.627   472  3518 I WindowManager: WIN DEATH: Window{59ffd5e u0 app.gtavi.companion/app.gtavi.companion.ui.MainActivity}
+12-17 05:13:51.627   472  3518 W InputDispatcher: Attempted to unregister already unregistered input channel '59ffd5e app.gtavi.companion/app.gtavi.companion.ui.MainActivity (server)'
+12-17 05:13:51.628   472  4365 I WindowManager: WIN DEATH: Window{ce22e3b u0 app.gtavi.companion/app.gtavi.companion.ui.SetupActivity}
+12-17 05:13:51.628   472  4365 W InputDispatcher: Attempted to unregister already unregistered input channel 'ce22e3b app.gtavi.companion/app.gtavi.companion.ui.SetupActivity (server)'
+12-17 05:13:51.629   472   498 W ActivityTaskManager: Force removing ActivityRecord{95026c u0 app.gtavi.companion/.ui.SetupActivity t28}: app died, no saved state
+12-17 05:13:51.641   472   510 I ActivityManager: Start proc 6479:app.gtavi.companion/u0a76 for top-activity {app.gtavi.companion/app.gtavi.companion.ui.MainActivity}
+12-17 05:13:51.832  6479  6479 I SetupServer: listening on 8765
+12-17 05:13:53.852   472   498 I ActivityManager: Force stopping app.gtavi.companion appid=10076 user=0: from pid 6517
+12-17 05:13:53.853   472   498 I ActivityManager: Killing 6479:app.gtavi.companion/u0a76 (adj 0): stop app.gtavi.companion due to from pid 6517
+12-17 05:13:53.855   472   498 W ActivityTaskManager: Force removing ActivityRecord{baad580 u0 app.gtavi.companion/.ui.MainActivity t28 f}}: app died, no saved state
+12-17 05:13:54.131   472  4020 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.gtavi.companion/.ui.MainActivity} from uid 2000
+12-17 05:13:54.219   472   510 I ActivityManager: Start proc 6530:app.gtavi.companion/u0a76 for pre-top-activity {app.gtavi.companion/app.gtavi.companion.ui.MainActivity}
+12-17 05:13:54.870  6530  6530 I SetupServer: listening on 8765
+12-17 05:13:54.872   472  3615 I ActivityTaskManager: START u0 {cmp=app.gtavi.companion/.ui.SetupActivity} from uid 10076
+12-17 05:13:55.376   472   503 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{f8da46d u0 app.gtavi.companion/.ui.MainActivity t29}
+12-17 05:13:55.378   472   503 W ActivityTaskManager: Activity pause timeout for ActivityRecord{f8da46d u0 app.gtavi.companion/.ui.MainActivity t29}
+12-17 05:13:56.003   472   508 D ArtManagerInternalImpl: /data/misc/iorapd/app.gtavi.companion/31/app.gtavi.companion.ui.SetupActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-17 05:13:56.004   472   508 I ActivityTaskManager: Displayed app.gtavi.companion/.ui.SetupActivity: +1s871ms
+12-17 05:13:56.109  6530  6530 I TestHooks: mock_base -> ok
+12-17 05:13:56.174  6530  6530 I TestHooks: mock_base -> refused
+12-17 05:13:56.216  6530  6530 I TestHooks: state -> psn=0,ps5=0,tracker=0
+12-17 05:14:00.569  6530  6582 D ProfileInstaller: Skipping profile installation for app.gtavi.companion
+12-17 05:14:02.476  6592  6592 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-17 05:14:02.477  6592  6592 I AndroidRuntime: Using default boot image
+12-17 05:14:02.477  6592  6592 I AndroidRuntime: Leaving lock profiling enabled
+12-17 05:14:02.534  6592  6592 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-17 05:14:03.565  6592  6592 D AndroidRuntime: Shutting down VM
+12-17 05:14:09.008  6530  6530 I TestHooks: mock_base -> ok
+12-17 05:14:12.572  6530  6530 I TestHooks: fake_registration -> ok
+12-17 05:14:18.942   472  4020 I ActivityTaskManager: START u0 {act=android.settings.action.MANAGE_OVERLAY_PERMISSION dat=package:app.gtavi.companion flg=0x10000000 cmp=com.android.tv.settings/.device.apps.specialaccess.SystemAlertActivity} from uid 10076
+12-17 05:14:21.817  6640  6640 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-17 05:14:21.818  6640  6640 I AndroidRuntime: Using default boot image
+12-17 05:14:21.818  6640  6640 I AndroidRuntime: Leaving lock profiling enabled
+12-17 05:14:21.872  6640  6640 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-17 05:14:21.877  6640  6640 D AndroidRuntime: Shutting down VM
+12-17 05:14:24.806  6530  6658 I TestHooks: replay -> ok
+12-17 05:14:36.972   472   472 D NotificationService: 0|app.gtavi.companion|1|null|10076: granting content://settings/system/notification_sound
+12-17 05:14:36.972   472   472 D NotificationService: 0|app.gtavi.companion|1|null|10076: granting content://settings/system/notification_sound
+12-17 05:14:37.054  6530  6661 I TetheringManager: registerTetheringEventCallback:app.gtavi.companion
+12-17 05:14:39.459  6530  6558 I Replay  : frame 01_sub.png
+12-17 05:14:41.130  6530  6673 I chatty  : uid=10076(app.gtavi.companion) identical 2 lines
+12-17 05:14:42.014  6530  6558 I Replay  : frame 02_sub.png
+12-17 05:14:44.591  6530  6560 I Replay  : frame 03_none.png
+12-17 05:14:47.122  6530  6558 I Replay  : frame 04_mission.png
+12-17 05:14:49.667  6530  6700 I Replay  : frame 05_sub.png
+12-17 05:14:51.195   472  4020 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.gtavi.companion/.ui.PlayActivity} from uid 2000
+12-17 05:14:51.564   472   508 I ActivityTaskManager: Displayed app.gtavi.companion/.ui.PlayActivity: +367ms
+12-17 05:14:52.210  6530  6560 I Replay  : frame 01_sub.png
+12-17 05:14:54.770  6530  6557 I Replay  : frame 02_sub.png
+12-17 05:14:56.412   472  3615 I ActivityManager: Force stopping app.gtavi.companion appid=10076 user=0: from pid 6739
+12-17 05:14:56.412   472  3615 I ActivityManager: Killing 6530:app.gtavi.companion/u0a76 (adj 0): stop app.gtavi.companion due to from pid 6739
+12-17 05:14:56.413   472  3615 W ActivityTaskManager: Force removing ActivityRecord{5da9dde u0 app.gtavi.companion/.ui.PlayActivity t31 f}}: app died, no saved state
+12-17 05:14:56.417   472  3615 W ActivityTaskManager: Force removing ActivityRecord{cdefa4e u0 app.gtavi.companion/.ui.SetupActivity t29 f}}: app died, no saved state
+12-17 05:14:56.418   472  3615 W ActivityTaskManager: Force removing ActivityRecord{f8da46d u0 app.gtavi.companion/.ui.MainActivity t29 f}}: app died, no saved state
+12-17 05:14:56.428   472   556 W InputDispatcher: channel '5c70b30 app.gtavi.companion (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-17 05:14:56.428   472   556 E InputDispatcher: channel '5c70b30 app.gtavi.companion (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-17 05:14:56.430   472  3518 I WindowManager: WIN DEATH: Window{5c70b30 u0 app.gtavi.companion}
+12-17 05:14:56.430   472  3518 W InputDispatcher: Attempted to unregister already unregistered input channel '5c70b30 app.gtavi.companion (server)'
+12-17 05:14:56.720   472  3615 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.gtavi.companion/.ui.MainActivity} from uid 2000
+12-17 05:14:56.807   472   510 I ActivityManager: Start proc 6742:app.gtavi.companion/u0a76 for pre-top-activity {app.gtavi.companion/app.gtavi.companion.ui.MainActivity}
+12-17 05:14:57.610  6742  6742 I SetupServer: listening on 8765
+12-17 05:14:58.286   472   508 D ArtManagerInternalImpl: /data/misc/iorapd/app.gtavi.companion/31/app.gtavi.companion.ui.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-17 05:14:58.302   472   508 I ActivityTaskManager: Displayed app.gtavi.companion/.ui.MainActivity: +1s565ms
+12-17 05:15:02.339  6779  6779 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-17 05:15:02.340  6779  6779 I AndroidRuntime: Using default boot image
+12-17 05:15:02.340  6779  6779 I AndroidRuntime: Leaving lock profiling enabled
+12-17 05:15:02.394  6779  6779 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-17 05:15:02.922  6742  6794 D ProfileInstaller: Skipping profile installation for app.gtavi.companion
+12-17 05:15:03.408  6779  6779 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d247; boundsInParent: Rect(0, 0 - 407, 96); boundsInScreen: Rect(2035, 515 - 1824, 611); packageName: app.gtavi.companion; className: android.widget.Button; text: إيقاف/تشغيل الترجمة مؤقتًا; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-17 05:15:03.408  6779  6779 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d608; boundsInParent: Rect(0, 0 - 360, 96); boundsInScreen: Rect(2466, 515 - 1824, 611); packageName: app.gtavi.companion; className: android.widget.Button; text: تعيين زر الإيقاف المؤقت; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-17 05:15:03.408  6779  6779 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d9c9; boundsInParent: Rect(0, 0 - 176, 96); boundsInScreen: Rect(2850, 515 - 1824, 611); packageName: app.gtavi.companion; className: android.widget.Button; text: الإعدادات; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-17 05:15:03.409  6779  6779 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ff53; boundsInParent: Rect(0, 0 - 1728, 160); boundsInScreen: Rect(96, 1081 - 1824, 1080); packageName: app.gtavi.companion; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-17 05:15:03.409  6779  6779 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@10a96; boundsInParent: Rect(0, 0 - 1728, 46); boundsInScreen: Rect(96, 1241 - 1824, 1080); packageName: app.gtavi.companion; className: android.widget.TextView; text: الفلوس (أعلى اليمين); error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-17 05:15:03.409  6779  6779 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@10e57; boundsInParent: Rect(0, 0 - 1728, 160); boundsInScreen: Rect(96, 1287 - 1824, 1080); packageName: app.gtavi.companion; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-17 05:15:03.415  6779  6779 D AndroidRuntime: Shutting down VM
+12-17 05:15:04.080  6800  6800 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-17 05:15:04.081  6800  6800 I AndroidRuntime: Using default boot image
+12-17 05:15:04.081  6800  6800 I AndroidRuntime: Leaving lock profiling enabled
+12-17 05:15:04.135  6800  6800 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-17 05:15:04.139  6800  6800 D AndroidRuntime: Shutting down VM
+12-17 05:15:04.151   472  1216 I ActivityTaskManager: START u0 {cmp=app.gtavi.companion/.ui.SetupActivity} from uid 10076
+12-17 05:15:04.469   472   508 I ActivityTaskManager: Displayed app.gtavi.companion/.ui.SetupActivity: +318ms
