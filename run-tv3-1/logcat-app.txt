@@ -1,0 +1,204 @@
+12-17 02:03:07.341   388  1118 V installd: DexInv: --- END '/data/app/~~OxTsV9irFCvqrYEEUzOGXw==/app.gtavi.companion-_7Vn7zgEpPRUIr1TT1cjpw==/base.apk' (success) ---
+12-17 02:03:07.467  1167  1167 I MediaProvider: Invalidating LocalCallingIdentity cache for package app.gtavi.companion. Reason: package android.intent.action.PACKAGE_ADDED
+12-17 02:03:07.472  2232  2232 I Finsky  : [2] kwn.n(8): Invalidating cached PackageState for app.gtavi.companion
+12-17 02:03:07.496   664   664 D AvrcpMediaPlayerList: Name of package changed: app.gtavi.companion
+12-17 02:03:07.546  2232  3094 I Finsky  : [337] euw.accept(35): Asset module storage cleared for package app.gtavi.companion.
+12-17 02:03:07.901   469  1602 I ActivityManager: Force stopping app.gtavi.companion appid=10076 user=0: from pid 3328
+12-17 02:03:08.066   469  1602 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.gtavi.companion/.ui.MainActivity} from uid 2000
+12-17 02:03:08.226   469   507 I ActivityManager: Start proc 3344:app.gtavi.companion/u0a76 for pre-top-activity {app.gtavi.companion/app.gtavi.companion.ui.MainActivity}
+12-17 02:03:09.064  3344  3344 I SetupServer: listening on 8765
+12-17 02:03:09.070   469   752 I ActivityTaskManager: START u0 {cmp=app.gtavi.companion/.ui.SetupActivity} from uid 10076
+12-17 02:03:09.574   469   500 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{bc5fff2 u0 app.gtavi.companion/.ui.MainActivity t5}
+12-17 02:03:09.575   469   500 W ActivityTaskManager: Activity pause timeout for ActivityRecord{bc5fff2 u0 app.gtavi.companion/.ui.MainActivity t5}
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: FATAL EXCEPTION: AsyncTask #2
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: Process: com.google.android.configupdater, PID: 2537
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at android.os.AsyncTask$4.done(AsyncTask.java:415)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:383)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:252)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:271)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:923)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: Caused by: android.database.sqlite.SQLiteException: database is locked (code 5 SQLITE_BUSY)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:186)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:142)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at android.content.ContentProviderProxy.delete(ContentProviderNative.java:624)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at android.content.ContentResolver.delete(ContentResolver.java:2289)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at android.content.ContentResolver.delete(ContentResolver.java:2255)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at android.app.DownloadManager.markRowDeleted(DownloadManager.java:1138)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at android.app.DownloadManager.remove(DownloadManager.java:1150)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at com.google.android.configupdater.DownloadManagerHelper.clear(DownloadManagerHelper.java:215)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at com.google.android.configupdater.UpdateFetcher.cleanup(UpdateFetcher.java:426)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at com.google.android.configupdater.UpdateFetcher.doneInstall(UpdateFetcher.java:382)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at com.google.android.configupdater.UpdateFetcher.startInstall(UpdateFetcher.java:373)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at com.google.android.configupdater.UpdateFetcher.handleCompletedContentDownload(UpdateFetcher.java:312)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at com.google.android.configupdater.UpdateRequestReceiver$2.doInBackground(UpdateRequestReceiver.java:274)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at com.google.android.configupdater.UpdateRequestReceiver$2.doInBackground(UpdateRequestReceiver.java:270)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-17 02:03:10.142  2537  3242 E AndroidRuntime: 	... 4 more
+12-17 02:03:11.217   469   505 D ArtManagerInternalImpl: /data/misc/iorapd/app.gtavi.companion/24/app.gtavi.companion.ui.SetupActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-17 02:03:11.217   469   505 I ActivityTaskManager: Displayed app.gtavi.companion/.ui.SetupActivity: +3s57ms
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: FATAL EXCEPTION: AsyncTask #1
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: Process: com.google.android.configupdater, PID: 3380
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at android.os.AsyncTask$4.done(AsyncTask.java:415)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:383)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:252)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:271)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:923)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: Caused by: android.database.sqlite.SQLiteException: database is locked (code 5 SQLITE_BUSY)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:186)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:142)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at android.content.ContentProviderProxy.delete(ContentProviderNative.java:624)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at android.content.ContentResolver.delete(ContentResolver.java:2289)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at android.content.ContentResolver.delete(ContentResolver.java:2255)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at android.app.DownloadManager.markRowDeleted(DownloadManager.java:1138)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at android.app.DownloadManager.remove(DownloadManager.java:1150)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at com.google.android.configupdater.DownloadManagerHelper.clear(DownloadManagerHelper.java:215)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at com.google.android.configupdater.UpdateFetcher.cleanup(UpdateFetcher.java:426)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at com.google.android.configupdater.UpdateFetcher.doneInstall(UpdateFetcher.java:382)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at com.google.android.configupdater.UpdateFetcher.startInstall(UpdateFetcher.java:373)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at com.google.android.configupdater.UpdateFetcher.handleCompletedContentDownload(UpdateFetcher.java:312)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at com.google.android.configupdater.UpdateRequestReceiver$2.doInBackground(UpdateRequestReceiver.java:274)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at com.google.android.configupdater.UpdateRequestReceiver$2.doInBackground(UpdateRequestReceiver.java:270)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-17 02:03:13.585  3380  3424 E AndroidRuntime: 	... 4 more
+12-17 02:03:13.599   469   469 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.gtavi.companion flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-17 02:03:13.602   469   506 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.gtavi.companion flg=0x4000010 (has extras) } to com.android.vending/com.google.android.finsky.packagemanager.impl.PackageMonitorReceiverImpl$RegisteredReceiver
+12-17 02:03:13.602   469   506 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.gtavi.companion flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-17 02:03:13.602   469   506 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.gtavi.companion flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-17 02:03:13.603   469   506 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.gtavi.companion flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-17 02:03:13.603   469   506 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.gtavi.companion flg=0x4000010 (has extras) } to com.google.android.tv/com.android.tv.receiver.PackageIntentsReceiver
+12-17 02:03:14.912  3344  3521 D ProfileInstaller: Installing profile for app.gtavi.companion
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: FATAL EXCEPTION: AsyncTask #1
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: Process: com.google.android.configupdater, PID: 3467
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at android.os.AsyncTask$4.done(AsyncTask.java:415)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:383)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:252)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:271)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:923)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: Caused by: android.database.sqlite.SQLiteException: database is locked (code 5 SQLITE_BUSY)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:186)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:142)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at android.content.ContentProviderProxy.delete(ContentProviderNative.java:624)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at android.content.ContentResolver.delete(ContentResolver.java:2289)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at android.content.ContentResolver.delete(ContentResolver.java:2255)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at android.app.DownloadManager.markRowDeleted(DownloadManager.java:1138)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at android.app.DownloadManager.remove(DownloadManager.java:1150)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at com.google.android.configupdater.DownloadManagerHelper.clear(DownloadManagerHelper.java:215)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at com.google.android.configupdater.UpdateFetcher.cleanup(UpdateFetcher.java:426)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at com.google.android.configupdater.UpdateFetcher.doneInstall(UpdateFetcher.java:382)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at com.google.android.configupdater.UpdateFetcher.startInstall(UpdateFetcher.java:373)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at com.google.android.configupdater.UpdateFetcher.handleCompletedContentDownload(UpdateFetcher.java:312)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at com.google.android.configupdater.UpdateRequestReceiver$2.doInBackground(UpdateRequestReceiver.java:274)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at com.google.android.configupdater.UpdateRequestReceiver$2.doInBackground(UpdateRequestReceiver.java:270)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-17 02:03:16.556  3467  3509 E AndroidRuntime: 	... 4 more
+12-17 02:03:16.562  3344  3344 I TestHooks: mock_base -> ok
+12-17 02:03:22.482  3344  3344 I TestHooks: mock_base -> refused
+12-17 02:03:29.354  3779  3779 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-17 02:03:29.356  3779  3779 I AndroidRuntime: Using default boot image
+12-17 02:03:29.356  3779  3779 I AndroidRuntime: Leaving lock profiling enabled
+12-17 02:03:29.475  3779  3779 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-17 02:03:30.541  3779  3779 D AndroidRuntime: Shutting down VM
+12-17 02:03:45.498  3344  3344 I TestHooks: mock_base -> ok
+12-17 02:03:49.668  1129  4152 I katniss_interactor_UiActionExecutor: Foreground app = app.gtavi.companion
+12-17 02:03:49.761  3344  3344 I TestHooks: fake_registration -> ok
+12-17 02:03:50.208  1129  4152 I katniss_interactor_UiActionExecutor: Foreground app = app.gtavi.companion
+12-17 02:03:59.111   469  4057 I ActivityTaskManager: START u0 {act=android.settings.action.MANAGE_OVERLAY_PERMISSION dat=package:app.gtavi.companion flg=0x10000000 cmp=com.android.tv.settings/.device.apps.specialaccess.SystemAlertActivity} from uid 10076
+12-17 02:04:06.594  4226  4226 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-17 02:04:06.602  4226  4226 I AndroidRuntime: Using default boot image
+12-17 02:04:06.602  4226  4226 I AndroidRuntime: Leaving lock profiling enabled
+12-17 02:04:07.478  4226  4226 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-17 02:04:07.710  4226  4226 D AndroidRuntime: Shutting down VM
+12-17 02:04:08.804  3344  4245 I TestHooks: replay -> ok
+12-17 02:04:16.748  4248  4330 I Finsky  : [330] ItemStore: Not cached: app.gtavi.companion
+12-17 02:04:17.798  4248  4328 E Finsky  : [328] ItemStore: getItems RPC failed for item app.gtavi.companion
+12-17 02:04:21.010   469   469 D NotificationService: 0|app.gtavi.companion|1|null|10076: granting content://settings/system/notification_sound
+12-17 02:04:21.015   469   469 D NotificationService: 0|app.gtavi.companion|1|null|10076: granting content://settings/system/notification_sound
+12-17 02:04:21.086  3344  4598 I MLKitRemoteConfigSaver: remote config settings file not yet present: /data/user/0/app.gtavi.companion/no_backup/com.google.mlkit.RemoteConfig
+12-17 02:04:21.086  3344  4598 I MLKitInstallationIdSaver: Installation id file not yet present: /data/user/0/app.gtavi.companion/no_backup/com.google.mlkit.InstallationId
+12-17 02:04:21.121  3344  4595 I TetheringManager: registerTetheringEventCallback:app.gtavi.companion
+12-17 02:04:21.209   469   469 D NotificationService: 0|com.android.providers.downloads|0|1:app.gtavi.companion|10031: granting content://settings/system/notification_sound
+12-17 02:04:21.209   469   469 D NotificationService: 0|com.android.providers.downloads|0|1:app.gtavi.companion|10031: granting content://settings/system/notification_sound
+12-17 02:04:21.315  3344  4598 I MLKitInstallationIdSaver: Creating installation id: /data/user/0/app.gtavi.companion/no_backup/com.google.mlkit.InstallationId
+12-17 02:04:21.316  3344  4598 D MLKitInstallationIdSaver: Succeeded writing installation id: /data/user/0/app.gtavi.companion/no_backup/com.google.mlkit.InstallationId:
+12-17 02:04:21.427  3344  4598 I MLKitRemoteConfigSaver: Creating remote config settings: /data/user/0/app.gtavi.companion/no_backup/com.google.mlkit.RemoteConfig
+12-17 02:04:21.434  3344  4598 D MLKitRemoteConfigSaver: Succeeded writing remote config settings: /data/user/0/app.gtavi.companion/no_backup/com.google.mlkit.RemoteConfig:
+12-17 02:04:23.604  3344  4602 I Replay  : frame 01_sub.png
+12-17 02:04:26.175  3344  4602 I Replay  : frame 02_sub.png
+12-17 02:04:28.720  3344  3373 I Replay  : frame 03_none.png
+12-17 02:04:29.917  3344  3362 E AndroidRuntime: FATAL EXCEPTION: MLHandler
+12-17 02:04:29.917  3344  3362 E AndroidRuntime: Process: app.gtavi.companion, PID: 3344
+12-17 02:04:29.917  3344  3362 E AndroidRuntime: android.database.sqlite.SQLiteException: database is locked (code 5 SQLITE_BUSY)
+12-17 02:04:29.917  3344  3362 E AndroidRuntime: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:186)
+12-17 02:04:29.917  3344  3362 E AndroidRuntime: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:142)
+12-17 02:04:29.917  3344  3362 E AndroidRuntime: 	at android.content.ContentProviderProxy.delete(ContentProviderNative.java:624)
+12-17 02:04:29.917  3344  3362 E AndroidRuntime: 	at android.content.ContentResolver.delete(ContentResolver.java:2289)
+12-17 02:04:29.917  3344  3362 E AndroidRuntime: 	at android.content.ContentResolver.delete(ContentResolver.java:2255)
+12-17 02:04:29.917  3344  3362 E AndroidRuntime: 	at android.app.DownloadManager.markRowDeleted(DownloadManager.java:1138)
+12-17 02:04:29.917  3344  3362 E AndroidRuntime: 	at android.app.DownloadManager.remove(DownloadManager.java:1150)
+12-17 02:04:29.917  3344  3362 E AndroidRuntime: 	at com.google.mlkit.nl.translate.internal.zzh.zzh(com.google.mlkit:translate@@17.0.3:5)
+12-17 02:04:29.917  3344  3362 E AndroidRuntime: 	at com.google.mlkit.nl.translate.internal.zzh.zzb(com.google.mlkit:translate@@17.0.3:64)
+12-17 02:04:29.917  3344  3362 E AndroidRuntime: 	at com.google.mlkit.nl.translate.internal.zzh.zzg(com.google.mlkit:translate@@17.0.3:4)
+12-17 02:04:29.917  3344  3362 E AndroidRuntime: 	at com.google.mlkit.nl.translate.internal.zze.run(Unknown Source:2)
+12-17 02:04:29.917  3344  3362 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-17 02:04:29.917  3344  3362 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-17 02:04:29.917  3344  3362 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+12-17 02:04:29.917  3344  3362 E AndroidRuntime: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-17 02:04:29.926   469   495 W ActivityTaskManager:   Force finishing activity app.gtavi.companion/.ui.SetupActivity
+12-17 02:04:30.077   469  3304 I WindowManager: WIN DEATH: Window{78fa46f u0 app.gtavi.companion/app.gtavi.companion.ui.MainActivity}
+12-17 02:04:30.077   469  3304 W InputDispatcher: Attempted to unregister already unregistered input channel '78fa46f app.gtavi.companion/app.gtavi.companion.ui.MainActivity (server)'
+12-17 02:04:30.078   469   496 I WindowManager: WIN DEATH: Window{361eb5d u0 app.gtavi.companion/app.gtavi.companion.ui.SetupActivity}
+12-17 02:04:30.078   469   496 W InputDispatcher: Attempted to unregister already unregistered input channel '361eb5d app.gtavi.companion/app.gtavi.companion.ui.SetupActivity (server)'
+12-17 02:04:30.079   469  3647 I ActivityManager: Process app.gtavi.companion (pid 3344) has died: fg  TOP 
+12-17 02:04:30.080   469  3647 W ActivityManager: Scheduling restart of crashed service app.gtavi.companion/.service.CompanionService in 1000ms for start-requested
+12-17 02:04:30.082   469  3647 W ActivityTaskManager: Force removing ActivityRecord{bc5fff2 u0 app.gtavi.companion/.ui.MainActivity t5}: app died, no saved state
+12-17 02:04:31.090   469   507 I ActivityManager: Start proc 4657:app.gtavi.companion/u0a76 for service {app.gtavi.companion/app.gtavi.companion.service.CompanionService}
+12-17 02:04:31.135   469   469 D NotificationService: 0|app.gtavi.companion|1|null|10076: granting content://settings/system/notification_sound
+12-17 02:04:31.137   469   469 D NotificationService: 0|app.gtavi.companion|1|null|10076: granting content://settings/system/notification_sound
+12-17 02:04:31.243  4657  4657 I SetupServer: listening on 8765
+12-17 02:04:31.678  4657  4682 I TetheringManager: registerTetheringEventCallback:app.gtavi.companion
+12-17 02:04:37.157  4657  4717 D ProfileInstaller: Skipping profile installation for app.gtavi.companion
+12-17 02:07:03.917   469   940 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.gtavi.companion/.ui.PlayActivity} from uid 2000
+12-17 02:07:04.785   469   505 D ArtManagerInternalImpl: /data/misc/iorapd/app.gtavi.companion/24/app.gtavi.companion.ui.PlayActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-17 02:07:04.785   469   505 I ActivityTaskManager: Displayed app.gtavi.companion/.ui.PlayActivity: +790ms
+12-17 02:07:09.011   469   940 I ActivityManager: Force stopping app.gtavi.companion appid=10076 user=0: from pid 4859
+12-17 02:07:09.012   469   940 I ActivityManager: Killing 4657:app.gtavi.companion/u0a76 (adj 0): stop app.gtavi.companion due to from pid 4859
+12-17 02:07:09.015   469   940 W ActivityTaskManager: Force removing ActivityRecord{f0e40e9 u0 app.gtavi.companion/.ui.PlayActivity t7 f}}: app died, no saved state
+12-17 02:07:09.278   469   940 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.gtavi.companion/.ui.MainActivity} from uid 2000
+12-17 02:07:09.413   469   507 I ActivityManager: Start proc 4865:app.gtavi.companion/u0a76 for pre-top-activity {app.gtavi.companion/app.gtavi.companion.ui.MainActivity}
+12-17 02:07:10.020  4865  4865 I SetupServer: listening on 8765
+12-17 02:07:10.778   469   505 D ArtManagerInternalImpl: /data/misc/iorapd/app.gtavi.companion/24/app.gtavi.companion.ui.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-17 02:07:10.778   469   505 I ActivityTaskManager: Displayed app.gtavi.companion/.ui.MainActivity: +1s496ms
+12-17 02:07:14.836  4898  4898 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-17 02:07:14.839  4898  4898 I AndroidRuntime: Using default boot image
+12-17 02:07:14.839  4898  4898 I AndroidRuntime: Leaving lock profiling enabled
+12-17 02:07:14.921  4898  4898 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-17 02:07:15.953  4865  4916 D ProfileInstaller: Skipping profile installation for app.gtavi.companion
+12-17 02:07:15.959  4898  4898 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d21d; boundsInParent: Rect(0, 0 - 407, 96); boundsInScreen: Rect(2035, 515 - 1824, 611); packageName: app.gtavi.companion; className: android.widget.Button; text: إيقاف/تشغيل الترجمة مؤقتًا; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-17 02:07:15.959  4898  4898 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d5de; boundsInParent: Rect(0, 0 - 360, 96); boundsInScreen: Rect(2466, 515 - 1824, 611); packageName: app.gtavi.companion; className: android.widget.Button; text: تعيين زر الإيقاف المؤقت; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-17 02:07:15.959  4898  4898 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d99f; boundsInParent: Rect(0, 0 - 176, 96); boundsInScreen: Rect(2850, 515 - 1824, 611); packageName: app.gtavi.companion; className: android.widget.Button; text: الإعدادات; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-17 02:07:15.959  4898  4898 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ff29; boundsInParent: Rect(0, 0 - 1728, 160); boundsInScreen: Rect(96, 1081 - 1824, 1080); packageName: app.gtavi.companion; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-17 02:07:15.960  4898  4898 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@10a6c; boundsInParent: Rect(0, 0 - 1728, 46); boundsInScreen: Rect(96, 1241 - 1824, 1080); packageName: app.gtavi.companion; className: android.widget.TextView; text: الفلوس (أعلى اليمين); error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-17 02:07:15.960  4898  4898 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@10e2d; boundsInParent: Rect(0, 0 - 1728, 160); boundsInScreen: Rect(96, 1287 - 1824, 1080); packageName: app.gtavi.companion; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-17 02:07:15.966  4898  4898 D AndroidRuntime: Shutting down VM
+12-17 02:07:16.694  4922  4922 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-17 02:07:16.695  4922  4922 I AndroidRuntime: Using default boot image
+12-17 02:07:16.695  4922  4922 I AndroidRuntime: Leaving lock profiling enabled
+12-17 02:07:16.758  4922  4922 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-17 02:07:16.764  4922  4922 D AndroidRuntime: Shutting down VM
+12-17 02:07:16.776   469  1345 I ActivityTaskManager: START u0 {cmp=app.gtavi.companion/.ui.SetupActivity} from uid 10076
+12-17 02:07:17.225   469   505 I ActivityTaskManager: Displayed app.gtavi.companion/.ui.SetupActivity: +448ms
