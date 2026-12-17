@@ -194,13 +194,20 @@ object SetupServer {
     }
 
     /** Second screen on the phone: overall %, what's left per category, and the closest thing to finish next. */
+    /** Second screen: the 100% / platinum guide (on the TV, works offline) plus the tracker's categories when linked. */
     private fun progress(store: Store): JSONObject {
+        val guide = runCatching { app.gtavi.companion.completion.CompletionWatcher.snapshotJson(app) }
+            .getOrElse { Log.w(TAG, "guide failed: ${it.javaClass.simpleName}"); JSONObject().put("ok", false) }
+        return trackerProgress(store).put("guide", guide)
+    }
+
+    private fun trackerProgress(store: Store): JSONObject {
         val token = store.trackerToken ?: return JSONObject().put("ok", true).put("linked", false)
-        progressCache?.let { (at, v) -> if (System.currentTimeMillis() - at < 30_000) return v }
+        progressCache?.let { (at, v) -> if (System.currentTimeMillis() - at < 30_000) return JSONObject(v.toString()) }
         val cats = try { TrackerClient.overview(token) } catch (e: TrackerClient.Unauthorized) {
             return JSONObject().put("ok", false).put("linked", false).put("msg", "انفك ربط المتتبع، اربطه من جديد")
         } catch (e: Exception) {
-            return progressCache?.second ?: JSONObject().put("ok", false).put("linked", true).put("msg", "ما قدرت أوصل للمتتبع الحين")
+            return progressCache?.second?.let { JSONObject(it.toString()) } ?: JSONObject().put("ok", false).put("linked", true).put("msg", "ما قدرت أوصل للمتتبع الحين")
         }
         val req = cats.sumOf { it.required }.coerceAtLeast(1)
         val cur = cats.sumOf { it.current.coerceAtMost(it.required) }
@@ -213,7 +220,7 @@ object SetupServer {
                 JSONObject().put("name", it.nameAr ?: it.nameEn).put("current", it.current).put("required", it.required)
             }))
         progressCache = System.currentTimeMillis() to res
-        return res
+        return JSONObject(res.toString())
     }
 
     private fun psn(store: Store, pasted: String): JSONObject {

@@ -93,6 +93,7 @@
 <button class="wide" id="progGo">الجوال شاشة ثانية: النسبة والهدف الجاي</button>
 <div id="prog" hidden>
   <div class="big" id="pPct">—</div>
+  <div id="pGuide"></div>
   <div class="m" id="pNext"></div>
   <a class="btn wide" id="pMap" target="_blank" rel="noreferrer noopener" hidden>الخريطة</a>
   <ul id="pCats"></ul>
@@ -176,16 +177,29 @@
   };
 
   let progT = null;
+  const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+  function guide(g) {
+    const box = $("pGuide"); box.replaceChildren();
+    if (!g || !g.ok) return;
+    for (const a of g.alerts || []) box.append(el("div", "⚠ " + a, "msg bad"));
+    for (const line of g.summary || []) box.append(el("div", line, "m"));
+    if (g.trophies) box.append(el("div", "الكؤوس: " + g.trophies.earned + " / " + g.trophies.total + (g.trophies.platinum ? " (بلاتينيوم ✓)" : ""), "m"));
+    const steps = (g.steps || []).filter((x) => x.type !== "warning").slice(0, 5);
+    if (steps.length) { box.append(el("div", "الخطوات الجاية لـ 100%:", "m")); const ol = document.createElement("ol"); steps.forEach((x) => ol.append(el("li", x.text_ar))); box.append(ol); }
+  }
   async function prog() {
     try {
       const p = await (await fetch("api/progress", { cache: "no-store" })).json();
-      if (!p.linked) { $("pPct").textContent = "—"; $("pNext").textContent = p.msg || "اربط المتتبع أول (الخطوة 3)."; return; }
-      if (!p.ok) { $("pNext").textContent = p.msg; return; }
-      if (!(p.categories || []).length) { $("pNext").textContent = "ما فيه بيانات تقدّم في المتتبع بعد."; return; }
+      const g = p.guide && p.guide.ok ? p.guide : null;
+      guide(g);
+      const guidePct = () => { if (g && g.pct100 != null) $("pPct").textContent = Math.round(g.pct100 * 10) / 10 + "%" + (g.pct100_source === "estimate" ? " (تقدير)" : ""); else $("pPct").textContent = "—"; };
+      if (!p.linked) { guidePct(); $("pNext").textContent = p.msg || "اربط المتتبع (الخطوة 3) عشان تشوف تقدّمك المحفوظ هناك."; return; }
+      if (!p.ok) { guidePct(); $("pNext").textContent = p.msg; return; }
+      if (!(p.categories || []).length) { guidePct(); $("pNext").textContent = "ما فيه بيانات تقدّم في المتتبع بعد."; return; }
       $("pPct").textContent = p.percent + "%";
       $("pNext").textContent = p.next ? "الأقرب للإكمال: " + p.next.name + " (باقي " + p.next.remaining + ")" : "كل شي مكتمل.";
       if (p.map) { $("pMap").href = p.map; $("pMap").hidden = false; }
-      $("pCats").replaceChildren(...(p.categories || []).map((c) => { const li = document.createElement("li"); const a = document.createElement("span"); a.textContent = c.name; const b = document.createElement("span"); b.textContent = c.current + " / " + c.required; li.append(a, b); return li; }));
+      $("pCats").replaceChildren(...(p.categories || []).map((c) => { const li = document.createElement("li"); li.append(el("span", c.name), el("span", c.current + " / " + c.required)); return li; }));
     } catch { $("pNext").textContent = "ما وصلت للتلفزيون."; }
   }
   $("progGo").onclick = () => { const h = !$("prog").hidden; $("prog").hidden = h; clearInterval(progT); if (h) return; prog(); progT = setInterval(prog, 30000); };

@@ -63,6 +63,8 @@ try {
     if (!/^55(\.0)?%$/.test(pct.trim())) throw new Error("percent " + pct);  // (21+47+9)/(60+50+30) = 55.0
     if (!nxt.includes("المقتنيات") || !nxt.includes("3")) throw new Error(nxt); // closest to done: 3 left
     if (!(await page.getAttribute("#pMap", "href")).endsWith("gta6-manager.vercel.app/#map")) throw new Error("map link");
+    const g = (await text("#pGuide")).trim();   // 100% / platinum guide built into the TV app
+    if (!/الكؤوس: \d+ \/ \d+/.test(g) || !g.includes("100%")) throw new Error("guide: " + g.slice(0, 120));
     await page.screenshot({ path: out + "/04b-phone-second-screen.png", fullPage: true });
     await page.click("#progGo");
   });
