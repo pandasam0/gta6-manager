@@ -1,5 +1,6 @@
 package app.gtavi.companion.completion
 
+import app.gtavi.companion.story.SessionStory
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
@@ -122,7 +123,7 @@ object CompletionWatcher {
                             val (before, after) = store.update(undoable = true) { Completion.apply(it, ev) }
                             if (after != before) {
                                 lastEvent.value = describe(d, ev.first())
-                                ev.filterIsInstance<Completion.Event.MissionPassed>().forEach { app.gtavi.companion.story.SessionStory.get(app).event(describe(d, it), now) }
+                                ev.filterIsInstance<Completion.Event.MissionPassed>().forEach { SessionStory.get(app).event(describe(d, it), now) }
                                 for (a in Completion.newAlerts(d, merged(before), merged(after))) { _alerts.tryEmit(a.textAr); toast(app, "انتبه: " + a.textAr) }
                                 changes.value = now
                             }
@@ -163,7 +164,7 @@ object CompletionWatcher {
 
     fun announceSession(ctx: Context) {
         val p = progress(ctx) ?: return
-        val recap = runCatching { app.gtavi.companion.story.SessionStory.get(ctx).lastRecap(System.currentTimeMillis()) }.getOrDefault(emptyList())
+        val recap = runCatching { SessionStory.get(ctx).lastRecap(System.currentTimeMillis()) }.getOrDefault(emptyList())
         toast(ctx, (Completion.summary(p) + recap).joinToString("\n"))
         p.steps.filter { it.type == "warning" }.forEach { _alerts.tryEmit(it.textAr) }
     }
