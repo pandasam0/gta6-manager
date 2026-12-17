@@ -21,11 +21,11 @@ top()  { adb shell dumpsys activity activities | grep -m1 -E "mResumedActivity|t
 hook() { adb shell am broadcast -a $PKG.TEST -n $PKG/.debug.TestHookReceiver --es cmd "$1" --es value "${2:-}" | tr -d '\r' | grep -o 'data="[a-z]*"'; }
 export -f hook; export PKG
 
-adb logcat -c
+adb logcat -b all -c
 if [ "$FIRST" = 1 ]; then
   check "APK installed" bash -c "adb shell pm path $PKG | grep -q apk"
 else
-  hook wipe >/dev/null; sleep 2
+  adb shell am broadcast -a $PKG.TEST -n $PKG/.debug.TestHookReceiver --es cmd wipe >/dev/null 2>&1; sleep 2
 fi
 adb shell am force-stop $PKG
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW default
@@ -36,6 +36,8 @@ adb shell am start -W -n $PKG/.ui.MainActivity > "$OUT/start-main.txt"
 check "test hooks reachable (adb only)" bash -c "hook mock_base http://10.0.2.2:18080 | grep -q ok"
 if ! grep -q "PASS  test hooks reachable" "$OUT/results.txt"; then echo "stopping: app not pointed at the mocks" | tee -a "$OUT/results.txt"; exit 99; fi
 check "test hooks refuse other servers" bash -c "hook mock_base https://example.com | grep -q refused"
+adb shell am broadcast -a $PKG.TEST -n $PKG/.debug.TestHookReceiver --es cmd state | tr -d '\r' | grep -o 'data="[^"]*"' > "$OUT/state-0.txt"
+check "fresh state: nothing linked yet" grep -q 'psn=0,ps5=0,tracker=0' "$OUT/state-0.txt"
 sleep 6
 shot 01-tv-first-launch
 top > "$OUT/top-01.txt"
@@ -105,7 +107,8 @@ else bad "PSN button not found on main screen"; fi
 # 8. No crash.
 adb logcat -d > "$OUT/logcat.txt"
 check "app still running" bash -c "adb shell pidof $PKG >/dev/null"
-check "no crash in log" bash -c "! grep -A30 'FATAL EXCEPTION' '$OUT/logcat.txt' | grep -q $PKG"
+check "no crash in log" bash -c "! grep -q 'E AndroidRuntime: Process: $PKG,' '$OUT/logcat.txt'"
+check "no quiet restart (DownloadManager busy)" bash -c "! grep -q 'restarting quietly' '$OUT/logcat.txt'"
 sed -i -E 's#/[0-9a-f]{24}/#/KEY/#g' "$OUT/logcat.txt"
 grep -E "SetupServer|TestHooks|Replay|AndroidRuntime|$PKG" "$OUT/logcat.txt" | tail -300 > "$OUT/logcat-app.txt" || true
 grep -E " F DEBUG |F libc |E AndroidRuntime" "$OUT/logcat.txt" | head -120 > "$OUT/crash.txt" || true

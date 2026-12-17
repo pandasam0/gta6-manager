@@ -68,10 +68,18 @@ class TestHookReceiver : BroadcastReceiver() {
             } else "refused"
             "wipe" -> {
                 // Fresh-user state for the next test run, but keep the downloaded translation model (saves a 30 MB download per run).
+                // Delete the files and stop at once, so nothing still in memory can write the old values back.
                 ctx.getSharedPreferences("settings", Context.MODE_PRIVATE).edit().clear().commit()
                 ctx.getSharedPreferences("secure_store", Context.MODE_PRIVATE).edit().clear().commit()
-                android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ android.os.Process.killProcess(android.os.Process.myPid()) }, 300)
-                "ok"
+                listOf("settings.xml", "secure_store.xml").forEach { java.io.File(ctx.dataDir, "shared_prefs/$it").delete() }
+                resultData = "ok"
+                Log.i("TestHooks", "wipe -> ok")
+                android.os.Process.killProcess(android.os.Process.myPid())
+                return
+            }
+            "state" -> {
+                val store = Store(ctx)
+                "psn=${store.profiles().size},ps5=${if (store.registration() == null) 0 else 1},tracker=${if (store.trackerToken == null) 0 else 1}"
             }
             "reset" -> { TestHooks.psnTokenUrl = null; TestHooks.trackerBase = null; TestHooks.replayDir = null; "ok" }
             else -> "unknown"
