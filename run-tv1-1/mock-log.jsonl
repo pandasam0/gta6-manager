@@ -1,0 +1,33 @@
+{"t": 1797478819.34, "kind": "reset"}
+{"t": 1797478831.321, "kind": "tracker_link_start", "ok": true, "code": "MOCK0001"}
+{"t": 1797478834.325, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797478837.334, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797478840.338, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797478843.341, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797478846.345, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797478849.351, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797478852.356, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797478853.155, "kind": "psn_token", "ok": false, "code": "OLD123"}
+{"t": 1797478853.265, "kind": "psn_token", "ok": true, "code": "MOCK-OK-1797"}
+{"t": 1797478853.267, "kind": "psn_userinfo", "ok": true}
+{"t": 1797478855.361, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797478858.364, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797478858.73, "kind": "tracker_approve"}
+{"t": 1797478861.369, "kind": "tracker_link_status", "status": "approved"}
+{"t": 1797478861.682, "kind": "tracker_overview"}
+{"t": 1797478868.36, "kind": "frame", "name": "01_sub.png"}
+{"t": 1797478868.367, "kind": "frame", "name": "02_sub.png"}
+{"t": 1797478868.372, "kind": "frame", "name": "03_none.png"}
+{"t": 1797478868.375, "kind": "frame", "name": "04_mission.png"}
+{"t": 1797478868.379, "kind": "frame", "name": "05_sub.png"}
+{"t": 1797478868.449, "kind": "ps5_search", "awake": false}
+{"t": 1797478870.856, "kind": "ps5_wake", "ok": true}
+{"t": 1797478871.006, "kind": "ps5_wake", "ok": true}
+{"t": 1797478871.157, "kind": "ps5_wake", "ok": true}
+{"t": 1797478873.308, "kind": "ps5_search", "awake": false}
+{"t": 1797478875.713, "kind": "ps5_wake", "ok": true}
+{"t": 1797478875.863, "kind": "ps5_wake", "ok": true}
+{"t": 1797478876.014, "kind": "ps5_wake", "ok": true}
+{"t": 1797478878.165, "kind": "ps5_search", "awake": true}
+{"t": 1797478880.669, "kind": "tracker_overview"}
+{"t": 1797478880.679, "kind": "ps5_search", "awake": true}
