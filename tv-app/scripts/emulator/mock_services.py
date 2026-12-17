@@ -10,7 +10,7 @@ LOG = open(sys.argv[1] if len(sys.argv) > 1 else "mock-log.jsonl", "a", bufferin
 FRAMES = sys.argv[2] if len(sys.argv) > 2 else None   # recorded frames the app downloads for the replay test
 CLIENT = "ba495a24-818c-472b-b12d-ff231c1b5745:mvaiZkRsAsI1IBkY"
 WAKE_CREDENTIAL = str(int("a1b2c3d4", 16))  # what the app must send for the fake registration key
-state = {"awake": False, "status_calls": {}, "codes": 0}
+state = {"awake": False, "status_calls": {}, "codes": 0, "approved": False}
 lock = threading.Lock()
 
 def log(kind, **kw):
@@ -44,8 +44,11 @@ class H(BaseHTTPRequestHandler):
     def do_POST(self):
         b = self.body()
         if self.path == "/__reset":
-            with lock: state.update(awake=False, status_calls={}, codes=0)
+            with lock: state.update(awake=False, status_calls={}, codes=0, approved=False)
             log("reset"); return self.send(200, "{}")
+        if self.path == "/__approve":   # the person opens the link on the phone and approves on the tracker website
+            with lock: state["approved"] = True
+            log("tracker_approve"); return self.send(200, "{}")
         if self.path == "/2.0/oauth/token":
             q = parse_qs(b)
             code = (q.get("code") or [""])[0]
@@ -64,7 +67,7 @@ class H(BaseHTTPRequestHandler):
             if fn == "tv_link_status":
                 with lock:
                     n = state["status_calls"].get(tok, 0) + 1; state["status_calls"][tok] = n
-                st = "approved" if n >= 2 else "pending"  # the person approves on the website after a few seconds
+                    st = "approved" if state["approved"] else "pending"
                 log("tracker_link_status", status=st); return self.send(200, json.dumps(st))
             if fn == "tv_push": log("tracker_push", n=len(p.get("p_events") or [])); return self.send(200, "0")
             if fn == "tv_overview":

@@ -108,5 +108,7 @@ check "app still running" bash -c "adb shell pidof $PKG >/dev/null"
 check "no crash in log" bash -c "! grep -A30 'FATAL EXCEPTION' '$OUT/logcat.txt' | grep -q $PKG"
 sed -i -E 's#/[0-9a-f]{24}/#/KEY/#g' "$OUT/logcat.txt"
 grep -E "SetupServer|TestHooks|Replay|AndroidRuntime|$PKG" "$OUT/logcat.txt" | tail -300 > "$OUT/logcat-app.txt" || true
+grep -E " F DEBUG |F libc |E AndroidRuntime" "$OUT/logcat.txt" | head -120 > "$OUT/crash.txt" || true
+check "no native crash" bash -c "! grep -q '>>> $PKG <<<' '$OUT/crash.txt'"
 echo "failures: $FAILS" | tee -a "$OUT/results.txt"
 exit $FAILS

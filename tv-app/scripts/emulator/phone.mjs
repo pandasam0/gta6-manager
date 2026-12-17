@@ -49,12 +49,15 @@ try {
   await step("short PIN rejected on the phone", async () => { await page.fill("#pin", "1234567"); await page.click("#ps5Go"); await waitText("#m-ps5", /8/); });
   await step("PS5 registered (simulated) shows on the phone", async () => { if (!/ok/.test(hook("fake_registration", "10.0.2.2"))) throw new Error("hook"); await visible("#ps5Done", 10000); await waitText("#ps5Done", /MockPS5/); });
 
-  // 3. Tracker pairing (mock tracker server approves like the website would)
+  // 3. Tracker pairing (the mock tracker approves only when the test "approves on the website")
   await step("tracker link shown with a code", async () => {
     await page.waitForFunction(() => { const a = document.getElementById("trkGo"); return !a.hidden && a.href.includes("/link?code="); }, null, { timeout: 20000 });
     if (!(await page.getAttribute("#trkGo", "href")).startsWith("https://gta6-manager.vercel.app/link?code=MOCK")) throw new Error(await page.getAttribute("#trkGo", "href"));
   });
-  await step("tracker linked after approval", () => visible("#trkDone", 25000));
+  await step("tracker linked after approval", async () => {
+    await fetch(mock + "/__approve", { method: "POST" });   // stands in for approving on the tracker website
+    await visible("#trkDone", 25000);
+  });
 
   await step("second screen: progress and next goal (mock tracker data)", async () => {
     await page.click("#progGo");
