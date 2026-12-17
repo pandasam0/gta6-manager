@@ -1,0 +1,28 @@
+{"t": 1797484634.275, "kind": "reset"}
+{"t": 1797484644.712, "kind": "tracker_link_start", "ok": true, "code": "MOCK0001"}
+{"t": 1797484645.339, "kind": "ps5_search", "awake": false}
+{"t": 1797484648.216, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797484650.715, "kind": "psn_token", "ok": false, "code": "OLD123"}
+{"t": 1797484651.302, "kind": "psn_token", "ok": true, "code": "MOCK-OK-1797"}
+{"t": 1797484651.72, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797484651.723, "kind": "psn_userinfo", "ok": true}
+{"t": 1797484654.726, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797484656.434, "kind": "tracker_approve"}
+{"t": 1797484658.23, "kind": "tracker_link_status", "status": "approved"}
+{"t": 1797484659.807, "kind": "tracker_overview"}
+{"t": 1797484666.205, "kind": "frame", "name": "01_sub.png"}
+{"t": 1797484666.722, "kind": "frame", "name": "02_sub.png"}
+{"t": 1797484667.245, "kind": "frame", "name": "03_none.png"}
+{"t": 1797484667.759, "kind": "frame", "name": "04_mission.png"}
+{"t": 1797484668.28, "kind": "frame", "name": "05_sub.png"}
+{"t": 1797484668.867, "kind": "ps5_search", "awake": false}
+{"t": 1797484671.276, "kind": "ps5_wake", "ok": true}
+{"t": 1797484671.426, "kind": "ps5_wake", "ok": true}
+{"t": 1797484671.576, "kind": "ps5_wake", "ok": true}
+{"t": 1797484673.728, "kind": "ps5_search", "awake": false}
+{"t": 1797484676.133, "kind": "ps5_wake", "ok": true}
+{"t": 1797484676.283, "kind": "ps5_wake", "ok": true}
+{"t": 1797484676.434, "kind": "ps5_wake", "ok": true}
+{"t": 1797484678.585, "kind": "ps5_search", "awake": true}
+{"t": 1797484681.07, "kind": "tracker_overview"}
+{"t": 1797484681.079, "kind": "ps5_search", "awake": true}
