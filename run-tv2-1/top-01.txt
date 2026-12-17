@@ -1,0 +1,1 @@
+    mResumedActivity: ActivityRecord{9c8c830 u0 app.gtavi.companion/.ui.SetupActivity t5}
