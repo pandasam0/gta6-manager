@@ -401,6 +401,12 @@
     const at = p.get("access_token"), rt = p.get("refresh_token");
     if (at && rt) setSess({ access_token: at, refresh_token: rt, expires_at: Math.floor(Date.now() / 1000) + Number(p.get("expires_in") || 3600) });
     history.replaceState(null, "", location.pathname + location.search + "#overview");
+    // Came here to sign in from the TV pairing page: go back to it with the same code.
+    try {
+      const pend = JSON.parse(localStorage.getItem("gta6.pendingTvCode") || "null");
+      localStorage.removeItem("gta6.pendingTvCode");
+      if (at && pend && /^[0-9A-Za-z]{8}$/.test(pend.code) && Date.now() - pend.at < 15 * 60 * 1000) location.replace("/link?code=" + pend.code);
+    } catch {}
   })();
   const jwtSub = (t) => { try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).sub; } catch { return null; } };
   async function accessToken() {

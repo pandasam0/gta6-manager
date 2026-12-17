@@ -18,7 +18,9 @@ android {
         targetSdk = 30
         versionCode = verCode
         versionName = verName
-        ndk { abiFilters += if (project.hasProperty("emuAbi")) listOf("x86_64") else listOf("arm64-v8a", "armeabi-v7a") }
+        // TVs are ARM. Emulator test builds add x86 (-PextraAbis=x86, Android TV images) or use x86_64 only (-PemuAbi, instrumented tests).
+        val extraAbis = (project.findProperty("extraAbis") as String?)?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
+        ndk { abiFilters += if (project.hasProperty("emuAbi")) listOf("x86_64") else listOf("arm64-v8a", "armeabi-v7a") + extraAbis }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         externalNativeBuild {
             cmake {

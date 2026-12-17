@@ -67,6 +67,14 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
             override fun onConnected() { events.trySend("connected") }
             override fun onQuit(reason: Int, reasonStr: String?) { events.trySend("quit:$reason:${reasonStr ?: ""}") }
         }
+        app.gtavi.companion.debug.TestHooks.replayDir?.let { dir ->
+            // Automated test: recorded frames stand in for the PS5 stream (the real handshake can't run against a mock console).
+            AppState.status.value = "متصل بالـ PS5 ($w×$h) [تجربة]"
+            pipeline.start()
+            try { app.gtavi.companion.ocr.ReplayFeeder(source, java.io.File(dir)).run { AppState.detail.value = "إطار: $it" } }
+            finally { pipeline.stop(); source.close(); AppState.lastFrameAgeMs.value = -1 }
+            return true
+        }
         AppState.status.value = "جاري الاتصال بجلسة Remote Play ($w×$h)"
         val ptr = Native.sessionStart(reg.host, reg.ps5, reg.registKey, reg.morning, accountId, w, h, 30, 3000, false, source.surface, cb)
         if (ptr == 0L) {

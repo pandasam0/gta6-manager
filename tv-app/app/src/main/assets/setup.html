@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>إعداد رفيق ليونيدا</title>
+<style>
+  body{font-family:system-ui,-apple-system,sans-serif;background:#0e1116;color:#e6edf3;margin:0;padding:14px;max-width:560px;margin-inline:auto}
+  h1{font-size:20px;margin:6px 0 12px}
+  .card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:12px;margin:10px 0}
+  .card h2{font-size:17px;margin:0 0 8px;display:flex;gap:8px;align-items:center}
+  .ok{color:#3fb950}.bad{color:#ff7b72}.m{color:#8b949e;font-size:14px;line-height:1.5}
+  input,select,button,a.btn{font-size:17px;padding:11px;border-radius:9px;border:1px solid #30363d;background:#0d1117;color:#e6edf3;box-sizing:border-box}
+  input,select{width:100%;margin:6px 0}
+  button,a.btn{cursor:pointer;display:inline-block;text-decoration:none;text-align:center;margin:4px 0}
+  .p{background:#ff3d81!important;border-color:#ff3d81!important;color:#fff!important}
+  .wide{width:100%}
+  .play{font-size:22px;padding:18px;font-weight:700}
+  .msg{min-height:1.3em;font-size:14px;margin-top:6px}
+  ol{margin:6px 0;padding-inline-start:20px} li{margin:4px 0}
+  .done .body{display:none}
+  [hidden]{display:none!important}
+#live{position:fixed;inset:0;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 18px 48px;z-index:9}
+#live[hidden]{display:none!important}
+#liveAr{font-size:30px;line-height:1.5;font-weight:700;text-align:center}
+#liveEn{font-size:15px;color:#9aa;text-align:center;direction:ltr;margin-bottom:10px}
+#liveX{position:absolute;top:14px;left:14px;width:auto;padding:8px 14px}
+.big{font-size:44px;font-weight:800;text-align:center;margin:8px 0}
+#pCats{list-style:none;padding:0;margin:8px 0}
+#pCats li{display:flex;justify-content:space-between;padding:6px 2px;border-bottom:1px solid #ffffff14}
+</style>
+</head>
+<body>
+<h1>إعداد رفيق ليونيدا من الجوال</h1>
+<div class="m" id="conn">جاري الاتصال بالتلفزيون...</div>
+
+<div class="card" id="c-psn">
+  <h2><span id="i-psn">1</span> حساب PSN</h2>
+  <div class="body">
+    <ol class="m">
+      <li>اضغط الزر وسجّل دخولك في صفحة سوني (كلمة السر تكتبها عند سوني فقط).</li>
+      <li>بعد الدخول تطلع صفحة فاضية أو خطأ، هذا طبيعي. اضغط شريط العنوان فوق وانسخ الرابط.</li>
+      <li>ارجع هنا والصقه، واضغط تم.</li>
+    </ol>
+    <a class="btn p wide" id="psnLogin" target="_blank" rel="noreferrer noopener">تسجيل دخول سوني</a>
+    <input id="psnUrl" placeholder="الصق الرابط هنا" dir="ltr" autocomplete="off" autocapitalize="off">
+    <button class="wide" id="psnGo">تم</button>
+    <div class="msg" id="m-psn"></div>
+  </div>
+  <div class="m" id="psnDone" hidden>مربوط. <button id="psnReset">تغيير الحساب</button></div>
+</div>
+
+<div class="card" id="c-ps5">
+  <h2><span id="i-ps5">2</span> تسجيل الـ PS5</h2>
+  <div class="body">
+    <div class="m">على الـ PS5: الإعدادات ← النظام ← التشغيل عن بُعد ← ربط جهاز. يطلع رقم من 8 خانات، اكتبه هنا.</div>
+    <input id="pin" inputmode="numeric" maxlength="8" placeholder="الرقم (8 خانات)" dir="ltr" autocomplete="one-time-code">
+    <details class="m"><summary>إذا ما لقى الجهاز</summary><input id="host" placeholder="عنوان IP للـ PS5 (اختياري)" dir="ltr"></details>
+    <button class="wide p" id="ps5Go">سجّل</button>
+    <div class="msg" id="m-ps5"></div>
+  </div>
+  <div class="m" id="ps5Done" hidden></div>
+</div>
+
+<div class="card" id="c-trk">
+  <h2><span id="i-trk">3</span> ربط المتتبع</h2>
+  <div class="body">
+    <div class="m">يفتح موقع المتتبع والكود معبّى، اضغط "ربط" هناك.</div>
+    <a class="btn p wide" id="trkGo" target="_blank" rel="noreferrer noopener">اربط المتتبع</a>
+    <div class="msg" id="m-trk"></div>
+  </div>
+  <div class="m" id="trkDone" hidden>مربوط.</div>
+</div>
+
+<div class="card" id="c-ov">
+  <h2><span id="i-ov">4</span> صلاحية الترجمة فوق الشاشة</h2>
+  <div class="body">
+    <div class="m">أندرويد يسمح بتفعيلها من التلفزيون نفسه فقط. اضغط الزر، والتلفزيون يفتح المفتاح، فعّله بزر OK في الريموت.</div>
+    <button class="wide" id="ovGo">افتحها على التلفزيون</button>
+  </div>
+  <div class="m" id="ovDone" hidden>مفعّلة.</div>
+</div>
+
+<div class="card">
+  <h2>مدخل الـ PS5 في التلفزيون</h2>
+  <select id="input"></select>
+  <div class="m">يختار المدخل الموصول تلقائيًا. غيّره إذا كان الـ PS5 على مدخل ثاني.</div>
+</div>
+
+<button class="wide p play" id="play">افتح اللعبة</button>
+<div class="msg m" id="m-play"></div>
+<button class="wide" id="progGo">الجوال شاشة ثانية: النسبة والهدف الجاي</button>
+<div id="prog" hidden>
+  <div class="big" id="pPct">—</div>
+  <div id="pGuide"></div>
+  <div class="m" id="pNext"></div>
+  <a class="btn wide" id="pMap" target="_blank" rel="noreferrer noopener" hidden>الخريطة</a>
+  <ul id="pCats"></ul>
+</div>
+<button class="wide" id="liveGo">الترجمة على الجوال</button>
+<div class="m">إذا الترجمة ما ظهرت فوق صورة الـ PS5 على التلفزيون، حط الجوال جنبك واضغط هذا الزر.</div>
+<div id="live" hidden><button id="liveX">✕</button><div id="liveEn"></div><div id="liveAr">بانتظار الحوار...</div></div>
+<div class="m" id="st"></div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const say = (id, t, bad) => { const e = $(id); e.textContent = t || ""; e.className = "msg " + (bad ? "bad" : "ok"); };
+  const post = async (path, body) => {
+    try {
+      const r = await fetch("api/" + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+      if (!r.ok) return { ok: false, msg: "التلفزيون رد بخطأ (" + r.status + ")" };
+      return await r.json();
+    } catch { return { ok: false, msg: "انقطع الاتصال بالتلفزيون" }; }
+  };
+  const mark = (card, icon, done, n) => { $(card).classList.toggle("done", done); $(icon).textContent = done ? "✓" : n; $(icon).className = done ? "ok" : ""; };
+  let inputsKey = "";
+  let ps5Busy = false, psnBusy = false, playBusy = false;
+
+  function render(s) {
+    $("conn").textContent = "متصل بالتلفزيون";
+    const psn = s.psn && s.psn.length > 0;
+    mark("c-psn", "i-psn", psn, "1"); $("psnDone").hidden = !psn;
+    if (s.psnLogin) $("psnLogin").href = s.psnLogin;
+    mark("c-ps5", "i-ps5", !!s.ps5, "2"); $("ps5Done").hidden = !s.ps5;
+    if (s.ps5) $("ps5Done").textContent = "مسجّل مع " + s.ps5 + ".";
+    $("ps5Go").disabled = !psn || ps5Busy;
+    if (!psn) say("m-ps5", "اربط حساب PSN أول.", true);
+    else if ($("m-ps5").textContent === "اربط حساب PSN أول.") say("m-ps5", "");
+    mark("c-trk", "i-trk", !!s.tracker, "3"); $("trkDone").hidden = !s.tracker;
+    if (s.trackerUrl) { $("trkGo").href = s.trackerUrl; $("trkGo").hidden = false; say("m-trk", "الكود: " + s.trackerCode); }
+    else if (!s.tracker) { $("trkGo").hidden = true; say("m-trk", s.trackerError || "جاري تجهيز الكود...", !!s.trackerError); }
+    mark("c-ov", "i-ov", !!s.overlay, "4"); $("ovDone").hidden = !s.overlay;
+    const ins = s.inputs || [];
+    const k = JSON.stringify(ins);
+    if (k !== inputsKey) {
+      inputsKey = k;
+      $("input").innerHTML = ins.length ? ins.map((i) => `<option value="${i.id.replace(/"/g, "&quot;")}" ${i.selected ? "selected" : ""}>${i.label.replace(/</g, "&lt;")}${i.connected ? " (موصول)" : ""}</option>`).join("") : "<option>ما لقيت مداخل HDMI</option>";
+    }
+    if (s.play) say("m-play", s.play);
+    $("st").textContent = s.status ? "الحالة: " + s.status : "";
+  }
+
+  async function poll() {
+    try { render(await (await fetch("api/status", { cache: "no-store" })).json()); }
+    catch { $("conn").textContent = "ما وصلت للتلفزيون. تأكد أن الجوال على نفس الواي فاي وأن التطبيق مفتوح."; }
+  }
+
+  $("psnGo").onclick = async () => {
+    const url = $("psnUrl").value.trim();
+    if (!url) return say("m-psn", "الصق الرابط أول", true);
+    if (psnBusy) return;
+    psnBusy = true; $("psnGo").disabled = true;
+    say("m-psn", "جاري الربط...");
+    const r = await post("psn", { url });
+    psnBusy = false; $("psnGo").disabled = false;
+    say("m-psn", r.msg, !r.ok); if (r.ok) $("psnUrl").value = "";
+  };
+  $("psnReset").onclick = async () => { const r = await post("unlink-psn"); if (!r.ok) say("m-psn", r.msg, true); };
+  $("ps5Go").onclick = async () => {
+    const pin = $("pin").value.replace(/\D/g, "");
+    if (pin.length !== 8) return say("m-ps5", "الرقم 8 خانات", true);
+    say("m-ps5", "جاري التسجيل، ممكن ياخذ نص دقيقة...");
+    ps5Busy = true; $("ps5Go").disabled = true;
+    const r = await post("ps5", { pin, host: $("host").value.trim() });
+    ps5Busy = false; $("ps5Go").disabled = false;
+    say("m-ps5", r.msg, !r.ok);
+  };
+  $("ovGo").onclick = async () => { const r = await post("overlay"); if (!r.ok) alert(r.msg && r.msg.includes("الإعداد") ? r.msg : "ما قدرت أفتحها. على التلفزيون: الإعدادات ← التطبيقات ← وصول خاص ← العرض فوق التطبيقات."); };
+  $("input").onchange = async () => { const r = await post("input", { id: $("input").value }); if (!r.ok) say("m-play", r.msg, true); };
+  $("play").onclick = async () => {
+    if (playBusy) return;
+    playBusy = true; $("play").disabled = true;
+    const r = await post("play"); say("m-play", r.msg, !r.ok);
+    setTimeout(() => { playBusy = false; $("play").disabled = false; }, 8000);
+  };
+
+  let progT = null;
+  const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+  function guide(g) {
+    const box = $("pGuide"); box.replaceChildren();
+    if (!g || !g.ok) return;
+    for (const a of g.alerts || []) box.append(el("div", "⚠ " + a, "msg bad"));
+    for (const line of g.summary || []) box.append(el("div", line, "m"));
+    if (g.trophies) box.append(el("div", "الكؤوس: " + g.trophies.earned + " / " + g.trophies.total + (g.trophies.platinum ? " (بلاتينيوم ✓)" : ""), "m"));
+    const steps = (g.steps || []).filter((x) => x.type !== "warning").slice(0, 5);
+    if (steps.length) { box.append(el("div", "الخطوات الجاية لـ 100%:", "m")); const ol = document.createElement("ol"); steps.forEach((x) => ol.append(el("li", x.text_ar))); box.append(ol); }
+  }
+  async function prog() {
+    try {
+      const p = await (await fetch("api/progress", { cache: "no-store" })).json();
+      const g = p.guide && p.guide.ok ? p.guide : null;
+      guide(g);
+      const guidePct = () => { if (g && g.pct100 != null) $("pPct").textContent = Math.round(g.pct100 * 10) / 10 + "%" + (g.pct100_source === "estimate" ? " (تقدير)" : ""); else $("pPct").textContent = "—"; };
+      if (!p.linked) { guidePct(); $("pNext").textContent = p.msg || "اربط المتتبع (الخطوة 3) عشان تشوف تقدّمك المحفوظ هناك."; return; }
+      if (!p.ok) { guidePct(); $("pNext").textContent = p.msg; return; }
+      if (!(p.categories || []).length) { guidePct(); $("pNext").textContent = "ما فيه بيانات تقدّم في المتتبع بعد."; return; }
+      $("pPct").textContent = p.percent + "%";
+      $("pNext").textContent = p.next ? "الأقرب للإكمال: " + p.next.name + " (باقي " + p.next.remaining + ")" : "كل شي مكتمل.";
+      if (p.map) { $("pMap").href = p.map; $("pMap").hidden = false; }
+      $("pCats").replaceChildren(...(p.categories || []).map((c) => { const li = document.createElement("li"); li.append(el("span", c.name), el("span", c.current + " / " + c.required)); return li; }));
+    } catch { $("pNext").textContent = "ما وصلت للتلفزيون."; }
+  }
+  $("progGo").onclick = () => { const h = !$("prog").hidden; $("prog").hidden = h; clearInterval(progT); if (h) return; prog(); progT = setInterval(prog, 30000); };
+
+  let liveN = 0, liveBoot = "", liveT = null;
+  async function live() {
+    try {
+      const r = await (await fetch("api/subs?after=" + liveN, { cache: "no-store" })).json();
+      if (r.boot && r.boot !== liveBoot) { const first = !liveBoot; liveBoot = r.boot; if (!first) { liveN = 0; return; } }
+      for (const l of r.lines || []) { liveN = l.n; $("liveAr").textContent = l.ar; $("liveEn").textContent = l.en; }
+    } catch {}
+  }
+  $("liveGo").onclick = () => { $("live").hidden = false; live(); liveT = setInterval(live, 700); try { navigator.wakeLock && navigator.wakeLock.request("screen"); } catch {} };
+  $("liveX").onclick = () => { $("live").hidden = true; clearInterval(liveT); };
+
+  // Next status poll only after the last one answered (no pile-up on a slow TV).
+  (async function loop() { await poll(); setTimeout(loop, 3000); })();
+})();
+</script>
+</body>
+</html>

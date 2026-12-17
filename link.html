@@ -18,7 +18,7 @@
 <body>
 <h1>ربط التلفزيون بالمتتبع</h1>
 <div id="msg"></div>
-<div id="need" hidden class="card">سجّل دخولك في المتتبع أولًا، ثم ارجع لهذه الصفحة. <a href="/">فتح المتتبع</a></div>
+<div id="need" hidden class="card">سجّل دخولك في المتتبع أولًا. بعد ما تضغط رابط الدخول من الإيميل، ترجع لهذه الصفحة لحالها والكود معبّى. <a href="/">فتح المتتبع</a></div>
 <div id="app" hidden>
   <div class="card">
     <div>أدخل الكود الظاهر على شاشة التلفزيون:</div>
@@ -82,12 +82,15 @@
     if (!/^[0-9A-Za-z]{8}$/.test(code)) return msg("الكود 8 خانات", true);
     const r = await rpc("tv_link_approve", { p_code: code, p_label: $("label").value });
     const ok = r.ok && (await r.json()) === true;
-    msg(ok ? "تم الربط. التلفزيون سيكتمل خلال ثوانٍ." : "الكود غير صحيح أو انتهت صلاحيته. أعد توليده من التلفزيون.", !ok);
+    msg(ok ? "تم الربط. التلفزيون يكتمل خلال ثوانٍ، وتقدر ترجع لصفحة الإعداد." : "الكود غير صحيح أو انتهت صلاحيته. أعد توليده من التلفزيون.", !ok);
     if (ok) { $("code").value = ""; load(); }
   };
   (async () => {
     const q = new URLSearchParams(location.search).get("code"); if (q) $("code").value = q.slice(0, 8);
-    if (!(await token())) { $("need").hidden = false; return; }
+    if (!(await token())) {
+      if (q && /^[0-9A-Za-z]{8}$/.test(q.slice(0, 8))) localStorage.setItem("gta6.pendingTvCode", JSON.stringify({ code: q.slice(0, 8), at: Date.now() }));
+      $("need").hidden = false; return;
+    }
     $("app").hidden = false; load();
   })();
 })();

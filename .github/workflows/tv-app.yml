@@ -2,9 +2,22 @@ name: tv-app
 
 on:
   push:
-    branches: ["claude/project-thread-3vwtas"]
+    branches: ["main", "claude/**"]
     paths: ["tv-app/**", ".github/workflows/tv-app.yml"]
   workflow_dispatch:
+    inputs:
+      iterations:
+        description: "Full simulated runs per emulator job"
+        default: "1"
+      shards:
+        description: "JSON list of shard numbers (one emulator job each)"
+        default: "[1]"
+      devices:
+        description: "JSON list of emulator images: tv, phone"
+        default: '["tv","phone"]'
+      publish:
+        description: "Publish the APK to the download link if tests pass"
+        default: "true"
 
 permissions:
   contents: write
@@ -120,6 +133,11 @@ jobs:
           python3 -c "import google.protobuf; print('protobuf', google.protobuf.__version__)"
       - name: Fetch chiaki-ng
         run: ./scripts/fetch-chiaki.sh
+      - name: Reuse the signing key between builds (so an update installs over the old app)
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: leonida-debug-keystore-v1
       - uses: gradle/actions/setup-gradle@v4
       - name: Build release APK
         env:
@@ -130,11 +148,96 @@ jobs:
           mkdir -p out
           cp app/build/outputs/apk/release/*.apk out/leonida.apk
           ls -la out
+      - name: Build emulator test APK (same code, plus x86 for the Android TV emulator)
+        env:
+          TV_KEYSTORE: ${{ runner.temp }}/none
+        run: |
+          ./gradlew --no-daemon assembleRelease -PextraAbis=x86 -PappVersionCode=${{ github.run_number }} -PappVersionName=0.1.${{ github.run_number }}
+          cp app/build/outputs/apk/release/*.apk out/leonida-test.apk
+          ls -la out
       - uses: actions/upload-artifact@v4
-        with: { name: leonida-apk, path: tv-app/out/leonida.apk }
+        with: { name: leonida-apk, path: "tv-app/out/*.apk" }
+
+  emulator-test:
+    # Full simulated runs on Android emulators: TV app + phone page in Chrome + mock Sony / PS5 / tracker + recorded game frames.
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        device: ${{ fromJSON(github.event.inputs.devices || '["tv","phone"]') }}
+        shard: ${{ fromJSON(github.event.inputs.shards || '[1]') }}
+    env:
+      TARGET: ${{ matrix.device == 'tv' && 'android-tv' || 'google_apis' }}
+      ARCH: ${{ matrix.device == 'tv' && 'x86' || 'x86_64' }}
+      ITERATIONS: ${{ github.event.inputs.iterations || '1' }}
+      SHARD_NAME: ${{ matrix.device }}${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: leonida-apk, path: apk }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      # Both images run leonida-test.apk: the same code as leonida.apk plus x86 libraries. x86 emulators can't run
+      # the ARM-only APK reliably (Google's ARM translator aborts inside ML Kit: Arm64WriteToFpcr CHECK failed).
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: ${{ env.TARGET }}
+          arch: ${{ env.ARCH }}
+          profile: ${{ matrix.device == 'tv' && 'tv_1080p' || '' }}
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash tv-app/scripts/emulator/loop.sh "$GITHUB_WORKSPACE/apk/leonida-test.apk" "$GITHUB_WORKSPACE/test-out" "$ITERATIONS" "$SHARD_NAME"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "emulator-test-${{ matrix.device }}-${{ matrix.shard }}", path: test-out }
+      - name: Keep results readable from git (screenshots, logs, pass counts)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          b="test-results/${GITHUB_RUN_ID}-${{ matrix.device }}${{ matrix.shard }}"
+          d="$(mktemp -d)"; cp -r test-out/. "$d/" 2>/dev/null || true
+          find "$d" -name 'logcat.txt' -delete
+          cd "$d" && git init -q -b "$b" && git add -A && git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "emulator results ${GITHUB_RUN_ID} ${{ matrix.device }}${{ matrix.shard }}" && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$b"
+
+  publish:
+    # Only a build that passed every emulator run reaches the download link.
+    needs: [build, emulator-test, emulator]
+    if: github.ref == 'refs/heads/main' && github.event.inputs.publish != 'false'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: leonida-apk, path: out }
+      - name: Publish to apk-dist branch (leonida-apk Vercel project serves it at /leonida.apk)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          d="$(mktemp -d)"
+          cp "$GITHUB_WORKSPACE/out/leonida.apk" "$d/leonida.apk"
+          cat > "$d/vercel.json" <<'JSON'
+          {
+            "redirects": [{ "source": "/", "destination": "/leonida.apk", "permanent": false }],
+            "headers": [{ "source": "/leonida.apk", "headers": [
+              { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
+              { "key": "Content-Disposition", "value": "attachment; filename=leonida.apk" },
+              { "key": "Cache-Control", "value": "no-store" }
+            ]}]
+          }
+          JSON
+          cd "$d"
+          git init -q -b apk-dist
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "leonida.apk 0.1.${GITHUB_RUN_NUMBER} from ${GITHUB_REF_NAME}@${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" apk-dist
       - name: Publish pre-release (tv-latest)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view tv-latest >/dev/null 2>&1 || gh release create tv-latest --prerelease --title "Leonida Companion (latest build)" --notes "Auto-built from ${GITHUB_REF_NAME}. Not for production." --target "$GITHUB_SHA"
-          gh release upload tv-latest out/leonida.apk --clobber
+          gh release view tv-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create tv-latest --repo "$GITHUB_REPOSITORY" --prerelease --title "Leonida Companion (latest build)" --notes "Auto-built from ${GITHUB_REF_NAME}. Not for production." --target "$GITHUB_SHA"
+          gh release upload tv-latest "$GITHUB_WORKSPACE/out/leonida.apk" --repo "$GITHUB_REPOSITORY" --clobber
