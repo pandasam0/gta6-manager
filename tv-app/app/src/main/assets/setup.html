@@ -94,6 +94,7 @@
   };
   const mark = (card, icon, done, n) => { $(card).classList.toggle("done", done); $(icon).textContent = done ? "✓" : n; $(icon).className = done ? "ok" : ""; };
   let inputsKey = "";
+  let ps5Busy = false;
 
   function render(s) {
     $("conn").textContent = "متصل بالتلفزيون";
@@ -102,8 +103,9 @@
     if (s.psnLogin) $("psnLogin").href = s.psnLogin;
     mark("c-ps5", "i-ps5", !!s.ps5, "2"); $("ps5Done").hidden = !s.ps5;
     if (s.ps5) $("ps5Done").textContent = "مسجّل مع " + s.ps5 + ".";
-    $("ps5Go").disabled = !psn;
+    $("ps5Go").disabled = !psn || ps5Busy;
     if (!psn) say("m-ps5", "اربط حساب PSN أول.", true);
+    else if ($("m-ps5").textContent === "اربط حساب PSN أول.") say("m-ps5", "");
     mark("c-trk", "i-trk", !!s.tracker, "3"); $("trkDone").hidden = !s.tracker;
     if (s.trackerUrl) { $("trkGo").href = s.trackerUrl; $("trkGo").hidden = false; say("m-trk", "الكود: " + s.trackerCode); }
     else if (!s.tracker) { $("trkGo").hidden = true; say("m-trk", s.trackerError || "جاري تجهيز الكود...", !!s.trackerError); }
@@ -135,9 +137,9 @@
     const pin = $("pin").value.replace(/\D/g, "");
     if (pin.length !== 8) return say("m-ps5", "الرقم 8 خانات", true);
     say("m-ps5", "جاري التسجيل، ممكن ياخذ نص دقيقة...");
-    $("ps5Go").disabled = true;
+    ps5Busy = true; $("ps5Go").disabled = true;
     const r = await post("ps5", { pin, host: $("host").value.trim() }).catch(() => ({ ok: false, msg: "انقطع الاتصال بالتلفزيون" }));
-    $("ps5Go").disabled = false;
+    ps5Busy = false; $("ps5Go").disabled = false;
     say("m-ps5", r.msg, !r.ok); poll();
   };
   $("ovGo").onclick = async () => { const r = await post("overlay"); if (!r.ok) alert("ما قدرت أفتحها. على التلفزيون: الإعدادات ← التطبيقات ← وصول خاص ← العرض فوق التطبيقات."); };

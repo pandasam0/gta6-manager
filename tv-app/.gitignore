@@ -4,3 +4,4 @@ build/
 local.properties
 *.apk
 *.jks
+scripts/emulator/node_modules/

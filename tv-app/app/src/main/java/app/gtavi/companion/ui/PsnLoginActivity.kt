@@ -27,6 +27,9 @@ class PsnLoginActivity : AppCompatActivity() {
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
         web.settings.userAgentString = web.settings.userAgentString.replace("; wv", "")
+        // Sony's sign-in spans several Sony domains; WebView blocks their cookies by default.
+        CookieManager.getInstance().setAcceptCookie(true)
+        CookieManager.getInstance().setAcceptThirdPartyCookies(web, true)
         web.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, req: WebResourceRequest): Boolean = handle(req.url.toString())
             private fun handle(url: String): Boolean {

@@ -40,7 +40,8 @@ class MainActivity : AppCompatActivity() {
         play.requestFocus()
 
         val bar = Ui.row(this)
-        bar.addView(Ui.button(this, "ربط حساب PSN") { startActivity(Intent(this, PsnLoginActivity::class.java).putExtra("label", "الحساب ${store.profiles().size + 1}")) })
+        // PSN sign-in happens on the phone (Sony's page fails inside the TV WebView: "The connection to the server timed out").
+        bar.addView(Ui.button(this, "ربط حساب PSN") { startActivity(Intent(this, SetupActivity::class.java)) })
         bar.addView(Ui.button(this, "تسجيل الـ PS5") { startActivity(Intent(this, RegistActivity::class.java)) })
         bar.addView(Ui.button(this, "تشغيل") { CompanionService.start(this) })
         bar.addView(Ui.button(this, "إيقاف") { CompanionService.stop(this); AppState.status.value = "متوقف" })
