@@ -22,6 +22,8 @@ object AppState {
     val detail = MutableStateFlow("")
     val trackerInfo = MutableStateFlow("")
     val learnKey = MutableStateFlow(false)
+    val learnPauseKey = MutableStateFlow(false)
+    val translationPaused = MutableStateFlow(false)
     val panelToggle = MutableSharedFlow<Unit>(extraBufferCapacity = 4)
     val frames = MutableStateFlow(0L)
     val lastFrameAgeMs = MutableStateFlow(-1L)

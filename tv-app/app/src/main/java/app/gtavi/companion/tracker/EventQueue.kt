@@ -6,8 +6,8 @@ import org.json.JSONObject
 import java.io.File
 
 /** Offline queue: one JSON object per line in a private file. Survives restarts. Capped at 500 events. */
-class EventQueue(ctx: Context) {
-    private val file = File(ctx.filesDir, "tracker_queue.jsonl")
+class EventQueue(private val file: File) {
+    constructor(ctx: Context) : this(File(ctx.filesDir, "tracker_queue.jsonl"))
 
     @Synchronized fun add(e: JSONObject) {
         val lines = if (file.exists()) file.readLines().takeLast(499) else emptyList()
