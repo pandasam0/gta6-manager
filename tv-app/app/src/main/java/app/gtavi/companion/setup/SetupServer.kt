@@ -27,6 +27,7 @@ import java.io.OutputStream
 import java.net.Inet4Address
 import java.net.InetAddress
 import java.net.NetworkInterface
+import app.gtavi.companion.completion.CompletionWatcher
 import java.net.ServerSocket
 import java.net.Socket
 import java.util.concurrent.Executors
@@ -196,7 +197,7 @@ object SetupServer {
     /** Second screen on the phone: overall %, what's left per category, and the closest thing to finish next. */
     /** Second screen: the 100% / platinum guide (on the TV, works offline) plus the tracker's categories when linked. */
     private fun progress(store: Store): JSONObject {
-        val guide = runCatching { app.gtavi.companion.completion.CompletionWatcher.snapshotJson(app) }
+        val guide = runCatching { CompletionWatcher.snapshotJson(app) }
             .getOrElse { Log.w(TAG, "guide failed: ${it.javaClass.simpleName}"); JSONObject().put("ok", false) }
         return trackerProgress(store).put("guide", guide)
     }
