@@ -1,0 +1,12 @@
+run phone3-1: PASS
+run phone3-2: FAIL
+run phone3-3: FAIL
+run phone3-4: FAIL
+run phone3-5: FAIL
+run phone3-6: FAIL
+run phone3-7: FAIL
+run phone3-8: FAIL
+run phone3-9: FAIL
+run phone3-10: FAIL
+run phone3-11: FAIL
+shard phone3: passed 1 / 11
