@@ -59,7 +59,7 @@ class DeviceTests {
         val s = Store(ctx); val r = Regions.defaults().first(); r.l = 0.11f; r.save(s.plain)
         assertEquals(0.11f, Regions.load(s.plain).first { it.id == r.id }.l, 0.0001f)
     }
-    @Test fun roomMigratesV1CacheAndKeepsIt() = runBlocking {
+    @Test fun roomMigratesV1CacheAndKeepsIt() = runBlocking<Unit> {
         val name = "mig-test.db"; ctx.deleteDatabase(name)
         val f = ctx.getDatabasePath(name).also { it.parentFile?.mkdirs() }
         android.database.sqlite.SQLiteDatabase.openOrCreateDatabase(f, null).use { d ->
@@ -75,7 +75,7 @@ class DeviceTests {
         assertEquals(0, db.dao().pendingFixes(10).size); assertEquals("اركب", db.dao().fixes().single().ar)
         db.close(); ctx.deleteDatabase(name)
     }
-    @Test fun recentSkipsSlangEntries() = runBlocking {
+    @Test fun recentSkipsSlangEntries() = runBlocking<Unit> {
         val db = Room.inMemoryDatabaseBuilder(ctx, TrDb::class.java).build()
         db.dao().put("a b", "أ", 1); db.dao().put("s:a b", "أ*", 2)
         assertEquals(listOf("a b"), db.dao().recent(10).map { it.en }); db.close()

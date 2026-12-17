@@ -53,21 +53,28 @@ interface Kv { fun get(k: String): String?; fun put(k: String, v: String?) }
  * the finished one is turned into a recap and kept until the next one ends.
  */
 class StoryLog(private val kv: Kv, private val glossary: Glossary, private val gapMs: Long = 10 * 60_000L, private val maxLines: Int = 600) {
+    // The running session is kept in memory and written out at most every [saveEveryMs] (not on every line).
+    private var cache: MutableList<StoryRecap.Line>? = null
+    private var savedAt = Long.MIN_VALUE / 2
+    private val saveEveryMs = 15_000L
+
+    private fun cur(): MutableList<StoryRecap.Line> = cache ?: lines("cur").toMutableList().also { cache = it }
+
     @Synchronized
     fun add(en: String, ar: String, now: Long) {
-        val cur = lines("cur").toMutableList()
-        if (cur.isNotEmpty() && now - cur.last().at > gapMs) { finish(cur); cur.clear() }
+        val cur = cur()
+        if (cur.isNotEmpty() && now - cur.last().at > gapMs) { finish(cur); cur.clear(); save("cur", cur); savedAt = now }
         if (cur.lastOrNull()?.en == en) return
         cur.add(StoryRecap.Line(en, ar, now))
         while (cur.size > maxLines) cur.removeAt(0)
-        save("cur", cur)
+        if (now - savedAt >= saveEveryMs || cur.size == 1) { save("cur", cur); savedAt = now }
     }
 
     /** A mission or other milestone seen on screen during this session ("خلصت مهمة: ..."). */
     @Synchronized
     fun event(text: String, now: Long) {
-        val cur = lines("cur")
-        if (cur.isNotEmpty() && now - cur.last().at > gapMs) { finish(cur); save("cur", emptyList()) }
+        val cur = cur()
+        if (cur.isNotEmpty() && now - cur.last().at > gapMs) { finish(cur); cur.clear(); save("cur", cur) }
         val ev = events().toMutableList().apply { add(text); while (size > 10) removeAt(0) }
         kv.put("ev", JSONArray(ev).toString())
     }
@@ -75,7 +82,7 @@ class StoryLog(private val kv: Kv, private val glossary: Glossary, private val g
     /** Recap of the last finished session (the running one counts as finished after [gapMs] of quiet). */
     @Synchronized
     fun lastRecap(now: Long): List<String> {
-        val cur = lines("cur")
+        val cur = cur()
         if (cur.isNotEmpty() && now - cur.last().at > gapMs) return StoryRecap.build(cur, glossary, events())
         return strings(kv.get("prev"))
     }
@@ -83,7 +90,7 @@ class StoryLog(private val kv: Kv, private val glossary: Glossary, private val g
     /** The session being played now, so far (empty when no dialogue for [gapMs]). */
     @Synchronized
     fun currentRecap(now: Long): List<String> {
-        val cur = lines("cur")
+        val cur = cur()
         if (cur.isEmpty() || now - cur.last().at > gapMs) return emptyList()
         return StoryRecap.build(cur, glossary, events()).map { it.replace("آخر جلسة:", "هذي الجلسة:") }
     }

@@ -77,4 +77,27 @@ class TranslationMemoryTest {
         val m = mem(); m.remove("get in the car now")
         assertNull(m.fuzzy("get in the car nw"))
     }
+
+    @Test fun differentWordsNeverMatchEvenIfClose() {
+        val m = TranslationMemory().apply {
+            put("you left the area", "خرجت من المنطقة", Kind.CURATED)
+            put("i ll meet you at the bar", "بقابلك عند البار", Kind.ENGINE)
+            put("get in the car now", "اركب السيارة الحين", Kind.ENGINE)
+        }
+        assertNull(m.fuzzy("you left the car"))
+        assertNull(m.fuzzy("i ll meet you at the bank"))
+        assertNull(m.fuzzy("get in the bar now"))
+    }
+
+    @Test fun ocrMisreadsStillMatch() {
+        val m = TranslationMemory().apply { put("meet me at the docks tonight", "قابلني عند الميناء الليلة", Kind.ENGINE) }
+        assertNotNull(m.fuzzy("rneet me at the d0cks tonight"))
+        assertNotNull(m.fuzzy("meet me at the docks tonght"))
+        assertNotNull(m.fuzzy("meet me at the dock5 tonight"))
+    }
+
+    @Test fun looseModeForQuickGuessOnly() {
+        val m = TranslationMemory().apply { put("you left the area", "خرجت من المنطقة", Kind.CURATED) }
+        assertNotNull(m.fuzzy("you left the car", 0.72, strict = false))
+    }
 }

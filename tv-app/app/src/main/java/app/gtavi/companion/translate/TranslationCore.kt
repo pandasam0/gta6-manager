@@ -43,7 +43,7 @@ class TranslationCore(
         cache.get(key)?.let { return done(it, "cache") }
         val near = memory.fuzzy(base)
         if (near != null && (!explain || near.entry.kind != TranslationMemory.Kind.ENGINE)) return done(near.entry.ar, "memory")
-        if (onQuick != null) memory.fuzzy(base, quickScore)?.let { onQuick(done(it.entry.ar, "quick")) }
+        if (onQuick != null) memory.fuzzy(base, quickScore, strict = false)?.let { onQuick(done(it.entry.ar, "quick")) }
         val sl = if (explain) slang!!.normalize(en) else null
         val p = glossary.protect(sl?.plain ?: en)
         val out = engine(p.text) ?: return null

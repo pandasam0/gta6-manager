@@ -65,6 +65,7 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
         val events = Channel<String>(Channel.UNLIMITED)
         var connected = false
         var stalled = false
+        var stallVerdict: StallWatchdog.Verdict? = null
         val cb = object : SessionCallback {
             override fun onConnected() { events.trySend("connected") }
             override fun onQuit(reason: Int, reasonStr: String?) { events.trySend("quit:$reason:${reasonStr ?: ""}") }
@@ -104,7 +105,7 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
                         else -> "الصورة تجمّدت، إعادة الاتصال تلقائيًا"
                     }
                     AppState.streamRestarts.value = AppState.streamRestarts.value + 1
-                    stalled = true
+                    stalled = true; stallVerdict = v
                     break
                 }
                 if (ev == "connected") { connected = true; AppState.status.value = "متصل بالـ PS5 ($w×$h)" }
@@ -121,6 +122,7 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
             AppState.lastFrameAgeMs.value = -1
         }
         // A frozen stream that was connected counts as connected: reconnect quickly instead of backing off.
-        return connected || stalled
+        // (A PS5 that never sent a picture still backs off.)
+        return connected || (stalled && stallVerdict != StallWatchdog.Verdict.NO_FIRST_FRAME)
     }
 }

@@ -16,7 +16,7 @@ class TranslationMemory(
     data class Entry(val key: String, val ar: String, val kind: Kind, val ts: Long)
     data class Match(val entry: Entry, val score: Double)
 
-    private val byKey = HashMap<String, Entry>()
+    private val byKey = LinkedHashMap<String, Entry>()   // insertion order: the first ENGINE entry is the oldest
     private val byWord = HashMap<String, MutableSet<String>>()
 
     @get:Synchronized val size get() = byKey.size
@@ -42,9 +42,12 @@ class TranslationMemory(
     /**
      * Best approximate match at or above [threshold], or null. Lines that differ in a negation or a number never match.
      * [minKind] limits the search to entries of that kind or higher (USER: only the player's corrections).
+     * [strict] (default): the two lines must have the same words in the same order, each word either equal or an OCR-style
+     * misread of the other ("p0lice", "cxr" vs "car" is not enough: "car"/"bar" differ in meaning). The loose form is only
+     * for the quick guess that the real translation replaces a moment later.
      */
     @Synchronized
-    fun fuzzy(key: String, threshold: Double = minScore, minKind: Kind = Kind.ENGINE): Match? {
+    fun fuzzy(key: String, threshold: Double = minScore, minKind: Kind = Kind.ENGINE, strict: Boolean = true): Match? {
         byKey[key]?.let { if (it.kind >= minKind) return Match(it, 1.0) }
         val ws = words(key)
         if (ws.isEmpty() || key.length < 6) return null
@@ -57,6 +60,7 @@ class TranslationMemory(
             val lenRatio = minOf(cand.length, key.length).toDouble() / maxOf(cand.length, key.length)
             if (lenRatio < threshold - 0.05) continue
             if (!sameMeaningMarkers(key, cand)) continue
+            if (strict && !misreadOf(key, cand)) continue
             val s = SubtitleStabilizer.similarity(key, cand)
             if (s < threshold) continue
             val e = byKey[cand] ?: continue
@@ -70,7 +74,7 @@ class TranslationMemory(
     @Synchronized fun all(): List<Entry> = byKey.values.toList()
 
     private fun evictOldestEngine() {
-        val victim = byKey.values.filter { it.kind == Kind.ENGINE }.minByOrNull { it.ts } ?: return
+        val victim = byKey.values.firstOrNull { it.kind == Kind.ENGINE } ?: return
         remove(victim.key)
     }
 
@@ -78,6 +82,34 @@ class TranslationMemory(
         private val negation = Regex("\\b(not|no|never|nothing|nobody|none|cannot|can t|don t|didn t|doesn t|won t|isn t|aren t|wasn t|weren t|ain t|couldn t|shouldn t|wouldn t)\\b")
         private val number = Regex("(?<![a-z])\\d+(?![a-z])")
         private val stop = setOf("the", "a", "an", "to", "of", "and", "i", "you", "it", "is", "in", "on", "we", "me", "my")
+
+        /** Letters OCR mixes up, folded to one form; also "rn"->"m", "cl"->"d", "vv"->"w". */
+        private fun fold(w: String): String {
+            val b = StringBuilder()
+            for (c in w.replace("rn", "m").replace("cl", "d").replace("vv", "w")) b.append(when (c) {
+                '0' -> 'o'; '1', 'i', 'l', '|', '!' -> 'l'; '5' -> 's'; '8' -> 'b'; '6' -> 'b'; '2' -> 'z'; 'q' -> 'g'; 'c' -> 'e'; 'v' -> 'u'
+                else -> c
+            })
+            return b.toString()
+        }
+
+        /** Same after folding, or one letter dropped/added (OCR loses a letter, "tonght"). */
+        private fun wordMisread(a: String, b: String): Boolean {
+            if (a == b) return true
+            val fa = fold(a); val fb = fold(b)
+            if (fa == fb) return true
+            val (s, l) = if (fa.length <= fb.length) fa to fb else fb to fa
+            if (l.length - s.length != 1 || s.length < 3) return false
+            for (i in l.indices) if (l.removeRange(i, i + 1) == s) return true
+            return false
+        }
+
+        /** Every word of [a] is the same word as in [b] or a misread of it, in the same order. */
+        fun misreadOf(a: String, b: String): Boolean {
+            val wa = a.split(' ').filter { it.isNotEmpty() }; val wb = b.split(' ').filter { it.isNotEmpty() }
+            if (wa.size != wb.size) return false
+            return wa.indices.all { wordMisread(wa[it], wb[it]) }
+        }
 
         fun words(key: String): Set<String> = key.split(' ').filter { it.length >= 2 && it !in stop }.toSet()
 

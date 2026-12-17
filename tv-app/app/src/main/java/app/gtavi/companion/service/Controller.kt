@@ -62,7 +62,8 @@ class Controller(private val ctx: Context, private val scope: CoroutineScope) {
         jobs += scope.launch { AppState.readings.collect { r -> runCatching { onReading(r) } } }
     }
 
-    private fun clearSub() { shown = null; overlay.clearSubtitle() }
+    /** Also invalidates a translation still in flight, so a cleared line never comes back late. */
+    private fun clearSub() { lineSeq++; shown = null; overlay.clearSubtitle() }
 
     private suspend fun onReading(r: Reading) {
         detector.onReading(r)

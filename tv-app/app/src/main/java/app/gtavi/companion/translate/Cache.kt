@@ -20,6 +20,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
     @Query("SELECT ar FROM tr WHERE en = :en LIMIT 1") suspend fun get(en: String): String?
     @Query("INSERT OR REPLACE INTO tr (en, ar, ts) VALUES (:en, :ar, :ts)") suspend fun put(en: String, ar: String, ts: Long)
     @Query("SELECT COUNT(*) FROM tr") suspend fun count(): Int
+    @Query("DELETE FROM tr WHERE ar LIKE '(نموذج الترجمة غير محمّل%'") suspend fun dropModelHints(): Int
     /** Newest machine translations (slang-mode entries start with "s:" and are left out). */
     @Query("SELECT * FROM tr WHERE en NOT LIKE 's:%' ORDER BY ts DESC LIMIT :n") suspend fun recent(n: Int): List<TrEntry>
 

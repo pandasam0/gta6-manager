@@ -211,7 +211,15 @@ object SetupServer {
     }
 
     /** "Wrong translation" from the phone: the fix for one of the recent subtitle lines. Saved on the TV; shared if linked. */
+    private val fixTimes = ArrayDeque<Long>()
+
     private fun fix(n: Int, arRaw: String): JSONObject {
+        val now = System.currentTimeMillis()
+        synchronized(fixTimes) {   // a person fixes a line now and then; cap it so a stray script can't flood the list
+            while (fixTimes.isNotEmpty() && now - fixTimes.first() > 60_000) fixTimes.removeFirst()
+            if (fixTimes.size >= 20) return JSONObject().put("ok", false).put("msg", "تصحيحات كثيرة، جرّب بعد دقيقة")
+            fixTimes.addLast(now)
+        }
         val ar = arRaw.trim()
         if (ar.isEmpty() || ar.length > 400) return JSONObject().put("ok", false).put("msg", "اكتب الترجمة الصحيحة (400 حرف بالكثير)")
         val line = synchronized(subs) { subs.firstOrNull { it.getInt("n") == n } }

@@ -20,7 +20,9 @@ class Translator private constructor(ctx: Context) {
         },
         slang = SlangExplainer(ctx), slangOn = { Store(ctx).explainSlang },
         engine = { text: String ->
-            if (!mlkit.ready && !mlkit.ensureModel()) "(نموذج الترجمة غير محمّل، يحتاج نت أول مرة)" else mlkit.translate(text)
+            // Model missing: no translation (never cache a hint as if it were one); the hint goes to the status line.
+            if (!mlkit.ready && !mlkit.ensureModel()) { app.gtavi.companion.AppState.detail.value = "نموذج الترجمة غير محمّل، يحتاج نت أول مرة"; null }
+            else mlkit.translate(text)
         }
     )
 
@@ -30,6 +32,7 @@ class Translator private constructor(ctx: Context) {
     suspend fun loadMemory() {
         if (memoryLoaded) return
         memoryLoaded = true
+        runCatching { db.dao().dropModelHints() }   // older versions cached the "model not loaded" hint as a translation
         runCatching { db.dao().recent(20_000).asReversed().forEach { core.memory.put(it.en, it.ar, TranslationMemory.Kind.ENGINE, it.ts) } }
         runCatching { db.dao().fixes().forEach { core.memory.put(TextFix.key(it.en), it.ar, TranslationMemory.Kind.USER, it.ts) } }
     }

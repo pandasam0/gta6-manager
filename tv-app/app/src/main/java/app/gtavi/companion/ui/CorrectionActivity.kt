@@ -28,7 +28,7 @@ class CorrectionActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         val root = Ui.column(this)
         root.addView(Ui.text(this, "ترجمة خاطئة؟ اختر السطر وصحّحه", 24f, true))
-        SetupServer.url(this)?.let { root.addView(Ui.text(this, "أسهل من الجوال: افتح صفحة الإعداد ($it) واضغط «تصحيح» تحت السطر.", 15f)) }
+        SetupServer.url(this)?.let { root.addView(Ui.text(this, "أسهل من الجوال: افتح صفحة الإعداد ($it) واضغط «ترجمة خاطئة؟» فوق السطر.", 15f)) }
         body = Ui.column(this).also { it.setPadding(0, 0, 0, 0) }
         root.addView(body)
         setContentView(android.widget.ScrollView(this).apply { addView(root) })
