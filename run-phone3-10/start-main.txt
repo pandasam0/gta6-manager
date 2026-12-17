@@ -1,0 +1,7 @@
+Starting: Intent { cmp=app.gtavi.companion/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.gtavi.companion/.ui.SetupActivity
+TotalTime: 1169
+WaitTime: 1171
+Complete
