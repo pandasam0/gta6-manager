@@ -39,4 +39,17 @@ object TextFix {
     fun key(s: String): String = s.lowercase().replace(Regex("[^a-z0-9 ]"), " ").replace(Regex("\\s+"), " ").trim()
 
     fun hasLetters(s: String) = letters.containsMatchIn(s)
+
+    private val leakedToken = Regex("Z\\s*Q\\s*X\\s*[A-Z]\\s*\\d+\\s*Z", RegexOption.IGNORE_CASE)
+
+    /** Tidies machine Arabic: Arabic punctuation, no space before punctuation, no leftover placeholder tokens. */
+    fun fixArabic(ar: String): String {
+        var s = leakedToken.replace(ar, "")
+        s = s.replace('?', '؟').replace(';', '؛')
+        s = s.replace(Regex(",(?!\\d)"), "،")
+        s = s.replace(Regex("\\s+([،؛؟.!:])"), "$1")
+        s = s.replace(Regex("([،؛])(?=\\S)"), "$1 ")
+        s = s.replace(Regex("[ \\t]{2,}"), " ").trim()
+        return s
+    }
 }

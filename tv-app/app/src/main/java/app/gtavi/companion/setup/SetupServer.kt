@@ -1,5 +1,9 @@
 package app.gtavi.companion.setup
 
+import app.gtavi.companion.story.SessionStory
+import app.gtavi.companion.translate.CorrectionUploader
+import app.gtavi.companion.translate.Translator
+import app.gtavi.companion.data.Regions
 import android.content.Context
 import android.util.Log
 import app.gtavi.companion.AppState
@@ -165,6 +169,7 @@ object SetupServer {
                 JSONObject().put("ok", true).put("boot", boot).put("lines", arr)
             }
             "GET api/progress" -> progress(store)
+            "POST api/fix" -> fix(json.optInt("n", -1), json.optString("ar"))
             "POST api/unlink-psn" -> { store.profiles().forEach { store.removeProfile(it) }; JSONObject().put("ok", true) }
             else -> return send(out, 404, "text/plain", "not found")
         }
@@ -199,7 +204,33 @@ object SetupServer {
     private fun progress(store: Store): JSONObject {
         val guide = runCatching { CompletionWatcher.snapshotJson(app) }
             .getOrElse { Log.w(TAG, "guide failed: ${it.javaClass.simpleName}"); JSONObject().put("ok", false) }
-        return trackerProgress(store).put("guide", guide)
+        val now = System.currentTimeMillis()
+        val story = runCatching { SessionStory.get(app).let { JSONObject().put("now", JSONArray(it.currentRecap(now))).put("last", JSONArray(it.lastRecap(now))) } }
+            .getOrElse { Log.w(TAG, "story failed: ${it.javaClass.simpleName}"); JSONObject() }
+        return trackerProgress(store).put("guide", guide).put("story", story)
+    }
+
+    /** "Wrong translation" from the phone: the fix for one of the recent subtitle lines. Saved on the TV; shared if linked. */
+    private val fixTimes = ArrayDeque<Long>()
+
+    private fun fix(n: Int, arRaw: String): JSONObject {
+        val now = System.currentTimeMillis()
+        synchronized(fixTimes) {   // a person fixes a line now and then; cap it so a stray script can't flood the list
+            while (fixTimes.isNotEmpty() && now - fixTimes.first() > 60_000) fixTimes.removeFirst()
+            if (fixTimes.size >= 20) return JSONObject().put("ok", false).put("msg", "تصحيحات كثيرة، جرّب بعد دقيقة")
+            fixTimes.addLast(now)
+        }
+        val ar = arRaw.trim()
+        if (ar.isEmpty() || ar.length > 400) return JSONObject().put("ok", false).put("msg", "اكتب الترجمة الصحيحة (400 حرف بالكثير)")
+        val line = synchronized(subs) { subs.firstOrNull { it.getInt("n") == n } }
+            ?: return JSONObject().put("ok", false).put("msg", "السطر قديم، اختر سطر أحدث")
+        if (line.optString("region") != Regions.SUBTITLE) return JSONObject().put("ok", false).put("msg", "التصحيح للحوار فقط")
+        val en = line.optString("en"); val machine = line.optString("ar")
+        if (en.isBlank()) return JSONObject().put("ok", false).put("msg", "السطر قديم، اختر سطر أحدث")
+        kotlinx.coroutines.runBlocking { Translator.get(app).saveCorrection(en, ar, machine) }
+        synchronized(subs) { line.put("fixed", ar) }
+        scope.launch { CorrectionUploader.flush(app) }
+        return JSONObject().put("ok", true).put("msg", "تم حفظ التصحيح، وراح يُستخدم من الحين")
     }
 
     private fun trackerProgress(store: Store): JSONObject {

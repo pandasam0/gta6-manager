@@ -66,18 +66,18 @@ class Store(ctx: Context) {
         get() = plain.getInt("res_preset", 2)
         set(v) { plain.edit().putInt("res_preset", v).apply() }
 
-    var overlayTextSp: Float
-        get() = plain.getFloat("ov_sp", 26f)
-        set(v) { plain.edit().putFloat("ov_sp", v).apply() }
-    var overlayOpacity: Float
-        get() = plain.getFloat("ov_op", 0.7f)
-        set(v) { plain.edit().putFloat("ov_op", v).apply() }
-    var overlayWidthFrac: Float
-        get() = plain.getFloat("ov_w", 0.7f)
-        set(v) { plain.edit().putFloat("ov_w", v).apply() }
-    var overlayBottomPx: Int
-        get() = plain.getInt("ov_bottom", 90)
-        set(v) { plain.edit().putInt("ov_bottom", v).apply() }
+    /** Look of the Arabic line, from ready-made choices (defaults match the earlier fixed look: 26sp, 70% box, 70% width, 90px). */
+    var subtitleStyle: app.gtavi.companion.overlay.SubtitleStyle
+        get() = app.gtavi.companion.overlay.SubtitleStyle(
+            plain.getInt("st_size", 1), plain.getInt("st_color", 0), plain.getInt("st_bg", 2),
+            plain.getInt("st_font", 1), plain.getInt("st_w", 1), plain.getInt("st_h", 1))
+        set(v) { plain.edit().putInt("st_size", v.size).putInt("st_color", v.color).putInt("st_bg", v.background)
+            .putInt("st_font", v.font).putInt("st_w", v.width).putInt("st_h", v.height).apply() }
+
+    /** Put the Arabic exactly over the English subtitle line (off = fixed place near the bottom, as before). */
+    var subtitleOverLine: Boolean
+        get() = plain.getBoolean("st_over", false)
+        set(v) { plain.edit().putBoolean("st_over", v).apply() }
 
     /** Random 256-bit link token for the tracker (encrypted at rest). Only sha256(token) is stored server side. */
     var trackerToken: String?
@@ -112,7 +112,17 @@ class Store(ctx: Context) {
         get() = plain.getInt("pause_key", android.view.KeyEvent.KEYCODE_PROG_BLUE)
         set(v) { plain.edit().putInt("pause_key", v).apply() }
 
+    /** Remote key that opens "wrong translation" for the line on screen (default: green). */
+    var reportKey: Int
+        get() = plain.getInt("report_key", android.view.KeyEvent.KEYCODE_PROG_GREEN)
+        set(v) { plain.edit().putInt("report_key", v).apply() }
+
     /** "Explain slang" mode. Off by default; the owner decides. */
+    /** Reconnect on its own when the PS5 picture freezes without the session ending (on by default). */
+    var restartFrozenStream: Boolean
+        get() = plain.getBoolean("restart_frozen", true)
+        set(v) { plain.edit().putBoolean("restart_frozen", v).apply() }
+
     var explainSlang: Boolean
         get() = plain.getBoolean("explain_slang", false)
         set(v) { plain.edit().putBoolean("explain_slang", v).apply() }

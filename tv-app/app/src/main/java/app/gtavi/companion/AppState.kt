@@ -11,7 +11,9 @@ data class Reading(
     val cropMs: Long,
     val ocrMs: Long,
     val atMs: Long = System.currentTimeMillis(),
-    val crop: Bitmap? = null
+    val crop: Bitmap? = null,
+    /** Each line read, with its box inside the region (for placing Arabic over the English line, and menus line by line). */
+    val lines: List<app.gtavi.companion.ocr.OcrLine> = emptyList()
 )
 
 data class TranslationEvent(val regionId: String, val en: String, val ar: String, val source: String, val readMs: Long, val translateMs: Long)
@@ -23,10 +25,16 @@ object AppState {
     val trackerInfo = MutableStateFlow("")
     val learnKey = MutableStateFlow(false)
     val learnPauseKey = MutableStateFlow(false)
+    val learnReportKey = MutableStateFlow(false)
     val translationPaused = MutableStateFlow(false)
     val panelToggle = MutableSharedFlow<Unit>(extraBufferCapacity = 4)
     val frames = MutableStateFlow(0L)
     val lastFrameAgeMs = MutableStateFlow(-1L)
+    /** Bumped when the picture froze and the session is being restarted (the overlay clears its stale line). */
+    val streamRestarts = MutableStateFlow(0)
+    /** Last subtitle lines shown (English, Arabic), newest last: the "wrong translation" screen picks from these. */
+    val recentLines = MutableStateFlow<List<Pair<String, String>>>(emptyList())
+    fun noteLine(en: String, ar: String) { recentLines.value = (recentLines.value.filter { it.first != en } + (en to ar)).takeLast(8) }
     private val _readings = MutableSharedFlow<Reading>(extraBufferCapacity = 64)
     val readings = _readings.asSharedFlow()
     private val _tr = MutableSharedFlow<TranslationEvent>(extraBufferCapacity = 64)

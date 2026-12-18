@@ -302,6 +302,20 @@ eq "user C: bootstrap produced 0 activity_log rows" "$(q "select count(*) from a
 eq "user C: objective_progress incl. late objectives (catalog size)" "$(q "select count(*) from objective_progress where user_id='$C'")" "$(q "select count(*) from objectives")"
 eq "user C: game_progress rows" "$(q "select count(*) from game_progress where user_id='$C'")" "$EXP_BASELINE_CATEGORIES"
 eq "user C: exactly 1 activity_log row after one status update" "$(as_user $C "update objective_progress set status='completed', evidence='user_manual' where objective_id='x.late1';" >/dev/null; q "select count(*) from activity_log where user_id='$C'")" 1
+echo "== 0007: wrong-translation reports from a linked TV"
+TVTOK="tvtok-$(printf 'a%.0s' $(seq 1 40))"
+as_anon() { "${PSQL[@]}" -At -c "set role anon; $1" 2>&1; }
+TVCODE="$(as_anon "select public.tv_link_start('$TVTOK');")"
+eq "TV link approved by A" "$(as_user $A "select public.tv_link_approve('$TVCODE', 'TV');" | head -1)" t
+eq "report accepted (anon + token)" "$(as_anon "select public.tv_report_translation('$TVTOK', 'Get in the car', 'ادخل السيارة', 'اركب السيارة');")" t
+eq "report stored with status new" "$(q "select status from tv_translation_reports where user_id='$A' and en='Get in the car'")" new
+eq "same line again replaces the fix (still one row)" "$(as_anon "select public.tv_report_translation('$TVTOK', 'Get in the car', 'x', 'اركب العربية');" >/dev/null; q "select count(*)||':'||max(fixed_ar) from tv_translation_reports where user_id='$A'")" "1:اركب العربية"
+eq "blank fix refused" "$(as_anon "select public.tv_report_translation('$TVTOK', 'Hello', '', '  ');")" f
+out="$(as_anon "select public.tv_report_translation('wrong-token-wrong-token-wrong-token-xx', 'a', 'b', 'c');")"; rc=$?
+if echo "$out" | grep -q unauthorized; then ok "wrong token refused (unauthorized)"; else bad "wrong token: got [$out]"; fi
+out="$(as_anon "select count(*) from public.tv_translation_reports;")"; denied "anon cannot read reports" "$out" "$(echo "$out" | grep -q 'permission denied' && echo 1 || echo 0)"
+eq "A reads own reports" "$(as_user $A "select count(*) from public.tv_translation_reports;" | head -1)" 1
+eq "user C sees none of A's reports" "$(as_user $C "select count(*) from public.tv_translation_reports;" | head -1)" 0
 step "remove late objectives" "${PSQL[@]}" -c "delete from objectives where id like 'x.late%'"
 
 echo

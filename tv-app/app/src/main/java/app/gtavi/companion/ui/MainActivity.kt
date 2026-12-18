@@ -65,6 +65,11 @@ class MainActivity : AppCompatActivity() {
             AppState.learnPauseKey.value = true
             status.text = "اضغط الزر المطلوب في الريموت (الافتراضي الأزرق)"
         })
+        bar.addView(Ui.button(this, "تعيين زر «ترجمة خاطئة»") {
+            AppState.learnReportKey.value = true
+            status.text = "اضغط الزر المطلوب في الريموت (الافتراضي الأخضر). وقت اللعب يفتح لك تصحيح آخر سطر."
+        })
+        bar.addView(Ui.button(this, "تصحيح ترجمة") { startActivity(Intent(this, CorrectionActivity::class.java)) })
         bar.addView(Ui.button(this, "الإعدادات") { startActivity(Intent(this, SettingsActivity::class.java)) })
         root.addView(android.widget.HorizontalScrollView(this).apply { addView(bar) })
 

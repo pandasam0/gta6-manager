@@ -6,6 +6,7 @@ import app.gtavi.companion.AppState
 import app.gtavi.companion.Reading
 import app.gtavi.companion.data.Region
 import app.gtavi.companion.data.Regions
+import app.gtavi.companion.data.TranslationPolicy
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -24,6 +25,9 @@ class OcrPipeline(private val source: FrameSource, private val prefs: SharedPref
     private val ocr = OcrEngine()
     private var job: Job? = null
     private val watchers = HashMap<String, RegionWatcher>()
+    /** When the loop last ran (elapsedRealtime), for the stall watchdog. */
+    @Volatile var lastLoopAt = 0L
+        private set
 
     fun start() {
         job = scope.launch(Dispatchers.Default) {
@@ -33,7 +37,9 @@ class OcrPipeline(private val source: FrameSource, private val prefs: SharedPref
                 val now = SystemClock.elapsedRealtime()
                 AppState.frames.value = source.framesSeen
                 AppState.lastFrameAgeMs.value = source.msSinceLastFrame()
+                lastLoopAt = now
                 for (rg in regions) {
+                    if (!rg.alwaysRead && !prefs.getBoolean("tr_${rg.id}", TranslationPolicy.defaultOn(rg.id))) continue
                     if (now < (next[rg.id] ?: 0L)) continue
                     next[rg.id] = now + if (rg.fast) FAST_MS else SLOW_MS
                     sample(rg)
@@ -50,9 +56,9 @@ class OcrPipeline(private val source: FrameSource, private val prefs: SharedPref
         val w = watchers.getOrPut(rg.id) { RegionWatcher() }
         if (w.update(bmp) == RegionWatcher.Verdict.READY) {
             val t1 = SystemClock.elapsedRealtime()
-            val raw = ocr.read(bmp)
+            val res = ocr.readLines(bmp)
             val ocrMs = SystemClock.elapsedRealtime() - t1
-            AppState.emit(Reading(rg.id, raw.trim(), cropMs, ocrMs, crop = bmp))
+            AppState.emit(Reading(rg.id, res.text.trim(), cropMs, ocrMs, crop = bmp, lines = res.lines))
         } else bmp.recycle()
     }
 
