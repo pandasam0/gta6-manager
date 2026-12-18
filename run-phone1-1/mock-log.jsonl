@@ -1,0 +1,33 @@
+{"t": 1797590175.824, "kind": "reset"}
+{"t": 1797590192.276, "kind": "tracker_link_start", "ok": true, "code": "MOCK0001"}
+{"t": 1797590193.154, "kind": "ps5_search", "awake": false}
+{"t": 1797590195.786, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797590199.303, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797590201.564, "kind": "psn_token", "ok": false, "code": "OLD123"}
+{"t": 1797590202.197, "kind": "psn_token", "ok": true, "code": "MOCK-OK-1797"}
+{"t": 1797590202.4, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797590202.404, "kind": "psn_userinfo", "ok": true}
+{"t": 1797590205.411, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797590207.328, "kind": "tracker_approve"}
+{"t": 1797590208.914, "kind": "tracker_link_status", "status": "approved"}
+{"t": 1797590210.205, "kind": "tracker_overview"}
+{"t": 1797590218.47, "kind": "frame", "name": "01_sub.png"}
+{"t": 1797590218.585, "kind": "frame", "name": "02_sub.png"}
+{"t": 1797590218.653, "kind": "frame", "name": "03_none.png"}
+{"t": 1797590218.913, "kind": "frame", "name": "04_mission.png"}
+{"t": 1797590219.054, "kind": "frame", "name": "05_sub.png"}
+{"t": 1797590219.185, "kind": "ps5_search", "awake": false}
+{"t": 1797590221.592, "kind": "ps5_wake", "ok": true}
+{"t": 1797590221.743, "kind": "ps5_wake", "ok": true}
+{"t": 1797590221.893, "kind": "ps5_wake", "ok": true}
+{"t": 1797590224.044, "kind": "ps5_search", "awake": false}
+{"t": 1797590226.45, "kind": "ps5_wake", "ok": true}
+{"t": 1797590226.6, "kind": "ps5_wake", "ok": true}
+{"t": 1797590226.751, "kind": "ps5_wake", "ok": true}
+{"t": 1797590228.902, "kind": "ps5_search", "awake": true}
+{"t": 1797590231.475, "kind": "tracker_overview"}
+{"t": 1797590231.534, "kind": "ps5_search", "awake": true}
+{"t": 1797590268.603, "kind": "tracker_overview"}
+{"t": 1797590269.107, "kind": "tracker_push", "n": 1}
+{"t": 1797590273.049, "kind": "tracker_other", "fn": "tv_report_translation"}
+{"t": 1797590273.12, "kind": "tracker_overview"}
