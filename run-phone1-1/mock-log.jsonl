@@ -1,0 +1,34 @@
+{"t": 1797581842.002, "kind": "reset"}
+{"t": 1797581856.368, "kind": "tracker_link_start", "ok": true, "code": "MOCK0001"}
+{"t": 1797581859.377, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797581862.381, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797581865.385, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797581868.388, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797581871.392, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797581874.396, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797581875.247, "kind": "psn_token", "ok": false, "code": "OLD123"}
+{"t": 1797581875.37, "kind": "psn_token", "ok": true, "code": "MOCK-OK-1797"}
+{"t": 1797581875.373, "kind": "psn_userinfo", "ok": true}
+{"t": 1797581877.4, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797581880.404, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797581880.735, "kind": "tracker_approve"}
+{"t": 1797581883.407, "kind": "tracker_link_status", "status": "approved"}
+{"t": 1797581886.671, "kind": "tracker_overview"}
+{"t": 1797581893.665, "kind": "frame", "name": "01_sub.png"}
+{"t": 1797581893.671, "kind": "frame", "name": "02_sub.png"}
+{"t": 1797581893.694, "kind": "frame", "name": "03_none.png"}
+{"t": 1797581893.702, "kind": "frame", "name": "04_mission.png"}
+{"t": 1797581893.711, "kind": "frame", "name": "05_sub.png"}
+{"t": 1797581893.804, "kind": "ps5_search", "awake": false}
+{"t": 1797581896.211, "kind": "ps5_wake", "ok": true}
+{"t": 1797581896.361, "kind": "ps5_wake", "ok": true}
+{"t": 1797581896.512, "kind": "ps5_wake", "ok": true}
+{"t": 1797581898.663, "kind": "ps5_search", "awake": false}
+{"t": 1797581901.068, "kind": "ps5_wake", "ok": true}
+{"t": 1797581901.218, "kind": "ps5_wake", "ok": true}
+{"t": 1797581901.368, "kind": "ps5_wake", "ok": true}
+{"t": 1797581903.52, "kind": "ps5_search", "awake": true}
+{"t": 1797581906.044, "kind": "tracker_overview"}
+{"t": 1797581906.06, "kind": "ps5_search", "awake": true}
+{"t": 1797581926.641, "kind": "tracker_other", "fn": "tv_report_translation"}
+{"t": 1797581926.774, "kind": "tracker_overview"}
