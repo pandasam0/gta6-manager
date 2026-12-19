@@ -28,6 +28,9 @@ class CompanionService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        running = true
+        // Only a start the player asked for clears the crash note; a sticky restart after a crash keeps it readable.
+        if (intent?.getBooleanExtra(EXTRA_EXPLICIT, false) == true) app.gtavi.companion.data.Store(applicationContext).clearLastCrash()
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(NotificationChannel("svc", "الخدمة", NotificationManager.IMPORTANCE_MIN))
         val n: Notification = NotificationCompat.Builder(this, "svc").setSmallIcon(android.R.drawable.ic_media_play)
@@ -41,11 +44,31 @@ class CompanionService : Service() {
     }
 
     override fun onDestroy() {
+        running = false
         manager?.stop(); controller?.stop(); scope.cancel(); lock?.release(); super.onDestroy()
     }
 
     companion object {
-        fun start(ctx: Context) = ctx.startForegroundService(Intent(ctx, CompanionService::class.java))
-        fun stop(ctx: Context) { ctx.stopService(Intent(ctx, CompanionService::class.java)) }
+        /** True while the service is started in this process (the TV screen uses it to tell "stopped" from "connecting"). */
+        @Volatile var running = false
+            private set
+        private const val EXTRA_EXPLICIT = "explicit"
+
+        private const val KEY_USER_STOPPED = "user_stopped"
+        private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences(app.gtavi.companion.data.Store.PLAIN_FILE, Context.MODE_PRIVATE)
+
+        /** Set by «إيقاف» and kept across restarts: the screen and a reboot then leave the service stopped. */
+        fun userStopped(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_USER_STOPPED, false)
+
+        /** [explicit]: the player asked for it («تشغيل», «افتح اللعبة»), which also lifts a «إيقاف». */
+        fun start(ctx: Context, explicit: Boolean = false) {
+            if (explicit) prefs(ctx).edit().putBoolean(KEY_USER_STOPPED, false).apply()
+            ctx.startForegroundService(Intent(ctx, CompanionService::class.java).putExtra(EXTRA_EXPLICIT, explicit))
+        }
+
+        fun stop(ctx: Context, byUser: Boolean = false) {
+            if (byUser) prefs(ctx).edit().putBoolean(KEY_USER_STOPPED, true).apply()
+            ctx.stopService(Intent(ctx, CompanionService::class.java))
+        }
     }
 }

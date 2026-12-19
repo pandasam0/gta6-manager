@@ -201,8 +201,10 @@
       if (!p.linked) { guidePct(); $("pNext").textContent = p.msg || "اربط المتتبع (الخطوة 3) عشان تشوف تقدّمك المحفوظ هناك."; return; }
       if (!p.ok) { guidePct(); $("pNext").textContent = p.msg; return; }
       if (!(p.categories || []).length) { guidePct(); $("pNext").textContent = "ما فيه بيانات تقدّم في المتتبع بعد."; return; }
-      $("pPct").textContent = p.percent + "%";
-      $("pNext").textContent = p.next ? "الأقرب للإكمال: " + p.next.name + " (باقي " + p.next.remaining + ")" : "كل شي مكتمل.";
+      const fromGame = p.percent_source === "game";
+      $("pPct").textContent = p.percent + "%" + (fromGame ? "" : " (تقدير)");
+      const src = fromGame ? "الرقم من شاشة اللعبة" + (p.percent_at ? " (آخر تحديث " + new Date(p.percent_at).toLocaleDateString("ar-SA-u-ca-gregory") + ")" : "") + ". " : "تقدير من العدادات فقط. ";
+      $("pNext").textContent = src + (p.next ? "الأقرب للإكمال: " + p.next.name + " (باقي " + p.next.remaining + ")" : "كل شي مكتمل.");
       if (p.map) { $("pMap").href = p.map; $("pMap").hidden = false; }
       $("pCats").replaceChildren(...(p.categories || []).map((c) => { const li = document.createElement("li"); li.append(el("span", c.name), el("span", c.current + " / " + c.required)); return li; }));
     } catch { $("pNext").textContent = "ما وصلت للتلفزيون."; }

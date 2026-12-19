@@ -21,7 +21,7 @@ class Store(ctx: Context) {
         EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
         EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
     )
-    val plain: SharedPreferences = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE)
+    val plain: SharedPreferences = ctx.getSharedPreferences(PLAIN_FILE, Context.MODE_PRIVATE)
 
     fun profiles(): List<PsnProfile> =
         (secure.getString("profiles", "") ?: "").split('\n').filter { it.contains('|') }.map {
@@ -56,6 +56,20 @@ class Store(ctx: Context) {
     }
 
     fun clearRegistration() { secure.edit().remove("reg_host").remove("reg_key").remove("reg_morning").apply() }
+
+    /** Where the background session last got to, kept across restarts so the TV screen can show why it stopped. */
+    fun saveLastRun(status: String, detail: String) {
+        plain.edit().putString("last_status", status).putString("last_detail", detail).putLong("last_at", System.currentTimeMillis()).apply()
+    }
+
+    fun lastRun(): app.gtavi.companion.service.IdleStatus.Last? {
+        val at = plain.getLong("last_at", 0L)
+        if (at == 0L) return null
+        return app.gtavi.companion.service.IdleStatus.Last(
+            plain.getString("last_status", "") ?: "", plain.getString("last_detail", "") ?: "", at, plain.getString(KEY_CRASH, null))
+    }
+
+    fun clearLastCrash() { plain.edit().remove(KEY_CRASH).apply() }
 
     var autoStart: Boolean
         get() = plain.getBoolean("auto_start", true)
@@ -126,4 +140,9 @@ class Store(ctx: Context) {
     var explainSlang: Boolean
         get() = plain.getBoolean("explain_slang", false)
         set(v) { plain.edit().putBoolean("explain_slang", v).apply() }
+
+    companion object {
+        const val PLAIN_FILE = "settings"
+        const val KEY_CRASH = "last_crash"
+    }
 }

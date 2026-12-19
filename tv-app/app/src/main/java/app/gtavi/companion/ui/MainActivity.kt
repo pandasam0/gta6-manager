@@ -12,6 +12,7 @@ import app.gtavi.companion.AppState
 import app.gtavi.companion.data.Regions
 import app.gtavi.companion.data.Store
 import app.gtavi.companion.service.CompanionService
+import app.gtavi.companion.service.IdleStatus
 import app.gtavi.companion.setup.SetupServer
 import kotlinx.coroutines.launch
 
@@ -45,8 +46,8 @@ class MainActivity : AppCompatActivity() {
         // PSN sign-in happens on the phone (Sony's page fails inside the TV WebView: "The connection to the server timed out").
         bar.addView(Ui.button(this, "ربط حساب PSN") { startActivity(Intent(this, SetupActivity::class.java)) })
         bar.addView(Ui.button(this, "تسجيل الـ PS5") { startActivity(Intent(this, RegistActivity::class.java)) })
-        bar.addView(Ui.button(this, "تشغيل") { CompanionService.start(this) })
-        bar.addView(Ui.button(this, "إيقاف") { CompanionService.stop(this); AppState.status.value = "متوقف" })
+        bar.addView(Ui.button(this, "تشغيل") { CompanionService.start(this, explicit = true) })
+        bar.addView(Ui.button(this, "إيقاف") { CompanionService.stop(this, byUser = true); AppState.status.value = "متوقف" })
         bar.addView(Ui.button(this, "صلاحية العرض فوق التطبيقات") {
             if (android.provider.Settings.canDrawOverlays(this)) status.text = "صلاحية العرض ممنوحة"
             else if (!Perms.openOverlaySettings(this)) status.text = "على التلفزيون: الإعدادات > التطبيقات > وصول خاص > العرض فوق التطبيقات"
@@ -110,6 +111,48 @@ class MainActivity : AppCompatActivity() {
                 val v = views[r.regionId] ?: return@collect
                 r.crop?.let { v.img.setImageBitmap(it) }
                 v.txt.text = "قراءة ${r.cropMs + r.ocrMs} ms (قص ${r.cropMs} + OCR ${r.ocrMs})\n" + (r.text.ifBlank { "(لا نص)" })
+            }
+        }
+    }
+
+    private var statusAtPause: String? = null
+
+    override fun onPause() {
+        statusAtPause = AppState.status.value
+        super.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        showIdleOrStart()
+    }
+
+    /**
+     * The service is not running in this process (fresh open, stopped, or the app restarted after an error):
+     * say so plainly and where the last run stopped, then start it when setup is done.
+     * The old screen showed a bare "غير متصل" here, which looked like a PS5 problem when the service had simply never started.
+     */
+    private fun showIdleOrStart() {
+        if (CompanionService.running) {
+            status.text = AppState.status.value
+            stats.text = "إطارات: ${AppState.frames.value} | عمر آخر إطار: ${AppState.lastFrameAgeMs.value} ms | ${AppState.detail.value}"
+            return
+        }
+        val store = Store(this)
+        val registered = store.registration() != null
+        val hasProfile = store.profiles().isNotEmpty()
+        val last = store.lastRun()
+        // A message set while the player was away (e.g. «تم تعيين الزر» from the key service) stays on screen.
+        val changedWhileAway = statusAtPause != null && AppState.status.value != statusAtPause
+        status.text = if (changedWhileAway) AppState.status.value else IdleStatus.headline(registered, hasProfile)
+        stats.text = IdleStatus.lastRun(last, System.currentTimeMillis()) ?: ""
+        // Start on its own once set up, unless the last run ended in a crash (then wait for «تشغيل» so the reason stays readable).
+        if (registered && hasProfile && store.autoStart && !CompanionService.userStopped(this) && last?.crash.isNullOrBlank()) {
+            runCatching { CompanionService.start(this) }
+            if (!changedWhileAway) status.text = "تشغيل الخدمة..."
+            lifecycleScope.launch {
+                kotlinx.coroutines.delay(400)
+                if (CompanionService.running && !changedWhileAway) { status.text = AppState.status.value }
             }
         }
     }

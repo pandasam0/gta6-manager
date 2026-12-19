@@ -93,6 +93,7 @@ cp "$HERE/../../mock-log.jsonl" "$OUT/mock-log.jsonl" 2>/dev/null || true
 check "Sony token exchange used the pasted code" bash -c "grep -q '\"kind\": \"psn_token\", \"ok\": true' '$OUT/mock-log.jsonl'"
 check "wake packet carried the right credential" bash -c "grep -q '\"kind\": \"ps5_wake\", \"ok\": true' '$OUT/mock-log.jsonl'"
 check "tracker pairing approved"                 bash -c "grep -q 'approved' '$OUT/mock-log.jsonl'"
+check "TV reported its session stage (no PS5 address)" bash -c "grep -q '\"kind\": \"tracker_heartbeat\", \"ok\": true' '$OUT/mock-log.jsonl' && ! grep -q '\"kind\": \"tracker_heartbeat\", \"ok\": false' '$OUT/mock-log.jsonl'"
 
 # 6. "افتح اللعبة" from the TV launcher tile once set up: must not bounce back to setup.
 adb shell am start -W -n $PKG/.ui.PlayActivity > "$OUT/start-play.txt"; sleep 4

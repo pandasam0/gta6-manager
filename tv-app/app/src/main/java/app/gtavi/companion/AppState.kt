@@ -20,7 +20,7 @@ data class TranslationEvent(val regionId: String, val en: String, val ar: String
 
 /** Process-wide state shared by the service and the UI. */
 object AppState {
-    val status = MutableStateFlow("غير متصل")
+    val status = MutableStateFlow("الخدمة متوقفة")
     val detail = MutableStateFlow("")
     val trackerInfo = MutableStateFlow("")
     val learnKey = MutableStateFlow(false)
@@ -28,6 +28,10 @@ object AppState {
     val learnReportKey = MutableStateFlow(false)
     val translationPaused = MutableStateFlow(false)
     val panelToggle = MutableSharedFlow<Unit>(extraBufferCapacity = 4)
+    /** When «افتح اللعبة» was last pressed (wall clock ms, 0 = never in this process): the player is on the PS5 input. */
+    val playRequestedAt = MutableStateFlow(0L)
+    /** True while a Remote Play session is connected (the picture is being read). */
+    val sessionConnected = MutableStateFlow(false)
     val frames = MutableStateFlow(0L)
     val lastFrameAgeMs = MutableStateFlow(-1L)
     /** Bumped when the picture froze and the session is being restarted (the overlay clears its stale line). */
