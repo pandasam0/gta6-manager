@@ -54,10 +54,16 @@ class TrackerSync(private val ctx: Context, private val scope: CoroutineScope) {
         }
     }
 
-    /** Session stage to the tracker when it changes, or every 2 minutes. An older database without 0008 just ignores it. */
+    /**
+     * Session stage to the tracker: at most once every 90 s, and when unchanged only every 10 minutes
+     * (the waiting loop flips between two lines every few seconds). The PS5's address is left out.
+     * An older database without 0008 just ignores it.
+     */
     private fun heartbeat(token: String, now: Long) {
-        val line = AppState.status.value + (AppState.detail.value.takeIf { it.isNotBlank() }?.let { " | $it" } ?: "")
-        if (line == beatSent && now - beatAt < 120_000) return
+        val raw = AppState.status.value + (AppState.detail.value.takeIf { it.isNotBlank() }?.let { " | $it" } ?: "")
+        val line = raw.replace(Regex("\\s*\\([0-9a-fA-F:.]{3,}\\)"), "")
+        val gap = now - beatAt
+        if (gap < 90_000 || (line == beatSent && gap < 600_000)) return
         if (runCatching { TrackerClient.heartbeat(token, line, AppState.frames.value, version) }.isSuccess) { beatSent = line; beatAt = now }
         else beatAt = now   // missing function or network: try again in 2 minutes, not every pass
     }
