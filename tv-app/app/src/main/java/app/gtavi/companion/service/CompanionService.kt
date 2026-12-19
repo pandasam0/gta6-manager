@@ -13,12 +13,14 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 
 class CompanionService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var manager: SessionManager? = null
     private var controller: Controller? = null
     private var lock: WifiManager.MulticastLock? = null
+    private var updates: kotlinx.coroutines.Job? = null
 
     override fun onBind(i: Intent?): IBinder? = null
 
@@ -39,6 +41,10 @@ class CompanionService : Service() {
         lock = (applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager).createMulticastLock("rp").apply { setReferenceCounted(false); acquire() }
         app.gtavi.companion.setup.SetupServer.ensureStarted(applicationContext)
         if (controller == null) controller = Controller(applicationContext, scope).also { it.start() }
+        if (updates == null) updates = scope.launch {
+            // Download a newer build in the background; the installer opens later, on the app's own screen.
+            while (true) { app.gtavi.companion.update.Updater.check(applicationContext); kotlinx.coroutines.delay(6 * 3_600_000L) }
+        }
         if (manager == null) manager = SessionManager(applicationContext, scope).also { it.start() }
         return START_STICKY
     }

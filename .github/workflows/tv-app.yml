@@ -223,12 +223,20 @@ jobs:
         run: |
           d="$(mktemp -d)"
           cp "$GITHUB_WORKSPACE/out/leonida.apk" "$d/leonida.apk"
+          # What the app's self-update reads: version, size and SHA-256 of leonida.apk (the app also checks the signing key).
+          sha="$(sha256sum "$d/leonida.apk" | cut -d' ' -f1)"; size="$(stat -c %s "$d/leonida.apk")"
+          printf '{"versionCode":%s,"versionName":"0.1.%s","url":"https://leonida-apk.vercel.app/leonida.apk","sha256":"%s","size":%s}\n' \
+            "$GITHUB_RUN_NUMBER" "$GITHUB_RUN_NUMBER" "$sha" "$size" > "$d/version.json"
+          cat "$d/version.json"
           cat > "$d/vercel.json" <<'JSON'
           {
             "redirects": [{ "source": "/", "destination": "/leonida.apk", "permanent": false }],
             "headers": [{ "source": "/leonida.apk", "headers": [
               { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
               { "key": "Content-Disposition", "value": "attachment; filename=leonida.apk" },
+              { "key": "Cache-Control", "value": "no-store" }
+            ]}, { "source": "/version.json", "headers": [
+              { "key": "Content-Type", "value": "application/json" },
               { "key": "Cache-Control", "value": "no-store" }
             ]}]
           }
