@@ -43,6 +43,10 @@ object TrackerClient {
     fun reportTranslation(token: String, en: String, machineAr: String, fixedAr: String): Boolean =
         rpc("tv_report_translation", JSONObject().put("p_token", token).put("p_en", en).put("p_machine_ar", machineAr).put("p_fixed_ar", fixedAr)).trim() == "true"
 
+    /** Where the TV's session stands (stage text, frames read, app version), so problems can be seen from the tracker. Needs 0008. */
+    fun heartbeat(token: String, status: String, frames: Long, version: String): Boolean =
+        rpc("tv_heartbeat", JSONObject().put("p_token", token).put("p_status", status.take(200)).put("p_frames", frames).put("p_version", version.take(40))).trim() == "true"
+
     /** The game's own overall figures saved in the tracker (cat.total, cat.story). Needs migration 0008; null fields when unknown. */
     data class GameTotals(val total: Double?, val totalAtIso: String?, val story: Double?)
 

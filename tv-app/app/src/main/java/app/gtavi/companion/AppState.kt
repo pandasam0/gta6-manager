@@ -28,6 +28,8 @@ object AppState {
     val learnReportKey = MutableStateFlow(false)
     val translationPaused = MutableStateFlow(false)
     val panelToggle = MutableSharedFlow<Unit>(extraBufferCapacity = 4)
+    /** When «افتح اللعبة» was last pressed (wall clock ms, 0 = never in this process): the player is on the PS5 input. */
+    val playRequestedAt = MutableStateFlow(0L)
     /** True while a Remote Play session is connected (the picture is being read). */
     val sessionConnected = MutableStateFlow(false)
     val frames = MutableStateFlow(0L)

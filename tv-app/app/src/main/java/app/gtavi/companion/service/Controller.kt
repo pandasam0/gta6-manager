@@ -14,6 +14,7 @@ import app.gtavi.companion.overlay.PanelOverlay
 import app.gtavi.companion.overlay.Placement
 import app.gtavi.companion.overlay.StatusChip
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import app.gtavi.companion.story.SessionStory
 import app.gtavi.companion.tracker.EventDetector
 import app.gtavi.companion.tracker.TrackerSync
@@ -63,12 +64,19 @@ class Controller(private val ctx: Context, private val scope: CoroutineScope) {
         }
         jobs += scope.launch { AppState.readings.collect { r -> runCatching { onReading(r) } } }
         // Over the game, say whether the picture is being read (the app's own screen is hidden behind the PS5 input).
+        // Only after «افتح اللعبة» (the player is on the PS5 input), never over live TV or other apps.
         jobs += scope.launch {
-            AppState.sessionConnected.collectLatest { on ->
-                if (on) { overlay.showBanner(StatusChip.connected(), 4000); return@collectLatest }
+            var warned = false
+            combine(AppState.sessionConnected, AppState.playRequestedAt) { on, at -> on to at }.collectLatest { (on, at) ->
+                if (on) {
+                    // "connected" only answers an earlier warning; a quiet reconnect stays quiet.
+                    if (warned) { overlay.showBanner(StatusChip.connected(), 4000); warned = false }
+                    return@collectLatest
+                }
                 kotlinx.coroutines.delay(StatusChip.FIRST_AFTER_MS)
-                while (true) {
+                while (StatusChip.shouldWarn(System.currentTimeMillis(), at)) {
                     overlay.showBanner(StatusChip.notConnected(AppState.status.value), 8000)
+                    warned = true
                     kotlinx.coroutines.delay(StatusChip.REPEAT_MS)
                 }
             }

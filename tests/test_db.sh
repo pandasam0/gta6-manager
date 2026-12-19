@@ -327,6 +327,12 @@ out="$(as_anon "select public.tv_game_totals('wrong-token-wrong-token-wrong-toke
 if echo "$out" | grep -q unauthorized; then ok "tv_game_totals: wrong token refused"; else bad "tv_game_totals wrong token: got [$out]"; fi
 out="$(as_anon "select public.tv_game_totals(null);")"
 if echo "$out" | grep -q unauthorized; then ok "tv_game_totals: null token refused"; else bad "tv_game_totals null token: got [$out]"; fi
+eq "heartbeat accepted" "$(as_anon "select public.tv_heartbeat('$TVTOK', 'الـ PS5 غير ظاهر على الشبكة', 0, '0.1.42');")" t
+eq "heartbeat stored on the link" "$(q "select tv_status||'/'||tv_frames||'/'||tv_version from tv_links where user_id='$A' and approved_at is not null")" "الـ PS5 غير ظاهر على الشبكة/0/0.1.42"
+eq "heartbeat clamps negatives and long text" "$(as_anon "select public.tv_heartbeat('$TVTOK', repeat('x', 500), -5, repeat('v', 99));" >/dev/null; q "select length(tv_status)||'/'||tv_frames||'/'||length(tv_version) from tv_links where user_id='$A' and approved_at is not null")" "200/0/40"
+out="$(as_anon "select public.tv_heartbeat('wrong-token-wrong-token-wrong-token-xx', 's', 1, 'v');")"
+if echo "$out" | grep -q unauthorized; then ok "heartbeat: wrong token refused"; else bad "heartbeat wrong token: got [$out]"; fi
+out="$(as_anon "select tv_status from public.tv_links;")"; denied "anon cannot read link status" "$out" "$(echo "$out" | grep -q 'permission denied' && echo 1 || echo 0)"
 step "remove late objectives" "${PSQL[@]}" -c "delete from objectives where id like 'x.late%'"
 
 echo

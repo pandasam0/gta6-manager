@@ -15,4 +15,12 @@ class StatusChipTest {
         assertTrue(StatusChip.FIRST_AFTER_MS >= 10_000)
         assertTrue(StatusChip.REPEAT_MS > StatusChip.FIRST_AFTER_MS)
     }
+
+    @Test fun warnsOnlyAfterPlayWasPressedAndForAWhile() {
+        val at = 1_000_000L
+        assertTrue(!StatusChip.shouldWarn(at + 5_000, 0L))                          // never pressed: never over live TV
+        assertTrue(StatusChip.shouldWarn(at + 20_000, at))                          // just pressed
+        assertTrue(!StatusChip.shouldWarn(at + StatusChip.PLAY_WINDOW_MS, at))      // window over
+        assertTrue(!StatusChip.shouldWarn(at - 1, at))                              // clock went back
+    }
 }

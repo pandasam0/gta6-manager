@@ -11,6 +11,12 @@ object StatusChip {
     /** Then repeated this often while it stays disconnected. */
     const val REPEAT_MS = 60_000L
 
+    /** Notices only while the player is likely on the PS5 input: this long after «افتح اللعبة». Never over live TV or other apps otherwise. */
+    const val PLAY_WINDOW_MS = 4 * 3_600_000L
+
+    fun shouldWarn(nowMs: Long, playRequestedAtMs: Long): Boolean =
+        playRequestedAtMs > 0 && nowMs - playRequestedAtMs in 0 until PLAY_WINDOW_MS
+
     fun connected(): String = "رفيق ليونيدا متصل: الترجمة شغالة"
 
     fun notConnected(status: String): String {

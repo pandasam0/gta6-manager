@@ -26,6 +26,7 @@ object GameLauncher {
 
     private suspend fun openOnce(ctx: Context, onStep: (String) -> Unit): Boolean {
         val app = ctx.applicationContext
+        app.gtavi.companion.AppState.playRequestedAt.value = System.currentTimeMillis()
         val store = Store(app)
         val reg = store.registration()
         if (reg == null || store.profiles().isEmpty()) {
