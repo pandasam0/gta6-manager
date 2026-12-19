@@ -40,8 +40,17 @@ object Updater {
         runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).longVersionCode }.getOrDefault(Long.MAX_VALUE)
 
     /** Off in the automated emulator test (its mocks stand in for the internet) and in debug builds (instrumented tests). */
-    private fun disabled(ctx: Context) = TestHooks.trackerBase != null ||
+    private fun disabled(ctx: Context) = TestHooks.trackerBase != null || isEmulator() ||
         (ctx.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+
+    @android.annotation.SuppressLint("PrivateApi")
+    private fun isEmulator() = runCatching {
+        val get = Class.forName("android.os.SystemProperties").getMethod("get", String::class.java)
+        get.invoke(null, "ro.kernel.qemu") == "1" || get.invoke(null, "ro.boot.qemu") == "1"
+    }.getOrDefault(false)
+
+    private const val PREFS = "updates"
+    private fun rejectedKey(info: UpdateInfo) = "${info.versionCode}:${info.sha256}"
 
     /** Checks the link and downloads a newer build if there is one. Safe to call often; returns the ready update or null. */
     suspend fun check(ctx: Context): Pair<UpdateInfo, File>? = withContext(Dispatchers.IO) {
@@ -51,13 +60,16 @@ object Updater {
             val info = runCatching { UpdateInfo.parse(get(UpdateInfo.INFO_URL)) }.getOrNull() ?: return@withLock ready
             if (!info.isNewerThan(installedCode(app))) { cleanup(app, keep = null); ready = null; return@withLock null }
             ready?.takeIf { it.first.versionCode == info.versionCode && it.second.exists() }?.let { return@withLock it }
+            // A build that failed the checks (e.g. signed with another key) isn't downloaded again until a new one is published.
+            val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            if (prefs.getString("rejected", null) == rejectedKey(info)) return@withLock null
             val dir = File(app.cacheDir, "updates").apply { mkdirs() }
             val apk = File(dir, "leonida-${info.versionCode}.apk")
             val ok = runCatching {
                 if (!(apk.exists() && apk.length() == info.size && sha256(apk) == info.sha256)) download(info, apk)
                 verify(app, info, apk)
             }.onFailure { Log.w(TAG, "update ${info.versionName} not usable: ${it.message}") }.getOrDefault(false)
-            if (!ok) { apk.delete(); return@withLock null }
+            if (!ok) { apk.delete(); prefs.edit().putString("rejected", rejectedKey(info)).apply(); return@withLock null }
             cleanup(app, keep = apk)
             (info to apk).also { ready = it; Log.i(TAG, "update ${info.versionName} ready") }
         }
@@ -120,19 +132,22 @@ object Updater {
      * On the app's own screen: open Android's installer for a ready update (once per app run).
      * The first time, Android asks to allow installs from this app; that switch is a one-time press.
      */
-    fun offer(activity: Activity, force: Boolean = false): Boolean {
+    suspend fun offer(activity: Activity, force: Boolean = false): Boolean {
         val (info, apk) = ready ?: return false
         if (!apk.exists() || (!force && offeredCode == info.versionCode)) return false
         offeredCode = info.versionCode
         val pm = activity.packageManager
         if (!pm.canRequestPackageInstalls()) {
             Toast.makeText(activity, "تحديث ${info.versionName} جاهز. فعّل «السماح بالتثبيت» لرفيق ليونيدا مرة وحدة، وارجع", Toast.LENGTH_LONG).show()
-            runCatching {
+            val opened = runCatching {
                 activity.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + activity.packageName)))
-            }
+            }.isSuccess || runCatching { activity.startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS)) }.isSuccess
+            if (!opened) Toast.makeText(activity, "من الإعدادات: التطبيقات ← وصول خاص ← تثبيت التطبيقات غير المعروفة ← رفيق ليونيدا", Toast.LENGTH_LONG).show()
             return true
         }
-        return runCatching { install(activity, apk) }.onFailure { Log.w(TAG, "install failed to start", it) }.isSuccess
+        // Writing 70 MB into the installer session is disk work: off the main thread.
+        return withContext(Dispatchers.IO) { runCatching { install(activity.applicationContext, apk) } }
+            .onFailure { Log.w(TAG, "install failed to start", it) }.isSuccess
     }
 
     private fun install(ctx: Context, apk: File) {
@@ -141,11 +156,16 @@ object Updater {
             setAppPackageName(ctx.packageName); setSize(apk.length())
         }
         val id = pi.createSession(params)
-        pi.openSession(id).use { s ->
-            apk.inputStream().use { inp -> s.openWrite("base.apk", 0, apk.length()).use { out -> inp.copyTo(out); s.fsync(out) } }
-            val cb = Intent(ctx, InstallResultReceiver::class.java).setPackage(ctx.packageName)
-            val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
-            s.commit(PendingIntent.getBroadcast(ctx, id, cb, flags).intentSender)
+        try {
+            pi.openSession(id).use { s ->
+                apk.inputStream().use { inp -> s.openWrite("base.apk", 0, apk.length()).use { out -> inp.copyTo(out); s.fsync(out) } }
+                val cb = Intent(ctx, InstallResultReceiver::class.java).setPackage(ctx.packageName)
+                val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
+                s.commit(PendingIntent.getBroadcast(ctx, id, cb, flags).intentSender)
+            }
+        } catch (e: Exception) {
+            runCatching { pi.abandonSession(id) }
+            throw e
         }
     }
 }

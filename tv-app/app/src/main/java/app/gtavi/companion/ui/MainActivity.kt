@@ -78,7 +78,7 @@ class MainActivity : AppCompatActivity() {
             lifecycleScope.launch {
                 val r = Updater.check(this@MainActivity)
                 status.text = if (r == null) "عندك آخر نسخة (أو ما قدرت أوصل للرابط)" else "تحديث ${r.first.versionName} جاهز"
-                if (r != null) Updater.offer(this@MainActivity, force = true)
+                if (r != null && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) Updater.offer(this@MainActivity, force = true)
             }
         })
         root.addView(android.widget.HorizontalScrollView(this).apply { addView(bar) })
@@ -137,7 +137,11 @@ class MainActivity : AppCompatActivity() {
         // A newer build downloads in the background; the installer opens here (one press on «تثبيت»).
         val fromPhone = intent?.getBooleanExtra(EXTRA_OFFER_UPDATE, false) == true
         intent?.removeExtra(EXTRA_OFFER_UPDATE)
-        lifecycleScope.launch { if (Updater.check(this@MainActivity) != null) Updater.offer(this@MainActivity, force = fromPhone) }
+        lifecycleScope.launch {
+            // The download can take minutes: only open the installer if the player is still on this screen.
+            if (Updater.check(this@MainActivity) != null && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))
+                Updater.offer(this@MainActivity, force = fromPhone)
+        }
     }
 
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); setIntent(i) }
