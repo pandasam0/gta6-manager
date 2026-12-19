@@ -12,6 +12,8 @@ import app.gtavi.companion.data.TranslationPolicy
 import app.gtavi.companion.overlay.OverlayManager
 import app.gtavi.companion.overlay.PanelOverlay
 import app.gtavi.companion.overlay.Placement
+import app.gtavi.companion.overlay.StatusChip
+import kotlinx.coroutines.flow.collectLatest
 import app.gtavi.companion.story.SessionStory
 import app.gtavi.companion.tracker.EventDetector
 import app.gtavi.companion.tracker.TrackerSync
@@ -60,6 +62,17 @@ class Controller(private val ctx: Context, private val scope: CoroutineScope) {
             CorrectionUploader.flush(ctx)
         }
         jobs += scope.launch { AppState.readings.collect { r -> runCatching { onReading(r) } } }
+        // Over the game, say whether the picture is being read (the app's own screen is hidden behind the PS5 input).
+        jobs += scope.launch {
+            AppState.sessionConnected.collectLatest { on ->
+                if (on) { overlay.showBanner(StatusChip.connected(), 4000); return@collectLatest }
+                kotlinx.coroutines.delay(StatusChip.FIRST_AFTER_MS)
+                while (true) {
+                    overlay.showBanner(StatusChip.notConnected(AppState.status.value), 8000)
+                    kotlinx.coroutines.delay(StatusChip.REPEAT_MS)
+                }
+            }
+        }
     }
 
     /** Also invalidates a translation still in flight, so a cleared line never comes back late. */

@@ -32,7 +32,7 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
         job = scope.launch(Dispatchers.IO) { loop() }
     }
 
-    fun stop() { job?.cancel(); job = null }
+    fun stop() { job?.cancel(); job = null; AppState.sessionConnected.value = false }
 
     /** Shows the stage on screen and keeps it, so the TV can still say where it stopped after a restart or crash. */
     private var saved: Pair<String, String>? = null
@@ -99,9 +99,10 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
         app.gtavi.companion.debug.TestHooks.replayDir?.let { dir ->
             // Automated test: recorded frames stand in for the PS5 stream (the real handshake can't run against a mock console).
             say("متصل بالـ PS5 ($w×$h) [تجربة]")
+            AppState.sessionConnected.value = true
             pipeline.start()
             try { app.gtavi.companion.ocr.ReplayFeeder(source, java.io.File(dir)).run { AppState.detail.value = "إطار: $it" } }
-            finally { pipeline.stop(); source.close(); AppState.lastFrameAgeMs.value = -1 }
+            finally { AppState.sessionConnected.value = false; pipeline.stop(); source.close(); AppState.lastFrameAgeMs.value = -1 }
             return true
         }
         say("جاري الاتصال بجلسة Remote Play ($w×$h)")
@@ -134,7 +135,7 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
                     stalled = true; stallVerdict = v
                     break
                 }
-                if (ev == "connected") { connected = true; say("متصل بالـ PS5 ($w×$h)") }
+                if (ev == "connected") { connected = true; AppState.sessionConnected.value = true; say("متصل بالـ PS5 ($w×$h)") }
                 if (ev.startsWith("quit:")) {
                     note("انتهت الجلسة: ${ev.removePrefix("quit:")}")
                     Log.i("Session", ev)
@@ -142,6 +143,7 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
                 }
             }
         } finally {
+            AppState.sessionConnected.value = false
             pipeline.stop()
             Native.sessionStop(ptr)   // must not run on the native callback thread (it joins it)
             source.close()

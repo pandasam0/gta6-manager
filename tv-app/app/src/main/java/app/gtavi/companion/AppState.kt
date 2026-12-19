@@ -28,6 +28,8 @@ object AppState {
     val learnReportKey = MutableStateFlow(false)
     val translationPaused = MutableStateFlow(false)
     val panelToggle = MutableSharedFlow<Unit>(extraBufferCapacity = 4)
+    /** True while a Remote Play session is connected (the picture is being read). */
+    val sessionConnected = MutableStateFlow(false)
     val frames = MutableStateFlow(0L)
     val lastFrameAgeMs = MutableStateFlow(-1L)
     /** Bumped when the picture froze and the session is being restarted (the overlay clears its stale line). */
