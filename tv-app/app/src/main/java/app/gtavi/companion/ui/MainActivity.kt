@@ -12,6 +12,7 @@ import app.gtavi.companion.AppState
 import app.gtavi.companion.data.Regions
 import app.gtavi.companion.data.Store
 import app.gtavi.companion.service.CompanionService
+import app.gtavi.companion.service.IdleStatus
 import app.gtavi.companion.setup.SetupServer
 import kotlinx.coroutines.launch
 
@@ -110,6 +111,39 @@ class MainActivity : AppCompatActivity() {
                 val v = views[r.regionId] ?: return@collect
                 r.crop?.let { v.img.setImageBitmap(it) }
                 v.txt.text = "قراءة ${r.cropMs + r.ocrMs} ms (قص ${r.cropMs} + OCR ${r.ocrMs})\n" + (r.text.ifBlank { "(لا نص)" })
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        showIdleOrStart()
+    }
+
+    /**
+     * The service is not running in this process (fresh open, stopped, or the app restarted after an error):
+     * say so plainly and where the last run stopped, then start it when setup is done.
+     * The old screen showed a bare "غير متصل" here, which looked like a PS5 problem when the service had simply never started.
+     */
+    private fun showIdleOrStart() {
+        if (CompanionService.running) {
+            status.text = AppState.status.value
+            stats.text = "إطارات: ${AppState.frames.value} | عمر آخر إطار: ${AppState.lastFrameAgeMs.value} ms | ${AppState.detail.value}"
+            return
+        }
+        val store = Store(this)
+        val registered = store.registration() != null
+        val hasProfile = store.profiles().isNotEmpty()
+        val last = store.lastRun()
+        status.text = IdleStatus.headline(registered, hasProfile)
+        stats.text = IdleStatus.lastRun(last, System.currentTimeMillis()) ?: ""
+        // Start on its own once set up, unless the last run ended in a crash (then wait for «تشغيل» so the reason stays readable).
+        if (registered && hasProfile && store.autoStart && last?.crash.isNullOrBlank()) {
+            runCatching { CompanionService.start(this) }
+            status.text = "تشغيل الخدمة..."
+            lifecycleScope.launch {
+                kotlinx.coroutines.delay(400)
+                if (CompanionService.running) { status.text = AppState.status.value }
             }
         }
     }

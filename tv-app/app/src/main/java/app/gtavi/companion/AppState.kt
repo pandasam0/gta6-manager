@@ -20,7 +20,7 @@ data class TranslationEvent(val regionId: String, val en: String, val ar: String
 
 /** Process-wide state shared by the service and the UI. */
 object AppState {
-    val status = MutableStateFlow("غير متصل")
+    val status = MutableStateFlow("الخدمة متوقفة")
     val detail = MutableStateFlow("")
     val trackerInfo = MutableStateFlow("")
     val learnKey = MutableStateFlow(false)

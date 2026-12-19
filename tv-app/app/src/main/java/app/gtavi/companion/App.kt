@@ -19,6 +19,12 @@ class App : Application() {
                 android.os.Process.killProcess(android.os.Process.myPid())
                 kotlin.system.exitProcess(10)
             }
+            // Kept so the TV screen can say why it stopped after the app restarts (written synchronously: the process is dying).
+            runCatching {
+                getSharedPreferences(app.gtavi.companion.data.Store.PLAIN_FILE, MODE_PRIVATE).edit()
+                    .putString(app.gtavi.companion.data.Store.KEY_CRASH, app.gtavi.companion.service.IdleStatus.crashSummary(e))
+                    .putLong("last_at", System.currentTimeMillis()).commit()
+            }
             previous?.uncaughtException(t, e)
         }
     }

@@ -34,24 +34,35 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
 
     fun stop() { job?.cancel(); job = null }
 
+    /** Shows the stage on screen and keeps it, so the TV can still say where it stopped after a restart or crash. */
+    private fun say(status: String) {
+        AppState.status.value = status
+        store.saveLastRun(status, AppState.detail.value)
+    }
+
+    private fun note(detail: String) {
+        AppState.detail.value = detail
+        store.saveLastRun(AppState.status.value, detail)
+    }
+
     private suspend fun loop() {
         var backoff = 3_000L
         while (scope.isActive) {
             val reg = store.registration()
             val profile = store.profiles().firstOrNull { it.label == reg?.profileLabel } ?: store.profiles().firstOrNull()
             if (reg == null || profile == null) {
-                AppState.status.value = "غير مسجّل: سجّل الدخول وسجّل الـ PS5"
+                say("غير مسجّل: سجّل الدخول وسجّل الـ PS5")
                 delay(5_000); continue
             }
-            AppState.status.value = "البحث عن الـ PS5 (${reg.host})"
+            say("البحث عن الـ PS5 (${reg.host})")
             val c = Discovery.scan(1200, reg.host).firstOrNull()
             if (c == null || !c.ready) {
-                AppState.status.value = if (c?.standby == true) "الـ PS5 في وضع السكون" else "الـ PS5 غير ظاهر على الشبكة"
+                say(if (c?.standby == true) "الـ PS5 في وضع السكون" else "الـ PS5 غير ظاهر على الشبكة")
                 delay(6_000); continue
             }
             val ok = runSession(reg, profile.accountId())
             backoff = if (ok) 3_000L else (backoff * 2).coerceAtMost(60_000L)
-            AppState.status.value = "انقطع الاتصال، إعادة المحاولة بعد ${backoff / 1000} ث"
+            say("انقطع الاتصال، إعادة المحاولة بعد ${backoff / 1000} ث")
             delay(backoff)
         }
     }
@@ -72,17 +83,17 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
         }
         app.gtavi.companion.debug.TestHooks.replayDir?.let { dir ->
             // Automated test: recorded frames stand in for the PS5 stream (the real handshake can't run against a mock console).
-            AppState.status.value = "متصل بالـ PS5 ($w×$h) [تجربة]"
+            say("متصل بالـ PS5 ($w×$h) [تجربة]")
             pipeline.start()
             try { app.gtavi.companion.ocr.ReplayFeeder(source, java.io.File(dir)).run { AppState.detail.value = "إطار: $it" } }
             finally { pipeline.stop(); source.close(); AppState.lastFrameAgeMs.value = -1 }
             return true
         }
-        AppState.status.value = "جاري الاتصال بجلسة Remote Play ($w×$h)"
+        say("جاري الاتصال بجلسة Remote Play ($w×$h)")
         val ptr = Native.sessionStart(reg.host, reg.ps5, reg.registKey, reg.morning, accountId, w, h, 30, 3000, false, source.surface, cb)
         if (ptr == 0L) {
             source.close()
-            AppState.detail.value = "فشل بدء الجلسة"
+            note("فشل بدء الجلسة")
             return false
         }
         try {
@@ -99,18 +110,18 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
                     if (v == StallWatchdog.Verdict.OK) continue
                     // The picture froze (or OCR stopped) without the PS5 ending the session: reconnect so translation carries on.
                     Log.i("Session", "watchdog: $v")
-                    AppState.detail.value = when (v) {
+                    note(when (v) {
                         StallWatchdog.Verdict.NO_FIRST_FRAME -> "ما وصلت صورة من الـ PS5، إعادة الاتصال"
                         StallWatchdog.Verdict.OCR_STALLED -> "القراءة توقفت، إعادة التشغيل"
                         else -> "الصورة تجمّدت، إعادة الاتصال تلقائيًا"
-                    }
+                    })
                     AppState.streamRestarts.value = AppState.streamRestarts.value + 1
                     stalled = true; stallVerdict = v
                     break
                 }
-                if (ev == "connected") { connected = true; AppState.status.value = "متصل بالـ PS5 ($w×$h)" }
+                if (ev == "connected") { connected = true; say("متصل بالـ PS5 ($w×$h)") }
                 if (ev.startsWith("quit:")) {
-                    AppState.detail.value = "انتهت الجلسة: ${ev.removePrefix("quit:")}"
+                    note("انتهت الجلسة: ${ev.removePrefix("quit:")}")
                     Log.i("Session", ev)
                     break
                 }
