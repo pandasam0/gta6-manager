@@ -1,6 +1,7 @@
 package app.gtavi.companion.play
 
 import android.content.Context
+import app.gtavi.companion.AppState
 import app.gtavi.companion.data.Store
 import app.gtavi.companion.overlay.OverlayManager
 import app.gtavi.companion.remoteplay.Ps5
@@ -32,7 +33,7 @@ object GameLauncher {
             lastResult = "كمّل الإعداد من الجوال أول (PSN وتسجيل الـ PS5)"; onStep(lastResult); return false
         }
         // From here the player is heading to the PS5 input: notices about the picture may show over the game.
-        app.gtavi.companion.AppState.playRequestedAt.value = System.currentTimeMillis()
+        AppState.playRequestedAt.value = System.currentTimeMillis()
         val ready = withContext(Dispatchers.IO) { Ps5.wakeAndWait(reg) { onStep(it) } }
         onStep(if (ready) "الـ PS5 جاهز، تشغيل الترجمة..." else "الـ PS5 ما رد بعد، أكمل وبيتصل لحاله لما يصحى")
         runCatching { CompanionService.start(app, explicit = true) }
