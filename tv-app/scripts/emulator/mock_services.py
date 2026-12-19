@@ -76,6 +76,14 @@ class H(BaseHTTPRequestHandler):
                     {"id": "missions", "name_en": "Story missions", "name_ar": "مهمات القصة", "required": 60, "current": 21},
                     {"id": "collect", "name_en": "Collectibles", "name_ar": "المقتنيات", "required": 50, "current": 47},
                     {"id": "side", "name_en": "Side activities", "name_ar": "الأنشطة الجانبية", "required": 30, "current": 9}]))
+            if fn == "tv_game_totals":
+                log("tracker_game_totals", ok=ok_key and len(tok) == 64)
+                return self.send(200, json.dumps({"total": 77.4, "total_at": "2026-12-19T10:40:00+00:00", "story": 100}))
+            if fn == "tv_heartbeat":
+                st = str(p.get("p_status", ""))
+                # The PS5's address must never be sent (the mock console is 10.0.2.2).
+                log("tracker_heartbeat", ok=ok_key and len(tok) == 64 and "10.0.2.2" not in st and len(st) <= 200, status=st[:60])
+                return self.send(200, "true")
             log("tracker_other", fn=fn); return self.send(200, "null")
         self.send(404, "{}")
 

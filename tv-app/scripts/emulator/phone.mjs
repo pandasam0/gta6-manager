@@ -68,7 +68,9 @@ try {
     await page.click("#progGo");
     await waitText("#pPct", /%/, 15000);
     const pct = await text("#pPct"), nxt = await text("#pNext");
-    if (!/^55(\.0)?%$/.test(pct.trim())) throw new Error("percent " + pct);  // (21+47+9)/(60+50+30) = 55.0
+    // The game's own figure from the tracker (mock: 77.4%) wins over the counter ratio (would be 55.0%).
+    if (!/^77\.4%$/.test(pct.trim())) throw new Error("percent " + pct);
+    if (!nxt.includes("من شاشة اللعبة")) throw new Error("source: " + nxt);
     if (!nxt.includes("المقتنيات") || !nxt.includes("3")) throw new Error(nxt); // closest to done: 3 left
     if (!(await page.getAttribute("#pMap", "href")).endsWith("gta6-manager.vercel.app/#map")) throw new Error("map link");
     const g = (await text("#pGuide")).trim();   // 100% / platinum guide built into the TV app
