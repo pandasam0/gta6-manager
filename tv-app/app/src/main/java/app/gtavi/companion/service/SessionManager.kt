@@ -36,6 +36,7 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
 
     /** Shows the stage on screen and keeps it, so the TV can still say where it stopped after a restart or crash. */
     private var saved: Pair<String, String>? = null
+    private var savedAt = 0L
 
     private fun say(status: String) {
         AppState.status.value = status
@@ -47,11 +48,15 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
         persist(AppState.status.value, detail)
     }
 
-    /** Written only when the stage changes (the waiting loops repeat the same line every few seconds). */
+    /**
+     * Written when the stage changes, and at most once a minute while it stays the same
+     * (the waiting loops repeat the same line every few seconds; the time shown must still be recent).
+     */
     private fun persist(status: String, detail: String) {
         val now = status to detail
-        if (now == saved) return
-        saved = now
+        val t = SystemClock.elapsedRealtime()
+        if (now == saved && t - savedAt < 60_000) return
+        saved = now; savedAt = t
         store.saveLastRun(status, detail)
     }
 

@@ -10,8 +10,8 @@ object ProgressPercent {
 
     fun pick(gameTotal: Double?, gameAtIso: String?, cats: List<Category>): Shown {
         if (gameTotal != null && gameTotal > 0) return Shown(r1(gameTotal.coerceAtMost(100.0)), true, gameAtIso)
-        val req = cats.sumOf { it.required.toLong() }.coerceAtLeast(1)
-        val cur = cats.sumOf { it.current.coerceIn(0, it.required).toLong() }
+        val req = cats.sumOf { it.required.coerceAtLeast(0).toLong() }.coerceAtLeast(1)
+        val cur = cats.sumOf { it.current.coerceIn(0, it.required.coerceAtLeast(0)).toLong() }
         return Shown((cur * 1000L / req) / 10.0, false, null)
     }
 

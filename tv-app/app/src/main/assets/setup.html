@@ -203,7 +203,7 @@
       if (!(p.categories || []).length) { guidePct(); $("pNext").textContent = "ما فيه بيانات تقدّم في المتتبع بعد."; return; }
       const fromGame = p.percent_source === "game";
       $("pPct").textContent = p.percent + "%" + (fromGame ? "" : " (تقدير)");
-      const src = fromGame ? "الرقم من شاشة اللعبة" + (p.percent_at ? " (آخر تحديث " + String(p.percent_at).slice(0, 10) + ")" : "") + ". " : "تقدير من العدادات فقط. ";
+      const src = fromGame ? "الرقم من شاشة اللعبة" + (p.percent_at ? " (آخر تحديث " + new Date(p.percent_at).toLocaleDateString("ar-SA-u-ca-gregory") + ")" : "") + ". " : "تقدير من العدادات فقط. ";
       $("pNext").textContent = src + (p.next ? "الأقرب للإكمال: " + p.next.name + " (باقي " + p.next.remaining + ")" : "كل شي مكتمل.");
       if (p.map) { $("pMap").href = p.map; $("pMap").hidden = false; }
       $("pCats").replaceChildren(...(p.categories || []).map((c) => { const li = document.createElement("li"); li.append(el("span", c.name), el("span", c.current + " / " + c.required)); return li; }));

@@ -54,18 +54,20 @@ class CompanionService : Service() {
             private set
         private const val EXTRA_EXPLICIT = "explicit"
 
-        /** Set by «إيقاف»: the test screen then stays stopped instead of starting the service again on return. */
-        @Volatile var userStopped = false
-            private set
+        private const val KEY_USER_STOPPED = "user_stopped"
+        private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences(app.gtavi.companion.data.Store.PLAIN_FILE, Context.MODE_PRIVATE)
+
+        /** Set by «إيقاف» and kept across restarts: the screen and a reboot then leave the service stopped. */
+        fun userStopped(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_USER_STOPPED, false)
 
         /** [explicit]: the player asked for it («تشغيل», «افتح اللعبة»), which also lifts a «إيقاف». */
         fun start(ctx: Context, explicit: Boolean = false) {
-            if (explicit) userStopped = false
+            if (explicit) prefs(ctx).edit().putBoolean(KEY_USER_STOPPED, false).apply()
             ctx.startForegroundService(Intent(ctx, CompanionService::class.java).putExtra(EXTRA_EXPLICIT, explicit))
         }
 
         fun stop(ctx: Context, byUser: Boolean = false) {
-            if (byUser) userStopped = true
+            if (byUser) prefs(ctx).edit().putBoolean(KEY_USER_STOPPED, true).apply()
             ctx.stopService(Intent(ctx, CompanionService::class.java))
         }
     }

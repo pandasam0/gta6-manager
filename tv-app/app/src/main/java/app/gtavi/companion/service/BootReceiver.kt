@@ -7,6 +7,6 @@ import app.gtavi.companion.data.Store
 
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
-        if (Store(ctx).autoStart) runCatching { CompanionService.start(ctx) }
+        if (Store(ctx).autoStart && !CompanionService.userStopped(ctx)) runCatching { CompanionService.start(ctx) }
     }
 }

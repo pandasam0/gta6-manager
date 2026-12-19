@@ -147,12 +147,12 @@ class MainActivity : AppCompatActivity() {
         status.text = if (changedWhileAway) AppState.status.value else IdleStatus.headline(registered, hasProfile)
         stats.text = IdleStatus.lastRun(last, System.currentTimeMillis()) ?: ""
         // Start on its own once set up, unless the last run ended in a crash (then wait for «تشغيل» so the reason stays readable).
-        if (registered && hasProfile && store.autoStart && !CompanionService.userStopped && last?.crash.isNullOrBlank()) {
+        if (registered && hasProfile && store.autoStart && !CompanionService.userStopped(this) && last?.crash.isNullOrBlank()) {
             runCatching { CompanionService.start(this) }
-            status.text = "تشغيل الخدمة..."
+            if (!changedWhileAway) status.text = "تشغيل الخدمة..."
             lifecycleScope.launch {
                 kotlinx.coroutines.delay(400)
-                if (CompanionService.running) { status.text = AppState.status.value }
+                if (CompanionService.running && !changedWhileAway) { status.text = AppState.status.value }
             }
         }
     }
