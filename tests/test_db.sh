@@ -316,6 +316,17 @@ if echo "$out" | grep -q unauthorized; then ok "wrong token refused (unauthorize
 out="$(as_anon "select count(*) from public.tv_translation_reports;")"; denied "anon cannot read reports" "$out" "$(echo "$out" | grep -q 'permission denied' && echo 1 || echo 0)"
 eq "A reads own reports" "$(as_user $A "select count(*) from public.tv_translation_reports;" | head -1)" 1
 eq "user C sees none of A's reports" "$(as_user $C "select count(*) from public.tv_translation_reports;" | head -1)" 0
+echo "== 0008: the game's own overall figures for a linked TV"
+eq "total equals the stored game figure" "$(as_anon "select public.tv_game_totals('$TVTOK')->>'total';")" "$(q "select value from game_progress where user_id='$A' and category_id='cat.total'")"
+step "A clears the total" "${PSQL[@]}" -c "update game_progress set value=0 where user_id='$A' and category_id='cat.total'"
+eq "total 0 counts as unknown (null)" "$(as_anon "select coalesce(public.tv_game_totals('$TVTOK')->>'total','null');")" null
+step "A records the game's own total" "${PSQL[@]}" -c "update game_progress set value=77.4 where user_id='$A' and category_id='cat.total'"
+eq "total from the game (anon + token)" "$(as_anon "select public.tv_game_totals('$TVTOK')->>'total';")" 77.4
+eq "total carries its update time" "$(as_anon "select (public.tv_game_totals('$TVTOK')->>'total_at') is not null;")" t
+out="$(as_anon "select public.tv_game_totals('wrong-token-wrong-token-wrong-token-xx');")"
+if echo "$out" | grep -q unauthorized; then ok "tv_game_totals: wrong token refused"; else bad "tv_game_totals wrong token: got [$out]"; fi
+out="$(as_anon "select public.tv_game_totals(null);")"
+if echo "$out" | grep -q unauthorized; then ok "tv_game_totals: null token refused"; else bad "tv_game_totals null token: got [$out]"; fi
 step "remove late objectives" "${PSQL[@]}" -c "delete from objectives where id like 'x.late%'"
 
 echo

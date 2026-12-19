@@ -29,6 +29,8 @@ class CompanionService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         running = true
+        // Only a start the player asked for clears the crash note; a sticky restart after a crash keeps it readable.
+        if (intent?.getBooleanExtra(EXTRA_EXPLICIT, false) == true) app.gtavi.companion.data.Store(applicationContext).clearLastCrash()
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(NotificationChannel("svc", "الخدمة", NotificationManager.IMPORTANCE_MIN))
         val n: Notification = NotificationCompat.Builder(this, "svc").setSmallIcon(android.R.drawable.ic_media_play)
@@ -37,7 +39,6 @@ class CompanionService : Service() {
         lock = (applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager).createMulticastLock("rp").apply { setReferenceCounted(false); acquire() }
         app.gtavi.companion.setup.SetupServer.ensureStarted(applicationContext)
         if (controller == null) controller = Controller(applicationContext, scope).also { it.start() }
-        if (manager == null) app.gtavi.companion.data.Store(applicationContext).clearLastCrash()
         if (manager == null) manager = SessionManager(applicationContext, scope).also { it.start() }
         return START_STICKY
     }
@@ -51,7 +52,21 @@ class CompanionService : Service() {
         /** True while the service is started in this process (the TV screen uses it to tell "stopped" from "connecting"). */
         @Volatile var running = false
             private set
-        fun start(ctx: Context) = ctx.startForegroundService(Intent(ctx, CompanionService::class.java))
-        fun stop(ctx: Context) { ctx.stopService(Intent(ctx, CompanionService::class.java)) }
+        private const val EXTRA_EXPLICIT = "explicit"
+
+        /** Set by «إيقاف»: the test screen then stays stopped instead of starting the service again on return. */
+        @Volatile var userStopped = false
+            private set
+
+        /** [explicit]: the player asked for it («تشغيل», «افتح اللعبة»), which also lifts a «إيقاف». */
+        fun start(ctx: Context, explicit: Boolean = false) {
+            if (explicit) userStopped = false
+            ctx.startForegroundService(Intent(ctx, CompanionService::class.java).putExtra(EXTRA_EXPLICIT, explicit))
+        }
+
+        fun stop(ctx: Context, byUser: Boolean = false) {
+            if (byUser) userStopped = true
+            ctx.stopService(Intent(ctx, CompanionService::class.java))
+        }
     }
 }

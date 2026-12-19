@@ -46,8 +46,8 @@ class MainActivity : AppCompatActivity() {
         // PSN sign-in happens on the phone (Sony's page fails inside the TV WebView: "The connection to the server timed out").
         bar.addView(Ui.button(this, "ربط حساب PSN") { startActivity(Intent(this, SetupActivity::class.java)) })
         bar.addView(Ui.button(this, "تسجيل الـ PS5") { startActivity(Intent(this, RegistActivity::class.java)) })
-        bar.addView(Ui.button(this, "تشغيل") { CompanionService.start(this) })
-        bar.addView(Ui.button(this, "إيقاف") { CompanionService.stop(this); AppState.status.value = "متوقف" })
+        bar.addView(Ui.button(this, "تشغيل") { CompanionService.start(this, explicit = true) })
+        bar.addView(Ui.button(this, "إيقاف") { CompanionService.stop(this, byUser = true); AppState.status.value = "متوقف" })
         bar.addView(Ui.button(this, "صلاحية العرض فوق التطبيقات") {
             if (android.provider.Settings.canDrawOverlays(this)) status.text = "صلاحية العرض ممنوحة"
             else if (!Perms.openOverlaySettings(this)) status.text = "على التلفزيون: الإعدادات > التطبيقات > وصول خاص > العرض فوق التطبيقات"
@@ -115,6 +115,13 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private var statusAtPause: String? = null
+
+    override fun onPause() {
+        statusAtPause = AppState.status.value
+        super.onPause()
+    }
+
     override fun onResume() {
         super.onResume()
         showIdleOrStart()
@@ -135,10 +142,12 @@ class MainActivity : AppCompatActivity() {
         val registered = store.registration() != null
         val hasProfile = store.profiles().isNotEmpty()
         val last = store.lastRun()
-        status.text = IdleStatus.headline(registered, hasProfile)
+        // A message set while the player was away (e.g. «تم تعيين الزر» from the key service) stays on screen.
+        val changedWhileAway = statusAtPause != null && AppState.status.value != statusAtPause
+        status.text = if (changedWhileAway) AppState.status.value else IdleStatus.headline(registered, hasProfile)
         stats.text = IdleStatus.lastRun(last, System.currentTimeMillis()) ?: ""
         // Start on its own once set up, unless the last run ended in a crash (then wait for «تشغيل» so the reason stays readable).
-        if (registered && hasProfile && store.autoStart && last?.crash.isNullOrBlank()) {
+        if (registered && hasProfile && store.autoStart && !CompanionService.userStopped && last?.crash.isNullOrBlank()) {
             runCatching { CompanionService.start(this) }
             status.text = "تشغيل الخدمة..."
             lifecycleScope.launch {

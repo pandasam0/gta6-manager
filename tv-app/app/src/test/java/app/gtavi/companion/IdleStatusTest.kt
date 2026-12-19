@@ -44,4 +44,9 @@ class IdleStatusTest {
         assertEquals("NullPointerException", IdleStatus.crashSummary(NullPointerException()))
         assertTrue(IdleStatus.crashSummary(IllegalStateException("x".repeat(500))).length <= 160)
     }
+
+    @Test fun crashSummaryStopsOnACauseCycle() {
+        val a = RuntimeException("a"); val b = IllegalStateException("b", a); a.initCause(b)
+        assertTrue(IdleStatus.crashSummary(a).isNotEmpty())   // returns instead of looping forever
+    }
 }

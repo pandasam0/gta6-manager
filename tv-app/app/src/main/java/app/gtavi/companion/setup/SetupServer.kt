@@ -15,6 +15,7 @@ import app.gtavi.companion.play.TvInputs
 import app.gtavi.companion.remoteplay.Discovery
 import app.gtavi.companion.remoteplay.Ps5
 import app.gtavi.companion.remoteplay.PsnAccount
+import app.gtavi.companion.tracker.ProgressPercent
 import app.gtavi.companion.tracker.TrackerClient
 import app.gtavi.companion.tracker.TrackerLinker
 import app.gtavi.companion.ui.Perms
@@ -241,11 +242,14 @@ object SetupServer {
         } catch (e: Exception) {
             return progressCache?.second?.let { JSONObject(it.toString()) } ?: JSONObject().put("ok", false).put("linked", true).put("msg", "ما قدرت أوصل للمتتبع الحين")
         }
-        val req = cats.sumOf { it.required }.coerceAtLeast(1)
-        val cur = cats.sumOf { it.current.coerceAtMost(it.required) }
+        // The game's own figure when the tracker has it; an older database without 0008 just falls back to the estimate.
+        val totals = runCatching { TrackerClient.gameTotals(token) }.getOrNull()
+        val shown = ProgressPercent.pick(totals?.total, totals?.totalAtIso, cats)
         val next = cats.filter { it.remaining > 0 }.minByOrNull { it.remaining }
         val res = JSONObject().put("ok", true).put("linked", true)
-            .put("percent", (cur * 1000L / req) / 10.0)
+            .put("percent", shown.percent)
+            .put("percent_source", if (shown.fromGame) "game" else "estimate")
+            .put("percent_at", shown.gameAtIso)
             .put("map", TrackerClient.LINK_PAGE.substringBeforeLast('/') + "/#map")
             .put("next", next?.let { JSONObject().put("name", it.nameAr ?: it.nameEn).put("remaining", it.remaining) })
             .put("categories", JSONArray(cats.sortedBy { it.remaining }.map {

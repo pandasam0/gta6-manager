@@ -38,7 +38,8 @@ object IdleStatus {
     /** Short crash text for the screen: exception type and first line of the message, capped. */
     fun crashSummary(e: Throwable): String {
         var root: Throwable = e
-        while (root.cause != null && root.cause !== root) root = root.cause!!
+        var steps = 0
+        while (steps++ < 10) { val c = root.cause ?: break; if (c === root) break; root = c }
         val msg = (root.message ?: "").lineSequence().firstOrNull().orEmpty().trim()
         return (root.javaClass.simpleName + if (msg.isNotEmpty()) ": $msg" else "").take(160)
     }

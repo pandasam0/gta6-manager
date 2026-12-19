@@ -33,7 +33,7 @@ object GameLauncher {
         }
         val ready = withContext(Dispatchers.IO) { Ps5.wakeAndWait(reg) { onStep(it) } }
         onStep(if (ready) "الـ PS5 جاهز، تشغيل الترجمة..." else "الـ PS5 ما رد بعد، أكمل وبيتصل لحاله لما يصحى")
-        runCatching { CompanionService.start(app) }
+        runCatching { CompanionService.start(app, explicit = true) }
         val input = TvInputs.pick(app)
         val overlay = OverlayManager.canDraw(app)
         // Android blocks opening the TV input from the background unless the app may draw over other apps,
