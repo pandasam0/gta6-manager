@@ -74,9 +74,15 @@ check "PS5 scan answers"                 bash -c "jq -e '.ok' '$OUT/scan.json' >
 
 # 4. The whole phone flow in a real browser (phone-sized Chrome).
 check "phone flow end to end" node "$HERE/phone.mjs" "$BASE/$KEY/" "$OUT" "$MOCK" "$FRAMES"
-J "$BASE/$KEY/api/subs" > "$OUT/subs.json"
+# The moving-picture frame (game-sized subtitle over a picture that never holds still) comes last in the replay loop.
+for i in $(seq 1 30); do
+  J "$BASE/$KEY/api/subs" > "$OUT/subs.json"
+  jq -e '[.lines[]|select(.region=="subtitle" and (.en|test("dock";"i")))]|length>=1' "$OUT/subs.json" >/dev/null 2>&1 && break
+  sleep 2
+done
 J "$BASE/$KEY/api/status" > "$OUT/status-end.json"
 check "subtitles translated to Arabic by the model" bash -c "jq -e '[.lines[]|select(.region==\"subtitle\" and .src!=\"none\" and (.ar|test(\"[\\u0600-\\u06FF]\")))]|length>=2' '$OUT/subs.json' >/dev/null"
+check "subtitle read while the picture keeps moving (game-sized text)" bash -c "jq -e '[.lines[]|select(.region==\"subtitle\" and (.en|test(\"dock\";\"i\")) and (.ar|test(\"[\\u0600-\\u06FF]\")))]|length>=1' '$OUT/subs.json' >/dev/null"
 check "no line shown twice in a row (no flicker repeats)" bash -c "jq -e '[.lines[]|select(.region==\"subtitle\")|.en] as \$a | [range(1;\$a|length)|select(\$a[.]==\$a[.-1])]|length==0' '$OUT/subs.json' >/dev/null"
 FIXN=$(jq -r '[.lines[]|select(.region=="subtitle")][0].n // empty' "$OUT/subs.json")
 J -X POST -d "{\"n\":${FIXN:-0},\"ar\":\"تصحيح تجريبي\"}" "$BASE/$KEY/api/fix" > "$OUT/fix.json"

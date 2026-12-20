@@ -86,6 +86,8 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
     private suspend fun runSession(reg: app.gtavi.companion.data.Registration, accountId: ByteArray): Boolean {
         val preset = store.resolutionPreset
         val (w, h) = if (preset >= 3) 1280 to 720 else 960 to 540
+        // Remote Play's usual rates (kbps); too low a rate smears small subtitle letters.
+        val kbps = if (preset >= 3) 5000 else 3000
         val source = FrameSource(w, h)
         val pipeline = OcrPipeline(source, store.plain, scope)
         val events = Channel<String>(Channel.UNLIMITED)
@@ -106,7 +108,7 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
             return true
         }
         say("جاري الاتصال بجلسة Remote Play ($w×$h)")
-        val ptr = Native.sessionStart(reg.host, reg.ps5, reg.registKey, reg.morning, accountId, w, h, 30, 3000, false, source.surface, cb)
+        val ptr = Native.sessionStart(reg.host, reg.ps5, reg.registKey, reg.morning, accountId, w, h, 30, kbps, false, source.surface, cb)
         if (ptr == 0L) {
             source.close()
             note("فشل بدء الجلسة")

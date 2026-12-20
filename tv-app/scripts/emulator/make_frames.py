@@ -29,12 +29,21 @@ def card(im, big, small):
     for t, s, y in ((big, 60, .40), (small, 26, .50)):
         f = font(s); w = d.textlength(t, font=f); d.text(((W - w) / 2, int(H * y)), t, font=f, fill=(250, 200, 60) if s == 60 else (255, 255, 255))
     return im
+def motion_subtitle(line):
+    # Game-sized subtitle (about 20 px letters at 720p, white on a dark see-through box) on a transparent frame:
+    # the replay paints a changing picture behind it, so the line must be read while the picture keeps moving.
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f = font(20)
+    w = d.textlength(line, font=f); x = (W - w) / 2; y = int(H * 0.885)
+    d.rectangle([x - 8, y - 5, x + w + 8, y + 27], fill=(0, 0, 0, 170))
+    d.text((x, y), line, font=f, fill=(255, 255, 255, 255))
+    return im
 frames = [
     ("01_sub.png", subtitle(city(1), "LUCIA", "We need to leave before the police show up.")),
     ("02_sub.png", subtitle(city(2), "JASON", "Keep the car running and stay close to me.")),
     ("03_none.png", city(3)),
     ("04_mission.png", card(city(4), "MISSION PASSED", "Respect +")),
     ("05_sub.png", subtitle(city(5), "", "Where did you hide the money?")),
+    ("06_motion.png", motion_subtitle("Meet me at the north dock after midnight.")),
 ]
 for n, im in frames: im.save(f"{out}/{n}")
 print("frames:", [n for n, _ in frames])

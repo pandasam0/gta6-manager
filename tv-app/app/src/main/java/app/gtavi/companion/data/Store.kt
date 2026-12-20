@@ -75,9 +75,9 @@ class Store(ctx: Context) {
         get() = plain.getBoolean("auto_start", true)
         set(v) { plain.edit().putBoolean("auto_start", v).apply() }
 
-    /** 2 = 540p, 3 = 720p */
+    /** 2 = 540p, 3 = 720p. 720p by default: game subtitles are too small to read at 540p. */
     var resolutionPreset: Int
-        get() = plain.getInt("res_preset", 2)
+        get() = plain.getInt("res_preset", 3)
         set(v) { plain.edit().putInt("res_preset", v).apply() }
 
     /** Look of the Arabic line, from ready-made choices (defaults match the earlier fixed look: 26sp, 70% box, 70% width, 90px). */
