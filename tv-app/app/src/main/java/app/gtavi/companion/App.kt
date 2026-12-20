@@ -13,7 +13,7 @@ import app.gtavi.companion.data.Store
 class App : Application() {
     override fun onCreate() {
         super.onCreate()
-        runCatching { Store(this).migrateReadingDefaults() }
+        runCatching { Store.migrateReadingDefaults(getSharedPreferences(Store.PLAIN_FILE, MODE_PRIVATE)) }
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { t, e ->
             if (isDownloadDbLock(e)) {

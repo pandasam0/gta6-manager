@@ -76,32 +76,36 @@ class FrameSource(val width: Int, val height: Int) {
         }
     }
 
-    /** Crop a fractional region of the held frame into a new Bitmap (ARGB_8888). Null if no frame yet. */
-    fun crop(l: Float, t: Float, r: Float, b: Float): Bitmap? = withFrame { img ->
-        val plane = img.planes[0]
-        val buf = plane.buffer
-        val rowStride = plane.rowStride
-        val pix = plane.pixelStride
-        val bx = box(img, l, t, r, b)
-        val x0 = bx[0]; val y0 = bx[1]
-        val w = bx[2] - x0
-        val h = bx[3] - y0
-        val out = IntArray(w * h)
-        val row = ByteArray(w * pix)
-        for (y in 0 until h) {
-            buf.position((y0 + y) * rowStride + x0 * pix)
-            buf.get(row, 0, w * pix)
-            var o = y * w
-            var i = 0
-            while (i < row.size) {
-                val rr = row[i].toInt() and 0xFF
-                val gg = row[i + 1].toInt() and 0xFF
-                val bb = row[i + 2].toInt() and 0xFF
-                out[o++] = (0xFF shl 24) or (rr shl 16) or (gg shl 8) or bb
-                i += pix
+    /** Crop a fractional region of the held frame into a new Bitmap (ARGB_8888). Null if no frame yet.
+     *  Pixels are copied under the lock; the Bitmap is made after it, so the frames thread is not held up. */
+    fun crop(l: Float, t: Float, r: Float, b: Float): Bitmap? {
+        var w = 0; var h = 0
+        val out = withFrame { img ->
+            val plane = img.planes[0]
+            val buf = plane.buffer
+            val rowStride = plane.rowStride
+            val pix = plane.pixelStride
+            val bx = box(img, l, t, r, b)
+            val x0 = bx[0]; val y0 = bx[1]
+            w = bx[2] - x0; h = bx[3] - y0
+            val px = IntArray(w * h)
+            val row = ByteArray(w * pix)
+            for (y in 0 until h) {
+                buf.position((y0 + y) * rowStride + x0 * pix)
+                buf.get(row, 0, w * pix)
+                var o = y * w
+                var i = 0
+                while (i < row.size) {
+                    val rr = row[i].toInt() and 0xFF
+                    val gg = row[i + 1].toInt() and 0xFF
+                    val bb = row[i + 2].toInt() and 0xFF
+                    px[o++] = (0xFF shl 24) or (rr shl 16) or (gg shl 8) or bb
+                    i += pix
+                }
             }
-        }
-        Bitmap.createBitmap(out, w, h, Bitmap.Config.ARGB_8888)
+            px
+        } ?: return null
+        return Bitmap.createBitmap(out, w, h, Bitmap.Config.ARGB_8888)
     }
 
     fun close() {

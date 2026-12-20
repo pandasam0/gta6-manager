@@ -25,4 +25,27 @@ object Resolution {
 
     /** Settings button: 1080p -> 720p -> 540p -> 1080p. */
     fun next(preset: Int): Int = when { preset >= P1080 -> P720; preset == P720 -> P540; else -> P1080 }
+
+    /**
+     * Which size to ask for, given the player's choice and how earlier sessions went. Only a session that connected
+     * but never produced a picture counts against a size; picking another size in Settings starts over.
+     */
+    class Picker {
+        private var cap = Int.MAX_VALUE
+        private var choiceSeen = Int.MIN_VALUE
+        private var fails = 0
+
+        fun next(choice: Int): Int {
+            if (choice != choiceSeen) { choiceSeen = choice; cap = Int.MAX_VALUE; fails = 0 }
+            return minOf(choice, cap)
+        }
+
+        /** @return the smaller size now in use, when this result made it step down (for a message), else null. */
+        fun report(preset: Int, noPicture: Boolean): Int? {
+            fails = if (noPicture) fails + 1 else 0
+            val lower = fallback(preset, fails) ?: return null
+            cap = lower; fails = 0
+            return lower
+        }
+    }
 }

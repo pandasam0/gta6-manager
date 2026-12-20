@@ -35,5 +35,18 @@ class DiagnosisTest {
         assertNull(Resolution.fallback(4, 1)); assertEquals(3, Resolution.fallback(4, 2))
         assertNull(Resolution.fallback(3, 5)); assertNull(Resolution.fallback(2, 5))
     }
+    @Test fun pickerStepsDownAfterTwoSessionsWithNoPicture() {
+        val p = Resolution.Picker()
+        assertEquals(4, p.next(4)); assertNull(p.report(4, noPicture = true))
+        assertEquals(4, p.next(4)); assertEquals(3, p.report(4, noPicture = true))
+        assertEquals(3, p.next(4)); assertNull(p.report(3, noPicture = true)); assertNull(p.report(3, noPicture = true))
+        assertEquals(3, p.next(4))                       // stays at 720p, never 540p on its own
+        assertEquals(2, p.next(2)); assertEquals(4, p.next(4))   // picking a size in Settings starts over
+    }
+    @Test fun pickerIgnoresSessionsThatHadAPicture() {
+        val p = Resolution.Picker()
+        p.next(4); p.report(4, true); p.next(4); p.report(4, false); p.next(4); assertNull(p.report(4, true))
+        assertEquals(4, p.next(4))
+    }
     @Test fun settingsButtonCycles() { assertEquals(3, Resolution.next(4)); assertEquals(2, Resolution.next(3)); assertEquals(4, Resolution.next(2)) }
 }

@@ -22,8 +22,10 @@ import kotlinx.coroutines.launch
  *  - subtitle region: sampled every [FAST_MS] (~9 Hz), OCR after a change once it holds still,
  *    or every [FAST_FORCE_MS] while the picture keeps moving (normal play: the camera never stops)
  *  - other regions: sampled every [SLOW_MS] (~1.5 Hz), same gate, forced every [SLOW_FORCE_MS]
- *  - only the dialogue lines of the subtitle strip are used (SubtitleLines: no signs, plates or HUD words), and a forced
- *    read of it counts only when the next one agrees (a half-drawn or passing line is not a subtitle)
+ *  - only the dialogue lines of the subtitle strip are used (SubtitleLines: no signs, plates or HUD words)
+ *  - a forced read counts only when the next one agrees (a half-drawn line or passing street text is not game text);
+ *    money excepted
+ *  - the subtitle strip runs in its own loop, so a slow read of a big region never delays it
  *  - a region is looked at only when a new frame has come in; the change check reads a small grid straight from the
  *    frame, and the full crop is copied only for an OCR read
  *  - the exact text already sent for a region is not sent again (money excepted: its detector needs to see a value twice)
@@ -32,7 +34,7 @@ import kotlinx.coroutines.launch
 class OcrPipeline(private val source: FrameSource, private val prefs: SharedPreferences, private val scope: CoroutineScope) {
     companion object {
         const val FAST_MS = 110L; const val SLOW_MS = 650L
-        const val FAST_FORCE_MS = 400L; const val SLOW_FORCE_MS = 1500L
+        const val FAST_FORCE_MS = 400L; const val SLOW_FORCE_MS = 2000L
         /** While the picture is still, read again this often anyway (a short new line can change too little to notice). */
         const val FAST_STILL_MS = 1500L; const val SLOW_STILL_MS = 4000L
         /** Crops taller than this already have big enough letters (and would cost a lot more to enlarge). */
@@ -57,11 +59,11 @@ class OcrPipeline(private val source: FrameSource, private val prefs: SharedPref
 
     private val ocr = OcrEngine()
     private var job: Job? = null
-    private val watchers = HashMap<String, RegionWatcher>()
+    private val watchers = java.util.concurrent.ConcurrentHashMap<String, RegionWatcher>()
     /** Last text sent per region, and the last forced read waiting for a second one that agrees. */
-    private val lastText = HashMap<String, String>()
-    private val candidate = HashMap<String, String>()
-    private val seenFrame = HashMap<String, Long>()
+    private val lastText = java.util.concurrent.ConcurrentHashMap<String, String>()
+    private val candidate = java.util.concurrent.ConcurrentHashMap<String, String>()
+    private val seenFrame = java.util.concurrent.ConcurrentHashMap<String, Long>()
     private var wasPaused = false
     /** When the loop last ran (elapsedRealtime), for the stall watchdog. */
     @Volatile var lastLoopAt = 0L
@@ -69,24 +71,32 @@ class OcrPipeline(private val source: FrameSource, private val prefs: SharedPref
 
     fun start() {
         job = scope.launch(Dispatchers.Default) {
-            val next = HashMap<String, Long>()
-            while (isActive) {
-                val regions = Regions.load(prefs)
-                val now = SystemClock.elapsedRealtime()
+            launch { run(fast = true) }
+            launch { run(fast = false) }
+        }
+    }
+
+    /** One loop for the subtitle strip (fast), one for the other regions, so a slow OCR never holds up the dialogue. */
+    private suspend fun run(fast: Boolean) {
+        val next = HashMap<String, Long>()
+        while (kotlin.coroutines.coroutineContext.isActive) {
+            val regions = Regions.load(prefs).filter { it.fast == fast }
+            val now = SystemClock.elapsedRealtime()
+            if (fast) {
                 AppState.frames.value = source.framesSeen
                 AppState.lastFrameAgeMs.value = source.msSinceLastFrame()
                 lastLoopAt = now
                 // After a pause the line still on screen must come back: forget what was sent.
                 val paused = AppState.translationPaused.value
                 if (paused != wasPaused) { wasPaused = paused; lastText.remove(Regions.SUBTITLE); candidate.remove(Regions.SUBTITLE) }
-                for (rg in regions) {
-                    if (!rg.alwaysRead && !prefs.getBoolean("tr_${rg.id}", TranslationPolicy.defaultOn(rg.id))) continue
-                    if (now < (next[rg.id] ?: 0L)) continue
-                    next[rg.id] = now + if (rg.fast) FAST_MS else SLOW_MS
-                    sample(rg)
-                }
-                delay(25)
             }
+            for (rg in regions) {
+                if (!rg.alwaysRead && !prefs.getBoolean("tr_${rg.id}", TranslationPolicy.defaultOn(rg.id))) continue
+                if (now < (next[rg.id] ?: 0L)) continue
+                next[rg.id] = now + if (rg.fast) FAST_MS else SLOW_MS
+                sample(rg)
+            }
+            delay(25)
         }
     }
 
@@ -113,7 +123,7 @@ class OcrPipeline(private val source: FrameSource, private val prefs: SharedPref
         val picked = if (subtitle) SubtitleLines.pickLines(res.lines) else null
         val text = picked?.text ?: res.text.trim()
         if (subtitle) AppState.stripReads++
-        if (subtitle && v == RegionWatcher.Verdict.FORCED) {
+        if (v == RegionWatcher.Verdict.FORCED && rg.id != Regions.MONEY) {
             val prev = candidate.put(rg.id, text)
             if (prev == null || !sameText(prev, text)) { bmp.recycle(); return }   // wait for a second read that agrees
         } else candidate.remove(rg.id)

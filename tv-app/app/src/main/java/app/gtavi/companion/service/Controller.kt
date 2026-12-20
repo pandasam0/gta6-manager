@@ -136,8 +136,9 @@ class Controller(private val ctx: Context, private val scope: CoroutineScope) {
 
     /** [r] holds only the dialogue lines of the strip (OcrPipeline picks them with SubtitleLines). */
     private suspend fun subtitle(r: Reading, rg: Region) {
-        if (r.text.isNotBlank()) AppState.dialogueReads++
-        if (!policy.shouldTranslate(r.regionId)) { clearSub(); return }
+        if (r.text.isNotBlank() && !SubtitleStabilizer.looksLikeMenu(r.text) && TextFix.hasLetters(r.text)) AppState.dialogueReads++
+        // Paused or off: also forget the line, so the same line shows again when it comes back on.
+        if (!policy.shouldTranslate(r.regionId)) { clearSub(); stab.reset(); return }
         when (stab.onText(TextFix.fix(r.text), SystemClock.elapsedRealtime())) {
             SubtitleStabilizer.Action.CLEAR -> { clearSub(); return }
             SubtitleStabilizer.Action.KEEP -> return

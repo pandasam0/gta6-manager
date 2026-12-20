@@ -16,7 +16,7 @@ object SubtitleLines {
         val text get() = parts.sortedBy { it.l }.joinToString(" ") { it.text.trim() }.trim()
     }
 
-    private val plate = Regex("^[A-Z0-9-]{4,8}$")
+    private val plate = Regex("^[A-Z0-9-]{4,8}$", RegexOption.IGNORE_CASE)
 
     /** A lone short code with a digit (car plate, sign number) is not dialogue. */
     private fun isPlate(s: String) = s.trim().let { !it.contains(' ') && plate.matches(it) && it.any { c -> c.isDigit() } }
@@ -34,15 +34,25 @@ object SubtitleLines {
         if (usable.isEmpty()) return Picked("", emptyList())
         val rows = ArrayList<Row>()
         for (ln in usable.sortedBy { it.l }) (rows.firstOrNull { sameRow(ln, it) } ?: Row(ArrayList()).also { rows += it }).parts += ln
-        // Crosses the middle of the strip (a long line split in two by OCR still does).
-        val centred = rows.filter { it.l < 0.6f && it.r > 0.4f && kotlin.math.abs((it.l + it.r) / 2 - 0.5f) <= 0.25f }
-        val anchor = centred.maxByOrNull { it.b } ?: return Picked("", emptyList())
+        // Dialogue is centred: a short row within 0.12 of the middle, or a long row (a line OCR may have split) across it.
+        val centred = rows.filter {
+            val c = (it.l + it.r) / 2
+            kotlin.math.abs(c - 0.5f) <= 0.12f || (it.r - it.l >= 0.4f && it.l < 0.45f && it.r > 0.55f)
+        }
+        if (centred.isEmpty()) return Picked("", emptyList())
+        // Anchor: the lowest of the centred rows that are not much smaller than the biggest (a "Press X" prompt or a
+        // small sign under the line does not win). Box heights vary with letters (no ascenders: about 0.6 of a full line).
+        // Subtitle lines are about 1-4% of the screen tall, i.e. 0.05-0.30 of the default strip (a big shop sign is not).
+        val sized = centred.filter { it.h in 0.05f..0.30f }.ifEmpty { centred }
+        val tallest = sized.maxOf { it.h }
+        val anchor = sized.filter { it.h >= 0.55f * tallest }.maxByOrNull { it.b } ?: return Picked("", emptyList())
         val kept = arrayListOf(anchor)
         var top = anchor
         while (true) {
             val above = centred.filter { it !in kept && it.b <= top.t + 0.25f * top.h }.maxByOrNull { it.b } ?: break
-            val sameSize = above.h in (0.75f * anchor.h)..(1.33f * anchor.h)
-            val close = top.t - above.b <= 1.0f * anchor.h
+            val ratio = above.h / anchor.h
+            val sameSize = ratio in 0.55f..1.8f
+            val close = top.t - above.b <= 1.0f * maxOf(anchor.h, above.h)
             if (!sameSize || !close) break
             kept += above; top = above
         }
