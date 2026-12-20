@@ -49,7 +49,7 @@ class OcrPipeline(
         const val SLOW_OCR_MS = 1100L
         /** Crops taller than this already have big enough letters: they are not enlarged. */
         const val UPSCALE_MAX_H = 160
-        /** Enlarging stops at this width (a 1080p subtitle strip is ~1650 px), so a crop never grows past 1080p size. */
+        /** Enlarging stops at this width (the default 1080p subtitle strip is 1536 px), so a crop never grows past 1080p size. */
         const val OCR_MAX_W = 1700
 
         /** How much to enlarge a crop before OCR: game text at 540p/720p is below what ML Kit reads well (~16 px letters). */
