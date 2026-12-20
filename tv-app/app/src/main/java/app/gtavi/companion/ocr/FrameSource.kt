@@ -9,12 +9,12 @@ import android.view.Surface
 
 /**
  * Owns the ImageReader that the MediaCodec renders into. Frames are never displayed.
- * We keep only the most recent image and copy out crops on demand (cheap: one small region, not the full frame).
+ * We hold only the most recent image and copy out crops on demand (cheap: one small region, not the full frame).
  */
 class FrameSource(val width: Int, val height: Int) {
     private val thread = HandlerThread("frames").apply { start() }
     private val handler = Handler(thread.looper)
-    private val reader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 3)
+    private val reader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 4)
     val surface: Surface get() = reader.surface
 
     @Volatile var framesSeen = 0L
@@ -31,11 +31,17 @@ class FrameSource(val width: Int, val height: Int) {
 
     fun msSinceLastFrame(): Long = if (lastImageNs == 0L) Long.MAX_VALUE else (System.nanoTime() - lastImageNs) / 1_000_000
 
+    /** Newest frame we hold. Kept until a newer one arrives, so every region due in the same pass gets a picture
+     *  (acquireLatestImage returns null until the next frame). One of the reader's 4 buffers. */
+    private var held: android.media.Image? = null
+
     /** Crop a fractional region of the newest frame into a new Bitmap (ARGB_8888). Null if no frame yet. */
     @Synchronized
     fun crop(l: Float, t: Float, r: Float, b: Float): Bitmap? {
-        val img = try { reader.acquireLatestImage() } catch (e: Exception) { null } ?: return null
-        try {
+        val fresh = try { reader.acquireLatestImage() } catch (e: Exception) { null }
+        if (fresh != null) { held?.close(); held = fresh }
+        val img = held ?: return null
+        return run {
             val plane = img.planes[0]
             val buf = plane.buffer
             val rowStride = plane.rowStride
@@ -61,11 +67,13 @@ class FrameSource(val width: Int, val height: Int) {
                     i += pix
                 }
             }
-            return Bitmap.createBitmap(out, w, h, Bitmap.Config.ARGB_8888)
-        } finally { img.close() }
+            Bitmap.createBitmap(out, w, h, Bitmap.Config.ARGB_8888)
+        }
     }
 
+    @Synchronized
     fun close() {
+        held?.close(); held = null
         reader.setOnImageAvailableListener(null, null)
         reader.close()
         thread.quitSafely()

@@ -60,6 +60,10 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
         store.saveLastRun(status, detail)
     }
 
+    /** Lowered for the rest of this run when the chosen size keeps failing (decoder or console refuses 1080p). */
+    private var presetCap = Int.MAX_VALUE
+    private var failsAtPreset = 0
+
     private suspend fun loop() {
         var backoff = 3_000L
         while (scope.isActive) {
@@ -75,7 +79,13 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
                 say(if (c?.standby == true) "الـ PS5 في وضع السكون" else "الـ PS5 غير ظاهر على الشبكة")
                 delay(6_000); continue
             }
-            val ok = runSession(reg, profile.accountId())
+            val preset = minOf(store.resolutionPreset, presetCap)
+            val ok = runSession(reg, profile.accountId(), preset)
+            failsAtPreset = if (ok) 0 else failsAtPreset + 1
+            Resolution.fallback(preset, failsAtPreset)?.let { lower ->
+                presetCap = lower; failsAtPreset = 0
+                note("الاتصال بدقة ${Resolution.label(preset)} ما نجح مرتين، أجرب ${Resolution.label(lower)}")
+            }
             backoff = if (ok) 3_000L else (backoff * 2).coerceAtMost(60_000L)
             say("انقطع الاتصال، إعادة المحاولة بعد ${backoff / 1000} ث")
             delay(backoff)
@@ -83,11 +93,8 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
     }
 
     /** @return true if the session was connected at some point. */
-    private suspend fun runSession(reg: app.gtavi.companion.data.Registration, accountId: ByteArray): Boolean {
-        val preset = store.resolutionPreset
-        val (w, h) = if (preset >= 3) 1280 to 720 else 960 to 540
-        // Remote Play's usual rates (kbps); too low a rate smears small subtitle letters.
-        val kbps = if (preset >= 3) 5000 else 3000
+    private suspend fun runSession(reg: app.gtavi.companion.data.Registration, accountId: ByteArray, preset: Int): Boolean {
+        val (w, h, kbps) = Resolution.of(preset)
         val source = FrameSource(w, h)
         val pipeline = OcrPipeline(source, store.plain, scope)
         val events = Channel<String>(Channel.UNLIMITED)
@@ -101,10 +108,11 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
         app.gtavi.companion.debug.TestHooks.replayDir?.let { dir ->
             // Automated test: recorded frames stand in for the PS5 stream (the real handshake can't run against a mock console).
             say("متصل بالـ PS5 ($w×$h) [تجربة]")
+            AppState.resetSessionCounters(); AppState.connectedAt = SystemClock.elapsedRealtime()
             AppState.sessionConnected.value = true
             pipeline.start()
             try { app.gtavi.companion.ocr.ReplayFeeder(source, java.io.File(dir)).run { AppState.detail.value = "إطار: $it" } }
-            finally { AppState.sessionConnected.value = false; pipeline.stop(); source.close(); AppState.lastFrameAgeMs.value = -1 }
+            finally { AppState.sessionConnected.value = false; AppState.connectedAt = 0; pipeline.stop(); source.close(); AppState.lastFrameAgeMs.value = -1 }
             return true
         }
         say("جاري الاتصال بجلسة Remote Play ($w×$h)")
@@ -137,7 +145,11 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
                     stalled = true; stallVerdict = v
                     break
                 }
-                if (ev == "connected") { connected = true; AppState.sessionConnected.value = true; say("متصل بالـ PS5 ($w×$h)") }
+                if (ev == "connected") {
+                    connected = true
+                    AppState.resetSessionCounters(); AppState.connectedAt = SystemClock.elapsedRealtime()
+                    AppState.sessionConnected.value = true; say("متصل بالـ PS5 ($w×$h)")
+                }
                 if (ev.startsWith("quit:")) {
                     note("انتهت الجلسة: ${ev.removePrefix("quit:")}")
                     Log.i("Session", ev)
@@ -146,6 +158,7 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
             }
         } finally {
             AppState.sessionConnected.value = false
+            AppState.connectedAt = 0
             pipeline.stop()
             Native.sessionStop(ptr)   // must not run on the native callback thread (it joins it)
             source.close()

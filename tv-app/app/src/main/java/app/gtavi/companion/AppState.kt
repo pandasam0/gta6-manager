@@ -32,6 +32,17 @@ object AppState {
     val playRequestedAt = MutableStateFlow(0L)
     /** True while a Remote Play session is connected (the picture is being read). */
     val sessionConnected = MutableStateFlow(false)
+    /** When the current session connected (elapsedRealtime, 0 = not connected). */
+    @Volatile var connectedAt = 0L
+    /** Reads of the subtitle strip this session, how many found dialogue, and Arabic lines shown (for the self-check line). */
+    @Volatile var stripReads = 0L
+    @Volatile var dialogueReads = 0L
+    @Volatile var linesShown = 0L
+    @Volatile var lastLineAt = 0L
+    @Volatile var modelReady = false
+    /** Why no Arabic is showing, or that all is well (see service.Diagnosis). */
+    val diagnosis = MutableStateFlow("")
+    fun resetSessionCounters() { stripReads = 0; dialogueReads = 0; linesShown = 0; lastLineAt = 0 }
     val frames = MutableStateFlow(0L)
     val lastFrameAgeMs = MutableStateFlow(-1L)
     /** Bumped when the picture froze and the session is being restarted (the overlay clears its stale line). */

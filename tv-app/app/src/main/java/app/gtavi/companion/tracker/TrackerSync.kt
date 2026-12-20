@@ -60,7 +60,8 @@ class TrackerSync(private val ctx: Context, private val scope: CoroutineScope) {
      * An older database without 0008 just ignores it.
      */
     private fun heartbeat(token: String, now: Long) {
-        val raw = AppState.status.value + (AppState.detail.value.takeIf { it.isNotBlank() }?.let { " | $it" } ?: "")
+        val raw = AppState.status.value + (AppState.detail.value.takeIf { it.isNotBlank() }?.let { " | $it" } ?: "") +
+            (AppState.diagnosis.value.takeIf { it.isNotBlank() }?.let { " | $it" } ?: "")
         val line = raw.replace(Regex("\\s*\\([0-9a-fA-F:.]{3,}\\)"), "")
         val gap = now - beatAt
         if (gap < 90_000 || (line == beatSent && gap < 600_000)) return

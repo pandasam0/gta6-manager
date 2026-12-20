@@ -26,6 +26,9 @@ class SubtitleStabilizer(private val clearAfterMs: Long = 1200, private val minS
         return Action.SHOW
     }
 
+    /** Forget the line on screen (the overlay was cleared, e.g. after a reconnect), so the same line can show again. */
+    fun reset() { lastKey = ""; shownAt = 0L; blankSince = null; visible = false }
+
     fun tick(now: Long): Action {
         val b = blankSince ?: return Action.KEEP
         if (visible && now - b >= clearAfterMs && now - shownAt >= minShowMs) { visible = false; lastKey = ""; blankSince = null; return Action.CLEAR }

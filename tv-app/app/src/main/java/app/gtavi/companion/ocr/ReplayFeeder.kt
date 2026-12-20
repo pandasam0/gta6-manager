@@ -31,7 +31,9 @@ class ReplayFeeder(private val source: FrameSource, private val dir: File, priva
                 while (System.currentTimeMillis() < end && coroutineContext.isActive) {
                     val c = runCatching { source.surface.lockCanvas(null) }.getOrNull() ?: break
                     try {
-                        if (motion) c.drawColor(Color.HSVToColor(floatArrayOf((tick++ * 47 % 360).toFloat(), 0.6f, 0.55f)))
+                        // Three brightness levels in turn: OCR samples land 1 or 2 draws apart, so every sample differs a lot
+                        // from the one before and only the moving-picture read can catch the line.
+                        if (motion) c.drawColor(Color.HSVToColor(floatArrayOf((tick * 47 % 360).toFloat(), 0.6f, floatArrayOf(0.2f, 0.55f, 0.9f)[tick++ % 3])))
                         c.drawBitmap(bmp, null, dst, null)
                     } finally { source.surface.unlockCanvasAndPost(c) }
                     delay(66) // ~15 fps, like a low-res stream

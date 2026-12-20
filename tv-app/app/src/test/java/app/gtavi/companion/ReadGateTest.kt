@@ -59,6 +59,49 @@ class ReadGateTest {
         assertTrue(v.none { it == Verdict.READY || it == Verdict.FORCED })
     }
 
+    @Test fun readsAreNeverCloserThanHalfTheWait() {
+        val g = ReadGate(maxWaitMs = 400)
+        val reads = ArrayList<Long>(); var t = 0L; var sig = moving(0)
+        for (i in 0 until 60) {
+            if (i % 2 == 0) sig = moving(i)   // moving, then one still sample, again and again
+            val v = g.decide(sig, t)
+            if (v == Verdict.READY || v == Verdict.FORCED) reads += t
+            t += 110
+        }
+        assertTrue("reads: $reads", reads.size >= 5)
+        reads.zipWithNext().forEach { (a, b) -> assertTrue("$a -> $b", b - a >= 200) }
+    }
+
+    @Test fun slowPanWithAnOccasionalStillSampleKeepsReading() {
+        val g = ReadGate(maxWaitMs = 400); var v = 100; var reads = 0
+        for (i in 0 until 60) {   // 6.6 s: brighter by 4 on two samples out of three
+            if (i % 3 != 2) v += 4
+            val r = g.decide(flat(v % 256), i * 110L)
+            if (r == Verdict.READY || r == Verdict.FORCED) reads++
+        }
+        assertTrue("reads: $reads", reads >= 8)
+    }
+
+    @Test fun smallLineChangeOverStillPictureIsRead() {
+        val g = ReadGate(); var t = 0L
+        repeat(3) { g.decide(flat(50), t); t += 110 }
+        g.decide(flat(54), t); t += 110                       // a change between "still" and "changed"
+        assertEquals(Verdict.READY, g.decide(flat(54), t))
+    }
+
+    @Test fun onlyShortCropsAreEnlarged() {
+        assertEquals(1.5f, OcrPipeline.cropScale(720, 1024, 130), 0.001f)    // subtitle strip at 720p
+        assertEquals(1f, OcrPipeline.cropScale(1080, 1536, 194), 0.001f)     // 1080p: letters already big enough
+        assertEquals(1f, OcrPipeline.cropScale(720, 640, 216), 0.001f)       // mission box: letters already big
+        assertEquals(1700f / 1100, OcrPipeline.cropScale(540, 1100, 60), 0.001f)   // capped width
+    }
+
+    @Test fun ocrVariantsOfOneLineCountAsTheSameText() {
+        assertTrue(OcrPipeline.sameText("Meet me at the north dock after midnight.", "Meet me at the north dock after midnight"))
+        assertTrue(OcrPipeline.sameText("", ""))
+        assertTrue(!OcrPipeline.sameText("Meet me at the north dock", "SPEED LIMIT 45"))
+    }
+
     @Test fun smallStreamsAreScaledUpForOcr() {
         assertEquals(2f, OcrPipeline.ocrScale(540), 0.001f)
         assertEquals(1.5f, OcrPipeline.ocrScale(720), 0.001f)

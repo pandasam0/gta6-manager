@@ -9,6 +9,7 @@ import app.gtavi.companion.data.Region
 import app.gtavi.companion.data.Regions
 import app.gtavi.companion.data.Store
 import app.gtavi.companion.data.TranslationPolicy
+import app.gtavi.companion.ocr.SubtitleLines
 import app.gtavi.companion.overlay.OverlayManager
 import app.gtavi.companion.overlay.PanelOverlay
 import app.gtavi.companion.overlay.Placement
@@ -50,7 +51,7 @@ class Controller(private val ctx: Context, private val scope: CoroutineScope) {
         sync.start()
         jobs += scope.launch { while (true) { kotlinx.coroutines.delay(300); if (stab.tick(SystemClock.elapsedRealtime()) == SubtitleStabilizer.Action.CLEAR) clearSub() } }
         jobs += scope.launch { AppState.panelToggle.collect { panel.toggle(sync.categories) } }
-        jobs += scope.launch { AppState.streamRestarts.collect { if (it > 0) clearSub() } }
+        jobs += scope.launch { AppState.streamRestarts.collect { if (it > 0) { clearSub(); stab.reset() } } }
         // A correction saved from the phone or the "wrong translation" screen shows at once if that line is still up.
         jobs += scope.launch {
             Translator.corrections.collect { (key, ar) ->
@@ -58,9 +59,39 @@ class Controller(private val ctx: Context, private val scope: CoroutineScope) {
             }
         }
         jobs += scope.launch {
-            AppState.detail.value = "تحميل نموذج الترجمة..."
-            AppState.detail.value = if (translator.warmUp()) "نموذج الترجمة جاهز" else "تعذّر تحميل نموذج الترجمة (يحتاج نت أول مرة)"
+            // Retry every minute: the first download needs the internet, which may come up after the TV.
+            AppState.modelReady = false
+            while (true) {
+                AppState.detail.value = "تحميل نموذج الترجمة..."
+                val ready = runCatching { translator.warmUp() }.getOrDefault(false)
+                AppState.modelReady = ready
+                AppState.detail.value = if (ready) "نموذج الترجمة جاهز" else "تعذّر تحميل نموذج الترجمة (يحتاج نت أول مرة)، إعادة المحاولة بعد دقيقة"
+                if (ready) break
+                kotlinx.coroutines.delay(60_000)
+            }
             CorrectionUploader.flush(ctx)
+        }
+        // Self-check line: why no Arabic is showing, and the fix (TV screen, phone page, tracker status).
+        jobs += scope.launch {
+            while (true) {
+                val now = SystemClock.elapsedRealtime()
+                val at = AppState.connectedAt
+                AppState.diagnosis.value = Diagnosis.of(Diagnosis.Input(
+                    overlayAllowed = OverlayManager.canDraw(ctx),
+                    connected = AppState.sessionConnected.value,
+                    connectedForMs = if (at == 0L) 0 else now - at,
+                    frames = AppState.frames.value,
+                    lastFrameAgeMs = AppState.lastFrameAgeMs.value,
+                    modelReady = AppState.modelReady,
+                    subtitleTranslationOn = store.translateRegion(Regions.SUBTITLE),
+                    paused = AppState.translationPaused.value,
+                    stripReads = AppState.stripReads,
+                    dialogueReads = AppState.dialogueReads,
+                    linesShown = AppState.linesShown,
+                    msSinceLastLine = AppState.lastLineAt.takeIf { it > 0 }?.let { now - it },
+                ))
+                kotlinx.coroutines.delay(2_000)
+            }
         }
         jobs += scope.launch { AppState.readings.collect { r -> runCatching { onReading(r) } } }
         // Over the game, say whether the picture is being read (the app's own screen is hidden behind the PS5 input).
@@ -104,7 +135,10 @@ class Controller(private val ctx: Context, private val scope: CoroutineScope) {
         }
     }
 
-    private suspend fun subtitle(r: Reading, rg: Region) {
+    private suspend fun subtitle(r0: Reading, rg: Region) {
+        // Only the centred dialogue lines: a sign or HUD word at the side of the strip is not a subtitle.
+        val r = if (r0.lines.isEmpty()) r0 else r0.copy(text = SubtitleLines.pick(r0.lines))
+        if (r.text.isNotBlank()) AppState.dialogueReads++
         if (!policy.shouldTranslate(r.regionId)) { clearSub(); return }
         when (stab.onText(TextFix.fix(r.text), SystemClock.elapsedRealtime())) {
             SubtitleStabilizer.Action.CLEAR -> { clearSub(); return }
@@ -118,6 +152,7 @@ class Controller(private val ctx: Context, private val scope: CoroutineScope) {
         if (seq != lineSeq) return
         if (t == null) { clearSub(); return }
         overlay.showSubtitle(t.ar, at)
+        AppState.linesShown++; AppState.lastLineAt = SystemClock.elapsedRealtime()
         shown = TextFix.key(t.en) to t.ar; shownAt = at
         AppState.noteLine(t.en, t.ar)
         story.add(t.en, t.ar, System.currentTimeMillis())

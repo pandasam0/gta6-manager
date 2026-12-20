@@ -211,6 +211,7 @@ object SetupServer {
             .put("inputs", JSONArray(inputs.map { JSONObject().put("id", it.id).put("label", it.label).put("connected", it.connected).put("selected", it.id == picked?.id) }))
             .put("play", GameLauncher.lastResult)
             .put("status", AppState.status.value)
+            .put("diag", AppState.diagnosis.value)
             .put("update", Updater.ready?.first?.versionName)
     }
 
