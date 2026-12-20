@@ -1,0 +1,36 @@
+{"t": 1797763164.072, "kind": "reset"}
+{"t": 1797763177.518, "kind": "tracker_link_start", "ok": true, "code": "MOCK0001"}
+{"t": 1797763180.523, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797763183.537, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797763185.651, "kind": "psn_token", "ok": false, "code": "OLD123"}
+{"t": 1797763185.774, "kind": "psn_token", "ok": true, "code": "MOCK-OK-1797"}
+{"t": 1797763185.782, "kind": "psn_userinfo", "ok": true}
+{"t": 1797763186.548, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797763189.565, "kind": "tracker_link_status", "status": "pending"}
+{"t": 1797763191.334, "kind": "tracker_approve"}
+{"t": 1797763192.575, "kind": "tracker_link_status", "status": "approved"}
+{"t": 1797763194.31, "kind": "tracker_overview"}
+{"t": 1797763194.314, "kind": "tracker_game_totals", "ok": true}
+{"t": 1797763201.529, "kind": "frame", "name": "01_sub.png"}
+{"t": 1797763201.542, "kind": "frame", "name": "02_sub.png"}
+{"t": 1797763201.558, "kind": "frame", "name": "03_none.png"}
+{"t": 1797763201.567, "kind": "frame", "name": "04_mission.png"}
+{"t": 1797763201.575, "kind": "frame", "name": "05_sub.png"}
+{"t": 1797763201.587, "kind": "frame", "name": "06_motion.png"}
+{"t": 1797763201.593, "kind": "frame", "name": "07_two_motion.png"}
+{"t": 1797763201.671, "kind": "ps5_search", "awake": false}
+{"t": 1797763204.087, "kind": "ps5_wake", "ok": true}
+{"t": 1797763204.237, "kind": "ps5_wake", "ok": true}
+{"t": 1797763204.388, "kind": "ps5_wake", "ok": true}
+{"t": 1797763206.539, "kind": "ps5_search", "awake": false}
+{"t": 1797763208.945, "kind": "ps5_wake", "ok": true}
+{"t": 1797763209.094, "kind": "ps5_wake", "ok": true}
+{"t": 1797763209.245, "kind": "ps5_wake", "ok": true}
+{"t": 1797763211.396, "kind": "ps5_search", "awake": true}
+{"t": 1797763213.924, "kind": "tracker_overview"}
+{"t": 1797763213.931, "kind": "tracker_heartbeat", "ok": true, "status": "\u0627\u0644\u062e\u062f\u0645\u0629 \u0645\u062a\u0648\u0642\u0641\u0629 | \u062a\u062d\u0645\u064a\u0644 \u0646\u0645\u0648\u0630\u062c \u0627\u0644\u062a\u0631\u062c\u0645\u0629..."}
+{"t": 1797763213.957, "kind": "ps5_search", "awake": true}
+{"t": 1797763304.033, "kind": "tracker_heartbeat", "ok": true, "status": "\u0645\u062a\u0635\u0644 \u0628\u0627\u0644\u0640 PS5 (1920\u00d71080) [\u062a\u062c\u0631\u0628\u0629] | \u0625\u0637\u0627\u0631: 06_motion.png | \u064a\u062a"}
+{"t": 1797763306.992, "kind": "tracker_other", "fn": "tv_report_translation"}
+{"t": 1797763307.189, "kind": "tracker_overview"}
+{"t": 1797763307.192, "kind": "tracker_game_totals", "ok": true}
