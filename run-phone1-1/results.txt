@@ -1,0 +1,16 @@
+PASS  APK installed
+PASS  test hooks reachable (adb only)
+PASS  test hooks refuse other servers
+PASS  fresh state: nothing linked yet
+PASS  app alive after first launch
+PASS  first launch opens the phone-setup screen
+PASS  TV shows the setup address
+PASS  no key: hint page only
+PASS  wrong key refused
+PASS  setup page served
+PASS  status ok and nothing linked
+PASS  status gives Sony's sign-in link
+PASS  PS5: short PIN rejected
+PASS  PS5: asks for PSN first
+PASS  oversized request refused
+PASS  PS5 scan answers
