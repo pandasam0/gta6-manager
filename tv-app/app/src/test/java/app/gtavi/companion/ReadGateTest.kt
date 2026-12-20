@@ -97,11 +97,11 @@ class ReadGateTest {
         assertEquals(Verdict.READY, g.decide(flat(54), t))
     }
 
-    @Test fun onlyShortCropsAreEnlarged() {
-        assertEquals(1.5f, OcrPipeline.cropScale(720, 1024, 130), 0.001f)    // subtitle strip at 720p
-        assertEquals(1f, OcrPipeline.cropScale(1080, 1536, 194), 0.001f)     // 1080p: letters already big enough
-        assertEquals(1f, OcrPipeline.cropScale(720, 640, 216), 0.001f)       // mission box: letters already big
-        assertEquals(1700f / 1100, OcrPipeline.cropScale(540, 1100, 60), 0.001f)   // capped width
+    @Test fun cropsAreSizedForOcr() {
+        assertEquals(1150f / 768, OcrPipeline.cropScale(540, 768, 108), 0.001f)        // 540p strip: enlarged about x1.5 (letters ~20 px)
+        assertEquals(1150f / 1024, OcrPipeline.cropScale(720, 1024, 130), 0.001f)      // 720p strip: enlarged up to 1150 px wide
+        assertEquals(1150f / 1536, OcrPipeline.cropScale(1080, 1536, 216), 0.001f)     // 1080p strip: shrunk to 1150 px wide
+        assertEquals(1f, OcrPipeline.cropScale(720, 640, 216), 0.001f)                 // mission box: as is
     }
 
     @Test fun ocrVariantsOfOneLineCountAsTheSameText() {

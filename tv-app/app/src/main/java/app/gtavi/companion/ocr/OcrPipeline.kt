@@ -41,17 +41,16 @@ class OcrPipeline(private val source: FrameSource, private val prefs: SharedPref
         const val FAST_STILL_MS = 1500L; const val SLOW_STILL_MS = 4000L
         /** A forced read waits for a matching second read only if the previous read was at most this long before. */
         const val AGREE_WINDOW_MS = 1500L
-        /** Crops taller than this already have big enough letters (and would cost a lot more to enlarge). */
+        /** Crops taller than this already have big enough letters: they are not enlarged. */
         const val UPSCALE_MAX_H = 160
-        const val UPSCALE_MAX_W = 1700
+        /** OCR time grows with the picture's size: no crop goes to OCR wider than this (subtitle letters stay ~20 px). */
+        const val OCR_MAX_W = 1150
 
-        /** How much to enlarge a crop before OCR: game text at 540p/720p is below what ML Kit reads well (~16 px letters). */
-        fun ocrScale(frameHeight: Int): Float = (1080f / frameHeight.coerceAtLeast(1)).coerceIn(1f, 2f)
-
-        /** Scale for one crop: only short strips (subtitles, money), and never wider than [UPSCALE_MAX_W]. */
+        /** Scale for one crop: short strips enlarged up to [ocrScale], and anything wider than [OCR_MAX_W] shrunk to it. */
         fun cropScale(frameHeight: Int, cropW: Int, cropH: Int): Float {
-            if (cropH > UPSCALE_MAX_H || cropW <= 0) return 1f
-            return ocrScale(frameHeight).coerceAtMost(UPSCALE_MAX_W.toFloat() / cropW).coerceAtLeast(1f)
+            if (cropW <= 0) return 1f
+            val up = if (cropH <= UPSCALE_MAX_H) ocrScale(frameHeight) else 1f
+            return minOf(up, OCR_MAX_W.toFloat() / cropW)
         }
 
         /** Two readings of the same words (OCR often differs by a letter between frames). */
@@ -120,7 +119,7 @@ class OcrPipeline(private val source: FrameSource, private val prefs: SharedPref
         val cropMs = SystemClock.elapsedRealtime() - t0
         val t1 = SystemClock.elapsedRealtime()
         val s = cropScale(source.height, bmp.width, bmp.height)
-        val big = if (s > 1f) Bitmap.createScaledBitmap(bmp, (bmp.width * s).toInt(), (bmp.height * s).toInt(), true) else bmp
+        val big = if (kotlin.math.abs(s - 1f) > 0.02f) Bitmap.createScaledBitmap(bmp, (bmp.width * s).toInt(), (bmp.height * s).toInt(), true) else bmp
         val res = ocr.readLines(big)   // if cancelled mid-read, leave `big` to the GC: ML Kit may still hold it
         if (big !== bmp) big.recycle()
         val ocrMs = SystemClock.elapsedRealtime() - t1
