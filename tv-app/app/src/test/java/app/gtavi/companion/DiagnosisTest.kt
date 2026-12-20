@@ -19,7 +19,9 @@ class DiagnosisTest {
     @Test fun modelMissing() = assertTrue(Diagnosis.of(ok.copy(modelReady = false)).contains("نموذج الترجمة"))
     @Test fun dialogueTranslationOff() = assertTrue(Diagnosis.of(ok.copy(subtitleTranslationOn = false)).contains("مطفية"))
     @Test fun pausedByRemote() = assertTrue(Diagnosis.of(ok.copy(paused = true)).contains("موقفة"))
-    @Test fun readingNeverStarted() = assertTrue(Diagnosis.of(ok.copy(stripReads = 0, dialogueReads = 0, linesShown = 0)).contains("القراءة ما اشتغلت"))
+    @Test fun readingNeverStarted() = assertTrue(Diagnosis.of(ok.copy(stripReads = 0, dialogueReads = 0, linesShown = 0)).contains("ما بدأت"))
+    @Test fun dialogueReadButNothingTranslated() =
+        assertTrue(Diagnosis.of(ok.copy(dialogueReads = 9, linesShown = 0, msSinceLastLine = null)).contains("الترجمة العربية ما طلعت"))
     @Test fun gameSubtitlesProbablyOff() = assertTrue(Diagnosis.of(ok.copy(dialogueReads = 0, linesShown = 0)).contains("Subtitles"))
     @Test fun earlyNoDialogueIsJustWaiting() =
         assertTrue(Diagnosis.of(ok.copy(connectedForMs = 60_000, dialogueReads = 0, linesShown = 0, msSinceLastLine = null)).contains("بانتظار"))

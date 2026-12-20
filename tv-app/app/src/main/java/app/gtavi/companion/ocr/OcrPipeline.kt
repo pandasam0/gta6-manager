@@ -22,14 +22,19 @@ import kotlinx.coroutines.launch
  *  - subtitle region: sampled every [FAST_MS] (~9 Hz), OCR after a change once it holds still,
  *    or every [FAST_FORCE_MS] while the picture keeps moving (normal play: the camera never stops)
  *  - other regions: sampled every [SLOW_MS] (~1.5 Hz), same gate, forced every [SLOW_FORCE_MS]
- *  - a forced read counts only when the next forced read agrees (a passing sign or a half-drawn line is not a subtitle)
+ *  - only the dialogue lines of the subtitle strip are used (SubtitleLines: no signs, plates or HUD words), and a forced
+ *    read of it counts only when the next one agrees (a half-drawn or passing line is not a subtitle)
+ *  - a region is looked at only when a new frame has come in; the change check reads a small grid straight from the
+ *    frame, and the full crop is copied only for an OCR read
  *  - the exact text already sent for a region is not sent again (money excepted: its detector needs to see a value twice)
  *  - short crops are scaled up before OCR so game text is tall enough for the recognizer
  */
 class OcrPipeline(private val source: FrameSource, private val prefs: SharedPreferences, private val scope: CoroutineScope) {
     companion object {
         const val FAST_MS = 110L; const val SLOW_MS = 650L
-        const val FAST_FORCE_MS = 400L; const val SLOW_FORCE_MS = 3000L
+        const val FAST_FORCE_MS = 400L; const val SLOW_FORCE_MS = 1500L
+        /** While the picture is still, read again this often anyway (a short new line can change too little to notice). */
+        const val FAST_STILL_MS = 1500L; const val SLOW_STILL_MS = 4000L
         /** Crops taller than this already have big enough letters (and would cost a lot more to enlarge). */
         const val UPSCALE_MAX_H = 160
         const val UPSCALE_MAX_W = 1700
@@ -56,6 +61,8 @@ class OcrPipeline(private val source: FrameSource, private val prefs: SharedPref
     /** Last text sent per region, and the last forced read waiting for a second one that agrees. */
     private val lastText = HashMap<String, String>()
     private val candidate = HashMap<String, String>()
+    private val seenFrame = HashMap<String, Long>()
+    private var wasPaused = false
     /** When the loop last ran (elapsedRealtime), for the stall watchdog. */
     @Volatile var lastLoopAt = 0L
         private set
@@ -69,6 +76,9 @@ class OcrPipeline(private val source: FrameSource, private val prefs: SharedPref
                 AppState.frames.value = source.framesSeen
                 AppState.lastFrameAgeMs.value = source.msSinceLastFrame()
                 lastLoopAt = now
+                // After a pause the line still on screen must come back: forget what was sent.
+                val paused = AppState.translationPaused.value
+                if (paused != wasPaused) { wasPaused = paused; lastText.remove(Regions.SUBTITLE); candidate.remove(Regions.SUBTITLE) }
                 for (rg in regions) {
                     if (!rg.alwaysRead && !prefs.getBoolean("tr_${rg.id}", TranslationPolicy.defaultOn(rg.id))) continue
                     if (now < (next[rg.id] ?: 0L)) continue
@@ -81,29 +91,37 @@ class OcrPipeline(private val source: FrameSource, private val prefs: SharedPref
     }
 
     private suspend fun sample(rg: Region) {
+        val seq = source.frameSeq
+        if (seq == 0L || seenFrame[rg.id] == seq) return   // nothing new since this region was last looked at
+        seenFrame[rg.id] = seq
+        val sig = source.signature(rg.l, rg.t, rg.r, rg.b) ?: return
+        val w = watchers.getOrPut(rg.id) {
+            if (rg.fast) RegionWatcher(maxWaitMs = FAST_FORCE_MS, stillReadMs = FAST_STILL_MS) else RegionWatcher(maxWaitMs = SLOW_FORCE_MS, stillReadMs = SLOW_STILL_MS)
+        }
+        val v = w.update(sig)
+        if (v != RegionWatcher.Verdict.READY && v != RegionWatcher.Verdict.FORCED) return
         val t0 = SystemClock.elapsedRealtime()
         val bmp = source.crop(rg.l, rg.t, rg.r, rg.b) ?: return
         val cropMs = SystemClock.elapsedRealtime() - t0
-        val w = watchers.getOrPut(rg.id) { RegionWatcher(maxWaitMs = if (rg.fast) FAST_FORCE_MS else SLOW_FORCE_MS) }
-        val v = w.update(bmp)
-        if (v != RegionWatcher.Verdict.READY && v != RegionWatcher.Verdict.FORCED) { bmp.recycle(); return }
         val t1 = SystemClock.elapsedRealtime()
         val s = cropScale(source.height, bmp.width, bmp.height)
         val big = if (s > 1f) Bitmap.createScaledBitmap(bmp, (bmp.width * s).toInt(), (bmp.height * s).toInt(), true) else bmp
         val res = ocr.readLines(big)   // if cancelled mid-read, leave `big` to the GC: ML Kit may still hold it
         if (big !== bmp) big.recycle()
         val ocrMs = SystemClock.elapsedRealtime() - t1
-        val text = res.text.trim()
-        if (rg.id == Regions.SUBTITLE) AppState.stripReads++
-        val money = rg.id == Regions.MONEY
-        if (v == RegionWatcher.Verdict.FORCED && !money) {
+        val subtitle = rg.id == Regions.SUBTITLE
+        val picked = if (subtitle) SubtitleLines.pickLines(res.lines) else null
+        val text = picked?.text ?: res.text.trim()
+        if (subtitle) AppState.stripReads++
+        if (subtitle && v == RegionWatcher.Verdict.FORCED) {
             val prev = candidate.put(rg.id, text)
             if (prev == null || !sameText(prev, text)) { bmp.recycle(); return }   // wait for a second read that agrees
         } else candidate.remove(rg.id)
         // Exact match only: "12/100" -> "13/100" in a long line is new progress, not the same text.
-        if (!money && lastText[rg.id] == text) { bmp.recycle(); return }
+        // Money is always sent: its detector needs to see a value twice in a row.
+        if (rg.id != Regions.MONEY && lastText[rg.id] == text) { bmp.recycle(); return }
         lastText[rg.id] = text
-        AppState.emit(Reading(rg.id, text, cropMs, ocrMs, crop = bmp, lines = res.lines))
+        AppState.emit(Reading(rg.id, text, cropMs, ocrMs, crop = bmp, lines = picked?.lines ?: res.lines))
     }
 
     fun stop() { job?.cancel(); ocr.close() }

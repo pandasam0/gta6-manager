@@ -9,7 +9,6 @@ import app.gtavi.companion.data.Region
 import app.gtavi.companion.data.Regions
 import app.gtavi.companion.data.Store
 import app.gtavi.companion.data.TranslationPolicy
-import app.gtavi.companion.ocr.SubtitleLines
 import app.gtavi.companion.overlay.OverlayManager
 import app.gtavi.companion.overlay.PanelOverlay
 import app.gtavi.companion.overlay.Placement
@@ -135,9 +134,8 @@ class Controller(private val ctx: Context, private val scope: CoroutineScope) {
         }
     }
 
-    private suspend fun subtitle(r0: Reading, rg: Region) {
-        // Only the centred dialogue lines: a sign or HUD word at the side of the strip is not a subtitle.
-        val r = if (r0.lines.isEmpty()) r0 else r0.copy(text = SubtitleLines.pick(r0.lines))
+    /** [r] holds only the dialogue lines of the strip (OcrPipeline picks them with SubtitleLines). */
+    private suspend fun subtitle(r: Reading, rg: Region) {
         if (r.text.isNotBlank()) AppState.dialogueReads++
         if (!policy.shouldTranslate(r.regionId)) { clearSub(); return }
         when (stab.onText(TextFix.fix(r.text), SystemClock.elapsedRealtime())) {

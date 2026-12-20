@@ -12,11 +12,19 @@ class ReadGateTest {
     /** A picture that keeps moving: every sample differs a lot from the one before (camera pan, cutscene). */
     private fun moving(i: Int) = IntArray(48 * 12) { (it * 7 + i * 53) % 256 }
 
-    @Test fun stillPictureNeverReadsTwice() {
-        val g = ReadGate()
-        val v = (0..20).map { g.decide(flat(30), it * 110L) }
-        assertEquals(1, v.count { it == Verdict.READY })   // first still sample after the start
-        assertTrue(v.none { it == Verdict.FORCED })
+    @Test fun stillPictureIsReadOnlyNowAndThen() {
+        val g = ReadGate(stillReadMs = 1500)
+        val reads = (0..20).filter { g.decide(flat(30), it * 110L).let { v -> v == Verdict.READY || v == Verdict.FORCED } }.map { it * 110L }
+        assertEquals(listOf(110L, 1650L), reads)   // first still sample, then once more after 1.5 s
+    }
+
+    @Test fun tinyChangeOnAStillPictureIsStillReadSoon() {
+        // A short line in the tall strip moves the grid's average by less than the "still" line.
+        val g = ReadGate(stillReadMs = 1500); var t = 0L
+        repeat(3) { g.decide(flat(40), t); t += 110 }
+        val sig = flat(40).also { for (i in 0 until 70) it[200 + i] = 56 }   // 70 of 576 cells +16: average change ~1.9
+        val reads = (0 until 15).map { g.decide(sig, t).also { t += 110 } }.count { it == Verdict.READY }
+        assertTrue(reads >= 1)
     }
 
     @Test fun newTextOverStillPictureReadsOnceItHolds() {

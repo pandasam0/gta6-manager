@@ -24,4 +24,22 @@ class SubtitleLinesTest {
         assertEquals("", SubtitleLines.pick(listOf(line("LOCALS", 0.85f, 0.98f, 0.8f))))
 
     @Test fun empty() = assertEquals("", SubtitleLines.pick(emptyList()))
+
+    @Test fun longLineSplitInTwoByOcr() = assertEquals("You said you would be here an hour ago, so where were you?",
+        SubtitleLines.pick(listOf(line("so where were you?", 0.52f, 0.95f, 0.6f), line("You said you would be here an hour ago,", 0.08f, 0.50f, 0.6f))))
+
+    @Test fun bigCentredSignAboveDoesNotWin() =
+        assertEquals("We need to leave.", SubtitleLines.pick(listOf(line("HOTEL", 0.42f, 0.58f, 0.0f, 0.35f), line("We need to leave.", 0.35f, 0.65f, 0.7f, 0.18f))))
+
+    @Test fun numberPlateLeftOut() =
+        assertEquals("We need to leave.", SubtitleLines.pick(listOf(line("4GTA123", 0.45f, 0.55f, 0.45f, 0.18f), line("We need to leave.", 0.35f, 0.65f, 0.7f, 0.18f))))
+
+    @Test fun signOnTheSameHeightAsTheLineStaysOut() = assertEquals("The boat is waiting at the harbor, so bring the keys and come alone.",
+        SubtitleLines.pick(listOf(line("EXIT 12", 0.02f, 0.2f, 0.2f, 0.3f), line("The boat is waiting at the harbor,", 0.31f, 0.69f, 0.37f, 0.16f),
+            line("so bring the keys and come alone.", 0.30f, 0.70f, 0.53f, 0.16f))))
+
+    @Test fun oneLetterLineKept() = assertEquals("I...", SubtitleLines.pick(listOf(line("I...", 0.47f, 0.53f, 0.7f))))
+
+    @Test fun keptLinesAreReturnedForPlacement() =
+        assertEquals(1, SubtitleLines.pickLines(listOf(line("EXIT 12", 0.02f, 0.2f, 0.7f), line("Keep driving.", 0.4f, 0.6f, 0.7f))).lines.size)
 }

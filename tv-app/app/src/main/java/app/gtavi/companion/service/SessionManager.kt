@@ -60,9 +60,13 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
         store.saveLastRun(status, detail)
     }
 
-    /** Lowered for the rest of this run when the chosen size keeps failing (decoder or console refuses 1080p). */
+    /** Lowered for the rest of this run when the chosen size keeps giving no picture (decoder or console refuses 1080p).
+     *  Cleared when the player picks another size in Settings. */
     private var presetCap = Int.MAX_VALUE
+    private var capForChoice = -1
     private var failsAtPreset = 0
+    /** Set by runSession: the session never produced a single picture (codec refused the size, or no first frame). */
+    private var noPicture = false
 
     private suspend fun loop() {
         var backoff = 3_000L
@@ -79,12 +83,16 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
                 say(if (c?.standby == true) "الـ PS5 في وضع السكون" else "الـ PS5 غير ظاهر على الشبكة")
                 delay(6_000); continue
             }
-            val preset = minOf(store.resolutionPreset, presetCap)
+            val choice = store.resolutionPreset
+            if (choice != capForChoice) { presetCap = Int.MAX_VALUE; failsAtPreset = 0 }
+            val preset = minOf(choice, presetCap)
+            noPicture = false
             val ok = runSession(reg, profile.accountId(), preset)
-            failsAtPreset = if (ok) 0 else failsAtPreset + 1
+            // Only "no picture at all" counts against the size; a dropped Wi-Fi or a busy console does not.
+            failsAtPreset = if (noPicture) failsAtPreset + 1 else 0
             Resolution.fallback(preset, failsAtPreset)?.let { lower ->
-                presetCap = lower; failsAtPreset = 0
-                note("الاتصال بدقة ${Resolution.label(preset)} ما نجح مرتين، أجرب ${Resolution.label(lower)}")
+                presetCap = lower; capForChoice = choice; failsAtPreset = 0
+                note("ما وصلت صورة بدقة ${Resolution.label(preset)} مرتين، صار يستخدم ${Resolution.label(lower)}")
             }
             backoff = if (ok) 3_000L else (backoff * 2).coerceAtMost(60_000L)
             say("انقطع الاتصال، إعادة المحاولة بعد ${backoff / 1000} ث")
@@ -120,6 +128,7 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
         if (ptr == 0L) {
             source.close()
             note("فشل بدء الجلسة")
+            noPicture = true
             return false
         }
         try {
@@ -157,6 +166,7 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
                 }
             }
         } finally {
+            noPicture = source.framesSeen == 0L && stallVerdict == StallWatchdog.Verdict.NO_FIRST_FRAME
             AppState.sessionConnected.value = false
             AppState.connectedAt = 0
             pipeline.stop()

@@ -75,6 +75,20 @@ class Store(ctx: Context) {
         get() = plain.getBoolean("auto_start", true)
         set(v) { plain.edit().putBoolean("auto_start", v).apply() }
 
+    /**
+     * One-time move to this release's reading defaults. Older versions stored 540p/720p from the Settings button and,
+     * on "save regions", the old short subtitle strip; both would keep the new defaults from ever applying.
+     * A subtitle strip the player moved by hand is kept.
+     */
+    fun migrateReadingDefaults() {
+        if (plain.getInt("prefs_v", 0) >= 2) return
+        val e = plain.edit().remove("res_preset")
+        val old = mapOf("l" to 0.08f, "t" to 0.84f, "r" to 0.92f, "b" to 0.95f)
+        val saved = old.keys.associateWith { if (plain.contains("rg_subtitle_$it")) plain.getFloat("rg_subtitle_$it", -1f) else null }
+        if (old.all { (k, v) -> saved[k]?.let { kotlin.math.abs(it - v) < 0.001f } != false }) old.keys.forEach { e.remove("rg_subtitle_$it") }
+        e.putInt("prefs_v", 2).apply()
+    }
+
     /** 2 = 540p, 3 = 720p, 4 = 1080p (see service.Resolution). 1080p by default: game subtitles are too small to read
      *  at 540p; the session drops to 720p on its own if 1080p keeps failing. */
     var resolutionPreset: Int

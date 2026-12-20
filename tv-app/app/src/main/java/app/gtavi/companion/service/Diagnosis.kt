@@ -33,9 +33,10 @@ object Diagnosis {
         !i.modelReady -> "نموذج الترجمة ما تحمّل بعد (يحتاج نت أول مرة)، يعيد المحاولة كل دقيقة"
         !i.subtitleTranslationOn -> "ترجمة الحوار مطفية في إعدادات التطبيق"
         i.paused -> "الترجمة موقفة مؤقتًا بزر الريموت"
-        i.stripReads == 0L && i.connectedForMs > 30_000 -> "الصورة توصل بس القراءة ما اشتغلت، يعيد التشغيل تلقائيًا"
+        i.stripReads == 0L && i.connectedForMs > 30_000 -> "الصورة توصل بس قراءة النص ما بدأت"
+        i.dialogueReads >= 5 && i.linesShown == 0L -> "يقرأ الإنجليزي بس الترجمة العربية ما طلعت"
         i.dialogueReads == 0L && i.connectedForMs > NO_DIALOGUE_AFTER_MS ->
-            "ما شفت أي ترجمة إنجليزية أسفل الشاشة: شغّل الترجمة (Subtitles) في إعدادات اللعبة وكبّر حجمها"
+            "ما شفت حوار إنجليزي أسفل الشاشة من ${i.connectedForMs / 60_000} دقائق؛ إذا فيه كلام وما يطلع، شغّل Subtitles في إعدادات اللعبة وكبّر حجمها"
         i.linesShown == 0L -> "يقرأ أسفل الشاشة، بانتظار أول جملة حوار"
         else -> "يترجم: ${i.linesShown} جملة" + (i.msSinceLastLine?.let { "، آخرها قبل ${ago(it)}" } ?: "")
     }

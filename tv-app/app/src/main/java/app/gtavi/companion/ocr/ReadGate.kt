@@ -8,12 +8,15 @@ package app.gtavi.companion.ocr
  *  - FORCED: the picture keeps moving (normal play and cutscenes: the camera never stops), so "wait until still"
  *    would never read. Then read anyway, at most once every [maxWaitMs]. The caller only uses a forced read
  *    once the next forced read agrees with it, and drops text it already sent.
- * Reads of either kind are at least [maxWaitMs]/2 apart.
+ * Reads of either kind are at least [maxWaitMs]/2 apart. While the picture is still, it is read again every
+ * [stillReadMs] anyway: a short new line in a tall strip can change the grid too little to notice
+ * (the caller drops text it already sent, so this costs one OCR pass and nothing else).
  */
 class ReadGate(
     private val diffThreshold: Float = 6f,
     private val stableThreshold: Float = 2.5f,
     private val maxWaitMs: Long = 400,
+    private val stillReadMs: Long = 1500,
 ) {
     enum class Verdict { IDLE, CHANGING, READY, FORCED }
 
@@ -49,7 +52,10 @@ class ReadGate(
         }
         // One still sample in a slow pan is not the end of the motion.
         if (++stillCount >= 2) movingSince = null
-        if (!pending) return Verdict.IDLE
+        if (!pending) {
+            if (sinceRead(now) >= stillReadMs) { lastOcrSig = sig; lastReadAt = now; return Verdict.READY }
+            return Verdict.IDLE
+        }
         if (sinceRead(now) < maxWaitMs / 2) return Verdict.IDLE   // stays pending: read a little later
         pending = false
         val ocrd = lastOcrSig
