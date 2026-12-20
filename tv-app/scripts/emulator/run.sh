@@ -22,6 +22,7 @@ hook() { adb shell am broadcast --receiver-foreground -a $PKG.TEST -n $PKG/.debu
 export -f hook; export PKG
 
 adb logcat -b all -c
+adb shell setprop log.tag.Ocr DEBUG   # strip-read lines in the log (off on a real TV)
 if [ "$FIRST" = 1 ]; then
   check "APK installed" bash -c "adb shell pm path $PKG | grep -q apk"
 else

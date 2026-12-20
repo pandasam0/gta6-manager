@@ -82,7 +82,7 @@ class TranslationMemory(
         if (ws.size < 3 || key.length < 10) return null
         val first = words(key).firstOrNull() ?: return null
         val hits = (byWord[first] ?: return null).filter { it != key && it.startsWith("$key ") && key.length * 2 >= it.length }
-            .mapNotNull { byKey[it] }.filter { it.kind >= minKind && sameMeaningMarkers(key, it.key.take(key.length)) }
+            .mapNotNull { byKey[it] }.filter { it.kind >= minKind && sameMeaningMarkers(key, it.key) }   // "we can trust him" is not "... no more"
         return hits.singleOrNull()
     }
 

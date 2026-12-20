@@ -81,11 +81,19 @@ class TranslationCoreMemoryTest {
         assertNull(core(engine = { "ZQXA0Z" }).translate("Just a token line"))
     }
 
-    @Test fun startOfALineSeenBeforeShowsItsWholeTranslation() = runTest {
-        val c = core(engine = { calls++; "علينا نطلع قبل لا توصل الشرطة" })
+    @Test fun startOfALineSeenBeforeShowsItsWholeTranslationAtOnce() = runTest {
+        var n = 0
+        val c = core(engine = { n++; if (n == 1) "علينا نطلع قبل لا توصل الشرطة" else "لازم نطلع قبل" })
         c.translate("We need to leave before the police show up")
-        val r = c.translate("We need to leave before")!!
-        assertEquals("memory", r.source); assertEquals("علينا نطلع قبل لا توصل الشرطة", r.ar); assertEquals(1, calls)
+        var quick: String? = null
+        val r = c.translate("We need to leave before") { quick = it.ar }!!
+        assertEquals("علينا نطلع قبل لا توصل الشرطة", quick)   // shown at once
+        assertEquals("لازم نطلع قبل", r.ar)                     // then the read line's own translation (it may be a whole line)
+    }
+
+    @Test fun startWithoutTheLaterNegationIsNotMatched() {
+        val m = TranslationMemory(); m.put("we can trust him no more", "x", TranslationMemory.Kind.ENGINE)
+        assertNull(m.prefix("we can trust him"))
     }
 
     @Test fun shortStartIsNotEnough() {

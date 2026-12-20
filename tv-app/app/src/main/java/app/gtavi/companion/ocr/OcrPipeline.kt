@@ -25,8 +25,8 @@ import kotlinx.coroutines.launch
  *  - other regions: sampled every [SLOW_MS] (~1.5 Hz), same gate, forced every [SLOW_FORCE_MS]
  *  - only the dialogue lines of the subtitle strip are used (SubtitleLines: no signs, plates or HUD words)
  *  - a forced read counts only when the next one agrees (a half-drawn line or passing street text is not game text);
- *    money excepted, and only while reads come close together: where OCR is slow (a weak TV) the next read sees
- *    another line, so waiting for a match would show nothing
+ *    money excepted, and not on a slow TV: where one OCR read takes over [SLOW_OCR_MS] the next read already sees
+ *    another line, so waiting for a match would show nothing; nor for a subtitle line translated before
  *  - the subtitle strip runs in its own loop, so a slow read of a big region never delays it
  *  - a region is looked at only when a new frame has come in; the change check reads a small grid straight from the
  *    frame, and the full crop is copied only for an OCR read
@@ -45,8 +45,8 @@ class OcrPipeline(
         const val FAST_FORCE_MS = 400L; const val SLOW_FORCE_MS = 2000L
         /** While the picture is still, read again this often anyway (a short new line can change too little to notice). */
         const val FAST_STILL_MS = 1500L; const val SLOW_STILL_MS = 4000L
-        /** A forced read waits for a matching second read only if the previous read was at most this long before. */
-        const val AGREE_WINDOW_MS = 1500L
+        /** Above this (smoothed OCR time of the region), forced reads are used without waiting for a second one. */
+        const val SLOW_OCR_MS = 1100L
         /** Crops taller than this already have big enough letters: they are not enlarged. */
         const val UPSCALE_MAX_H = 160
         /** OCR time grows with the picture's size: no crop goes to OCR wider than this (subtitle letters stay ~20 px). */
@@ -76,7 +76,8 @@ class OcrPipeline(
     private val lastText = java.util.concurrent.ConcurrentHashMap<String, String>()
     private val candidate = java.util.concurrent.ConcurrentHashMap<String, String>()
     private val seenFrame = java.util.concurrent.ConcurrentHashMap<String, Long>()
-    private val readAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    /** Smoothed OCR time per region (ms): tells a slow TV from a fast one. */
+    private val ocrTime = java.util.concurrent.ConcurrentHashMap<String, Long>()
     private var wasPaused = false
     /** When the loop last ran (elapsedRealtime), for the stall watchdog. */
     @Volatile var lastLoopAt = 0L
@@ -137,16 +138,17 @@ class OcrPipeline(
         val text = picked?.text ?: res.text.trim()
         if (subtitle) {
             AppState.stripReads++
-            Log.d("Ocr", "strip $v ${ocrMs}ms picked='${text.take(80)}' raw='${res.text.replace('\n', '|').take(120)}'")
+            if (Log.isLoggable("Ocr", Log.DEBUG)) Log.d("Ocr", "strip $v ${ocrMs}ms picked='${text.take(80)}' raw='${res.text.replace('\n', '|').take(120)}'")
         }
-        val doneAt = SystemClock.elapsedRealtime()
-        val prevAt = readAt.put(rg.id, doneAt)
-        if (subtitle) AppState.ocrMs = (AppState.ocrMs * 3 + ocrMs) / 4
-        if (v == RegionWatcher.Verdict.FORCED && rg.id != Regions.MONEY) {
+        val avg = ocrTime[rg.id]?.let { (it * 3 + ocrMs) / 4 } ?: ocrMs
+        ocrTime[rg.id] = avg
+        if (subtitle) AppState.ocrMs = avg
+        if (v == RegionWatcher.Verdict.FORCED && rg.id != Regions.MONEY && avg <= SLOW_OCR_MS) {
             val prev = candidate.put(rg.id, text)
-            val partnerInTime = prevAt != null && doneAt - prevAt <= AGREE_WINDOW_MS
-            val known = subtitle && text.isNotBlank() && runCatching { knownLine(text) }.getOrDefault(false)
-            if (partnerInTime && !known && (prev == null || !sameText(prev, text))) { bmp.recycle(); return }   // wait for a second read that agrees
+            val agrees = prev != null && sameText(prev, text)
+            if (!agrees && !(subtitle && text.isNotBlank() && runCatching { knownLine(text) }.getOrDefault(false))) {
+                bmp.recycle(); return   // wait for a second read that agrees
+            }
         } else candidate.remove(rg.id)
         // Exact match only: "12/100" -> "13/100" in a long line is new progress, not the same text.
         // Money is always sent: its detector needs to see a value twice in a row.

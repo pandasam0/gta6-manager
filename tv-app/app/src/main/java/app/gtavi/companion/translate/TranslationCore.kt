@@ -9,9 +9,8 @@ interface TrCache {
 
 /**
  * Pure pipeline (no Android services) so it can be unit tested. Order:
- *  fix -> the player's own correction -> phrasebook -> cache -> translation memory (approximate match, then the start
- *  of a line seen before)
- *  -> [quick guess shown at once] -> glossary -> engine -> restore + Arabic tidy -> cache + memory.
+ *  fix -> the player's own correction -> phrasebook -> cache -> translation memory (approximate match)
+ *  -> [quick guess shown at once: the start of a line seen before, or a loosely similar one] -> glossary -> engine -> restore + Arabic tidy -> cache + memory.
  */
 class TranslationCore(
     private val glossary: Glossary,
@@ -44,9 +43,9 @@ class TranslationCore(
         cache.get(key)?.let { return done(it, "cache") }
         val near = memory.fuzzy(base)
         if (near != null && (!explain || near.entry.kind != TranslationMemory.Kind.ENGINE)) return done(near.entry.ar, "memory")
-        // Only the start of a line seen before: show that line's whole translation now.
-        memory.prefix(base)?.let { if (!explain || it.kind != TranslationMemory.Kind.ENGINE) return done(it.ar, "memory") }
-        if (onQuick != null) memory.fuzzy(base, quickScore, strict = false)?.let { onQuick(done(it.entry.ar, "quick")) }
+        // Shown at once and replaced by the real translation a moment later: the start of a line seen before (its whole
+        // translation; the read may be a line cut short), or else a loosely similar earlier line.
+        if (onQuick != null) (memory.prefix(base)?.ar ?: memory.fuzzy(base, quickScore, strict = false)?.entry?.ar)?.let { onQuick(done(it, "quick")) }
         val sl = if (explain) slang!!.normalize(en) else null
         val p = glossary.protect(sl?.plain ?: en)
         val out = engine(p.text) ?: return null
