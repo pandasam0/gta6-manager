@@ -40,6 +40,8 @@ object AppState {
     @Volatile var linesShown = 0L
     @Volatile var lastLineAt = 0L
     @Volatile var modelReady = false
+    /** Recent time one OCR read of the subtitle strip takes (ms, smoothed), to see how fast the TV reads. */
+    @Volatile var ocrMs = 0L
     /** Why no Arabic is showing, or that all is well (see service.Diagnosis). */
     val diagnosis = MutableStateFlow("")
     fun resetSessionCounters() { stripReads = 0; dialogueReads = 0; linesShown = 0; lastLineAt = 0 }
