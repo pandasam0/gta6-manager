@@ -5,6 +5,7 @@ import app.gtavi.companion.translate.CorrectionUploader
 import app.gtavi.companion.translate.Translator
 import app.gtavi.companion.data.Regions
 import android.content.Context
+import android.content.Intent
 import android.util.Log
 import app.gtavi.companion.AppState
 import app.gtavi.companion.data.PsnProfile
@@ -16,6 +17,8 @@ import app.gtavi.companion.remoteplay.Discovery
 import app.gtavi.companion.remoteplay.Ps5
 import app.gtavi.companion.remoteplay.PsnAccount
 import app.gtavi.companion.tracker.ProgressPercent
+import app.gtavi.companion.update.Updater
+import app.gtavi.companion.ui.MainActivity
 import app.gtavi.companion.tracker.TrackerClient
 import app.gtavi.companion.tracker.TrackerLinker
 import app.gtavi.companion.ui.Perms
@@ -163,6 +166,16 @@ object SetupServer {
             }))
             "POST api/overlay" -> JSONObject().put("ok", Perms.openOverlaySettings(app))
             "POST api/input" -> { store.hdmiInputId = json.optString("id").ifBlank { null }; JSONObject().put("ok", true) }
+            "POST api/update" -> {
+                // Opens the app's screen on the TV, which hands the downloaded update to Android's installer.
+                if (Updater.ready == null) JSONObject().put("ok", false).put("msg", "ما فيه تحديث جاهز")
+                else {
+                    runCatching { app.startActivity(Intent(app, MainActivity::class.java)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                        .putExtra(MainActivity.EXTRA_OFFER_UPDATE, true)) }
+                    JSONObject().put("ok", true).put("msg", "اضغط «تثبيت» على التلفزيون بالريموت")
+                }
+            }
             "POST api/play" -> { scope.launch { GameLauncher.open(app) }; JSONObject().put("ok", true).put("msg", "جاري فتح اللعبة على الشاشة") }
             "GET api/subs" -> {
                 val after = Regex("(?:^|&)after=(\\d+)").find(query)?.groupValues?.get(1)?.toIntOrNull() ?: 0
@@ -198,6 +211,7 @@ object SetupServer {
             .put("inputs", JSONArray(inputs.map { JSONObject().put("id", it.id).put("label", it.label).put("connected", it.connected).put("selected", it.id == picked?.id) }))
             .put("play", GameLauncher.lastResult)
             .put("status", AppState.status.value)
+            .put("update", Updater.ready?.first?.versionName)
     }
 
     /** Second screen on the phone: overall %, what's left per category, and the closest thing to finish next. */

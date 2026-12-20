@@ -92,6 +92,7 @@
 
 <button class="wide p play" id="play">افتح اللعبة</button>
 <div class="msg m" id="m-play"></div>
+<button class="wide" id="updGo" hidden>تحديث جاهز: ثبّته على التلفزيون</button>
 <button class="wide" id="progGo">الجوال شاشة ثانية: النسبة والهدف الجاي</button>
 <div id="prog" hidden>
   <div class="big" id="pPct">—</div>
@@ -142,6 +143,7 @@
       $("input").innerHTML = ins.length ? ins.map((i) => `<option value="${i.id.replace(/"/g, "&quot;")}" ${i.selected ? "selected" : ""}>${i.label.replace(/</g, "&lt;")}${i.connected ? " (موصول)" : ""}</option>`).join("") : "<option>ما لقيت مداخل HDMI</option>";
     }
     if (s.play) say("m-play", s.play);
+    $("updGo").hidden = !s.update; if (s.update) $("updGo").textContent = "تحديث " + s.update + " جاهز: افتح المثبّت على التلفزيون";
     $("st").textContent = s.status ? "الحالة: " + s.status : "";
   }
 
@@ -172,6 +174,7 @@
   };
   $("ovGo").onclick = async () => { const r = await post("overlay"); if (!r.ok) alert(r.msg && r.msg.includes("الإعداد") ? r.msg : "ما قدرت أفتحها. على التلفزيون: الإعدادات ← التطبيقات ← وصول خاص ← العرض فوق التطبيقات."); };
   $("input").onchange = async () => { const r = await post("input", { id: $("input").value }); if (!r.ok) say("m-play", r.msg, true); };
+  $("updGo").onclick = async () => { const r = await post("update"); say("m-play", r.msg, !r.ok); };
   $("play").onclick = async () => {
     if (playBusy) return;
     playBusy = true; $("play").disabled = true;

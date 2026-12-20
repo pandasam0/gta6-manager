@@ -13,6 +13,7 @@ import app.gtavi.companion.data.Regions
 import app.gtavi.companion.data.Store
 import app.gtavi.companion.service.CompanionService
 import app.gtavi.companion.service.IdleStatus
+import app.gtavi.companion.update.Updater
 import app.gtavi.companion.setup.SetupServer
 import kotlinx.coroutines.launch
 
@@ -72,6 +73,14 @@ class MainActivity : AppCompatActivity() {
         })
         bar.addView(Ui.button(this, "تصحيح ترجمة") { startActivity(Intent(this, CorrectionActivity::class.java)) })
         bar.addView(Ui.button(this, "الإعدادات") { startActivity(Intent(this, SettingsActivity::class.java)) })
+        bar.addView(Ui.button(this, "تحديث التطبيق") {
+            status.text = "البحث عن تحديث..."
+            lifecycleScope.launch {
+                val r = Updater.check(this@MainActivity)
+                status.text = if (r == null) "عندك آخر نسخة (أو ما قدرت أوصل للرابط)" else "تحديث ${r.first.versionName} جاهز"
+                if (r != null && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) Updater.offer(this@MainActivity, force = true)
+            }
+        })
         root.addView(android.widget.HorizontalScrollView(this).apply { addView(bar) })
 
         for (rg in Regions.defaults()) {
@@ -125,7 +134,19 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         showIdleOrStart()
+        // A newer build downloads in the background; the installer opens here (one press on «تثبيت»).
+        val fromPhone = intent?.getBooleanExtra(EXTRA_OFFER_UPDATE, false) == true
+        intent?.removeExtra(EXTRA_OFFER_UPDATE)
+        lifecycleScope.launch {
+            // The download can take minutes: only open the installer if the player is still on this screen.
+            if (Updater.check(this@MainActivity) != null && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))
+                Updater.offer(this@MainActivity, force = fromPhone)
+        }
     }
+
+    override fun onNewIntent(i: Intent) { super.onNewIntent(i); setIntent(i) }
+
+    companion object { const val EXTRA_OFFER_UPDATE = "offer_update" }
 
     /**
      * The service is not running in this process (fresh open, stopped, or the app restarted after an error):
