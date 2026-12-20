@@ -2,6 +2,7 @@ package app.gtavi.companion
 
 import android.app.Application
 import android.util.Log
+import app.gtavi.companion.data.Store
 
 /**
  * ML Kit downloads the translation model through Android's DownloadManager. When another app holds that database
@@ -12,6 +13,7 @@ import android.util.Log
 class App : Application() {
     override fun onCreate() {
         super.onCreate()
+        runCatching { Store.migrateReadingDefaults(getSharedPreferences(Store.PLAIN_FILE, MODE_PRIVATE)) }
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { t, e ->
             if (isDownloadDbLock(e)) {

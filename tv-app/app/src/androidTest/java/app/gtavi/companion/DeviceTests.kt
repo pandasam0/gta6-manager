@@ -29,20 +29,20 @@ class DeviceTests {
         db.dao().put("hello", "أهلا", 2); assertEquals("أهلا", db.dao().get("hello")); assertEquals(1, db.dao().count()); db.close()
     }
     @Test fun watcherIgnoresStaticFrames() {
-        val w = RegionWatcher(); val results = (1..6).map { w.update(solid(Color.BLACK)) }
+        val w = RegionWatcher(); val results = (1..6).map { w.update(solid(Color.BLACK), it * 110L) }
         assertFalse(results.drop(1).any { it == RegionWatcher.Verdict.CHANGING })
     }
     @Test fun watcherReadsOnlyAfterTwoStableFrames() {
-        val w = RegionWatcher(); w.update(solid(Color.BLACK)); w.update(solid(Color.BLACK)); w.update(solid(Color.BLACK))
-        assertEquals(RegionWatcher.Verdict.CHANGING, w.update(solid(Color.WHITE)))     // appears
-        val next = w.update(solid(Color.WHITE))                                          // stable once
+        val w = RegionWatcher(); w.update(solid(Color.BLACK), 0); w.update(solid(Color.BLACK), 110); w.update(solid(Color.BLACK), 220)
+        assertEquals(RegionWatcher.Verdict.CHANGING, w.update(solid(Color.WHITE), 330))     // appears
+        val next = w.update(solid(Color.WHITE), 440)                                          // stable once
         assertTrue(next == RegionWatcher.Verdict.READY)
-        assertEquals(RegionWatcher.Verdict.IDLE, w.update(solid(Color.WHITE)))          // same content: no second read
+        assertEquals(RegionWatcher.Verdict.IDLE, w.update(solid(Color.WHITE), 550))          // same content: no second read
     }
     @Test fun watcherDoesNotReadWhileFading() {
-        val w = RegionWatcher(); w.update(solid(Color.BLACK))
-        var ready = 0
-        for (g in listOf(40, 80, 120, 160, 200)) if (w.update(solid(Color.rgb(g, g, g))) == RegionWatcher.Verdict.READY) ready++
+        val w = RegionWatcher(); w.update(solid(Color.BLACK), 0)
+        var ready = 0; var t = 110L
+        for (g in listOf(40, 80, 120)) { if (w.update(solid(Color.rgb(g, g, g)), t) != RegionWatcher.Verdict.CHANGING) ready++; t += 110 }
         assertEquals(0, ready)
     }
     @Test fun storeRegionToggleDefaults() {

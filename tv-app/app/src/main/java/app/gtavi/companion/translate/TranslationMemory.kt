@@ -71,6 +71,25 @@ class TranslationMemory(
         return best
     }
 
+    /**
+     * A line seen before that starts with what was read so far (a read taken while the line was still fading in,
+     * or cut by the edge of the strip): the whole earlier line, so its full translation can show at once.
+     * Only when the read is at least 3 words and half the earlier line, and exactly one earlier line fits.
+     */
+    @Synchronized
+    fun prefix(key: String, minKind: Kind = Kind.ENGINE): Entry? {
+        val ws = key.split(' ').filter { it.isNotEmpty() }
+        if (ws.size < 3 || key.length < 10) return null
+        val first = words(key).firstOrNull() ?: return null
+        val hits = (byWord[first] ?: return null).filter { it != key && it.startsWith("$key ") && key.length * 2 >= it.length }
+            .mapNotNull { byKey[it] }.filter { it.kind >= minKind && sameMeaningMarkers(key, it.key) }   // "we can trust him" is not "... no more"
+        return hits.singleOrNull()
+    }
+
+    /** True if this line, or a close misread of it, or the start of one, was translated before. */
+    @Synchronized
+    fun knows(key: String): Boolean = byKey.containsKey(key) || fuzzy(key) != null || prefix(key) != null
+
     @Synchronized fun all(): List<Entry> = byKey.values.toList()
 
     private fun evictOldestEngine() {

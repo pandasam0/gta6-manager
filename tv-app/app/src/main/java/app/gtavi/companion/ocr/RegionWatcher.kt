@@ -1,22 +1,19 @@
 package app.gtavi.companion.ocr
 
 import android.graphics.Bitmap
+import android.os.SystemClock
 
 /**
- * Cheap change detector + stability gate.
- * - signature(): downscaled grayscale grid of the crop.
- * - A region triggers OCR only after it changed and then held steady for two consecutive samples
- *   (avoids reading half-drawn / fading subtitles).
+ * Change detector in front of OCR: a 48x12 grayscale grid of the region ([FrameSource.signature], or [update] with a
+ * bitmap in tests), judged by [ReadGate].
  */
-class RegionWatcher(private val diffThreshold: Float = 6f, private val stableThreshold: Float = 2.5f) {
-    private var lastSig: IntArray? = null
-    private var pending = false
-    private var lastOcrSig: IntArray? = null
+class RegionWatcher(diffThreshold: Float = 6f, stableThreshold: Float = 2.5f, maxWaitMs: Long = 400, stillReadMs: Long = 1500) {
+    private val gate = ReadGate(diffThreshold, stableThreshold, maxWaitMs, stillReadMs)
 
-    enum class Verdict { IDLE, CHANGING, READY }
+    enum class Verdict { IDLE, CHANGING, READY, FORCED }
 
     private fun signature(bmp: Bitmap): IntArray {
-        val gw = 48; val gh = 12
+        val gw = FrameSource.SIG_W; val gh = FrameSource.SIG_H
         val small = Bitmap.createScaledBitmap(bmp, gw, gh, true)
         val px = IntArray(gw * gh)
         small.getPixels(px, 0, gw, 0, 0, gw, gh)
@@ -24,28 +21,14 @@ class RegionWatcher(private val diffThreshold: Float = 6f, private val stableThr
         return IntArray(px.size) { val c = px[it]; (((c shr 16) and 0xFF) * 3 + ((c shr 8) and 0xFF) * 6 + (c and 0xFF)) / 10 }
     }
 
-    private fun diff(a: IntArray, b: IntArray): Float {
-        var s = 0L
-        for (i in a.indices) s += kotlin.math.abs(a[i] - b[i])
-        return s.toFloat() / a.size
+    fun update(bmp: Bitmap, now: Long = SystemClock.elapsedRealtime()): Verdict = update(signature(bmp), now)
+
+    fun update(sig: IntArray, now: Long = SystemClock.elapsedRealtime()): Verdict = when (gate.decide(sig, now)) {
+        ReadGate.Verdict.IDLE -> Verdict.IDLE
+        ReadGate.Verdict.CHANGING -> Verdict.CHANGING
+        ReadGate.Verdict.READY -> Verdict.READY
+        ReadGate.Verdict.FORCED -> Verdict.FORCED
     }
 
-    fun update(bmp: Bitmap): Verdict {
-        val sig = signature(bmp)
-        val prev = lastSig
-        lastSig = sig
-        if (prev == null) { pending = true; return Verdict.CHANGING }
-        val d = diff(sig, prev)
-        if (d > diffThreshold) { pending = true; return Verdict.CHANGING }
-        if (pending && d <= stableThreshold) {
-            val ocrd = lastOcrSig
-            pending = false
-            if (ocrd != null && diff(sig, ocrd) <= diffThreshold) return Verdict.IDLE // same content as last read
-            lastOcrSig = sig
-            return Verdict.READY
-        }
-        return Verdict.IDLE
-    }
-
-    fun reset() { lastSig = null; pending = false; lastOcrSig = null }
+    fun reset() = gate.reset()
 }

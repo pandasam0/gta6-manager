@@ -105,7 +105,7 @@
 <button class="wide" id="liveGo">الترجمة على الجوال</button>
 <div class="m">إذا الترجمة ما ظهرت فوق صورة الـ PS5 على التلفزيون، حط الجوال جنبك واضغط هذا الزر.</div>
 <div id="live" hidden><button id="liveX">✕</button><button id="liveFix" hidden>ترجمة خاطئة؟</button><div id="liveEn"></div><div id="liveAr">بانتظار الحوار...</div><div id="liveMsg"></div></div>
-<div class="m" id="st"></div>
+<div class="m" id="st" style="white-space:pre-line"></div>
 
 <script>
 (() => {
@@ -144,7 +144,7 @@
     }
     if (s.play) say("m-play", s.play);
     $("updGo").hidden = !s.update; if (s.update) $("updGo").textContent = "تحديث " + s.update + " جاهز: افتح المثبّت على التلفزيون";
-    $("st").textContent = s.status ? "الحالة: " + s.status : "";
+    $("st").textContent = (s.status ? "الحالة: " + s.status : "") + (s.diag ? "\nالفحص: " + s.diag : "");
   }
 
   async function poll() {

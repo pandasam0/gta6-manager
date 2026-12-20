@@ -9,6 +9,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import app.gtavi.companion.data.Regions
+import app.gtavi.companion.service.Resolution
 import app.gtavi.companion.data.Store
 import app.gtavi.companion.data.TranslationPolicy
 import app.gtavi.companion.overlay.OverlayManager
@@ -72,8 +73,9 @@ class SettingsActivity : AppCompatActivity() {
         root.addView(Ui.button(this, slangLabel()) {}.also { b -> b.setOnClickListener { store.explainSlang = !store.explainSlang; b.text = slangLabel() } })
 
         // --- General ---
-        root.addView(Ui.button(this, "الدقة: " + if (store.resolutionPreset >= 3) "720p" else "540p") {}.also { b ->
-            b.setOnClickListener { store.resolutionPreset = if (store.resolutionPreset >= 3) 2 else 3; b.text = "الدقة: " + if (store.resolutionPreset >= 3) "720p" else "540p" }
+        fun resLabel() = "دقة الصورة من الـ PS5: " + Resolution.label(store.resolutionPreset)
+        root.addView(Ui.button(this, resLabel()) {}.also { b ->
+            b.setOnClickListener { store.resolutionPreset = Resolution.next(store.resolutionPreset); b.text = resLabel() }
         })
         root.addView(Ui.button(this, "التشغيل التلقائي مع التلفزيون: " + if (store.autoStart) "نعم" else "لا") {}.also { b ->
             b.setOnClickListener { store.autoStart = !store.autoStart; b.text = "التشغيل التلقائي مع التلفزيون: " + if (store.autoStart) "نعم" else "لا" }

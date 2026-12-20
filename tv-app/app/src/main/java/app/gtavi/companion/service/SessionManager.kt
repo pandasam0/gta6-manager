@@ -5,6 +5,7 @@ import android.os.SystemClock
 import android.util.Log
 import app.gtavi.companion.AppState
 import app.gtavi.companion.data.Store
+import app.gtavi.companion.translate.Translator
 import app.gtavi.companion.ocr.FrameSource
 import app.gtavi.companion.ocr.OcrPipeline
 import app.gtavi.companion.remoteplay.Discovery
@@ -60,6 +61,11 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
         store.saveLastRun(status, detail)
     }
 
+    /** Steps 1080p down to 720p for this run when it keeps giving no picture (see Resolution.Picker). */
+    private val sizes = Resolution.Picker()
+    /** Set by runSession: the session connected but never produced a single picture (decoder refused the size). */
+    private var noPicture = false
+
     private suspend fun loop() {
         var backoff = 3_000L
         while (scope.isActive) {
@@ -75,7 +81,12 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
                 say(if (c?.standby == true) "الـ PS5 في وضع السكون" else "الـ PS5 غير ظاهر على الشبكة")
                 delay(6_000); continue
             }
-            val ok = runSession(reg, profile.accountId())
+            val preset = sizes.next(store.resolutionPreset)
+            noPicture = false
+            val ok = runSession(reg, profile.accountId(), preset)
+            sizes.report(preset, noPicture)?.let { lower ->
+                note("ما وصلت صورة بدقة ${Resolution.label(preset)} مرتين، صار يستخدم ${Resolution.label(lower)}")
+            }
             backoff = if (ok) 3_000L else (backoff * 2).coerceAtMost(60_000L)
             say("انقطع الاتصال، إعادة المحاولة بعد ${backoff / 1000} ث")
             delay(backoff)
@@ -83,11 +94,11 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
     }
 
     /** @return true if the session was connected at some point. */
-    private suspend fun runSession(reg: app.gtavi.companion.data.Registration, accountId: ByteArray): Boolean {
-        val preset = store.resolutionPreset
-        val (w, h) = if (preset >= 3) 1280 to 720 else 960 to 540
+    private suspend fun runSession(reg: app.gtavi.companion.data.Registration, accountId: ByteArray, preset: Int): Boolean {
+        val (w, h, kbps) = Resolution.of(preset)
         val source = FrameSource(w, h)
-        val pipeline = OcrPipeline(source, store.plain, scope)
+        val translator = Translator.get(ctx)
+        val pipeline = OcrPipeline(source, store.plain, scope) { translator.knows(it) }
         val events = Channel<String>(Channel.UNLIMITED)
         var connected = false
         var stalled = false
@@ -99,14 +110,15 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
         app.gtavi.companion.debug.TestHooks.replayDir?.let { dir ->
             // Automated test: recorded frames stand in for the PS5 stream (the real handshake can't run against a mock console).
             say("متصل بالـ PS5 ($w×$h) [تجربة]")
+            AppState.resetSessionCounters(); AppState.connectedAt = SystemClock.elapsedRealtime()
             AppState.sessionConnected.value = true
             pipeline.start()
             try { app.gtavi.companion.ocr.ReplayFeeder(source, java.io.File(dir)).run { AppState.detail.value = "إطار: $it" } }
-            finally { AppState.sessionConnected.value = false; pipeline.stop(); source.close(); AppState.lastFrameAgeMs.value = -1 }
+            finally { AppState.sessionConnected.value = false; AppState.connectedAt = 0; pipeline.stop(); source.close(); AppState.lastFrameAgeMs.value = -1 }
             return true
         }
         say("جاري الاتصال بجلسة Remote Play ($w×$h)")
-        val ptr = Native.sessionStart(reg.host, reg.ps5, reg.registKey, reg.morning, accountId, w, h, 30, 3000, false, source.surface, cb)
+        val ptr = Native.sessionStart(reg.host, reg.ps5, reg.registKey, reg.morning, accountId, w, h, 30, kbps, false, source.surface, cb)
         if (ptr == 0L) {
             source.close()
             note("فشل بدء الجلسة")
@@ -135,7 +147,11 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
                     stalled = true; stallVerdict = v
                     break
                 }
-                if (ev == "connected") { connected = true; AppState.sessionConnected.value = true; say("متصل بالـ PS5 ($w×$h)") }
+                if (ev == "connected") {
+                    connected = true
+                    AppState.resetSessionCounters(); AppState.connectedAt = SystemClock.elapsedRealtime()
+                    AppState.sessionConnected.value = true; say("متصل بالـ PS5 ($w×$h)")
+                }
                 if (ev.startsWith("quit:")) {
                     note("انتهت الجلسة: ${ev.removePrefix("quit:")}")
                     Log.i("Session", ev)
@@ -143,7 +159,9 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
                 }
             }
         } finally {
+            noPicture = connected && source.framesSeen == 0L
             AppState.sessionConnected.value = false
+            AppState.connectedAt = 0
             pipeline.stop()
             Native.sessionStop(ptr)   // must not run on the native callback thread (it joins it)
             source.close()

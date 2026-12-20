@@ -60,7 +60,11 @@ class TrackerSync(private val ctx: Context, private val scope: CoroutineScope) {
      * An older database without 0008 just ignores it.
      */
     private fun heartbeat(token: String, now: Long) {
-        val raw = AppState.status.value + (AppState.detail.value.takeIf { it.isNotBlank() }?.let { " | $it" } ?: "")
+        // Order matters: the server keeps 200 characters, so the long advice of the self-check goes last.
+        val ocr = AppState.ocrMs.takeIf { it > 0 }?.let { " | OCR " + if (it < 1000) "${(it + 50) / 100 * 100}ms" else "${(it + 500) / 1000}s" } ?: ""
+        val raw = AppState.status.value + (AppState.detail.value.takeIf { it.isNotBlank() }?.let { " | $it" } ?: "") + ocr +
+            // Without the "how long ago" part, which changes every few seconds and would send a write every 90 s.
+            (AppState.diagnosis.value.substringBefore("، آخرها قبل").takeIf { it.isNotBlank() }?.let { " | $it" } ?: "")
         val line = raw.replace(Regex("\\s*\\([0-9a-fA-F:.]{3,}\\)"), "")
         val gap = now - beatAt
         if (gap < 90_000 || (line == beatSent && gap < 600_000)) return

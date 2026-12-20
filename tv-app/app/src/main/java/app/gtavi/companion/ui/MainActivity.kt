@@ -106,8 +106,9 @@ class MainActivity : AppCompatActivity() {
 
         lifecycleScope.launch { AppState.status.collect { status.text = it } }
         lifecycleScope.launch { AppState.trackerInfo.collect { tracker.text = it } }
+        lifecycleScope.launch { AppState.diagnosis.collect { stats.text = statsLine() } }
         lifecycleScope.launch {
-            AppState.frames.collect { stats.text = "إطارات: $it | عمر آخر إطار: ${AppState.lastFrameAgeMs.value} ms | ${AppState.detail.value}" }
+            AppState.frames.collect { stats.text = statsLine() }
         }
         lifecycleScope.launch {
             AppState.translations.collect { t ->
@@ -156,7 +157,7 @@ class MainActivity : AppCompatActivity() {
     private fun showIdleOrStart() {
         if (CompanionService.running) {
             status.text = AppState.status.value
-            stats.text = "إطارات: ${AppState.frames.value} | عمر آخر إطار: ${AppState.lastFrameAgeMs.value} ms | ${AppState.detail.value}"
+            stats.text = statsLine()
             return
         }
         val store = Store(this)
@@ -177,4 +178,12 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
+
+    /** Picture stats plus the self-check line (why no Arabic shows, and the fix). */
+    private fun statsLine(): String {
+        val base = "إطارات: ${AppState.frames.value} | عمر آخر إطار: ${AppState.lastFrameAgeMs.value} ms | ${AppState.detail.value}"
+        val d = AppState.diagnosis.value
+        return if (d.isBlank()) base else "$base\nالفحص: $d"
+    }
+
 }
