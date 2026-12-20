@@ -76,7 +76,7 @@ check "PS5 scan answers"                 bash -c "jq -e '.ok' '$OUT/scan.json' >
 # 4. The whole phone flow in a real browser (phone-sized Chrome).
 check "phone flow end to end" node "$HERE/phone.mjs" "$BASE/$KEY/" "$OUT" "$MOCK" "$FRAMES"
 # The moving-picture frames (game-sized subtitles over a picture that never holds still) come last in the replay loop.
-for i in $(seq 1 30); do
+for i in $(seq 1 45); do   # ~90 s: three passes of the moving frames (8 s each)
   J "$BASE/$KEY/api/subs" > "$OUT/subs.json"
   jq -e '([.lines[]|select(.region=="subtitle" and (.en|test("dock";"i")))]|length>=1) and ([.lines[]|select(.region=="subtitle" and (.en|test("harbor";"i")))]|length>=1)' "$OUT/subs.json" >/dev/null 2>&1 && break
   sleep 2

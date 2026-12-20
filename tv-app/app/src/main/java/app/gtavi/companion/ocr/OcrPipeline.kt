@@ -49,17 +49,17 @@ class OcrPipeline(
         const val SLOW_OCR_MS = 1100L
         /** Crops taller than this already have big enough letters: they are not enlarged. */
         const val UPSCALE_MAX_H = 160
-        /** OCR time grows with the picture's size: no crop goes to OCR wider than this (subtitle letters stay ~20 px). */
-        const val OCR_MAX_W = 1150
+        /** Enlarging stops at this width (the default 1080p subtitle strip is 1536 px), so a crop never grows past 1080p size. */
+        const val OCR_MAX_W = 1700
 
         /** How much to enlarge a crop before OCR: game text at 540p/720p is below what ML Kit reads well (~16 px letters). */
         fun ocrScale(frameHeight: Int): Float = (1080f / frameHeight.coerceAtLeast(1)).coerceIn(1f, 2f)
 
-        /** Scale for one crop: short strips enlarged up to [ocrScale], and anything wider than [OCR_MAX_W] shrunk to it. */
+        /** Scale for one crop: short strips enlarged up to [ocrScale] (but not past [OCR_MAX_W]); never shrunk, since smaller letters go unread. */
         fun cropScale(frameHeight: Int, cropW: Int, cropH: Int): Float {
             if (cropW <= 0) return 1f
             val up = if (cropH <= UPSCALE_MAX_H) ocrScale(frameHeight) else 1f
-            return minOf(up, OCR_MAX_W.toFloat() / cropW)
+            return minOf(up, OCR_MAX_W.toFloat() / cropW).coerceAtLeast(1f)
         }
 
         /** Two readings of the same words (OCR often differs by a letter between frames). */
