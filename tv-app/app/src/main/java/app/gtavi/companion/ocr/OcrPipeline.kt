@@ -3,6 +3,7 @@ package app.gtavi.companion.ocr
 import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.os.SystemClock
+import android.util.Log
 import app.gtavi.companion.AppState
 import app.gtavi.companion.Reading
 import app.gtavi.companion.data.Region
@@ -122,7 +123,10 @@ class OcrPipeline(private val source: FrameSource, private val prefs: SharedPref
         val subtitle = rg.id == Regions.SUBTITLE
         val picked = if (subtitle) SubtitleLines.pickLines(res.lines) else null
         val text = picked?.text ?: res.text.trim()
-        if (subtitle) AppState.stripReads++
+        if (subtitle) {
+            AppState.stripReads++
+            Log.d("Ocr", "strip $v ${ocrMs}ms picked='${text.take(80)}' raw='${res.text.replace('\n', '|').take(120)}'")
+        }
         if (v == RegionWatcher.Verdict.FORCED && rg.id != Regions.MONEY) {
             val prev = candidate.put(rg.id, text)
             if (prev == null || !sameText(prev, text)) { bmp.recycle(); return }   // wait for a second read that agrees

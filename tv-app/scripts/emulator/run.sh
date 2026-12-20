@@ -124,6 +124,12 @@ else bad "PSN button not found on main screen"; fi
 
 # 8. No crash.
 adb logcat -d > "$OUT/logcat.txt"
+# Shown in the job log (artifacts are not always reachable): what the subtitle strip read, and what came out.
+echo "--- subtitle lines (en | src | ar)"; jq -r '.lines[]|select(.region=="subtitle")|"\(.en) | \(.src) | \(.ar)"' "$OUT/subs.json" 2>/dev/null | head -20
+echo "--- self-check: $(jq -r '.diag // ""' "$OUT/status-end.json" 2>/dev/null)"
+echo "--- strip reads (last 40)"; grep ' Ocr ' "$OUT/logcat.txt" | grep 'strip ' | tail -40 | cut -c1-260
+echo "--- strip reads: $(grep -c 'strip READY' "$OUT/logcat.txt") ready, $(grep -c 'strip FORCED' "$OUT/logcat.txt") forced"
+echo "--- app warnings/errors (last 30)"; grep -E ' [EW] ' "$OUT/logcat.txt" | grep -E 'Session|Ocr|Controller|Translat|AndroidRuntime|companion' | tail -30 | cut -c1-260
 check "app still running" bash -c "adb shell pidof $PKG >/dev/null"
 check "no crash in log" bash -c "! grep -q 'E AndroidRuntime: Process: $PKG,' '$OUT/logcat.txt'"
 check "no quiet restart (DownloadManager busy)" bash -c "! grep -q 'restarting quietly' '$OUT/logcat.txt'"
