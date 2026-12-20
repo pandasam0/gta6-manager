@@ -80,4 +80,31 @@ class TranslationCoreMemoryTest {
     @Test fun blankEngineOutputIsNull() = runTest {
         assertNull(core(engine = { "ZQXA0Z" }).translate("Just a token line"))
     }
+
+    @Test fun startOfALineSeenBeforeShowsItsWholeTranslation() = runTest {
+        val c = core(engine = { calls++; "علينا نطلع قبل لا توصل الشرطة" })
+        c.translate("We need to leave before the police show up")
+        val r = c.translate("We need to leave before")!!
+        assertEquals("memory", r.source); assertEquals("علينا نطلع قبل لا توصل الشرطة", r.ar); assertEquals(1, calls)
+    }
+
+    @Test fun shortStartIsNotEnough() {
+        val m = TranslationMemory(); m.put("we need to leave before the police show up", "x", TranslationMemory.Kind.ENGINE)
+        assertNull(m.prefix("we need"))                          // under 3 words
+        assertNull(m.prefix("we need to"))                       // under half the line
+        assertEquals("x", m.prefix("we need to leave before")?.ar)
+    }
+
+    @Test fun startSharedByTwoLinesIsNotGuessed() {
+        val m = TranslationMemory()
+        m.put("where did you hide the money", "a", TranslationMemory.Kind.ENGINE)
+        m.put("where did you hide the car", "b", TranslationMemory.Kind.ENGINE)
+        assertNull(m.prefix("where did you hide the"))
+    }
+
+    @Test fun knowsLinesSeenBefore() {
+        val m = TranslationMemory(); m.put("keep the car running", "x", TranslationMemory.Kind.ENGINE)
+        assertTrue(m.knows("keep the car running")); assertTrue(m.knows("keep the car runnlng")); assertTrue(!m.knows("nothing like it at all"))
+    }
+
 }

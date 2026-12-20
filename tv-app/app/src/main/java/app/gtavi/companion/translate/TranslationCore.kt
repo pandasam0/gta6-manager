@@ -9,7 +9,8 @@ interface TrCache {
 
 /**
  * Pure pipeline (no Android services) so it can be unit tested. Order:
- *  fix -> the player's own correction -> phrasebook -> cache -> translation memory (approximate match)
+ *  fix -> the player's own correction -> phrasebook -> cache -> translation memory (approximate match, then the start
+ *  of a line seen before)
  *  -> [quick guess shown at once] -> glossary -> engine -> restore + Arabic tidy -> cache + memory.
  */
 class TranslationCore(
@@ -43,6 +44,8 @@ class TranslationCore(
         cache.get(key)?.let { return done(it, "cache") }
         val near = memory.fuzzy(base)
         if (near != null && (!explain || near.entry.kind != TranslationMemory.Kind.ENGINE)) return done(near.entry.ar, "memory")
+        // Only the start of a line seen before: show that line's whole translation now.
+        memory.prefix(base)?.let { if (!explain || it.kind != TranslationMemory.Kind.ENGINE) return done(it.ar, "memory") }
         if (onQuick != null) memory.fuzzy(base, quickScore, strict = false)?.let { onQuick(done(it.entry.ar, "quick")) }
         val sl = if (explain) slang!!.normalize(en) else null
         val p = glossary.protect(sl?.plain ?: en)

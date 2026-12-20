@@ -38,6 +38,12 @@ class Translator private constructor(ctx: Context) {
     }
 
     suspend fun warmUp(): Boolean { loadMemory(); return mlkit.ensureModel() }
+
+    /** A line translated before (or a misread or the start of one): it can be shown without waiting for a second read. */
+    fun knows(raw: String): Boolean {
+        val k = TextFix.key(TextFix.fix(raw))
+        return k.isNotEmpty() && core.memory.knows(k)
+    }
     suspend fun translate(raw: String, onQuick: ((Translated) -> Unit)? = null): Translated? = core.translate(raw, onQuick)
     suspend fun translateLines(raw: String): Translated? = core.translateLines(raw)
     suspend fun cacheSize() = db.dao().count()

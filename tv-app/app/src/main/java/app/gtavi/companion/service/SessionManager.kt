@@ -5,6 +5,7 @@ import android.os.SystemClock
 import android.util.Log
 import app.gtavi.companion.AppState
 import app.gtavi.companion.data.Store
+import app.gtavi.companion.translate.Translator
 import app.gtavi.companion.ocr.FrameSource
 import app.gtavi.companion.ocr.OcrPipeline
 import app.gtavi.companion.remoteplay.Discovery
@@ -96,7 +97,8 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
     private suspend fun runSession(reg: app.gtavi.companion.data.Registration, accountId: ByteArray, preset: Int): Boolean {
         val (w, h, kbps) = Resolution.of(preset)
         val source = FrameSource(w, h)
-        val pipeline = OcrPipeline(source, store.plain, scope)
+        val translator = Translator.get(ctx)
+        val pipeline = OcrPipeline(source, store.plain, scope) { translator.knows(it) }
         val events = Channel<String>(Channel.UNLIMITED)
         var connected = false
         var stalled = false

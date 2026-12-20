@@ -33,7 +33,13 @@ import kotlinx.coroutines.launch
  *  - the exact text already sent for a region is not sent again (money excepted: its detector needs to see a value twice)
  *  - short crops are scaled up before OCR so game text is tall enough for the recognizer
  */
-class OcrPipeline(private val source: FrameSource, private val prefs: SharedPreferences, private val scope: CoroutineScope) {
+class OcrPipeline(
+    private val source: FrameSource,
+    private val prefs: SharedPreferences,
+    private val scope: CoroutineScope,
+    /** A subtitle line translated before: shown at once, without waiting for a second read that agrees. */
+    private val knownLine: (String) -> Boolean = { false },
+) {
     companion object {
         const val FAST_MS = 110L; const val SLOW_MS = 650L
         const val FAST_FORCE_MS = 400L; const val SLOW_FORCE_MS = 2000L
@@ -45,6 +51,9 @@ class OcrPipeline(private val source: FrameSource, private val prefs: SharedPref
         const val UPSCALE_MAX_H = 160
         /** OCR time grows with the picture's size: no crop goes to OCR wider than this (subtitle letters stay ~20 px). */
         const val OCR_MAX_W = 1150
+
+        /** How much to enlarge a crop before OCR: game text at 540p/720p is below what ML Kit reads well (~16 px letters). */
+        fun ocrScale(frameHeight: Int): Float = (1080f / frameHeight.coerceAtLeast(1)).coerceIn(1f, 2f)
 
         /** Scale for one crop: short strips enlarged up to [ocrScale], and anything wider than [OCR_MAX_W] shrunk to it. */
         fun cropScale(frameHeight: Int, cropW: Int, cropH: Int): Float {
@@ -136,7 +145,8 @@ class OcrPipeline(private val source: FrameSource, private val prefs: SharedPref
         if (v == RegionWatcher.Verdict.FORCED && rg.id != Regions.MONEY) {
             val prev = candidate.put(rg.id, text)
             val partnerInTime = prevAt != null && doneAt - prevAt <= AGREE_WINDOW_MS
-            if (partnerInTime && (prev == null || !sameText(prev, text))) { bmp.recycle(); return }   // wait for a second read that agrees
+            val known = subtitle && text.isNotBlank() && runCatching { knownLine(text) }.getOrDefault(false)
+            if (partnerInTime && !known && (prev == null || !sameText(prev, text))) { bmp.recycle(); return }   // wait for a second read that agrees
         } else candidate.remove(rg.id)
         // Exact match only: "12/100" -> "13/100" in a long line is new progress, not the same text.
         // Money is always sent: its detector needs to see a value twice in a row.
