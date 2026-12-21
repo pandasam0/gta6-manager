@@ -1,0 +1,11 @@
+{
+  "redirects": [{ "source": "/", "destination": "/leonida.apk", "permanent": false }],
+  "headers": [{ "source": "/leonida.apk", "headers": [
+    { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
+    { "key": "Content-Disposition", "value": "attachment; filename=leonida.apk" },
+    { "key": "Cache-Control", "value": "no-store" }
+  ]}, { "source": "/version.json", "headers": [
+    { "key": "Content-Type", "value": "application/json" },
+    { "key": "Cache-Control", "value": "no-store" }
+  ]}]
+}
