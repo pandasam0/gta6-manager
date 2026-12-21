@@ -52,6 +52,8 @@ object AppState {
     @Volatile var drawn = -1L
     @Volatile var arrivals = -1L
     @Volatile var pictureError: String? = null
+    /** Result of the picture self-check run at app start (ocr.PictureSelfCheck), empty until it ran. */
+    @Volatile var selfCheck = ""
     fun resetPicturePath() { samplesIn = -1; decoded = -1; drawn = -1; arrivals = -1; pictureError = null }
     val lastFrameAgeMs = MutableStateFlow(-1L)
     /** Bumped when the picture froze and the session is being restarted (the overlay clears its stale line). */

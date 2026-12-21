@@ -182,7 +182,8 @@ class MainActivity : AppCompatActivity() {
 
     /** Picture stats plus the self-check line (why no Arabic shows, and the fix). */
     private fun statsLine(): String {
-        val base = "إطارات: ${AppState.frames.value} | عمر آخر إطار: ${AppState.lastFrameAgeMs.value} ms | ${AppState.detail.value}"
+        val base = "إطارات: ${AppState.frames.value} | عمر آخر إطار: ${AppState.lastFrameAgeMs.value} ms | ${AppState.detail.value}" +
+            AppState.selfCheck.takeIf { it.isNotBlank() }?.let { "\n$it" }.orEmpty()
         val d = AppState.diagnosis.value
         return if (d.isBlank()) base else "$base\nالفحص: $d"
     }

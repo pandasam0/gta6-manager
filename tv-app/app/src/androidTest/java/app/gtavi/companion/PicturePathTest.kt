@@ -33,6 +33,12 @@ class PicturePathTest {
     @Test fun decodedVideoIsReadable720p() = decodeAndRead(1280, 720)
     @Test fun decodedVideoIsReadable1080p() = decodeAndRead(1920, 1080)
 
+    /** The self-check the app runs on the TV at start: the shipped clip through this device's decoder, GPU step and OCR. */
+    @Test fun appSelfCheckPasses() {
+        val r = kotlinx.coroutines.runBlocking { app.gtavi.companion.ocr.PictureSelfCheck.run(androidx.test.core.app.ApplicationProvider.getApplicationContext()) }
+        assertTrue(r.line, r.ok)
+    }
+
     /** The test feeder (and anything else that draws with a canvas) still reaches the reader through the new path. */
     @Test fun canvasDrawingIsReadable() {
         val source = FrameSource(960, 540)
@@ -156,9 +162,15 @@ class PicturePathTest {
 
     /** Decodes like the app's native bridge does: no codec data up front, low latency, every picture rendered. */
     private fun decode(w: Int, h: Int, packets: List<Packet>, surface: android.view.Surface, done: () -> Boolean) {
-        val dec = MediaCodec.createDecoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
-        val fmt = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, w, h).apply { setInteger("low-latency", 1) }
-        dec.configure(fmt, surface, null, 0)
+        // Same two tries as the native bridge: low latency first, then without it (the emulator's decoder refuses it).
+        var dec = MediaCodec.createDecoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
+        try {
+            dec.configure(MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, w, h).apply { setInteger("low-latency", 1) }, surface, null, 0)
+        } catch (e: MediaCodec.CodecException) {
+            dec.release()
+            dec = MediaCodec.createDecoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
+            dec.configure(MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, w, h), surface, null, 0)
+        }
         dec.start()
         val info = MediaCodec.BufferInfo()
         var next = 0

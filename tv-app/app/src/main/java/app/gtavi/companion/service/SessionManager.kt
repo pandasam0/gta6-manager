@@ -69,6 +69,13 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
     private var noPicture = false
 
     private suspend fun loop() {
+        if (AppState.selfCheck.isEmpty() && app.gtavi.companion.debug.TestHooks.replayDir == null) {
+            // Before the first session (the decoder is free): proves the TV can decode and read a picture, no PS5 needed.
+            say("فحص قراءة الصورة في التلفزيون...")
+            val r = app.gtavi.companion.ocr.PictureSelfCheck.run(ctx)
+            AppState.selfCheck = r.line
+            Log.i("Session", "self-check: ${r.line}")
+        }
         var backoff = 3_000L
         while (scope.isActive) {
             val reg = store.registration()
@@ -106,9 +113,10 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
     private fun notePicturePath(ptr: Long, source: FrameSource) {
         val st = runCatching { Native.sessionStats(ptr) }.getOrNull()
         if (st != null && st.size >= 3) { AppState.samplesIn = st[0]; AppState.decoded = st[2] }
+        val codecError = st?.getOrNull(3)?.takeIf { it != 0L }?.let { "خطأ فك الفيديو $it" }
         AppState.drawn = source.drawn
         AppState.arrivals = source.arrivals
-        AppState.pictureError = source.setupError ?: source.readError ?: source.drawError
+        AppState.pictureError = source.setupError ?: codecError ?: source.readError ?: source.drawError
     }
 
     private fun pathLine(): String =
@@ -187,7 +195,11 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
         } finally {
             // Only a session the watchdog ended for lack of a first picture counts: one the PS5 or the player ended early
             // says nothing about the size.
-            noPicture = connected && source.framesSeen == 0L && stallVerdict == StallWatchdog.Verdict.NO_FIRST_FRAME
+            // ...and only when the decoder itself gave nothing for what the PS5 sent: a smaller size can help there,
+            // not when the picture stopped later on the TV's side (drawing or reading).
+            notePicturePath(ptr, source)
+            noPicture = connected && source.framesSeen == 0L && stallVerdict == StallWatchdog.Verdict.NO_FIRST_FRAME &&
+                AppState.samplesIn > 0 && AppState.decoded == 0L
             AppState.sessionConnected.value = false
             AppState.connectedAt = 0
             pipeline.stop()
