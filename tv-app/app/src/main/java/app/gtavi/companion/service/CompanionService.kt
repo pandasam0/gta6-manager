@@ -42,8 +42,9 @@ class CompanionService : Service() {
         app.gtavi.companion.setup.SetupServer.ensureStarted(applicationContext)
         if (controller == null) controller = Controller(applicationContext, scope).also { it.start() }
         if (updates == null) updates = scope.launch {
-            // Download a newer build in the background; the installer opens later, on the app's own screen.
-            while (true) { app.gtavi.companion.update.Updater.check(applicationContext); kotlinx.coroutines.delay(6 * 3_600_000L) }
+            // Download a newer build in the background (checked hourly); the installer opens when the player next
+            // presses «افتح اللعبة» or opens the app's screen, or from the phone page.
+            while (true) { app.gtavi.companion.update.Updater.check(applicationContext); kotlinx.coroutines.delay(3_600_000L) }
         }
         if (manager == null) manager = SessionManager(applicationContext, scope).also { it.start() }
         return START_STICKY

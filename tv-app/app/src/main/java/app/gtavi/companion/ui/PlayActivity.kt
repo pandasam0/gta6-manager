@@ -23,6 +23,13 @@ class PlayActivity : AppCompatActivity() {
             startActivity(Intent(this, SetupActivity::class.java)); finish(); return
         }
         lifecycleScope.launch {
+            // A downloaded update is offered here, before the screen switches to the PS5: the player rarely opens
+            // the app's own screen, so an update waiting there was never seen. Once per app run; a «إلغاء» goes on to the game next time.
+            app.gtavi.companion.update.Updater.ready?.let { (info, _) ->
+                step.text = "تحديث ${info.versionName} جاهز: اضغط «تثبيت»، وبعدها افتح اللعبة مرة ثانية"
+                if (app.gtavi.companion.update.Updater.offer(this@PlayActivity)) return@launch
+                step.text = "جاري التجهيز..."
+            }
             val ok = GameLauncher.open(this@PlayActivity) { s -> runOnUiThread { step.text = s } }
             delay(if (ok) 800 else 6000)
             finish()

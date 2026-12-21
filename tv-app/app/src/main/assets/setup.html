@@ -36,6 +36,7 @@
 <body>
 <h1>إعداد رفيق ليونيدا من الجوال</h1>
 <div class="m" id="conn">جاري الاتصال بالتلفزيون...</div>
+<div class="m" id="now" style="white-space:pre-line;color:#e6edf3;font-size:16px"></div>
 
 <div class="card" id="c-psn">
   <h2><span id="i-psn">1</span> حساب PSN</h2>
@@ -123,7 +124,9 @@
   let ps5Busy = false, psnBusy = false, playBusy = false;
 
   function render(s) {
-    $("conn").textContent = "متصل بالتلفزيون";
+    $("conn").textContent = "متصل بالتلفزيون" + (s.version ? " · النسخة " + s.version : "");
+    // What the TV would have said over the game (connection, PS5, picture) shows here instead: subtitles only on the TV.
+    $("now").textContent = s.diag || s.status || "";
     const psn = s.psn && s.psn.length > 0;
     mark("c-psn", "i-psn", psn, "1"); $("psnDone").hidden = !psn;
     if (s.psnLogin) $("psnLogin").href = s.psnLogin;
@@ -144,7 +147,7 @@
     }
     if (s.play) say("m-play", s.play);
     $("updGo").hidden = !s.update; if (s.update) $("updGo").textContent = "تحديث " + s.update + " جاهز: افتح المثبّت على التلفزيون";
-    $("st").textContent = (s.status ? "الحالة: " + s.status : "") + (s.diag ? "\nالفحص: " + s.diag : "");
+    $("st").textContent = (s.version ? "نسخة التلفزيون: " + s.version + "\n" : "") + (s.status ? "الحالة: " + s.status : "") + (s.diag ? "\nالفحص: " + s.diag : "");
   }
 
   async function poll() {

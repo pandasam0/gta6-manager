@@ -77,6 +77,10 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
             }
             say("البحث عن الـ PS5 (${reg.host})")
             val c = Discovery.scan(1200, reg.host).firstOrNull()
+            if (c == null) {
+                // Not at the saved address: the router may have given the PS5 a new one. Look for it on the whole network.
+                if (app.gtavi.companion.remoteplay.Ps5Locator.relocate(store, reg) != null) { say("لقيت الـ PS5 على عنوان جديد"); continue }
+            }
             if (c == null || !c.ready) {
                 say(if (c?.standby == true) "الـ PS5 في وضع السكون" else "الـ PS5 غير ظاهر على الشبكة")
                 delay(6_000); continue

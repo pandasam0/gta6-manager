@@ -36,6 +36,10 @@ object Updater {
     /** Shown once per app process: a declined installer isn't reopened on every return to the screen. */
     @Volatile private var offeredCode = 0
 
+    /** "0.1.67": shown on the TV's main screen and on the phone page. */
+    fun installedName(ctx: Context): String =
+        runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "?"
+
     fun installedCode(ctx: Context): Long =
         runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).longVersionCode }.getOrDefault(Long.MAX_VALUE)
 
@@ -65,10 +69,13 @@ object Updater {
             if (prefs.getString("rejected", null) == rejectedKey(info)) return@withLock null
             val dir = File(app.cacheDir, "updates").apply { mkdirs() }
             val apk = File(dir, "leonida-${info.versionCode}.apk")
-            val ok = runCatching {
+            // A failed or cut-off download is tried again on the next check; only a file that fails the checks is set aside.
+            // (Before, a dropped connection mid-download marked the build as rejected, so the TV never offered it.)
+            val got = runCatching {
                 if (!(apk.exists() && apk.length() == info.size && sha256(apk) == info.sha256)) download(info, apk)
-                verify(app, info, apk)
-            }.onFailure { Log.w(TAG, "update ${info.versionName} not usable: ${it.message}") }.getOrDefault(false)
+            }.onFailure { Log.w(TAG, "update ${info.versionName} download failed: ${it.message}") }.isSuccess
+            if (!got) { apk.delete(); return@withLock null }
+            val ok = runCatching { verify(app, info, apk) }.getOrDefault(false)
             if (!ok) { apk.delete(); prefs.edit().putString("rejected", rejectedKey(info)).apply(); return@withLock null }
             cleanup(app, keep = apk)
             (info to apk).also { ready = it; Log.i(TAG, "update ${info.versionName} ready") }
