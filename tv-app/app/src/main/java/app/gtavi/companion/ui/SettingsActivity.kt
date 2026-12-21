@@ -73,7 +73,9 @@ class SettingsActivity : AppCompatActivity() {
         root.addView(Ui.button(this, slangLabel()) {}.also { b -> b.setOnClickListener { store.explainSlang = !store.explainSlang; b.text = slangLabel() } })
 
         // --- General ---
-        fun resLabel() = "دقة الصورة من الـ PS5: " + Resolution.label(store.resolutionPreset)
+        // Also says when the app stepped down to a smaller size on its own (the choice alone would not show it).
+        fun resLabel() = "دقة الصورة من الـ PS5: " + Resolution.label(store.resolutionPreset) +
+            (store.resolutionCap?.takeIf { it < store.resolutionPreset }?.let { " (تعمل الآن على ${Resolution.label(it)} لأن الأكبر ما أعطى صورة)" } ?: "")
         root.addView(Ui.button(this, resLabel()) {}.also { b ->
             b.setOnClickListener { store.resolutionPreset = Resolution.next(store.resolutionPreset); b.text = resLabel() }
         })

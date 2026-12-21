@@ -19,9 +19,14 @@ object Resolution {
 
     fun label(preset: Int) = when { preset >= P1080 -> "1080p"; preset == P720 -> "720p"; else -> "540p" }
 
-    /** After two failed sessions in a row at 1080p, try 720p (null: keep this size). Never drops to 540p on its own:
-     *  text is too small there, and a failure at 720p is a network or console problem, not the size. */
-    fun fallback(preset: Int, fails: Int): Int? = if (fails >= 2 && preset >= P1080) P720 else null
+    /** After two sessions in a row that connected but never sent a picture, one size down: 1080p -> 720p -> 540p.
+     *  A small picture is better than none. */
+    fun fallback(preset: Int, fails: Int): Int? = when {
+        fails < 2 -> null
+        preset >= P1080 -> P720
+        preset == P720 -> P540
+        else -> null
+    }
 
     /** Settings button: 1080p -> 720p -> 540p -> 1080p. */
     fun next(preset: Int): Int = when { preset >= P1080 -> P720; preset == P720 -> P540; else -> P1080 }
@@ -30,9 +35,11 @@ object Resolution {
      * Which size to ask for, given the player's choice and how earlier sessions went. Only a session that connected
      * but never produced a picture counts against a size; picking another size in Settings starts over.
      */
-    class Picker {
-        private var cap = Int.MAX_VALUE
-        private var choiceSeen = Int.MIN_VALUE
+    class Picker(
+        /** A size that an earlier run stepped down to (kept across app restarts), for the choice it was made under. */
+        private var cap: Int = Int.MAX_VALUE,
+        private var choiceSeen: Int = Int.MIN_VALUE,
+    ) {
         private var fails = 0
 
         fun next(choice: Int): Int {
@@ -40,12 +47,21 @@ object Resolution {
             return minOf(choice, cap)
         }
 
-        /** @return the smaller size now in use, when this result made it step down (for a message), else null. */
-        fun report(preset: Int, noPicture: Boolean): Int? {
+        /**
+         * @param connected false for a session the PS5 turned away (busy, refused): it says nothing about the size, so it
+         *   neither counts nor clears earlier failures. (Before, a «Remote Play in use» refusal between two 1080p sessions
+         *   with no picture reset the count, and the TV never stepped down.)
+         * @return the smaller size now in use, when this result made it step down (for a message), else null.
+         */
+        fun report(preset: Int, connected: Boolean, noPicture: Boolean): Int? {
+            if (!connected) return null
             fails = if (noPicture) fails + 1 else 0
             val lower = fallback(preset, fails) ?: return null
             cap = lower; fails = 0
             return lower
         }
+
+        /** The size this picker is capped at, to keep across restarts (null: no cap). */
+        fun capped(): Int? = cap.takeIf { it != Int.MAX_VALUE }
     }
 }

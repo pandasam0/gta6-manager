@@ -62,7 +62,7 @@ class TrackerSync(private val ctx: Context, private val scope: CoroutineScope) {
     private fun heartbeat(token: String, now: Long) {
         // Order matters: the server keeps 200 characters, so the long advice of the self-check goes last.
         val ocr = AppState.ocrMs.takeIf { it > 0 }?.let { " | OCR " + if (it < 1000) "${(it + 50) / 100 * 100}ms" else "${(it + 500) / 1000}s" } ?: ""
-        val raw = AppState.status.value + (AppState.detail.value.takeIf { it.isNotBlank() }?.let { " | $it" } ?: "") + ocr +
+        val raw = AppState.status.value + AppState.selfCheck.takeIf { it.isNotBlank() }?.let { " | " + it.take(60) }.orEmpty() + (AppState.detail.value.takeIf { it.isNotBlank() }?.let { " | $it" } ?: "") + ocr +
             // Without the "how long ago" part, which changes every few seconds and would send a write every 90 s.
             (AppState.diagnosis.value.substringBefore("، آخرها قبل").takeIf { it.isNotBlank() }?.let { " | $it" } ?: "")
         val line = raw.replace(Regex("\\s*\\([0-9a-fA-F:.]{3,}\\)"), "")

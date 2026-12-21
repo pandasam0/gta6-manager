@@ -14,6 +14,7 @@ import app.gtavi.companion.remoteplay.SessionCallback
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -25,6 +26,7 @@ import kotlinx.coroutines.withTimeoutOrNull
  * wait until the console is ready (not standby), connect at low resolution, run OCR on frames, reconnect on drop.
  */
 class SessionManager(private val ctx: Context, private val scope: CoroutineScope) {
+    private companion object { const val SC_RUNNING = "selfcheck_running" }
     private val store = Store(ctx)
     private var job: Job? = null
 
@@ -61,12 +63,32 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
         store.saveLastRun(status, detail)
     }
 
-    /** Steps 1080p down to 720p for this run when it keeps giving no picture (see Resolution.Picker). */
-    private val sizes = Resolution.Picker()
-    /** Set by runSession: the session connected but never produced a single picture (decoder refused the size). */
+    /** Steps down one size at a time when a size keeps giving no picture, and keeps the lower size (see Resolution.Picker). */
+    private val sizes = store.resolutionCap?.let { Resolution.Picker(cap = it, choiceSeen = store.resolutionPreset) } ?: Resolution.Picker()
+    /** Set by runSession from the PS5's answer: it turned the session away (e.g. Remote Play busy), before any picture. */
+    private var refusedCode = 0
+    /** Set by runSession: the session connected but no picture came before the watchdog gave up on it. */
     private var noPicture = false
 
     private suspend fun loop() {
+        if (AppState.selfCheck.isEmpty() && store.plain.getBoolean(SC_RUNNING, false)) {
+            // The last check never finished (the app died during it, e.g. in the TV's decoder): don't risk it again.
+            AppState.selfCheck = "فحص الصورة تخطّى: المرة الماضية ما خلص"
+            store.plain.edit().putBoolean(SC_RUNNING, false).commit()
+        }
+        if (AppState.selfCheck.isEmpty() && app.gtavi.companion.debug.TestHooks.replayDir == null) {
+            store.plain.edit().putBoolean(SC_RUNNING, true).commit()
+            // Before the first session (the decoder is free): proves the TV can decode and read a picture, no PS5 needed.
+            say("فحص قراءة الصورة في التلفزيون...")
+            // Its own job, waited for at most 25 s: a stuck decoder or text recognition must never keep the TV from the PS5.
+            val check = scope.async(Dispatchers.IO) { app.gtavi.companion.ocr.PictureSelfCheck.run(ctx) }
+            val r = withTimeoutOrNull(25_000) { check.await() }
+            if (r != null || !check.isActive) {
+                AppState.selfCheck = r?.line ?: ""
+            } else AppState.selfCheck = "فحص الصورة ✗: ما خلص خلال 25 ث"
+            store.plain.edit().putBoolean(SC_RUNNING, false).commit()
+            Log.i("Session", "self-check: ${AppState.selfCheck}")
+        }
         var backoff = 3_000L
         while (scope.isActive) {
             val reg = store.registration()
@@ -85,17 +107,34 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
                 say(if (c?.standby == true) "الـ PS5 في وضع السكون" else "الـ PS5 غير ظاهر على الشبكة")
                 delay(6_000); continue
             }
-            val preset = sizes.next(store.resolutionPreset)
-            noPicture = false
+            val choice = store.resolutionPreset
+            val preset = sizes.next(choice)
+            noPicture = false; refusedCode = 0
             val ok = runSession(reg, profile.accountId(), preset)
-            sizes.report(preset, noPicture)?.let { lower ->
+            sizes.report(preset, connected = ok && refusedCode == 0, noPicture = noPicture)?.let { lower ->
+                // Kept only if the player did not pick another size meanwhile (their new pick wins).
+                if (store.resolutionPreset == choice) store.resolutionCap = lower
                 note("ما وصلت صورة بدقة ${Resolution.label(preset)} مرتين، صار يستخدم ${Resolution.label(lower)}")
             }
-            backoff = if (ok) 3_000L else (backoff * 2).coerceAtMost(60_000L)
-            say("انقطع الاتصال، إعادة المحاولة بعد ${backoff / 1000} ث")
+            backoff = Backoff.next(backoff, ok, refusedCode)
+            say((QuitReason.text(refusedCode)?.let { "$it، " } ?: "انقطع الاتصال، ") + "إعادة المحاولة بعد ${backoff / 1000} ث")
             delay(backoff)
         }
     }
+
+    /** Copies where the picture got to (PS5 → decoder → GPU → reader) for the self-check line and the tracker. */
+    private fun notePicturePath(ptr: Long, source: FrameSource) {
+        val st = runCatching { Native.sessionStats(ptr) }.getOrNull()
+        if (st != null && st.size >= 3) { AppState.samplesIn = st[0]; AppState.decoded = st[2] }
+        val codecError = st?.getOrNull(3)?.takeIf { it != 0L }?.let { "خطأ فك الفيديو $it" }
+        AppState.drawn = source.drawn
+        AppState.arrivals = source.arrivals
+        AppState.pictureError = source.setupError ?: codecError ?: source.readError ?: source.drawError
+    }
+
+    private fun pathLine(): String =
+        "PS5 ${AppState.samplesIn}، فك ${AppState.decoded}، رسم ${AppState.drawn}، وصل ${AppState.arrivals}" +
+            (AppState.pictureError?.let { "، $it" } ?: "")
 
     /** @return true if the session was connected at some point. */
     private suspend fun runSession(reg: app.gtavi.companion.data.Registration, accountId: ByteArray, preset: Int): Boolean {
@@ -122,6 +161,7 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
             return true
         }
         say("جاري الاتصال بجلسة Remote Play ($w×$h)")
+        AppState.resetPicturePath()
         val ptr = Native.sessionStart(reg.host, reg.ps5, reg.registKey, reg.morning, accountId, w, h, 30, kbps, false, source.surface, cb)
         if (ptr == 0L) {
             source.close()
@@ -135,6 +175,7 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
             while (scope.isActive) {
                 val ev = withTimeoutOrNull(1000) { events.receive() }
                 if (ev == null) {
+                    notePicturePath(ptr, source)
                     if (!store.restartFrozenStream) continue
                     val now = SystemClock.elapsedRealtime()
                     val loopAt = pipeline.lastLoopAt
@@ -143,7 +184,7 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
                     // The picture froze (or OCR stopped) without the PS5 ending the session: reconnect so translation carries on.
                     Log.i("Session", "watchdog: $v")
                     note(when (v) {
-                        StallWatchdog.Verdict.NO_FIRST_FRAME -> "ما وصلت صورة من الـ PS5، إعادة الاتصال"
+                        StallWatchdog.Verdict.NO_FIRST_FRAME -> "ما وصلت صورة من الـ PS5، إعادة الاتصال (${pathLine()})"
                         StallWatchdog.Verdict.OCR_STALLED -> "القراءة توقفت، إعادة التشغيل"
                         else -> "الصورة تجمّدت، إعادة الاتصال تلقائيًا"
                     })
@@ -157,13 +198,21 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
                     AppState.sessionConnected.value = true; say("متصل بالـ PS5 ($w×$h)")
                 }
                 if (ev.startsWith("quit:")) {
-                    note("انتهت الجلسة: ${ev.removePrefix("quit:")}")
+                    val code = ev.removePrefix("quit:").substringBefore(':').toIntOrNull() ?: 0
+                    if (!connected) refusedCode = code
+                    note(QuitReason.text(code) ?: "انتهت الجلسة: ${ev.removePrefix("quit:")}")
                     Log.i("Session", ev)
                     break
                 }
             }
         } finally {
-            noPicture = connected && source.framesSeen == 0L
+            // Only a session the watchdog ended for lack of a first picture counts: one the PS5 or the player ended early
+            // says nothing about the size.
+            // ...and only when the decoder itself gave nothing for what the PS5 sent: a smaller size can help there,
+            // not when the picture stopped later on the TV's side (drawing or reading).
+            notePicturePath(ptr, source)
+            noPicture = connected && source.framesSeen == 0L && stallVerdict == StallWatchdog.Verdict.NO_FIRST_FRAME &&
+                AppState.samplesIn > 1 && AppState.decoded == 0L   // > 1: the stream header alone counts as one sample
             AppState.sessionConnected.value = false
             AppState.connectedAt = 0
             pipeline.stop()

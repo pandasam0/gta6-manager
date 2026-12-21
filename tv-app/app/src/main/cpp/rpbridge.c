@@ -10,6 +10,7 @@
 #include <android/log.h>
 #include <android/native_window_jni.h>
 #include <media/NdkMediaCodec.h>
+#include <unistd.h>
 #include <media/NdkMediaFormat.h>
 
 #include <chiaki/common.h>
@@ -165,8 +166,10 @@ typedef struct
 	bool out_thread_started;
 	bool shutdown;
 	int64_t pts;
-	int64_t frames;
+	int64_t frames;   // video samples received from the PS5
 	int64_t bytes;
+	int64_t decoded;  // pictures the decoder produced (rendered to the surface)
+	int64_t codec_error; // last error the decoder reported while running (0 = none)
 	bool session_inited;
 } RpSession;
 
@@ -177,17 +180,27 @@ static void *codec_output_thread(void *user)
 	{
 		AMediaCodecBufferInfo info;
 		ssize_t st = AMediaCodec_dequeueOutputBuffer(s->codec, &info, 20000);
+		if(st < 0 && st != AMEDIACODEC_INFO_TRY_AGAIN_LATER && st != AMEDIACODEC_INFO_OUTPUT_FORMAT_CHANGED
+			&& st != AMEDIACODEC_INFO_OUTPUT_BUFFERS_CHANGED)
+		{
+			// A decoder error returns at once: note it for the TV's self-check and don't spin a core.
+			__atomic_store_n(&s->codec_error, (int64_t)st, __ATOMIC_RELAXED);
+			usleep(10000);
+		}
 		if(st >= 0)
 		{
 			// render=true: push the frame to the Surface (ImageReader). Kotlin side samples it at its own pace.
 			AMediaCodec_releaseOutputBuffer(s->codec, (size_t)st, info.size != 0);
+			if(info.size != 0)
+			{
+				__atomic_add_fetch(&s->decoded, 1, __ATOMIC_RELAXED);
+				__atomic_store_n(&s->codec_error, 0, __ATOMIC_RELAXED);  // working again: the old error no longer applies
+			}
 			if(info.flags & AMEDIACODEC_BUFFER_FLAG_END_OF_STREAM)
 				break;
 		}
-		chiaki_mutex_lock(&s->codec_mutex);
-		bool stop = s->shutdown;
-		chiaki_mutex_unlock(&s->codec_mutex);
-		if(stop)
+		// Read without the mutex: the sample callback can hold it for a while waiting for an input buffer.
+		if(__atomic_load_n(&s->shutdown, __ATOMIC_ACQUIRE))
 			break;
 	}
 	return NULL;
@@ -199,6 +212,7 @@ static bool video_sample_cb(uint8_t *buf, size_t buf_size, int32_t frames_lost, 
 	(void)frame_recovered;
 	RpSession *s = user;
 	bool ok = true;
+	size_t total = buf_size;
 	chiaki_mutex_lock(&s->codec_mutex);
 	if(!s->codec || s->shutdown)
 	{
@@ -207,7 +221,9 @@ static bool video_sample_cb(uint8_t *buf, size_t buf_size, int32_t frames_lost, 
 	}
 	while(buf_size > 0)
 	{
-		ssize_t idx = AMediaCodec_dequeueInputBuffer(s->codec, 10000);
+		// The first samples carry the stream header (SPS/PPS): chiaki does not resend it if it is dropped, and without it
+		// the decoder never gives a picture. Wait longer for an input buffer for those.
+		ssize_t idx = AMediaCodec_dequeueInputBuffer(s->codec, s->frames < 3 ? 300000 : 10000);
 		if(idx < 0)
 		{
 			ok = false;
@@ -217,11 +233,15 @@ static bool video_sample_cb(uint8_t *buf, size_t buf_size, int32_t frames_lost, 
 		uint8_t *dst = AMediaCodec_getInputBuffer(s->codec, (size_t)idx, &cap);
 		size_t n = buf_size < cap ? buf_size : cap;
 		memcpy(dst, buf, n);
-		AMediaCodec_queueInputBuffer(s->codec, (size_t)idx, 0, n, (uint64_t)s->pts++, 0);
+		// A frame bigger than one input buffer goes in pieces, marked as such, all with the frame's own time.
+		uint32_t flags = n < buf_size ? 8u : 0u; // 8 = AMEDIACODEC_BUFFER_FLAG_PARTIAL_FRAME (API 26+)
+		AMediaCodec_queueInputBuffer(s->codec, (size_t)idx, 0, n, (uint64_t)s->pts, flags);
 		buf += n;
 		buf_size -= n;
 	}
+	s->pts++;
 	s->frames++;
+	s->bytes += (int64_t)total;
 	chiaki_mutex_unlock(&s->codec_mutex);
 	return ok;
 }
@@ -271,21 +291,33 @@ static bool codec_start(RpSession *s, JNIEnv *env, jobject surface, int w, int h
 	if(!s->window)
 		return false;
 	const char *mime = h265 ? "video/hevc" : "video/avc";
-	s->codec = AMediaCodec_createDecoderByType(mime);
-	if(!s->codec)
-		return false;
-	AMediaFormat *fmt = AMediaFormat_new();
-	AMediaFormat_setString(fmt, AMEDIAFORMAT_KEY_MIME, mime);
-	AMediaFormat_setInt32(fmt, AMEDIAFORMAT_KEY_WIDTH, w);
-	AMediaFormat_setInt32(fmt, AMEDIAFORMAT_KEY_HEIGHT, h);
-	AMediaFormat_setInt32(fmt, "low-latency", 1);
-	media_status_t st = AMediaCodec_configure(s->codec, fmt, s->window, NULL, 0);
-	AMediaFormat_delete(fmt);
-	if(st != AMEDIA_OK)
+	// First with low latency (fewer frames held back) and a big input buffer; a decoder that doesn't support a setting
+	// refuses the whole setup (the emulator's refuses low latency), so then without low latency, and last with only
+	// type and size. A decoder that refused can't be reused: make a new one each time.
+	media_status_t st = AMEDIA_ERROR_UNKNOWN;
+	for(int attempt = 0; attempt < 3; attempt++)
 	{
-		LOGE("codec configure failed %d", (int)st);
-		return false;
+		s->codec = AMediaCodec_createDecoderByType(mime);
+		if(!s->codec)
+			return false;
+		AMediaFormat *fmt = AMediaFormat_new();
+		AMediaFormat_setString(fmt, AMEDIAFORMAT_KEY_MIME, mime);
+		AMediaFormat_setInt32(fmt, AMEDIAFORMAT_KEY_WIDTH, w);
+		AMediaFormat_setInt32(fmt, AMEDIAFORMAT_KEY_HEIGHT, h);
+		if(attempt < 2)
+			AMediaFormat_setInt32(fmt, AMEDIAFORMAT_KEY_MAX_INPUT_SIZE, w * h); // one whole 1080p key frame fits one buffer
+		if(attempt == 0)
+			AMediaFormat_setInt32(fmt, "low-latency", 1);
+		st = AMediaCodec_configure(s->codec, fmt, s->window, NULL, 0);
+		AMediaFormat_delete(fmt);
+		if(st == AMEDIA_OK)
+			break;
+		LOGE("codec configure failed %d (attempt %d)", (int)st, attempt);
+		AMediaCodec_delete(s->codec);
+		s->codec = NULL;
 	}
+	if(st != AMEDIA_OK)
+		return false;
 	if(AMediaCodec_start(s->codec) != AMEDIA_OK)
 		return false;
 	return chiaki_thread_create(&s->out_thread, codec_output_thread, s) == CHIAKI_ERR_SUCCESS && (s->out_thread_started = true);
@@ -294,7 +326,7 @@ static bool codec_start(RpSession *s, JNIEnv *env, jobject surface, int w, int h
 static void codec_stop(RpSession *s)
 {
 	chiaki_mutex_lock(&s->codec_mutex);
-	s->shutdown = true;
+	__atomic_store_n(&s->shutdown, true, __ATOMIC_RELEASE);
 	chiaki_mutex_unlock(&s->codec_mutex);
 	if(s->out_thread_started)
 	{
@@ -397,16 +429,18 @@ JNIEXPORT jlongArray JNICALL Java_app_gtavi_companion_remoteplay_Native_sessionS
 {
 	(void)self;
 	RpSession *s = (RpSession *)(intptr_t)ptr;
-	jlongArray arr = (*env)->NewLongArray(env, 2);
-	jlong v[2] = {0, 0};
+	jlongArray arr = (*env)->NewLongArray(env, 4);
+	jlong v[4] = {0, 0, 0, 0};
 	if(s)
 	{
 		chiaki_mutex_lock(&s->codec_mutex);
 		v[0] = s->frames;
 		v[1] = s->bytes;
 		chiaki_mutex_unlock(&s->codec_mutex);
+		v[2] = __atomic_load_n(&s->decoded, __ATOMIC_RELAXED);
+		v[3] = __atomic_load_n(&s->codec_error, __ATOMIC_RELAXED);
 	}
-	(*env)->SetLongArrayRegion(env, arr, 0, 2, v);
+	(*env)->SetLongArrayRegion(env, arr, 0, 4, v);
 	return arr;
 }
 

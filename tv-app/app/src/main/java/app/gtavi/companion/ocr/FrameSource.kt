@@ -6,10 +6,13 @@ import android.media.Image
 import android.media.ImageReader
 import android.os.Handler
 import android.os.HandlerThread
+import android.util.Log
 import android.view.Surface
 
 /**
- * Owns the ImageReader that the MediaCodec renders into. Frames are never displayed.
+ * Owns the ImageReader the picture is read from. Frames are never displayed.
+ * The decoder does not write into the reader itself: it renders into [GlFrameBridge], which draws each frame into the
+ * reader as plain RGBA (a TV's hardware decoder can't write RGBA, and the reader then got no readable frame at all).
  * Every new frame is taken off the reader as it arrives (so the decoder never waits on OCR) and held until the next
  * one replaces it; regions read their change grid or copy their crop from the held frame.
  */
@@ -19,10 +22,28 @@ class FrameSource(val width: Int, val height: Int) {
     private val thread = HandlerThread("frames").apply { start() }
     private val handler = Handler(thread.looper)
     private val reader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 4)
-    val surface: Surface get() = reader.surface
+    // Declared before [bridge]: its setup writes setupError.
+    /** Why the GPU path could not start, or why the newest picture could not be opened: shown in the TV's status. */
+    @Volatile var setupError: String? = null
+        private set
+    @Volatile var readError: String? = null
+        private set
+    /** Null only if the GPU path could not start (then the decoder writes into the reader directly, as before). */
+    private val bridge: GlFrameBridge? = try { GlFrameBridge(width, height, reader.surface) } catch (t: Throwable) {
+        Log.w("FrameSource", "GPU path failed, decoder writes straight to the reader", t)
+        setupError = "GPU: ${t.message}".take(120); null
+    }
+    /** Where the decoder (or the test feeder) draws. */
+    val surface: Surface get() = bridge?.inputSurface ?: reader.surface
 
     @Volatile var framesSeen = 0L
         private set
+    /** Pictures that reached the reader, readable or not (more than [framesSeen] means they could not be opened). */
+    @Volatile var arrivals = 0L
+        private set
+    /** Frames the GPU drew into the reader (0 while the decoder gives nothing). */
+    val drawn: Long get() = bridge?.drawn ?: 0L
+    val drawError: String? get() = bridge?.drawError
     @Volatile private var lastImageNs = 0L
     private val lock = Any()
     private var held: Image? = null
@@ -33,7 +54,10 @@ class FrameSource(val width: Int, val height: Int) {
 
     init {
         reader.setOnImageAvailableListener({ r ->
-            val img = try { r.acquireLatestImage() } catch (e: Exception) { null } ?: return@setOnImageAvailableListener
+            arrivals++
+            val img = try { r.acquireLatestImage() } catch (e: Exception) {
+                readError = "${e.javaClass.simpleName}: ${e.message}".take(120); null
+            } ?: return@setOnImageAvailableListener
             synchronized(lock) {
                 if (closed) { img.close(); return@setOnImageAvailableListener }
                 held?.close(); held = img; frameSeq++
@@ -109,6 +133,7 @@ class FrameSource(val width: Int, val height: Int) {
     }
 
     fun close() {
+        bridge?.release()
         reader.setOnImageAvailableListener(null, null)
         synchronized(lock) { closed = true; held?.close(); held = null }
         reader.close()
