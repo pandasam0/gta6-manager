@@ -117,6 +117,8 @@ adb shell am start -W -S -n $PKG/.ui.MainActivity >/dev/null; sleep 4
 adb shell uiautomator dump /sdcard/ui2.xml >/dev/null 2>&1; adb pull /sdcard/ui2.xml "$OUT/ui-main.xml" >/dev/null 2>&1
 shot 09-tv-main
 check "main screen has the big play button" grep -q 'text="افتح اللعبة"' "$OUT/ui-main.xml"
+check "main screen shows the app version" grep -q 'text="النسخة 0\.1\.[0-9]*"' "$OUT/ui-main.xml"
+check "phone page gets the TV app version" bash -c "jq -e '.version|test(\"^0\\\\.1\\\\.[0-9]+$\")' '$OUT/status-end.json' >/dev/null"
 B=$(grep -o 'text="ربط حساب PSN"[^>]*' "$OUT/ui-main.xml" | grep -o 'bounds="[^"]*"' | grep -o '[0-9]\+' | tr '\n' ' ')
 if [ -n "$B" ]; then
   set -- $B; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); sleep 3

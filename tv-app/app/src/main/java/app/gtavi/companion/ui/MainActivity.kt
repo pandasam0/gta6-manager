@@ -30,6 +30,7 @@ class MainActivity : AppCompatActivity() {
         val store = Store(this)
         val root = Ui.column(this)
         root.addView(Ui.text(this, "رفيق ليونيدا: شاشة التجربة", 26f, true))
+        root.addView(Ui.text(this, "النسخة " + Updater.installedName(this), 15f))
         app.gtavi.companion.completion.CompletionWatcher.ensureStarted(applicationContext)
         root.addView(Ui.button(this, "تقدّمي: 100% والبلاتينيوم") { startActivity(Intent(this, ProgressActivity::class.java)) })
         status = Ui.text(this, "", 20f, true); root.addView(status)

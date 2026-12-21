@@ -213,6 +213,7 @@ object SetupServer {
             .put("status", AppState.status.value)
             .put("diag", AppState.diagnosis.value)
             .put("update", Updater.ready?.first?.versionName)
+            .put("version", Updater.installedName(app))
     }
 
     /** Second screen on the phone: overall %, what's left per category, and the closest thing to finish next. */

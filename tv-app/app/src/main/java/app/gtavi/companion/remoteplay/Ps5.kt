@@ -70,11 +70,18 @@ object Ps5 {
     }
 
     /** Wakes the PS5 if needed and waits until Remote Play is ready. @return true when ready. */
-    suspend fun wakeAndWait(reg: Registration, timeoutMs: Long = 35_000, onStep: (String) -> Unit = {}): Boolean {
+    suspend fun wakeAndWait(start: Registration, store: Store? = null, timeoutMs: Long = 35_000, onStep: (String) -> Unit = {}): Boolean {
         val end = System.currentTimeMillis() + timeoutMs
         var sent = false
+        var reg = start
+        var searched = false
         while (System.currentTimeMillis() < end) {
-            val c = Discovery.scan(1000, reg.host).firstOrNull()
+            var c = Discovery.scan(1000, reg.host).firstOrNull()
+            if (c == null && !searched && store != null) {
+                // Nothing at the saved address: find the PS5 on the network once (its address may have changed), then wake it there.
+                searched = true
+                Ps5Locator.relocate(store, reg)?.let { reg = it; sent = false; c = Discovery.scan(1000, reg.host).firstOrNull() }
+            }
             if (c?.ready == true) return true
             if (!sent || c == null || c.standby) { onStep("تشغيل الـ PS5..."); wake(reg); sent = true }
             delay(2000)
