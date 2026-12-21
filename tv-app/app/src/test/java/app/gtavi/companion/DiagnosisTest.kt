@@ -2,6 +2,7 @@ package app.gtavi.companion
 
 import app.gtavi.companion.service.Diagnosis
 import app.gtavi.companion.service.Resolution
+import app.gtavi.companion.service.QuitReason
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -31,22 +32,40 @@ class DiagnosisTest {
         assertEquals(Resolution.Size(1280, 720, 10000), Resolution.of(3))
         assertEquals(Resolution.Size(960, 540, 6000), Resolution.of(2))
     }
-    @Test fun only1080pFallsBackOnItsOwn() {
+    @Test fun fallsBackOneSizeAtATime() {
         assertNull(Resolution.fallback(4, 1)); assertEquals(3, Resolution.fallback(4, 2))
-        assertNull(Resolution.fallback(3, 5)); assertNull(Resolution.fallback(2, 5))
+        assertEquals(2, Resolution.fallback(3, 2)); assertNull(Resolution.fallback(2, 5))
     }
     @Test fun pickerStepsDownAfterTwoSessionsWithNoPicture() {
         val p = Resolution.Picker()
-        assertEquals(4, p.next(4)); assertNull(p.report(4, noPicture = true))
-        assertEquals(4, p.next(4)); assertEquals(3, p.report(4, noPicture = true))
-        assertEquals(3, p.next(4)); assertNull(p.report(3, noPicture = true)); assertNull(p.report(3, noPicture = true))
-        assertEquals(3, p.next(4))                       // stays at 720p, never 540p on its own
+        assertEquals(4, p.next(4)); assertNull(p.report(4, connected = true, noPicture = true))
+        assertEquals(4, p.next(4)); assertEquals(3, p.report(4, connected = true, noPicture = true))
+        assertEquals(3, p.next(4)); assertNull(p.report(3, connected = true, noPicture = true)); assertEquals(2, p.report(3, connected = true, noPicture = true))
+        assertEquals(2, p.next(4)); assertEquals(2, p.capped())
         assertEquals(2, p.next(2)); assertEquals(4, p.next(4))   // picking a size in Settings starts over
+        assertNull(p.capped())
+    }
+    @Test fun aBusyRefusalBetweenTwoNoPictureSessionsStillStepsDown() {
+        // What the TV did on Dec 21: 1080p connected with no picture, then the PS5 answered «Remote Play in use».
+        val p = Resolution.Picker()
+        p.next(4); assertNull(p.report(4, connected = true, noPicture = true))
+        p.next(4); assertNull(p.report(4, connected = false, noPicture = false))
+        p.next(4); assertNull(p.report(4, connected = false, noPicture = false))
+        p.next(4); assertEquals(3, p.report(4, connected = true, noPicture = true))
+        assertEquals(3, p.next(4))
     }
     @Test fun pickerIgnoresSessionsThatHadAPicture() {
         val p = Resolution.Picker()
-        p.next(4); p.report(4, true); p.next(4); p.report(4, false); p.next(4); assertNull(p.report(4, true))
+        p.next(4); p.report(4, true, true); p.next(4); p.report(4, true, false); p.next(4); assertNull(p.report(4, true, true))
         assertEquals(4, p.next(4))
+    }
+    @Test fun aSavedCapStaysForTheSameChoiceOnly() {
+        assertEquals(3, Resolution.Picker(cap = 3, choiceSeen = 4).next(4))
+        assertEquals(2, Resolution.Picker(cap = 3, choiceSeen = 4).next(2))
+    }
+    @Test fun quitReasonsInPlainWords() {
+        assertEquals("الـ PS5 مشغول بجلسة Remote Play ثانية", QuitReason.text(QuitReason.RP_IN_USE))
+        assertNull(QuitReason.text(QuitReason.STOPPED)); assertNull(QuitReason.text(0)); assertNull(QuitReason.text(99))
     }
     @Test fun settingsButtonCycles() { assertEquals(3, Resolution.next(4)); assertEquals(2, Resolution.next(3)); assertEquals(4, Resolution.next(2)) }
 }

@@ -62,7 +62,9 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
     }
 
     /** Steps 1080p down to 720p for this run when it keeps giving no picture (see Resolution.Picker). */
-    private val sizes = Resolution.Picker()
+    private val sizes = store.resolutionCap?.let { Resolution.Picker(cap = it, choiceSeen = store.resolutionPreset) } ?: Resolution.Picker()
+    /** Set by runSession from the PS5's answer: it turned the session away (e.g. Remote Play busy), before any picture. */
+    private var refusedCode = 0
     /** Set by runSession: the session connected but never produced a single picture (decoder refused the size). */
     private var noPicture = false
 
@@ -86,13 +88,16 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
                 delay(6_000); continue
             }
             val preset = sizes.next(store.resolutionPreset)
-            noPicture = false
+            noPicture = false; refusedCode = 0
             val ok = runSession(reg, profile.accountId(), preset)
-            sizes.report(preset, noPicture)?.let { lower ->
+            sizes.report(preset, connected = ok && refusedCode == 0, noPicture = noPicture)?.let { lower ->
+                store.resolutionCap = lower
                 note("ما وصلت صورة بدقة ${Resolution.label(preset)} مرتين، صار يستخدم ${Resolution.label(lower)}")
             }
             backoff = if (ok) 3_000L else (backoff * 2).coerceAtMost(60_000L)
-            say("انقطع الاتصال، إعادة المحاولة بعد ${backoff / 1000} ث")
+            // The PS5 keeps the last session for a few seconds after it ends; asking again at once is refused as "busy".
+            if (refusedCode == QuitReason.RP_IN_USE) backoff = maxOf(backoff, 10_000L)
+            say((QuitReason.text(refusedCode)?.let { "$it، " } ?: "انقطع الاتصال، ") + "إعادة المحاولة بعد ${backoff / 1000} ث")
             delay(backoff)
         }
     }
@@ -157,7 +162,9 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
                     AppState.sessionConnected.value = true; say("متصل بالـ PS5 ($w×$h)")
                 }
                 if (ev.startsWith("quit:")) {
-                    note("انتهت الجلسة: ${ev.removePrefix("quit:")}")
+                    val code = ev.removePrefix("quit:").substringBefore(':').toIntOrNull() ?: 0
+                    if (!connected) refusedCode = code
+                    note(QuitReason.text(code) ?: "انتهت الجلسة: ${ev.removePrefix("quit:")}")
                     Log.i("Session", ev)
                     break
                 }

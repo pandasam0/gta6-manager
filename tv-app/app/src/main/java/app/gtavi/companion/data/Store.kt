@@ -79,7 +79,13 @@ class Store(ctx: Context) {
      *  at 540p; the session drops to 720p on its own if 1080p keeps failing. */
     var resolutionPreset: Int
         get() = plain.getInt("res_preset", 4)
-        set(v) { plain.edit().putInt("res_preset", v).apply() }
+        // A new choice in Settings starts over: the size the app stepped down to was for the old choice.
+        set(v) { plain.edit().putInt("res_preset", v).remove("res_cap").apply() }
+
+    /** A smaller size the app stepped down to after the chosen one gave no picture (kept across restarts). */
+    var resolutionCap: Int?
+        get() = plain.getInt("res_cap", 0).takeIf { it > 0 }
+        set(v) { plain.edit().apply { if (v == null) remove("res_cap") else putInt("res_cap", v) }.apply() }
 
     /** Look of the Arabic line, from ready-made choices (defaults match the earlier fixed look: 26sp, 70% box, 70% width, 90px). */
     var subtitleStyle: app.gtavi.companion.overlay.SubtitleStyle
