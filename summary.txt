@@ -1,0 +1,2 @@
+run phone1-1: PASS
+shard phone1: passed 1 / 1
