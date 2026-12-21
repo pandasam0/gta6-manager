@@ -192,14 +192,15 @@ static void *codec_output_thread(void *user)
 			// render=true: push the frame to the Surface (ImageReader). Kotlin side samples it at its own pace.
 			AMediaCodec_releaseOutputBuffer(s->codec, (size_t)st, info.size != 0);
 			if(info.size != 0)
+			{
 				__atomic_add_fetch(&s->decoded, 1, __ATOMIC_RELAXED);
+				__atomic_store_n(&s->codec_error, 0, __ATOMIC_RELAXED);  // working again: the old error no longer applies
+			}
 			if(info.flags & AMEDIACODEC_BUFFER_FLAG_END_OF_STREAM)
 				break;
 		}
-		chiaki_mutex_lock(&s->codec_mutex);
-		bool stop = s->shutdown;
-		chiaki_mutex_unlock(&s->codec_mutex);
-		if(stop)
+		// Read without the mutex: the sample callback can hold it for a while waiting for an input buffer.
+		if(__atomic_load_n(&s->shutdown, __ATOMIC_ACQUIRE))
 			break;
 	}
 	return NULL;
@@ -232,10 +233,13 @@ static bool video_sample_cb(uint8_t *buf, size_t buf_size, int32_t frames_lost, 
 		uint8_t *dst = AMediaCodec_getInputBuffer(s->codec, (size_t)idx, &cap);
 		size_t n = buf_size < cap ? buf_size : cap;
 		memcpy(dst, buf, n);
-		AMediaCodec_queueInputBuffer(s->codec, (size_t)idx, 0, n, (uint64_t)s->pts++, 0);
+		// A frame bigger than one input buffer goes in pieces, marked as such, all with the frame's own time.
+		uint32_t flags = n < buf_size ? 8u : 0u; // 8 = AMEDIACODEC_BUFFER_FLAG_PARTIAL_FRAME (API 26+)
+		AMediaCodec_queueInputBuffer(s->codec, (size_t)idx, 0, n, (uint64_t)s->pts, flags);
 		buf += n;
 		buf_size -= n;
 	}
+	s->pts++;
 	s->frames++;
 	s->bytes += (int64_t)total;
 	chiaki_mutex_unlock(&s->codec_mutex);
@@ -287,10 +291,11 @@ static bool codec_start(RpSession *s, JNIEnv *env, jobject surface, int w, int h
 	if(!s->window)
 		return false;
 	const char *mime = h265 ? "video/hevc" : "video/avc";
-	// First with low latency (fewer frames held back); a decoder that doesn't support it refuses the whole setup
-	// (the emulator's does), so then once more without it. A decoder that refused can't be reused: make a new one.
+	// First with low latency (fewer frames held back) and a big input buffer; a decoder that doesn't support a setting
+	// refuses the whole setup (the emulator's refuses low latency), so then without low latency, and last with only
+	// type and size. A decoder that refused can't be reused: make a new one each time.
 	media_status_t st = AMEDIA_ERROR_UNKNOWN;
-	for(int attempt = 0; attempt < 2; attempt++)
+	for(int attempt = 0; attempt < 3; attempt++)
 	{
 		s->codec = AMediaCodec_createDecoderByType(mime);
 		if(!s->codec)
@@ -299,14 +304,15 @@ static bool codec_start(RpSession *s, JNIEnv *env, jobject surface, int w, int h
 		AMediaFormat_setString(fmt, AMEDIAFORMAT_KEY_MIME, mime);
 		AMediaFormat_setInt32(fmt, AMEDIAFORMAT_KEY_WIDTH, w);
 		AMediaFormat_setInt32(fmt, AMEDIAFORMAT_KEY_HEIGHT, h);
-		AMediaFormat_setInt32(fmt, AMEDIAFORMAT_KEY_MAX_INPUT_SIZE, w * h); // one whole 1080p key frame fits one buffer
+		if(attempt < 2)
+			AMediaFormat_setInt32(fmt, AMEDIAFORMAT_KEY_MAX_INPUT_SIZE, w * h); // one whole 1080p key frame fits one buffer
 		if(attempt == 0)
 			AMediaFormat_setInt32(fmt, "low-latency", 1);
 		st = AMediaCodec_configure(s->codec, fmt, s->window, NULL, 0);
 		AMediaFormat_delete(fmt);
 		if(st == AMEDIA_OK)
 			break;
-		LOGE("codec configure failed %d (low latency %s)", (int)st, attempt == 0 ? "on" : "off");
+		LOGE("codec configure failed %d (attempt %d)", (int)st, attempt);
 		AMediaCodec_delete(s->codec);
 		s->codec = NULL;
 	}
@@ -320,7 +326,7 @@ static bool codec_start(RpSession *s, JNIEnv *env, jobject surface, int w, int h
 static void codec_stop(RpSession *s)
 {
 	chiaki_mutex_lock(&s->codec_mutex);
-	s->shutdown = true;
+	__atomic_store_n(&s->shutdown, true, __ATOMIC_RELEASE);
 	chiaki_mutex_unlock(&s->codec_mutex);
 	if(s->out_thread_started)
 	{

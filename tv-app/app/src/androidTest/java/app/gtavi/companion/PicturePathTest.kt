@@ -35,7 +35,7 @@ class PicturePathTest {
 
     /** The self-check the app runs on the TV at start: the shipped clip through this device's decoder, GPU step and OCR. */
     @Test fun appSelfCheckPasses() {
-        val r = kotlinx.coroutines.runBlocking { app.gtavi.companion.ocr.PictureSelfCheck.run(androidx.test.core.app.ApplicationProvider.getApplicationContext()) }
+        val r = kotlinx.coroutines.runBlocking { app.gtavi.companion.ocr.PictureSelfCheck.run(androidx.test.core.app.ApplicationProvider.getApplicationContext()) }!!
         assertTrue(r.line, r.ok)
     }
 
@@ -166,7 +166,7 @@ class PicturePathTest {
         var dec = MediaCodec.createDecoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
         try {
             dec.configure(MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, w, h).apply { setInteger("low-latency", 1) }, surface, null, 0)
-        } catch (e: MediaCodec.CodecException) {
+        } catch (e: Exception) {   // CodecException, IllegalArgumentException or IllegalStateException
             dec.release()
             dec = MediaCodec.createDecoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
             dec.configure(MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, w, h), surface, null, 0)

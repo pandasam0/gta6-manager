@@ -14,6 +14,7 @@ import app.gtavi.companion.remoteplay.SessionCallback
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -25,6 +26,7 @@ import kotlinx.coroutines.withTimeoutOrNull
  * wait until the console is ready (not standby), connect at low resolution, run OCR on frames, reconnect on drop.
  */
 class SessionManager(private val ctx: Context, private val scope: CoroutineScope) {
+    private companion object { const val SC_RUNNING = "selfcheck_running" }
     private val store = Store(ctx)
     private var job: Job? = null
 
@@ -69,12 +71,23 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
     private var noPicture = false
 
     private suspend fun loop() {
+        if (AppState.selfCheck.isEmpty() && store.plain.getBoolean(SC_RUNNING, false)) {
+            // The last check never finished (the app died during it, e.g. in the TV's decoder): don't risk it again.
+            AppState.selfCheck = "فحص الصورة تخطّى: المرة الماضية ما خلص"
+            store.plain.edit().putBoolean(SC_RUNNING, false).commit()
+        }
         if (AppState.selfCheck.isEmpty() && app.gtavi.companion.debug.TestHooks.replayDir == null) {
+            store.plain.edit().putBoolean(SC_RUNNING, true).commit()
             // Before the first session (the decoder is free): proves the TV can decode and read a picture, no PS5 needed.
             say("فحص قراءة الصورة في التلفزيون...")
-            val r = app.gtavi.companion.ocr.PictureSelfCheck.run(ctx)
-            AppState.selfCheck = r.line
-            Log.i("Session", "self-check: ${r.line}")
+            // Its own job, waited for at most 25 s: a stuck decoder or text recognition must never keep the TV from the PS5.
+            val check = scope.async(Dispatchers.IO) { app.gtavi.companion.ocr.PictureSelfCheck.run(ctx) }
+            val r = withTimeoutOrNull(25_000) { check.await() }
+            if (r != null || !check.isActive) {
+                AppState.selfCheck = r?.line ?: ""
+            } else AppState.selfCheck = "فحص الصورة ✗: ما خلص خلال 25 ث"
+            store.plain.edit().putBoolean(SC_RUNNING, false).commit()
+            Log.i("Session", "self-check: ${AppState.selfCheck}")
         }
         var backoff = 3_000L
         while (scope.isActive) {
@@ -199,7 +212,7 @@ class SessionManager(private val ctx: Context, private val scope: CoroutineScope
             // not when the picture stopped later on the TV's side (drawing or reading).
             notePicturePath(ptr, source)
             noPicture = connected && source.framesSeen == 0L && stallVerdict == StallWatchdog.Verdict.NO_FIRST_FRAME &&
-                AppState.samplesIn > 0 && AppState.decoded == 0L
+                AppState.samplesIn > 1 && AppState.decoded == 0L   // > 1: the stream header alone counts as one sample
             AppState.sessionConnected.value = false
             AppState.connectedAt = 0
             pipeline.stop()
