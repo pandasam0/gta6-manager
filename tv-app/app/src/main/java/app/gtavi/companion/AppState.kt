@@ -46,6 +46,13 @@ object AppState {
     val diagnosis = MutableStateFlow("")
     fun resetSessionCounters() { stripReads = 0; dialogueReads = 0; linesShown = 0; lastLineAt = 0 }
     val frames = MutableStateFlow(0L)
+    /** The picture's path this session, stage by stage (see Diagnosis.noPicture); -1 = no session. */
+    @Volatile var samplesIn = -1L
+    @Volatile var decoded = -1L
+    @Volatile var drawn = -1L
+    @Volatile var arrivals = -1L
+    @Volatile var pictureError: String? = null
+    fun resetPicturePath() { samplesIn = -1; decoded = -1; drawn = -1; arrivals = -1; pictureError = null }
     val lastFrameAgeMs = MutableStateFlow(-1L)
     /** Bumped when the picture froze and the session is being restarted (the overlay clears its stale line). */
     val streamRestarts = MutableStateFlow(0)

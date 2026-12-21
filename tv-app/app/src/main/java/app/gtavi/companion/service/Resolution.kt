@@ -20,7 +20,7 @@ object Resolution {
     fun label(preset: Int) = when { preset >= P1080 -> "1080p"; preset == P720 -> "720p"; else -> "540p" }
 
     /** After two sessions in a row that connected but never sent a picture, one size down: 1080p -> 720p -> 540p.
-     *  A small picture is better than none (yesterday's TV played at 540p and read lines; 1080p sent nothing). */
+     *  A small picture is better than none. */
     fun fallback(preset: Int, fails: Int): Int? = when {
         fails < 2 -> null
         preset >= P1080 -> P720

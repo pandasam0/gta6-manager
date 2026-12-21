@@ -24,7 +24,7 @@ object Native {
         width: Int, height: Int, fps: Int, bitrate: Int, h265: Boolean, surface: Surface, cb: SessionCallback
     ): Long
 
-    /** [frames, bytes] */
+    /** [video samples from the PS5, their bytes, pictures the decoder produced] */
     external fun sessionStats(ptr: Long): LongArray
     external fun sessionStop(ptr: Long)
 }

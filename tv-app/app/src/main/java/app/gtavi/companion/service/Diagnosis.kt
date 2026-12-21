@@ -20,6 +20,16 @@ object Diagnosis {
         val dialogueReads: Long,
         val linesShown: Long,
         val msSinceLastLine: Long?,
+        /**
+         * Where the picture stops while none is readable, stage by stage (-1 = not known):
+         * video samples from the PS5, pictures out of the decoder, pictures drawn by the GPU, pictures that reached the reader.
+         */
+        val samplesIn: Long = -1,
+        val decoded: Long = -1,
+        val drawn: Long = -1,
+        val arrivals: Long = -1,
+        /** The error that stopped the picture, if one was seen (GPU setup, drawing or opening the picture). */
+        val pictureError: String? = null,
     )
 
     /** After this long connected with no dialogue found, the game's own subtitles are probably off. */
@@ -28,7 +38,7 @@ object Diagnosis {
     fun of(i: Input): String = when {
         !i.overlayAllowed -> "صلاحية العرض فوق التطبيقات مقفلة، فالترجمة ما تقدر تطلع فوق اللعبة: افتح التطبيق واضغط «صلاحية العرض فوق التطبيقات» وفعّلها"
         !i.connected -> ""   // the connection status already says what is happening
-        i.frames == 0L -> "متصل بس ما وصلت صورة من الـ PS5 بعد"
+        i.frames == 0L -> noPicture(i)
         i.lastFrameAgeMs > 5_000 -> "الصورة من الـ PS5 واقفة، يعيد الاتصال تلقائيًا"
         !i.modelReady -> "نموذج الترجمة ما تحمّل بعد (يحتاج نت أول مرة)، يعيد المحاولة كل دقيقة"
         !i.subtitleTranslationOn -> "ترجمة الحوار مطفية في إعدادات التطبيق"
@@ -39,6 +49,18 @@ object Diagnosis {
             "ما شفت حوار إنجليزي أسفل الشاشة من أكثر من 4 دقائق؛ إذا فيه كلام وما يطلع، شغّل Subtitles في إعدادات اللعبة وكبّر حجمها"
         i.linesShown == 0L -> "يقرأ أسفل الشاشة، بانتظار أول جملة حوار"
         else -> "يترجم: ${i.linesShown} جملة" + (i.msSinceLastLine?.let { "، آخرها قبل ${ago(it)}" } ?: "")
+    }
+
+    /** Names the stage where the picture stops, so a problem on the TV can be told apart from one on the PS5. */
+    private fun noPicture(i: Input): String {
+        val err = i.pictureError?.let { " ($it)" } ?: ""
+        return when {
+            i.samplesIn == 0L -> "متصل بس الـ PS5 ما أرسل صورة بعد"
+            i.samplesIn > 0 && i.decoded == 0L -> "الـ PS5 يرسل صورة بس فك الفيديو في التلفزيون ما طلع شي$err"
+            i.decoded > 0 && i.drawn == 0L -> "فك الفيديو شغال بس رسم الصورة للقراءة ما اشتغل$err"
+            i.arrivals > 0 -> "الصورة توصل بس ما تنفتح للقراءة$err"
+            else -> "متصل بس ما وصلت صورة من الـ PS5 بعد$err"
+        }
     }
 
     private fun ago(ms: Long): String {

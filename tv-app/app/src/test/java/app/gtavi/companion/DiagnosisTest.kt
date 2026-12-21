@@ -1,5 +1,6 @@
 package app.gtavi.companion
 
+import app.gtavi.companion.service.Backoff
 import app.gtavi.companion.service.Diagnosis
 import app.gtavi.companion.service.Resolution
 import app.gtavi.companion.service.QuitReason
@@ -66,6 +67,22 @@ class DiagnosisTest {
     @Test fun quitReasonsInPlainWords() {
         assertEquals("الـ PS5 مشغول بجلسة Remote Play ثانية", QuitReason.text(QuitReason.RP_IN_USE))
         assertNull(QuitReason.text(QuitReason.STOPPED)); assertNull(QuitReason.text(0)); assertNull(QuitReason.text(99))
+    }
+    // Where the picture stops, as the TV reports it (Dec 21: connected, PS5 sending, nothing readable).
+    @Test fun noPictureNamesTheStage() {
+        val none = ok.copy(frames = 0)
+        assertTrue(Diagnosis.of(none.copy(samplesIn = 0)).contains("ما أرسل"))
+        assertTrue(Diagnosis.of(none.copy(samplesIn = 400, decoded = 0)).contains("فك الفيديو"))
+        assertTrue(Diagnosis.of(none.copy(samplesIn = 400, decoded = 390, drawn = 0, pictureError = "eglSwapBuffers 0x300d")).let { it.contains("رسم") && it.contains("0x300d") })
+        assertTrue(Diagnosis.of(none.copy(samplesIn = 400, decoded = 390, drawn = 390, arrivals = 390, pictureError = "UnsupportedOperationException: format")).contains("ما تنفتح"))
+        assertTrue(Diagnosis.of(none).contains("ما وصلت صورة"))   // stages unknown (older line)
+    }
+    @Test fun busyAndAfterSessionWaitTenSecondsAndNeverDouble() {
+        assertEquals(10_000L, Backoff.next(3_000, connected = true, refusedCode = 0))
+        assertEquals(10_000L, Backoff.next(10_000, connected = false, refusedCode = QuitReason.RP_IN_USE))
+        assertEquals(10_000L, Backoff.next(40_000, connected = false, refusedCode = QuitReason.RP_IN_USE))
+        assertEquals(6_000L, Backoff.next(3_000, connected = false, refusedCode = 0))
+        assertEquals(60_000L, Backoff.next(50_000, connected = false, refusedCode = 0))
     }
     @Test fun settingsButtonCycles() { assertEquals(3, Resolution.next(4)); assertEquals(2, Resolution.next(3)); assertEquals(4, Resolution.next(2)) }
 }

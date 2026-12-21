@@ -85,6 +85,11 @@ class Controller(private val ctx: Context, private val scope: CoroutineScope) {
                     dialogueReads = AppState.dialogueReads,
                     linesShown = AppState.linesShown,
                     msSinceLastLine = AppState.lastLineAt.takeIf { it > 0 }?.let { now - it },
+                    samplesIn = AppState.samplesIn,
+                    decoded = AppState.decoded,
+                    drawn = AppState.drawn,
+                    arrivals = AppState.arrivals,
+                    pictureError = AppState.pictureError,
                 ))
                 kotlinx.coroutines.delay(2_000)
             }

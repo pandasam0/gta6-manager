@@ -76,7 +76,7 @@ class Store(ctx: Context) {
         set(v) { plain.edit().putBoolean("auto_start", v).apply() }
 
     /** 2 = 540p, 3 = 720p, 4 = 1080p (see service.Resolution). 1080p by default: game subtitles are too small to read
-     *  at 540p; the session drops to 720p on its own if 1080p keeps failing. */
+     *  at 540p; the session steps down one size at a time on its own if a size keeps giving no picture. */
     var resolutionPreset: Int
         get() = plain.getInt("res_preset", 4)
         // A new choice in Settings starts over: the size the app stepped down to was for the old choice.
@@ -158,15 +158,21 @@ class Store(ctx: Context) {
          * strip; both would keep the new defaults from ever applying. A subtitle strip the player moved by hand is kept.
          */
         fun migrateReadingDefaults(plain: android.content.SharedPreferences) {
-            if (plain.getInt("prefs_v", 0) >= 2) return
-            val e = plain.edit().remove("res_preset")
-            val old = mapOf("l" to 0.08f, "t" to 0.84f, "r" to 0.92f, "b" to 0.95f)
-            val atOld = old.all { (k, v) ->
-                val key = "rg_subtitle_$k"
-                !plain.contains(key) || runCatching { kotlin.math.abs(plain.getFloat(key, v) - v) < 0.001f }.getOrDefault(true)
+            val ver = plain.getInt("prefs_v", 0)
+            if (ver >= 3) return
+            val e = plain.edit()
+            if (ver < 2) {
+                val old = mapOf("l" to 0.08f, "t" to 0.84f, "r" to 0.92f, "b" to 0.95f)
+                val atOld = old.all { (k, v) ->
+                    val key = "rg_subtitle_$k"
+                    !plain.contains(key) || runCatching { kotlin.math.abs(plain.getFloat(key, v) - v) < 0.001f }.getOrDefault(true)
+                }
+                if (atOld) old.keys.forEach { e.remove("rg_subtitle_$it") }
             }
-            if (atOld) old.keys.forEach { e.remove("rg_subtitle_$it") }
-            e.putInt("prefs_v", 2).apply()
+            // v2 and v3 both go back to the default picture size: v3 because 540p was set on Dec 21 only to get around
+            // the missing picture (fixed in this version), and subtitles are too small to read at 540p.
+            e.remove("res_preset").remove("res_cap")
+            e.putInt("prefs_v", 3).apply()
         }
     }
 }

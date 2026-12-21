@@ -165,8 +165,9 @@ typedef struct
 	bool out_thread_started;
 	bool shutdown;
 	int64_t pts;
-	int64_t frames;
+	int64_t frames;   // video samples received from the PS5
 	int64_t bytes;
+	int64_t decoded;  // pictures the decoder produced (rendered to the surface)
 	bool session_inited;
 } RpSession;
 
@@ -181,6 +182,8 @@ static void *codec_output_thread(void *user)
 		{
 			// render=true: push the frame to the Surface (ImageReader). Kotlin side samples it at its own pace.
 			AMediaCodec_releaseOutputBuffer(s->codec, (size_t)st, info.size != 0);
+			if(info.size != 0)
+				__atomic_add_fetch(&s->decoded, 1, __ATOMIC_RELAXED);
 			if(info.flags & AMEDIACODEC_BUFFER_FLAG_END_OF_STREAM)
 				break;
 		}
@@ -199,6 +202,7 @@ static bool video_sample_cb(uint8_t *buf, size_t buf_size, int32_t frames_lost, 
 	(void)frame_recovered;
 	RpSession *s = user;
 	bool ok = true;
+	size_t total = buf_size;
 	chiaki_mutex_lock(&s->codec_mutex);
 	if(!s->codec || s->shutdown)
 	{
@@ -222,6 +226,7 @@ static bool video_sample_cb(uint8_t *buf, size_t buf_size, int32_t frames_lost, 
 		buf_size -= n;
 	}
 	s->frames++;
+	s->bytes += (int64_t)total;
 	chiaki_mutex_unlock(&s->codec_mutex);
 	return ok;
 }
@@ -397,16 +402,17 @@ JNIEXPORT jlongArray JNICALL Java_app_gtavi_companion_remoteplay_Native_sessionS
 {
 	(void)self;
 	RpSession *s = (RpSession *)(intptr_t)ptr;
-	jlongArray arr = (*env)->NewLongArray(env, 2);
-	jlong v[2] = {0, 0};
+	jlongArray arr = (*env)->NewLongArray(env, 3);
+	jlong v[3] = {0, 0, 0};
 	if(s)
 	{
 		chiaki_mutex_lock(&s->codec_mutex);
 		v[0] = s->frames;
 		v[1] = s->bytes;
 		chiaki_mutex_unlock(&s->codec_mutex);
+		v[2] = __atomic_load_n(&s->decoded, __ATOMIC_RELAXED);
 	}
-	(*env)->SetLongArrayRegion(env, arr, 0, 2, v);
+	(*env)->SetLongArrayRegion(env, arr, 0, 3, v);
 	return arr;
 }
 
