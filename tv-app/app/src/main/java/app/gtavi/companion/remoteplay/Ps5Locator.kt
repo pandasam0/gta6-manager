@@ -16,7 +16,13 @@ object Ps5Locator {
      */
     fun pick(found: List<Console>, nickname: String): Console? {
         val ps5s = found.filter { it.ps5 }
-        if (nickname.isNotBlank()) return ps5s.firstOrNull { it.name.trim().equals(nickname.trim(), ignoreCase = true) }
+        // The saved name comes from registration, which keeps at most 31 bytes (a long name can end cut mid-letter):
+        // a long saved name also matches the start of the full name the network search reports.
+        val want = nickname.trim().trimEnd('\uFFFD').trim()
+        if (want.isNotEmpty()) return ps5s.firstOrNull {
+            val name = it.name.trim()
+            name.equals(want, ignoreCase = true) || (want.length >= 12 && name.startsWith(want, ignoreCase = true))
+        }
         return ps5s.singleOrNull()
     }
 

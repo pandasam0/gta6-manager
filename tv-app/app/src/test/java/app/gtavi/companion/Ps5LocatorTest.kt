@@ -25,4 +25,11 @@ class Ps5LocatorTest {
         assertNull(Ps5Locator.pick(listOf(c("192.168.1.31", "A"), c("192.168.1.32", "B")), ""))   // two PS5s: could be a guest's
         assertNull(Ps5Locator.pick(emptyList(), ""))
     }
+
+    @Test fun aLongNameCutAtRegistrationStillMatches() {
+        val full = "بلايستيشن خليل في الصالة"          // longer than registration keeps
+        val cut = full.take(14) + "\uFFFD"            // cut mid-letter
+        assertEquals("192.168.1.31", Ps5Locator.pick(listOf(c("192.168.1.31", full)), cut)?.host)
+        assertNull(Ps5Locator.pick(listOf(c("192.168.1.31", "PS5-1234")), "PS5"))  // a short saved name must match whole
+    }
 }

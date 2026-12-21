@@ -27,7 +27,8 @@ class PlayActivity : AppCompatActivity() {
             // the app's own screen, so an update waiting there was never seen. Once per app run; a «إلغاء» goes on to the game next time.
             app.gtavi.companion.update.Updater.ready?.let { (info, _) ->
                 step.text = "تحديث ${info.versionName} جاهز: اضغط «تثبيت»، وبعدها افتح اللعبة مرة ثانية"
-                if (app.gtavi.companion.update.Updater.offer(this@PlayActivity)) return@launch
+                // Close the tile's screen behind the installer: pressing the tile again (after «إلغاء») then starts fresh.
+                if (app.gtavi.companion.update.Updater.offer(this@PlayActivity)) { finish(); return@launch }
                 step.text = "جاري التجهيز..."
             }
             val ok = GameLauncher.open(this@PlayActivity) { s -> runOnUiThread { step.text = s } }

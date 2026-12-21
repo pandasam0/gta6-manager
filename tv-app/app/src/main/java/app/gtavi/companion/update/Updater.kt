@@ -54,6 +54,10 @@ object Updater {
     }.getOrDefault(false)
 
     private const val PREFS = "updates"
+    /** Whole downloads that didn't match version.json before that build is set aside (network drops don't count). */
+    const val MAX_BAD_FILES = 3
+    /** The downloaded file isn't the one version.json describes (as opposed to a dropped connection). */
+    private class BadFile(msg: String) : Exception(msg)
     private fun rejectedKey(info: UpdateInfo) = "${info.versionCode}:${info.sha256}"
 
     /** Checks the link and downloads a newer build if there is one. Safe to call often; returns the ready update or null. */
@@ -73,8 +77,18 @@ object Updater {
             // (Before, a dropped connection mid-download marked the build as rejected, so the TV never offered it.)
             val got = runCatching {
                 if (!(apk.exists() && apk.length() == info.size && sha256(apk) == info.sha256)) download(info, apk)
-            }.onFailure { Log.w(TAG, "update ${info.versionName} download failed: ${it.message}") }.isSuccess
-            if (!got) { apk.delete(); return@withLock null }
+            }.onFailure { Log.w(TAG, "update ${info.versionName} download failed: ${it.message}") }
+            if (got.isFailure) {
+                apk.delete()
+                // A file that arrived whole but doesn't match version.json (a half-finished publish, a stale cache) is
+                // tried again a few times, then set aside, so a bad file can't cost a 70 MB download every hour.
+                if (got.exceptionOrNull() is BadFile) {
+                    val n = prefs.getInt("bad:" + rejectedKey(info), 0) + 1
+                    prefs.edit().putInt("bad:" + rejectedKey(info), n).apply()
+                    if (n >= MAX_BAD_FILES) prefs.edit().putString("rejected", rejectedKey(info)).apply()
+                }
+                return@withLock null
+            }
             val ok = runCatching { verify(app, info, apk) }.getOrDefault(false)
             if (!ok) { apk.delete(); prefs.edit().putString("rejected", rejectedKey(info)).apply(); return@withLock null }
             cleanup(app, keep = apk)
@@ -100,14 +114,15 @@ object Updater {
         val c = URL(info.url).openConnection() as HttpURLConnection
         c.connectTimeout = 15_000; c.readTimeout = 30_000; c.instanceFollowRedirects = false
         try {
-            if (c.responseCode != 200) error("HTTP ${c.responseCode}")
+            if (c.responseCode != 200) throw java.io.IOException("HTTP ${c.responseCode}")
             var total = 0L
             c.inputStream.use { inp -> tmp.outputStream().use { o ->
                 val buf = ByteArray(64 * 1024)
-                while (true) { val n = inp.read(buf); if (n < 0) break; total += n; if (total > info.size) error("too big"); o.write(buf, 0, n) }
+                while (true) { val n = inp.read(buf); if (n < 0) break; total += n; if (total > info.size) throw BadFile("too big"); o.write(buf, 0, n) }
             } }
-            if (total != info.size) error("size $total != ${info.size}")
-            if (sha256(tmp) != info.sha256) error("checksum mismatch")
+            // A short read is a dropped connection; a full-size file with the wrong checksum is a bad file.
+            if (total != info.size) throw java.io.IOException("size $total != ${info.size}")
+            if (sha256(tmp) != info.sha256) throw BadFile("checksum mismatch")
             if (!tmp.renameTo(out)) error("rename failed")
         } finally { c.disconnect(); tmp.delete() }
     }
